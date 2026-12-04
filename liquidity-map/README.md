@@ -1,6 +1,6 @@
-# PcJ Liquidity Map — 28-pair Telegram alerts
+# PcJ Liquidity Map — 28 FX pairs + BTCUSD, Telegram alerts
 
-Scans the 28 FX pairs every 15 minutes on GitHub Actions with the rules of Liquidity Map prompt v1.5 and posts every alert to two Telegram chats: the Liquidity Map bot (`LM_TG_TOKEN` / `LM_TG_CHAT_ID`) and the ICT bot (`TG_BOT_TOKEN` / `TG_CHAT_ID`).
+Scans the 28 FX pairs and BTCUSD every 15 minutes (BTCUSD alone on the weekend) on GitHub Actions with the rules of Liquidity Map prompt v1.5 and posts every alert to two Telegram chats: the Liquidity Map bot (`LM_TG_TOKEN` / `LM_TG_CHAT_ID`) and the ICT bot (`TG_BOT_TOKEN` / `TG_CHAT_ID`).
 
 ## What it sends
 

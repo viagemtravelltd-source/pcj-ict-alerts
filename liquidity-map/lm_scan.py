@@ -25,6 +25,7 @@ import pcj_ict_engine as eng
 
 PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDJPY EURGBP EURAUD EURNZD EURCAD EURCHF EURJPY GBPAUD "
          "GBPNZD GBPCAD GBPCHF GBPJPY AUDNZD AUDCAD AUDCHF AUDJPY NZDCAD NZDCHF NZDJPY CADCHF CADJPY CHFJPY").split()
+CRYPTO = ["BTCUSD"]                      # scanned every day, weekends included
 # Evidence status per setup (prompt v1.5, EVIDENCE BY INSTRUMENT). Anything not listed = PAPER (untested).
 EVIDENCE = {"EURUSD": {"A": "NOT SUPPORTED", "C": "PAPER"}}
 BASE = "https://app.metatraderapi.net"
@@ -69,16 +70,20 @@ def pull(sym, now):
     si = p["symbolInfo"]
     return C, dict(symbol=sym, pull_unix=now, quote=dict(bid=q["bid"], ask=q["ask"], time=q["time"]), spec=dict(digits=si["digits"], point=si["points"], contractSize=si["contractSize"]))
 
+def watchlist(now):
+    """28 FX pairs + BTC while FX is open; BTC alone on the weekend."""
+    return (PAIRS + CRYPTO) if market_open(now) else list(CRYPTO)
+
 def load_all(args):
     now = int(time.time()); out = {}
     if args.from_dir:
-        for s in PAIRS:
+        for s in PAIRS + CRYPTO:
             p = os.path.join(args.from_dir, s)
             if os.path.exists(p + "/meta.json"): out[s] = (json.load(open(p + "/candles.json")), json.load(open(p + "/meta.json")))
         return out, max(m["pull_unix"] for _, m in out.values())
     if api("CheckConnect") is not True: raise SystemExit("MetaTrader API: CheckConnect is not true — reconnect the account in the dashboard.")
     names = api("SymbolList") or []
-    want = [s for s in PAIRS if s + "m" in names]
+    want = [s for s in watchlist(now) if s + "m" in names]
     with ThreadPoolExecutor(4) as ex: res = list(ex.map(lambda s: (s, pull(s, now)), want))
     return {s: r for s, r in res if r}, now
 
@@ -145,7 +150,7 @@ def analyse(sym, C, meta, now):
                             if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) or (T and ((x["h"] >= T[0]) if sg == 1 else (x["l"] <= T[0])))), None)
                 out.append(dict(sym=sym, setup="A", sg=sg, kind=kind, level=L, fired=ev["e"], raid_end=b["e"], entry=entry, stop=stop, risk=risk, T=T, rr=rr,
                                 outcome=hit, st=stamps(sg, True, b["l"], b["h"], rr)))
-            elif now - b["e"] <= 40 * 900 and ("A", sg, "pending") not in seen:
+            elif now - b["e"] <= 40 * 900 and (px - L) * sg > 0 and ("A", sg, "pending") not in seen:   # live price must still be back inside the level
                 seen.add(("A", sg, "pending"))
                 stop = (b["l"] if sg == 1 else b["h"]) - sg * .15 * a; T = targets(now, px, sg, abs(px - stop))
                 lim = (T[0] + 1.5 * stop) / 2.5 if T else None                     # worst entry with TP1 >= 1.5R
@@ -206,7 +211,8 @@ def lots(c, quotes):
     return int(BAL * 0.01 / (c["risk"] * c["contract"] * u) * 100) / 100
 
 f = lambda c, x: f"{x:.{c['dg']}f}"
-pip = lambda c: 0.01 if c["sym"].endswith("JPY") else 0.0001
+pip = lambda c: 1.0 if c["sym"] in CRYPTO else 0.01 if c["sym"].endswith("JPY") else 0.0001
+unit = lambda c: "points" if c["sym"] in CRYPTO else "pips"
 TICK = lambda b: "✓" if b else "✗"
 
 def card(c, quotes, head="SIGNAL"):
@@ -216,11 +222,11 @@ def card(c, quotes, head="SIGNAL"):
           f"{head}: H4 Money Candle C3 closed {wat(c['fired'], '%H:%M')} WAT (C1 {c['c_times'][0]}, C2 {c['c_times'][1]}) · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}")]
     tps = " · ".join(f"TP{i + 1} {f(c, t)} ({abs(t - c['entry']) / c['risk']:.1f}R)" for i, t in enumerate(c["T"]))
     L.append(f"Entry {f(c, c['entry'])} · SL {f(c, c['stop'])} · {tps}" + (" · 40/35/25, BE after TP1" if c["setup"] == "A" else " · single exit"))
-    lt = lots(c, quotes); L.append(f"Risk {c['risk'] / pip(c):.1f} pips · {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'lots n/a'} — PAPER: journal only" if c["evidence"] != "CLEARED" else "")
+    lt = lots(c, quotes); L.append(f"Risk {c['risk'] / pip(c):.1f} {unit(c)} · {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'lots n/a'} — PAPER: journal only" if c["evidence"] != "CLEARED" else "")
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4 array {TICK(st['array'])} · session {TICK(st['session'])}")
-    L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} pips")
-    L.append("Untested pair — paper trade only. Expires end of the current session; flat before Friday close. Not advice.")
+    L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
+    L.append("Untested on these rules — paper trade only. Expires end of the current session" + ("; crypto trades through the weekend." if c["sym"] in CRYPTO else "; flat before Friday close.") + " Not advice.")
     return "\n".join(x for x in L if x)
 
 def digest(cands, quotes, now):
@@ -228,7 +234,7 @@ def digest(cands, quotes, now):
             and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
     live.sort(key=lambda c: (-c["score"], -(c["rr"] or 0)))
     top = live[:5]
-    L = [f"PcJ LIQUIDITY MAP · TOP {len(top)} WATCHLIST · {wat(now)} WAT", "28 pairs scanned · paper only · ranked by confluences (not a probability)"]
+    L = [f"PcJ LIQUIDITY MAP · TOP {len(top)} WATCHLIST · {wat(now)} WAT", ("28 pairs + BTCUSD scanned" if market_open(now) else "Weekend: BTCUSD only") + " · paper only · ranked by confluences (not a probability)"]
     for i, c in enumerate(top, 1):
         side = "BUY" if c["sg"] == 1 else "SELL"; miss = ", ".join(k for k, v in c["st"].items() if not v) or "none"
         if c.get("stage2"): what = f"Money Candle stage 2 — C3 closes {wat(c['c3_close'], '%H:%M')} WAT; SL ≈ {f(c, c['stop'])}"
@@ -268,7 +274,6 @@ def market_open(now):
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--digest", action="store_true"); ap.add_argument("--from-dir")
     a = ap.parse_args()
-    if not a.from_dir and not market_open(int(time.time())): print("market closed — nothing to do"); return
     data, now = load_all(a); print("pairs loaded:", len(data))
     quotes = {s: (m["quote"]["bid"] + m["quote"]["ask"]) / 2 for s, (_, m) in data.items()}
     cands = []
@@ -282,7 +287,7 @@ def main():
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
         fresh = now - c["fired"] <= 45 * 60
         ok = (fresh and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
-              and c["score"] >= MIN_SCORE and not late_fri and key not in state)
+              and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
         if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1
     slot = None
     if 1 <= nyn.hour < 2 and nyn.minute >= 45: slot = "pre-London"

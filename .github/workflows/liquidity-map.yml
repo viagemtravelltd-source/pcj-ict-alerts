@@ -2,7 +2,7 @@ name: PcJ Liquidity Map alerts
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * 0-5"   # every 15 minutes, Sunday to Friday (UTC); the script skips when FX is closed
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes, every day; on the weekend only BTCUSD is scanned
   workflow_dispatch:
     inputs:
       digest:
