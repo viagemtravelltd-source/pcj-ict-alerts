@@ -36,7 +36,8 @@ Edit `symbols.txt` to add or remove markets.
 ## Limits
 
 - GitHub can start scheduled runs late, usually by a few minutes.
-- Schedule: every 15 minutes from Sunday 23:00 to Friday 22:00 WAT, all sessions including Asia.
+- Schedule: every 15 minutes, every day. From Friday 22:00 to Sunday 23:00 WAT only BTCUSD is
+  scanned (everything else is closed); the rest of the week all symbols are scanned.
   This repository is public, so the engine code and `state.json` (alert history) are visible;
   the keys are not, they live in encrypted secrets.
 - The setup graded A on XAUUSD in-sample only, lost on GBPJPY, and is untested elsewhere.

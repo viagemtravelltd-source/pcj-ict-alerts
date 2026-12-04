@@ -130,6 +130,9 @@ def main():
     fd, HDR = tempfile.mkstemp(); os.write(fd, ("x-api-key: " + KEY).encode()); os.close(fd); os.chmod(HDR, 0o600)
     try:
         syms = [l.strip().upper() for l in open(os.path.join(HERE, "symbols.txt")) if l.strip() and not l.startswith("#")]
+        u = dt.datetime.fromtimestamp(NOW, dt.timezone.utc)
+        weekend = u.weekday() == 5 or (u.weekday() == 4 and u.hour >= 21) or (u.weekday() == 6 and u.hour < 22)
+        if weekend: syms = [s for s in syms if s in eng.CRYPTO]          # FX, gold, oil and indices are closed: crypto only
         ok = api("CheckConnect"); problem = None
         if ok is not True: problem = "Price feed not connected (%s)." % (ok.get("error") if isinstance(ok, dict) else ok)
         res = []

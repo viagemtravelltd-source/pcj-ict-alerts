@@ -1,11 +1,9 @@
 name: PcJ ICT alert scan
 on:
   schedule:
-    # Every 15 minutes while the market is open: Sunday 23:00 WAT to Friday 22:00 WAT (cron is in UTC).
-    # Public repository: GitHub Actions minutes are free and unlimited.
-    - cron: "1-59/15 22-23 * * 0"
-    - cron: "1-59/15 * * * 1-4"
-    - cron: "1-59/15 0-21 * * 5"
+    # Every 15 minutes, every day. On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto
+    # (BTCUSD) is scanned, because the other markets are closed. Public repository: minutes are free.
+    - cron: "1-59/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
