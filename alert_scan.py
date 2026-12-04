@@ -164,7 +164,7 @@ def main():
     global HDR
     try: state = json.load(open(STATE_PATH))
     except Exception: state = {}
-    sent = state.setdefault("sent", {}); today = wat(NOW, "%Y-%m-%d"); manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    sent = state.setdefault("sent", {}); today = wat(NOW, "%Y-%m-%d"); manual = False        # shifts restart themselves, so the heartbeat is once a day only
     if not (KEY and UID): print("MT_API_KEY / MT_ACCOUNT_ID are not set"); sys.exit(1)
     fd, HDR = tempfile.mkstemp(); os.write(fd, ("x-api-key: " + KEY).encode()); os.close(fd); os.chmod(HDR, 0o600)
     try:

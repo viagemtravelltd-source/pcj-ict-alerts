@@ -1,37 +1,56 @@
 name: PcJ ICT alert scan
+# Each run is a "shift": it scans every 15 minutes for about 5.5 hours, then starts the next shift
+# itself. This does not depend on GitHub's cron timer, which can be late or skip runs.
+# The cron line below only restarts the chain if it ever breaks.
+# On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto (BTCUSD) is scanned.
 on:
   schedule:
-    # Every 15 minutes, every day. On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto
-    # (BTCUSD) is scanned, because the other markets are closed. Public repository: minutes are free.
     - cron: "*/15 * * * *"
   workflow_dispatch:
+    inputs:
+      shift_minutes:
+        description: "How long this shift scans before starting the next one"
+        default: "330"
 permissions:
   contents: write
+  actions: write
 concurrency:
   group: scan
   cancel-in-progress: false
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 8
+    timeout-minutes: 355
     steps:
       - uses: actions/checkout@v4
       - name: Which settings are filled in (yes / no only, never the values)
         run: |
           echo "Repository SECRETS  -> MT_API_KEY ${{ secrets.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ secrets.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ secrets.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ secrets.TG_CHAT_ID != '' }}"
-          echo "Saved as VARIABLES  -> MT_API_KEY ${{ vars.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ vars.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ vars.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ vars.TG_CHAT_ID != '' }}"
-      - name: Scan and alert
+      - name: Scan every 15 minutes for this shift
         env:
           MT_API_KEY: ${{ secrets.MT_API_KEY }}
           MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
-        run: python3 -I alert_scan.py
-      - name: Remember what was sent
-        if: always()
+          SHIFT_MINUTES: ${{ github.event.inputs.shift_minutes || '330' }}
         run: |
           git config user.name "pcj-scanner"
           git config user.email "pcj-scanner@users.noreply.github.com"
-          [ -f state.json ] || exit 0
-          git add state.json
-          git diff --cached --quiet || (git commit -qm "scanner state" && git push -q)
+          end=$(( $(date +%s) + SHIFT_MINUTES * 60 ))
+          while :; do
+            python3 -I alert_scan.py || echo "scan failed, will retry next slot"
+            if [ -f state.json ]; then
+              git add state.json
+              git diff --cached --quiet || git commit -qm "scanner state"
+              git pull -q --rebase origin main || true
+              git push -q || true
+            fi
+            now=$(date +%s); wait=$(( 900 - now % 900 + 60 ))
+            [ $(( now + wait )) -gt $end ] && break
+            sleep $wait
+          done
+      - name: Start the next shift
+        if: always()
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: gh workflow run scan.yml --ref main -R ${{ github.repository }}
