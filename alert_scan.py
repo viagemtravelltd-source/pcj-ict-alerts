@@ -1,0 +1,164 @@
+#!/usr/bin/env python3
+"""PcJ Trading Intelligence - ICT plan-setup alert scanner (engine v2.4).
+
+Runs the plan setup from pcj_ict_engine.py across symbols.txt and sends Telegram alerts:
+  GET READY  an H1 bar raided a level inside a D1 / H4 array and closed back (with the bias, W1 agrees)
+  FIRED      the 15m CHoCH closed after that raid: entry, stop, 2R target
+READ-ONLY: GET calls to the price feed only. No credentials in this file.
+
+Environment (GitHub secrets):
+  MT_API_KEY, MT_ACCOUNT_ID     price feed (use a READ-ONLY key)
+  TG_BOT_TOKEN, TG_CHAT_ID      Telegram bot; if missing, alerts are printed only (dry run)
+"""
+import calendar, datetime as dt, importlib.util, json, os, subprocess, sys, tempfile, time, urllib.parse, urllib.request
+from concurrent.futures import ThreadPoolExecutor
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+_sp = importlib.util.spec_from_file_location("eng", os.path.join(HERE, "pcj_ict_engine.py")); eng = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(eng)
+CFG = json.load(open(os.environ.get("SCAN_CONFIG") or os.path.join(HERE, "config.json")))
+STATE_PATH = os.path.join(HERE, "state.json")
+BASE = "https://app.metatraderapi.net"
+KEY = os.environ.get("MT_API_KEY", "").strip(); UID = os.environ.get("MT_ACCOUNT_ID", "").strip()
+TG_T = os.environ.get("TG_BOT_TOKEN", "").strip(); TG_C = os.environ.get("TG_CHAT_ID", "").strip()
+NOW = int(time.time()); HDR = None
+wat = lambda t, f="%H:%M": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f)
+SES = {"NY AM": "New York AM"}
+
+
+def api(ep, **q):
+    q["id"] = UID
+    for att in (1, 2):
+        r = subprocess.run(["curl", "-sS", "-m", "45", "-A", "curl/8.5.0", "-H", "@" + HDR, "-w", "\n%{http_code}", f"{BASE}/{ep}?{urllib.parse.urlencode(q)}"], capture_output=True, text=True)
+        body, _, code = r.stdout.rpartition("\n")
+        if code == "200":
+            try: return json.loads(body)
+            except Exception: return {"error": "non-json"}
+        if att == 1 and code in ("000", "429", "500", "502", "503", "504"): time.sleep(8); continue
+        return {"error": "http " + code}
+
+
+def bars(bsym, tf, ns):
+    tu = lambda s: calendar.timegm(dt.datetime.fromisoformat(s.replace("Z", "")).timetuple())
+    for n in ns:
+        d = api("PriceHistoryEx", symbol=bsym, timeFrame=tf, numBars=n, **{"from": NOW})
+        if isinstance(d, list) and d:
+            x = {tu(b["time"]): b for b in d}
+            return [dict(t=k, o=v["openPrice"], h=v["highPrice"], l=v["lowPrice"], c=v["closePrice"], s=v.get("spread")) for k, v in sorted(x.items())]
+    return []
+
+
+def px(v):
+    a = abs(v); return "%.2f" % v if a >= 500 else "%.3f" % v if a >= 20 else "%.5f" % v
+
+
+def checks(al, w1, htf, kz):
+    m = lambda ok: "✓" if ok else "✗"
+    return "Checks: with bias %s · W1 agrees %s · raid in D1/H4 array %s · killzone %s" % (m(al), m(w1), m(htf), m(kz))
+
+
+def scan(sym):
+    """Returns (symbol, alerts or None, note)."""
+    try:
+        bs = sym + CFG["broker_suffix"]
+        C = {tf: bars(bs, tf, [2000, 1000, 500] if tf == "D1" else [1001, 401]) for tf in ("M15", "H1", "H4", "D1")}
+        if not all(C.values()): return sym, None, "no candles"
+        E = eng.Engine(C, NOW, sym); M15, H1 = E.comp["M15"], E.comp["H1"]
+        if NOW - M15[-1]["e"] > 3600: return sym, [], "market closed"
+        ev = CFG["evidence"].get(sym, CFG["evidence"]["default"]); out = []; fired = set()
+        sig = E.setup_signals()
+        for j, g in sorted(sig.items()):
+            b = M15[j]; dn = "bull" if g["side"] == 1 else "bear"
+            if b["e"] >= NOW - 12 * 3600: fired.add((g["side"], round(g["level"], 8)))
+            if b["e"] < NOW - CFG["fired_lookback_minutes"] * 60: continue
+            x = E.bias(b["e"]); al = x["dir"] == dn; w1 = x["w1"] == dn
+            htf = any(a[0] == dn and g["rl"] <= a[2] and g["rh"] >= a[1] for a in x["arr"])
+            ses = eng.session(b["t"]); kz = ses in eng.KZ; st = "open"
+            for y in M15[j + 1:]:
+                if (g["side"] == 1 and y["l"] <= g["stop"]) or (g["side"] == -1 and y["h"] >= g["stop"]): st = "already stopped out"; break
+                if (g["side"] == 1 and y["h"] >= g["tgt"]) or (g["side"] == -1 and y["l"] <= g["tgt"]): st = "target already hit"; break
+            plan = al and w1 and htf
+            txt = "\n".join([("\U0001F7E2 FIRED — BUY " if g["side"] == 1 else "\U0001F534 FIRED — SELL ") + sym,
+                             "MEETS EVERY PLAN CONDITION" if plan and kz else "Plan setup, outside the killzones" if plan else "NOT the plan setup (see checks)",
+                             "Raid: %s of %s %s" % ("sell-side" if g["side"] == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"])),
+                             "Entry %s · Stop %s · Target %s (2R)" % (px(g["entry"]), px(g["stop"]), px(g["tgt"])),
+                             "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
+                             checks(al, w1, htf, kz), "Status: " + st, ev, "Engine rule on closed bars. Not financial advice."])
+            out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
+        for k in range(max(30, len(H1) - 6), len(H1)):
+            b = H1[k]
+            if b["e"] < NOW - CFG["raid_lookback_minutes"] * 60 or b["e"] + 40 * 900 <= NOW or E.atr_h1[k] is None: continue
+            best = {}
+            for kind, side, L in E.levels_for(H1, k):
+                if (side == "SSL" and b["l"] < L and b["c"] > L) or (side == "BSL" and b["h"] > L and b["c"] < L):
+                    if side not in best or eng.PRI[kind] < eng.PRI[best[side][0]]: best[side] = (kind, L)
+            for side, (kind, L) in best.items():
+                sg = 1 if side == "SSL" else -1; dn = "bull" if sg == 1 else "bear"
+                if (sg, round(L, 8)) in fired: continue
+                if any((y["c"] < L) if sg == 1 else (y["c"] > L) for y in H1[k + 1:]): continue          # raid void
+                x = E.bias(b["e"]); al = x["dir"] == dn; w1 = x["w1"] == dn
+                htf = any(a[0] == dn and b["l"] <= a[2] and b["h"] >= a[1] for a in x["arr"])
+                ses = eng.session(NOW); kz = ses in eng.KZ; plan = al and w1 and htf
+                ext = b["l"] if sg == 1 else b["h"]
+                txt = "\n".join(["\U0001F7E1 GET READY — possible %s %s" % ("BUY" if sg == 1 else "SELL", sym),
+                                 "H1 raid of %s %s closed back at %s WAT" % (eng.LVN[kind], px(L), wat(b["e"])),
+                                 "Waiting for: a %s 15m CHoCH close before %s WAT" % ("bullish" if sg == 1 else "bearish", wat(b["e"] + 40 * 900)),
+                                 "Stop would sit near %s (raid extreme + 0.15 x H1 ATR)" % px(ext - sg * 0.15 * E.atr_h1[k]),
+                                 "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
+                                 checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
+                out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
+        return sym, out, "ok"
+    except Exception as e:
+        return sym, None, "error: %s" % type(e).__name__
+
+
+def send(text):
+    if not (TG_T and TG_C): print("--- dry run (no Telegram secrets) ---\n" + text + "\n"); return True
+    try:
+        d = urllib.parse.urlencode(dict(chat_id=TG_C, text=text, disable_web_page_preview="true")).encode()
+        r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % TG_T, data=d), timeout=30))
+        return bool(r.get("ok"))
+    except Exception as e:
+        print("telegram send failed:", type(e).__name__, getattr(e, "code", "")); return False
+
+
+def main():
+    global HDR
+    try: state = json.load(open(STATE_PATH))
+    except Exception: state = {}
+    sent = state.setdefault("sent", {}); today = wat(NOW, "%Y-%m-%d"); manual = os.environ.get("GITHUB_EVENT_NAME") == "workflow_dispatch"
+    if not (KEY and UID): print("MT_API_KEY / MT_ACCOUNT_ID are not set"); sys.exit(1)
+    fd, HDR = tempfile.mkstemp(); os.write(fd, ("x-api-key: " + KEY).encode()); os.close(fd); os.chmod(HDR, 0o600)
+    try:
+        syms = [l.strip().upper() for l in open(os.path.join(HERE, "symbols.txt")) if l.strip() and not l.startswith("#")]
+        ok = api("CheckConnect"); problem = None
+        if ok is not True: problem = "Price feed not connected (%s)." % (ok.get("error") if isinstance(ok, dict) else ok)
+        res = []
+        if not problem:
+            with ThreadPoolExecutor(CFG["threads"]) as ex: res = list(ex.map(scan, syms))
+            bad = [s for s, a, n in res if a is None]
+            if len(bad) == len(syms): problem = "Price feed returned no data for any symbol (%s)." % res[0][2]
+            elif bad: print("no data:", [(s, n) for s, a, n in res if a is None])
+    finally:
+        os.remove(HDR)
+    n = 0
+    for s, alerts, note in res:
+        for a in alerts or []:
+            if a["key"] in sent: continue
+            if a["stage"] == "FIRED" and not CFG["fired_alerts"]: continue
+            if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
+            if CFG["plan_only"] and not a["plan"]: continue
+            if CFG["killzone_only"] and not a["kz"]: continue
+            if send(a["text"]): sent[a["key"]] = NOW; n += 1
+    if problem and state.get("problem_day") != today:
+        if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today
+    live = sum(1 for s, a, nn in res if a is not None and nn == "ok")
+    if not problem and (manual or (state.get("heartbeat") != today and int(wat(NOW, "%H")) >= CFG["heartbeat_hour_wat"])):
+        if send("✅ PcJ ICT scanner is running — %s WAT. %d of %d symbols live, engine v%s. Alerts: %s." % (wat(NOW, "%a %d %b %H:%M"), live, len(syms), eng.VERSION, "plan setup only" if CFG["plan_only"] else "all setup signals")) and not manual: state["heartbeat"] = today
+    state["sent"] = {k: v for k, v in sent.items() if v > NOW - 4 * 86400}
+    json.dump(state, open(STATE_PATH, "w"), indent=0, sort_keys=True)
+    print("scan %s WAT | symbols %d live %d | new alerts %d | %s" % (wat(NOW, "%d %b %H:%M"), len(syms), live, n, problem or "feed ok"))
+    if problem: sys.exit(1)
+
+
+if __name__ == "__main__":
+    main()

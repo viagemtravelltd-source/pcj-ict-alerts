@@ -1,0 +1,16 @@
+{
+  "broker_suffix": "m",
+  "fired_alerts": true,
+  "get_ready_alerts": true,
+  "plan_only": true,
+  "killzone_only": false,
+  "fired_lookback_minutes": 90,
+  "raid_lookback_minutes": 120,
+  "heartbeat_hour_wat": 7,
+  "threads": 6,
+  "evidence": {
+    "XAUUSD": "Backtest: grade A on gold, in-sample only (filter was chosen on this data).",
+    "GBPJPY": "Backtest: this setup LOST on GBPJPY (-0.21R over 117 trades).",
+    "default": "Backtest: not yet tested on this symbol."
+  }
+}
