@@ -18,6 +18,10 @@ jobs:
     timeout-minutes: 8
     steps:
       - uses: actions/checkout@v4
+      - name: Which settings are filled in (yes / no only, never the values)
+        run: |
+          echo "Repository SECRETS  -> MT_API_KEY ${{ secrets.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ secrets.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ secrets.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ secrets.TG_CHAT_ID != '' }}"
+          echo "Saved as VARIABLES  -> MT_API_KEY ${{ vars.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ vars.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ vars.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ vars.TG_CHAT_ID != '' }}"
       - name: Scan and alert
         env:
           MT_API_KEY: ${{ secrets.MT_API_KEY }}
