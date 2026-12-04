@@ -226,7 +226,7 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
-    L.append("Untested on these rules — paper trade only. Expires end of the current session" + ("; crypto trades through the weekend." if c["sym"] in CRYPTO else "; flat before Friday close.") + " Not advice.")
+    L.append(("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Expires end of the current session" + ("; crypto trades through the weekend." if c["sym"] in CRYPTO else "; flat before Friday close.") + " Not advice.")
     return "\n".join(x for x in L if x)
 
 def digest(cands, quotes, now):
