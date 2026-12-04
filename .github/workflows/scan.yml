@@ -30,5 +30,6 @@ jobs:
         run: |
           git config user.name "pcj-scanner"
           git config user.email "pcj-scanner@users.noreply.github.com"
+          [ -f state.json ] || exit 0
           git add state.json
           git diff --cached --quiet || (git commit -qm "scanner state" && git push -q)
