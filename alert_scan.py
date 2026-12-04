@@ -15,6 +15,7 @@ from concurrent.futures import ThreadPoolExecutor
 
 HERE = os.path.dirname(os.path.abspath(__file__))
 _sp = importlib.util.spec_from_file_location("eng", os.path.join(HERE, "pcj_ict_engine.py")); eng = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(eng)
+_sp = importlib.util.spec_from_file_location("gb", os.path.join(HERE, "gate_break.py")); gb = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(gb)
 CFG = json.load(open(os.environ.get("SCAN_CONFIG") or os.path.join(HERE, "config.json")))
 STATE_PATH = os.path.join(HERE, "state.json")
 BASE = "https://app.metatraderapi.net"
@@ -54,6 +55,34 @@ def px(v):
 def checks(al, w1, htf, kz):
     m = lambda ok: "✓" if ok else "✗"
     return "Checks: with bias %s · W1 agrees %s · raid in D1/H4 array %s · killzone %s" % (m(al), m(w1), m(htf), m(kz))
+
+
+def gb_text(sym, r, stage, spread):
+    """Telegram text for the Gate Break plan (procedure v3.13, 8B)."""
+    sg = r["sg"]; side = "SELL" if sg == -1 else "BUY"; D0, Dm = r["D0"], r["Dm"]
+    gname = "Bear Gate (PDL)" if sg == -1 else "Bull Gate (PDH)"; f = r["fill"]
+    sweep = ("D0 high %s swept D-1 high %s and closed back below" % (px(D0["h"]), px(Dm["h"])) if sg == -1 else
+             "D0 low %s swept D-1 low %s and closed back above" % (px(D0["l"]), px(Dm["l"])))
+    lo, hi = sorted(r["box"][:2])
+    ev = CFG["gate_break_evidence"].get(sym, CFG["gate_break_evidence"]["default"])
+    L = [("\U0001F7E1 GATE BREAK \u2014 GET READY: " if stage == "R" else "\U0001F7E3 GATE BREAK \u2014 FILLED: ") + side + " " + sym,
+         "Sweep bias %s: %s" % (r["bias"], sweep),
+         "%s %s broken by M15 close at %s WAT" % (gname, px(r["gate"]), wat(r["conf_t"]))]
+    if stage == "R":
+        entry = r["box"][2] + (spread if sg == 1 else 0); stop = r["opp"] + sg * -(spread + 0.5 * r["A"])
+        tp = r["dayx"] + (spread if sg == -1 else 0); R = abs(tp - entry) / abs(entry - stop)
+        L += ["Displacement %.1f x ATR15 (%s)" % (r["X"], "STRONG VALID" if r["X"] >= 4 else "VALID"),
+              "Limit %s at %s (box mid; box %s \u2013 %s)" % ("sell" if sg == -1 else "buy", px(entry), px(lo), px(hi)),
+              "Stop %s \u00b7 TP1 %s (today's %s so far, re-read at fill) = %.2fR" % (px(stop), px(tp), "low" if sg == -1 else "high", R),
+              "Cancel if an M15 close goes back %s %s (reclaim)" % ("above" if sg == -1 else "below", px(r["gate"] + sg * -0.5 * r["atr15"]))]
+    else:
+        L += ["Retest filled at %s WAT" % wat(f["e"]),
+              "Entry %s \u00b7 Stop %s \u00b7 TP1 %s = %.2fR (whole position)" % (px(f["entry"]), px(f["stop"]), px(f["tp"]), f["tpR"]),
+              "Status: " + f["status"]]
+    L += ["Invalid on an M15 close %s %s \u00b7 expires 01:00 WAT" % ("above" if sg == -1 else "below", px(r["opp"])),
+          "Risk 0.5% max." + (" Flag: thin previous day, gates weaker." if r["thin"] else ""),
+          ev, "Rule-based alert, not financial advice."]
+    return "\n".join(L)
 
 
 def scan(sym):
@@ -106,6 +135,16 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
+        if CFG.get("gate_break_alerts", True):
+            q = api("GetQuote", symbol=bs)
+            if isinstance(q, dict) and q.get("ask") and q.get("bid"):
+                spread = q["ask"] - q["bid"]; a15 = eng.atr14(M15); ds = gb.belong_day(E, NOW)
+                r = gb.evaluate(E, ds, NOW, spread, a15, [b["t"] for b in M15])
+                if r and r["bias"] != "NONE":
+                    if r["state"] == "broken" and r["valid_t"]:
+                        out.append(dict(key="GB-R|%s|%d|%d" % (sym, ds, r["conf_t"]), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "R", spread)))
+                    if r["fill"] and r["fill"]["e"] >= NOW - CFG["fired_lookback_minutes"] * 60:
+                        out.append(dict(key="GB-F|%s|%d" % (sym, ds), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "F", spread)))
         return sym, out, "ok"
     except Exception as e:
         return sym, None, "error: %s" % type(e).__name__
@@ -149,14 +188,15 @@ def main():
             if a["key"] in sent: continue
             if a["stage"] == "FIRED" and not CFG["fired_alerts"]: continue
             if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
+            if a["stage"] == "GATE BREAK" and not CFG.get("gate_break_alerts", True): continue
             if CFG["plan_only"] and not a["plan"]: continue
-            if CFG["killzone_only"] and not a["kz"]: continue
+            if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if send(a["text"]): sent[a["key"]] = NOW; n += 1
     if problem and state.get("problem_day") != today:
         if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today
     live = sum(1 for s, a, nn in res if a is not None and nn == "ok")
     if not problem and (manual or (state.get("heartbeat") != today and int(wat(NOW, "%H")) >= CFG["heartbeat_hour_wat"])):
-        if send("✅ PcJ ICT scanner is running — %s WAT. %d of %d symbols live, engine v%s. Alerts: %s." % (wat(NOW, "%a %d %b %H:%M"), live, len(syms), eng.VERSION, "plan setup only" if CFG["plan_only"] else "all setup signals")) and not manual: state["heartbeat"] = today
+        if send("✅ PcJ ICT scanner is running — %s WAT. %d of %d symbols live, engine v%s. Alerts: ICT %s%s." % (wat(NOW, "%a %d %b %H:%M"), live, len(syms), eng.VERSION, "plan setup only" if CFG["plan_only"] else "all setup signals", " + Gate Break (v3.13 8B)" if CFG.get("gate_break_alerts", True) else "")) and not manual: state["heartbeat"] = today
     state["sent"] = {k: v for k, v in sent.items() if v > NOW - 4 * 86400}
     json.dump(state, open(STATE_PATH, "w"), indent=0, sort_keys=True)
     print("scan %s WAT | symbols %d live %d | new alerts %d | %s" % (wat(NOW, "%d %b %H:%M"), len(syms), live, n, problem or "feed ok"))

@@ -7,6 +7,16 @@ Runs the plan setup from ICT_Dashboard_Prompt_v2.4 on every symbol in `symbols.t
   traded into a D1 / H4 FVG or order block, and closed back. With the bias, W1 agrees.
 - **FIRED** — the 15m CHoCH closed after that raid. Entry, stop and 2R target are in the message.
 
+Also runs the **Gate Break retest plan** (procedure v3.13, section 8B) on every symbol:
+
+- **GATE BREAK — GET READY** — the D1 sweep bias is BEAR / BULL, an M15 close has broken the gate in
+  play (PDL / PDH) and displacement reached 0.5 x ATR15. The message carries the limit at the box
+  midpoint, stop beyond the swept D0 extreme + (spread + 0.5 x ATR15), TP1 = today's extreme, and TP1 in R.
+- **GATE BREAK — FILLED** — the retest reached the box midpoint (the backtested entry).
+- One trade per day; invalid on an M15 close beyond the opposite gate; expires 01:00 WAT.
+- Zone / range-middle flags and the main bias of v3.13 are not computed here (they need the full
+  analysis run). Backtest on XAUUSD: 75 trades, 64% wins, -0.7R — no validated edge.
+
 It only reads prices. It never places, changes or closes an order.
 
 ## Setup (once)
@@ -25,6 +35,7 @@ It only reads prices. It never places, changes or closes an order.
 
 | Setting | Meaning |
 |---|---|
+| `gate_break_alerts` | switch the Gate Break (v3.13 8B) alerts on / off |
 | `plan_only` | true = only alerts that pass with-the-bias + W1 + D1/H4 array. false = every setup signal, tagged |
 | `killzone_only` | true = only inside the London and New York AM killzones |
 | `fired_alerts` / `get_ready_alerts` | switch either stage off |
