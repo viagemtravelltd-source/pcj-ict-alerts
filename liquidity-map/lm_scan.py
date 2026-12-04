@@ -5,8 +5,10 @@ Runs every 15 minutes on GitHub Actions. Contains NO credentials: everything com
 environment variables (repository secrets):
   MT5API_KEY      MetaTrader API key (metatraderapi.net) — use a READ-ONLY key
   MT5API_ACCOUNT  MetaTrader API account UUID
-  LM_TG_TOKEN     Telegram bot token for the separate Liquidity Map channel
-  LM_TG_CHAT_ID   Telegram chat / channel id for that channel
+  LM_TG_TOKEN     Telegram bot token for the Liquidity Map chat
+  LM_TG_CHAT_ID   Telegram chat id for that chat
+  TG_BOT_TOKEN    Telegram bot token of the ICT alerts (alerts are copied there too)
+  TG_CHAT_ID      Telegram chat id of the ICT alerts
 Optional (repository variables): LM_BALANCE (account balance for lot sizes, default 10000),
 LM_MIN_SCORE (minimum confluences for an alert, default 6).
 
@@ -237,12 +239,25 @@ def digest(cands, quotes, now):
     if not top: L.append("Nothing passes the filters right now. Stand aside.")
     return "\n".join(L)
 
+def destinations():
+    """Every Telegram chat that gets the alerts: the Liquidity Map bot and the ICT bot, when their secrets are set."""
+    out = []
+    for tok, chat in (("LM_TG_TOKEN", "LM_TG_CHAT_ID"), ("TG_BOT_TOKEN", "TG_CHAT_ID")):
+        t, c = os.environ.get(tok), os.environ.get(chat)
+        if t and c and (t, c) not in out: out.append((t, c))
+    return out
+
 def telegram(text, dry):
-    if dry or not os.environ.get("LM_TG_TOKEN"): print("----- (not sent)\n" + text); return True
-    data = urllib.parse.urlencode(dict(chat_id=os.environ["LM_TG_CHAT_ID"], text=text, disable_web_page_preview="true")).encode()
-    try:
-        with urllib.request.urlopen(f"https://api.telegram.org/bot{os.environ['LM_TG_TOKEN']}/sendMessage", data, timeout=30) as r: return r.status == 200
-    except Exception as e: print("telegram error:", type(e).__name__); return False
+    dest = destinations()
+    if dry or not dest: print("----- (not sent)\n" + text); return True
+    ok = 0
+    for i, (tok, chat) in enumerate(dest, 1):
+        data = urllib.parse.urlencode(dict(chat_id=chat, text=text, disable_web_page_preview="true")).encode()
+        try:
+            with urllib.request.urlopen(f"https://api.telegram.org/bot{tok}/sendMessage", data, timeout=30) as r: ok += r.status == 200
+        except Exception as e: print(f"telegram error (chat {i} of {len(dest)}):", type(e).__name__)
+    print(f"telegram: delivered to {ok} of {len(dest)} chats")
+    return ok > 0
 
 
 # ------------------------------------------------------------------ main

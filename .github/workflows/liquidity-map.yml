@@ -26,17 +26,16 @@ jobs:
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Which Telegram chat
-        run: |
-          if [ "${{ secrets.LM_TG_TOKEN != '' && secrets.LM_TG_CHAT_ID != '' }}" = "true" ]; then echo "Sending to the Liquidity Map bot (LM_TG_TOKEN / LM_TG_CHAT_ID)"; else echo "Sending to the ICT bot (TG_BOT_TOKEN / TG_CHAT_ID) — LM secrets not both set"; fi
       - name: Scan the 28 pairs
         env:
-          # Same feed and Telegram secrets as the ICT scanner (scan.yml).
-          # To move these alerts to a separate channel later, just add LM_TG_TOKEN and LM_TG_CHAT_ID secrets.
+          # Feed: same secrets as the ICT scanner. Telegram: every alert goes to BOTH chats —
+          # the Liquidity Map bot (LM_TG_*) and the ICT bot (TG_*). Remove a pair here to stop that copy.
           MT5API_KEY: ${{ secrets.MT_API_KEY }}
           MT5API_ACCOUNT: ${{ secrets.MT_ACCOUNT_ID }}
-          LM_TG_TOKEN: ${{ secrets.LM_TG_TOKEN || secrets.TG_BOT_TOKEN }}
-          LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID || secrets.TG_CHAT_ID }}
+          LM_TG_TOKEN: ${{ secrets.LM_TG_TOKEN }}
+          LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           LM_BALANCE: ${{ vars.LM_BALANCE }}
           LM_MIN_SCORE: ${{ vars.LM_MIN_SCORE }}
         run: python liquidity-map/lm_scan.py ${{ github.event.inputs.digest == 'true' && '--digest' || '' }}
