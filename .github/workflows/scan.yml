@@ -3,7 +3,7 @@ on:
   schedule:
     # Every 15 minutes, every day. On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto
     # (BTCUSD) is scanned, because the other markets are closed. Public repository: minutes are free.
-    - cron: "1-59/15 * * * *"
+    - cron: "*/15 * * * *"
   workflow_dispatch:
 permissions:
   contents: write
