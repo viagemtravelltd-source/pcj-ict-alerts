@@ -35,6 +35,7 @@ It only reads prices. It never places, changes or closes an order.
 
 | Setting | Meaning |
 |---|---|
+| `whatsapp` | also send every alert to WhatsApp (needs the WA_PHONE and WA_APIKEY secrets) |
 | `gate_break_alerts` | switch the Gate Break (v3.13 8B) alerts on / off |
 | `plan_only` | true = only alerts that pass with-the-bias + W1 + D1/H4 array. false = every setup signal, tagged |
 | `killzone_only` | true = only inside the London and New York AM killzones |

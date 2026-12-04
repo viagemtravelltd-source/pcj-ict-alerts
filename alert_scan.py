@@ -21,6 +21,7 @@ STATE_PATH = os.path.join(HERE, "state.json")
 BASE = "https://app.metatraderapi.net"
 KEY = os.environ.get("MT_API_KEY", "").strip(); UID = os.environ.get("MT_ACCOUNT_ID", "").strip()
 TG_T = os.environ.get("TG_BOT_TOKEN", "").strip(); TG_C = os.environ.get("TG_CHAT_ID", "").strip()
+WA_P = os.environ.get("WA_PHONE", "").strip().replace(" ", ""); WA_K = os.environ.get("WA_APIKEY", "").strip()
 NOW = int(time.time()); HDR = None
 wat = lambda t, f="%H:%M": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f)
 SES = {"NY AM": "New York AM"}
@@ -150,14 +151,33 @@ def scan(sym):
         return sym, None, "error: %s" % type(e).__name__
 
 
+def send_whatsapp(text):
+    """WhatsApp via CallMeBot (free, personal use). Spaced out: the free service drops bursts."""
+    if not (WA_P and WA_K): return False
+    for att in (1, 2):
+        try:
+            time.sleep(3)
+            u = "https://api.callmebot.com/whatsapp.php?" + urllib.parse.urlencode(dict(phone=WA_P, text=text, apikey=WA_K))
+            r = urllib.request.urlopen(urllib.request.Request(u, headers={"User-Agent": "Mozilla/5.0"}), timeout=40); body = r.read().decode("utf-8", "replace").lower()
+            if r.status == 200 and "error" not in body: return True
+            print("whatsapp send: unexpected reply", r.status)
+        except Exception as e:
+            print("whatsapp send failed:", type(e).__name__, getattr(e, "code", ""))
+    return False
+
+
 def send(text):
-    if not (TG_T and TG_C): print("--- dry run (no Telegram secrets) ---\n" + text + "\n"); return True
-    try:
-        d = urllib.parse.urlencode(dict(chat_id=TG_C, text=text, disable_web_page_preview="true")).encode()
-        r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % TG_T, data=d), timeout=30))
-        return bool(r.get("ok"))
-    except Exception as e:
-        print("telegram send failed:", type(e).__name__, getattr(e, "code", "")); return False
+    if not (TG_T and TG_C) and not (WA_P and WA_K): print("--- dry run (no Telegram / WhatsApp secrets) ---\n" + text + "\n"); return True
+    ok = False
+    if TG_T and TG_C:
+        try:
+            d = urllib.parse.urlencode(dict(chat_id=TG_C, text=text, disable_web_page_preview="true")).encode()
+            r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % TG_T, data=d), timeout=30))
+            ok = bool(r.get("ok"))
+        except Exception as e:
+            print("telegram send failed:", type(e).__name__, getattr(e, "code", ""))
+    if CFG.get("whatsapp", True) and send_whatsapp(text): ok = True
+    return ok
 
 
 def main():
