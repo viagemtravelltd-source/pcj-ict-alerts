@@ -1,1 +1,45 @@
+name: PcJ Liquidity Map alerts
 
+on:
+  schedule:
+    - cron: "7,22,37,52 * * * 0-5"   # every 15 minutes, Sunday to Friday (UTC); the script skips when FX is closed
+  workflow_dispatch:
+    inputs:
+      digest:
+        description: "Send the Top-5 watchlist now"
+        type: boolean
+        default: false
+
+permissions:
+  contents: write
+
+concurrency:
+  group: liquidity-map
+  cancel-in-progress: false
+
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Scan the 28 pairs
+        env:
+          # Same feed and Telegram secrets as the ICT scanner (scan.yml).
+          # To move these alerts to a separate channel later, just add LM_TG_TOKEN and LM_TG_CHAT_ID secrets.
+          MT5API_KEY: ${{ secrets.MT_API_KEY }}
+          MT5API_ACCOUNT: ${{ secrets.MT_ACCOUNT_ID }}
+          LM_TG_TOKEN: ${{ secrets.LM_TG_TOKEN || secrets.TG_BOT_TOKEN }}
+          LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID || secrets.TG_CHAT_ID }}
+          LM_BALANCE: ${{ vars.LM_BALANCE }}
+          LM_MIN_SCORE: ${{ vars.LM_MIN_SCORE }}
+        run: python liquidity-map/lm_scan.py ${{ github.event.inputs.digest == 'true' && '--digest' || '' }}
+      - name: Remember which alerts were sent
+        run: |
+          git config user.name "pcj-liquidity-map"
+          git config user.email "actions@users.noreply.github.com"
+          git add liquidity-map/state/sent.json
+          git diff --cached --quiet || (git commit -m "liquidity map: alert state" && git pull --rebase && git push)
