@@ -56,7 +56,7 @@ jobs:
             git pull -q --rebase origin main || true          # pick up code changes mid-shift
             python liquidity-map/lm_scan.py $args || echo "scan failed, will retry next slot"
             args=""
-            git add liquidity-map/state/sent.json
+            git add liquidity-map/state
             git diff --cached --quiet || git commit -qm "liquidity map: alert state"
             git pull -q --rebase origin main || true
             git push -q || true
