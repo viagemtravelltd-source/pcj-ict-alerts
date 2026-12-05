@@ -65,7 +65,8 @@ zones (score and relative rank), PDH / PDL status, D1 range bands, and a candida
 gap through the section 8 filters: a trigger inside a Strong / Medium zone only when that zone has been acting for
 the trade (support for a buy, resistance for a sell), none in the range middle, none within 0.5 H4 ATR of an
 opposing Strong zone, minimum 1.5R at TP2).
-Only counter-trend setups after a PDH / PDL sweep are sent (`alert_kinds` in config.json); the others are logged
+Counter-trend setups also trigger on a regular RSI(14) divergence between the last two H1 fractal swings
+(record only for now: backtest about breakeven, 114 trades). Only counter-trend setups after a PDH / PDL sweep are sent (`alert_kinds` in config.json); the others are logged
 quietly as record-only paper trades and shown in the Saturday scorecard.
 
 Alerts: SETUP (limit plan), FILLED (paper trade logged in `v311_alerts.json`, scored 40/35/25 with breakeven after
