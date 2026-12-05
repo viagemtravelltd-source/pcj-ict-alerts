@@ -43,7 +43,7 @@ jobs:
             git pull -q --rebase origin main || true          # pick up config / symbol changes mid-shift
             python3 -I alert_scan.py || echo "scan failed, will retry next slot"
             if [ -f state.json ]; then
-              git add state.json
+              git add state.json; [ -f ict_alerts.json ] && git add ict_alerts.json
               git diff --cached --quiet || git commit -qm "scanner state"
               git pull -q --rebase origin main || true
               git push -q || true
