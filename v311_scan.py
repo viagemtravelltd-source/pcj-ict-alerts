@@ -349,7 +349,8 @@ def scorecard(log):
     L = ["\U0001F4CA v3.11 · WEEKLY PAPER SCORECARD · week of %s" % mon.strftime("%d %b %Y"),
          "Setups alerted %d · filled %d · expired unfilled %d · closed %d" % (len(wk), sum(r["status"] in ("open", "closed") for r in wk), sum(r["status"] == "expired" for r in wk), len(c))]
     if R: L.append("This week: %d wins · %+.2fR · avg %+.2fR" % (sum(x > 0 for x in R), sum(R), sum(R) / len(R)))
-    for lab, f in (("Alerted (sweep)", lambda r: r.get("alerted", True)), ("Record only", lambda r: not r.get("alerted", True))):
+    for lab, f in (("Sweep", lambda r: r["kind"] == "counter-trend (sweep)"), ("Divergence", lambda r: r["kind"] == "counter-trend (divergence)"),
+                   ("Record only (not sent)", lambda r: not r.get("alerted", True))):
         x = [r["result_r"] for r in log if r["status"] == "closed" and f(r)]
         if x: L.append("%s, all weeks: %d closed · %+.2fR · avg %+.2fR" % (lab, len(x), sum(x), sum(x) / len(x)))
     if allc: L.append("All weeks: %d closed · %+.2fR · avg %+.2fR" % (len(allc), sum(allc), sum(allc) / len(allc)))
