@@ -191,18 +191,32 @@ def analyse(sym):
     return R, "ok"
 
 
+def zone_side(z):
+    """How the zone has been acting: +1 support, -1 resistance, None unknown.
+    The last reaction decides, unless a break came after it (then the zone has flipped to the break side)."""
+    s = z["sides"][-1] if z["sides"] else None
+    if z.get("last_b") and (z.get("last_r") is None or z["last_b"] > z["last_r"]): s = z["last_b_dir"]
+    return s
+
+
 def zone_block(R, entry, sg):
-    """Section 8 S/R filters at the trigger. Returns (blocked_reason or None, risk %)."""
-    risk = 1.0
+    """Section 8 S/R filters at the trigger. Returns (blocked_reason or None, risk %, zone note).
+    A trigger inside a Strong / Medium zone is allowed when that zone has been acting FOR the trade
+    (support for a buy, resistance for a sell); it is blocked when the zone has been acting against it."""
+    risk = 1.0; note = None
     for z in R["Z"]:
-        if z["rank"] in ("Strong", "Medium") and z["lo"] <= entry <= z["hi"]: return "trigger inside a %s zone (range middle)" % z["rank"], 0
+        if z["rank"] in ("Strong", "Medium") and z["lo"] <= entry <= z["hi"]:
+            if zone_side(z) == sg:
+                note = "Trigger inside a %s %s zone %s – %s (score %d%s)" % (z["rank"], "support" if sg == 1 else "resistance", px(z["lo"]), px(z["hi"]), z["score"], ", worn" if z["worn"] else "")
+                continue
+            return "trigger inside a %s zone acting against the trade" % z["rank"], 0, None
         opp = (z["lo"] > entry) if sg == 1 else (z["hi"] < entry)
         if not opp: continue
         d = (z["lo"] - entry) if sg == 1 else (entry - z["hi"])
         if d <= 0.5 * R["a4"]:
-            if z["rank"] == "Strong": return "within 0.5 H4 ATR of an opposing Strong zone", 0
+            if z["rank"] == "Strong": return "within 0.5 H4 ATR of an opposing Strong zone", 0, None
             if z["rank"] == "Medium": risk = min(risk, 0.5)
-    return None, risk
+    return None, risk, note
 
 
 def setups(R):
@@ -230,7 +244,7 @@ def setups(R):
         risk = (entry - stop) * sg
         if risk <= 0: continue
         if R["band"] and R["band"]["name"] == "range middle": continue
-        blk, rp = zone_block(R, entry, sg)
+        blk, rp, znote = zone_block(R, entry, sg)
         if blk: continue
         if kind.startswith("counter"): rp = min(rp, 0.5)
         tg = []
@@ -241,10 +255,12 @@ def setups(R):
             L = lv.get(nm)
             if L is not None and lv.get(nm + "_st") in ("Untouched",) and (L - entry) * sg > 0: tg.append(L if sg == 1 else L + sp)
         tg = sorted(set(round(t, 8) for t in tg), key=lambda t: abs(t - entry))
-        tg = [t for t in tg if abs(t - entry) >= 0.3 * risk][:3]
-        if len(tg) < 2 or abs(tg[1] - entry) / risk < 1.5: continue                                   # minimum 1.5R at TP2
+        tg = [t for t in tg if abs(t - entry) / risk >= 1.5][:1]                                     # TP1 only, minimum 1.5R
+        if not tg: continue
+        tp = tg[0]
+        if any(z["rank"] == "Strong" and ((entry < z["lo"] < tp - 1e-12) if sg == 1 else (tp + 1e-12 < z["hi"] < entry)) for z in R["Z"]): continue   # Strong zone before TP1
         d = dt.datetime.fromtimestamp(NOW, UTC); exp = int((d.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)).timestamp())
-        out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp))
+        out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp, zone=znote))
     return out
 
 
@@ -255,14 +271,14 @@ def lots(R, s, eq):
 
 def setup_text(R, s, eq):
     side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
-    tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
+    tps = "TP1 %s (%.1fR)" % (px(s["T"][0]), abs(s["T"][0] - s["entry"]) / s["risk"])
     lt = lots(R, s, eq)
     return "\n".join(["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
                       "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
                       "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
                       "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
                       "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
-                      "40/35/25, stop to breakeven after TP1 · Expires %s WAT" % wat(s["exp"]),
+                      "Full exit at TP1 · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
                       "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
 
 
