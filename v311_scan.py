@@ -65,6 +65,34 @@ def ema(vals, n):
     return e
 
 
+def rsi(b, n=14):
+    """Wilder RSI on closes, one value per bar (None until warmed up)."""
+    out = [None] * len(b)
+    if len(b) <= n: return out
+    g = l = 0.0
+    for i in range(1, n + 1):
+        d = b[i]["c"] - b[i - 1]["c"]; g += max(d, 0); l += max(-d, 0)
+    g /= n; l /= n; out[n] = 100 - 100 / (1 + g / l) if l else 100
+    for i in range(n + 1, len(b)):
+        d = b[i]["c"] - b[i - 1]["c"]; g = (g * (n - 1) + max(d, 0)) / n; l = (l * (n - 1) + max(-d, 0)) / n
+        out[i] = 100 - 100 / (1 + g / l) if l else 100
+    return out
+
+
+def divergence(b, sg, k=3, recent=24, span=(5, 60)):
+    """Regular RSI(14) divergence on the last two confirmed fractal swings.
+    sg=+1 bullish: lower low in price, higher low in RSI.  sg=-1 bearish: higher high in price, lower high in RSI.
+    The second swing must be within `recent` bars and not broken by a close since."""
+    b = b[-300:]; r = rsi(b); kind = "L" if sg == 1 else "H"
+    piv = [(i, p) for i, t, p in fractals(b, k) if t == kind and r[i] is not None]
+    if len(piv) < 2: return None
+    (i1, p1), (i2, p2) = piv[-2], piv[-1]
+    if not (span[0] <= i2 - i1 <= span[1]) or len(b) - 1 - i2 > recent: return None
+    if sg == 1 and p2 < p1 and r[i2] > r[i1] and min(x["c"] for x in b[i2:]) > p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
+    if sg == -1 and p2 > p1 and r[i2] < r[i1] and max(x["c"] for x in b[i2:]) < p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
+    return None
+
+
 def fvgs(b, n=60):
     out = []
     for i in range(max(0, len(b) - n), len(b) - 2):
@@ -230,7 +258,9 @@ def setups(R):
         elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge"))
     if R["tD"] in ("bullish", "bearish"):
         sw = lv.get("PDL_st") in ("Swept", "Failed acceptance") if R["tD"] == "bearish" else lv.get("PDH_st") in ("Swept", "Failed acceptance")
-        if sw: dirs.append((1 if R["tD"] == "bearish" else -1, "counter-trend (sweep)"))
+        cs = 1 if R["tD"] == "bearish" else -1
+        if sw: dirs.append((cs, "counter-trend (sweep)"))
+        elif divergence(h1, cs): dirs.append((cs, "counter-trend (divergence)"))
     piv = fractals(h1[-400:], 3); H = h1[-400:]
     for sg, kind in dirs:
         g = [f for f in fvgs(h1, 12) if f["dir"] == sg]
