@@ -287,6 +287,13 @@ def setups(R):
         tg = sorted(set(round(t, 8) for t in tg), key=lambda t: abs(t - entry))
         tg = [t for t in tg if abs(t - entry) >= 0.3 * risk][:3]
         if len(tg) < 2 or abs(tg[1] - entry) / risk < 1.5: continue                                   # minimum 1.5R at TP2
+        if kind == "with-trend":
+            # pullback depth: entry beyond 50% of the last H1 swing (discount for buys, premium for sells) -> alerted, TP1 only
+            hh = h1[-300:]; pv = [(i2, p) for i2, t, p in fractals(hh, 3) if t == ("L" if sg == 1 else "H")]; deep = False
+            if pv:
+                i2, p0 = pv[-1]; ext = max(b["h"] for b in hh[i2:]) if sg == 1 else min(b["l"] for b in hh[i2:])
+                e0 = entry - (sp if sg == 1 else 0); deep = (e0 <= (p0 + ext) / 2) if sg == 1 else (e0 >= (p0 + ext) / 2)
+            if deep: kind = "with-trend pullback"; tg = tg[:1]
         d = dt.datetime.fromtimestamp(NOW, UTC); exp = int((d.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)).timestamp())
         out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp, zone=znote))
     return out
@@ -306,7 +313,7 @@ def setup_text(R, s, eq):
                       "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
                       "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
                       "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
-                      "40/35/25, stop to breakeven after TP1 · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
+                      ("Full exit at TP1" if len(s["T"]) == 1 else "40/35/25, stop to breakeven after TP1") + " · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
                       "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
 
 
@@ -350,6 +357,7 @@ def scorecard(log):
          "Setups alerted %d · filled %d · expired unfilled %d · closed %d" % (len(wk), sum(r["status"] in ("open", "closed") for r in wk), sum(r["status"] == "expired" for r in wk), len(c))]
     if R: L.append("This week: %d wins · %+.2fR · avg %+.2fR" % (sum(x > 0 for x in R), sum(R), sum(R) / len(R)))
     for lab, f in (("Sweep", lambda r: r["kind"] == "counter-trend (sweep)"), ("Divergence", lambda r: r["kind"] == "counter-trend (divergence)"),
+                   ("Trend pullback", lambda r: r["kind"] == "with-trend pullback"),
                    ("Record only (not sent)", lambda r: not r.get("alerted", True))):
         x = [r["result_r"] for r in log if r["status"] == "closed" and f(r)]
         if x: L.append("%s, all weeks: %d closed · %+.2fR · avg %+.2fR" % (lab, len(x), sum(x), sum(x) / len(x)))

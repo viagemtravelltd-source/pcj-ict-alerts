@@ -66,7 +66,9 @@ gap through the section 8 filters: a trigger inside a Strong / Medium zone only 
 the trade (support for a buy, resistance for a sell), none in the range middle, none within 0.5 H4 ATR of an
 opposing Strong zone, minimum 1.5R at TP2).
 Counter-trend setups also trigger on a regular RSI(14) divergence between the last two H1 fractal swings
-(backtest about breakeven, 114 trades). Only counter-trend setups (sweep or divergence) are sent (`alert_kinds` in config.json); the others are logged
+(backtest about breakeven, 114 trades). With-trend setups whose entry is past 50% of the last H1 swing (discount for buys, premium for sells) are
+sent as "with-trend pullback" with a full exit at TP1. Counter-trend setups (sweep or divergence) are sent too;
+shallow with-trend and range-edge setups are record only (`alert_kinds` in config.json); the others are logged
 quietly as record-only paper trades and shown in the Saturday scorecard.
 
 Alerts: SETUP (limit plan), FILLED (paper trade logged in `v311_alerts.json`, scored 40/35/25 with breakeven after
