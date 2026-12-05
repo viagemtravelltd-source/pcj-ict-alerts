@@ -55,3 +55,18 @@ Edit `symbols.txt` to add or remove markets.
 - The setup graded A on XAUUSD in-sample only, lost on GBPJPY, and is untested elsewhere.
   Alerts report the rule on closed bars; they are not advice.
 - To move to a newer engine, replace `pcj_ict_engine.py` with the one extracted from that prompt.
+
+
+## Procedure v3.11 scanner (`v311_scan.py`)
+
+Runs right after the ICT scan in every 15-minute slot, on the same symbols and to the same Telegram chat and WhatsApp.
+Mechanical parts of procedure v3.11: fractal trend per timeframe and conviction, section 6A support / resistance
+zones (score and relative rank), PDH / PDL status, D1 range bands, and a candidate limit plan (newest H1 fair value
+gap through the section 8 filters: no trigger inside a Strong / Medium zone or the range middle, none within
+0.5 H4 ATR of an opposing Strong zone, minimum 1.5R at TP2).
+
+Alerts: SETUP (limit plan), FILLED (paper trade logged in `v311_alerts.json`, scored 40/35/25 with breakeven after
+TP1, FX closed at the Friday close), LEVEL (PDH / PDL Swept, Accepted or Failed acceptance), BREAK (H4 close through a
+Strong / Medium zone), BIAS (D1 bias or conviction changed), and a Saturday paper scorecard.
+Switch any of them off under `"v311"` in `config.json`. Not automated: the news sweep, the event rule and the
+intermarket check. Backtests of v3.10–v3.12 on gold found no statistically real edge: paper only.

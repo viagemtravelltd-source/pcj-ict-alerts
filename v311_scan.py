@@ -1,0 +1,381 @@
+#!/usr/bin/env python3
+"""PcJ Trading Intelligence — procedure v3.11 alert scanner (runs after alert_scan.py in each slot).
+
+Mechanical parts of v3.11, from completed bars on the same feed:
+  section 6   fractal swings (D1 2 / H4 + H1 3 bars each side), trend per timeframe, ATR14
+  section 6A  D1 + H4 support / resistance zones: clustering, reactions, breaks, score, relative rank
+  section 6   daily reference levels: PDH / PDL status (Untouched / Probing / Swept / Accepted /
+              Failed acceptance), H1-based, sweep threshold = typical spread
+  section 8   D1 range bands, conviction (D1/H4 + D1 EMA 50/200, W1 adjustment), and a candidate
+              setup: an H1 fair value gap through the section 8 filters (the stand-in entry model used
+              in the v3.11 backtests and the MT4 EA)
+Alerts (to the same Telegram chat / WhatsApp as the ICT scanner):
+  SETUP    a new candidate limit plan that passes every section 8 filter
+  FILLED   that limit was touched before expiry — logged as a paper trade and scored
+  LEVEL    PDH / PDL turned Swept, Accepted or Failed acceptance
+  BREAK    an H4 close broke a Strong or Medium zone
+  BIAS     the D1 bias or conviction changed
+Not automated: the news sweep, the event rule and the intermarket check (no feed for them here).
+READ-ONLY: GET calls to the price feed only. No credentials in this file.
+"""
+import bisect, datetime as dt, json, os, statistics, sys, tempfile, time
+
+HERE = os.path.dirname(os.path.abspath(__file__))
+sys.argv = sys.argv[:1]
+sys.path.insert(0, HERE)
+import alert_scan as A                                   # shares the feed calls, Telegram / WhatsApp send and config
+eng = A.eng
+CFG = A.CFG.get("v311", {})
+STATE = os.path.join(HERE, "v311_state.json"); LOGP = os.path.join(HERE, "v311_alerts.json")
+NOW = A.NOW; UTC = dt.timezone.utc
+wat = lambda t, f="%a %d %b, %I:%M %p": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f).replace(", 0", ", ")
+EVID = "Backtest: v3.10–v3.12 on 5 years of gold showed no statistically real edge. Paper trade only."
+ROUND = {"XAUUSD": 50, "BTCUSD": 1000, "USTEC": 500, "US30": 500, "USOIL": 1.0}
+
+
+def rstep(sym): return ROUND.get(sym, 0.50 if sym.endswith("JPY") else 0.0050)
+
+
+def px(v): return A.px(v)
+
+
+# ------------------------------------------------------------------ section 6
+def fractals(b, k):
+    """Confirmed fractal pivots: (index, 'H'|'L', price). The last k bars cannot confirm."""
+    out = []
+    for i in range(k, len(b) - k):
+        if b[i]["h"] > max(x["h"] for x in b[i - k:i]) and b[i]["h"] >= max(x["h"] for x in b[i + 1:i + k + 1]): out.append((i, "H", b[i]["h"]))
+        if b[i]["l"] < min(x["l"] for x in b[i - k:i]) and b[i]["l"] <= min(x["l"] for x in b[i + 1:i + k + 1]): out.append((i, "L", b[i]["l"]))
+    return out
+
+
+def trend(piv):
+    hs = [p for p in piv if p[1] == "H"][-2:]; ls = [p for p in piv if p[1] == "L"][-2:]
+    if len(hs) < 2 or len(ls) < 2: return "range", (hs[-1][2] if hs else None), (ls[-1][2] if ls else None)
+    if hs[1][2] > hs[0][2] and ls[1][2] > ls[0][2]: t = "bullish"
+    elif hs[1][2] < hs[0][2] and ls[1][2] < ls[0][2]: t = "bearish"
+    else: t = "range"
+    return t, hs[-1][2], ls[-1][2]
+
+
+def ema(vals, n):
+    if len(vals) < n: return None
+    e = sum(vals[:n]) / n; k = 2 / (n + 1)
+    for v in vals[n:]: e = v * k + e * (1 - k)
+    return e
+
+
+def fvgs(b, n=60):
+    out = []
+    for i in range(max(0, len(b) - n), len(b) - 2):
+        a, c = b[i], b[i + 2]
+        if c["l"] > a["h"]:
+            lo, hi = a["h"], c["l"]; lo2 = max([lo] + [min(hi, x["l"]) for x in b[i + 3:]] if False else [lo])
+            fill = min([x["l"] for x in b[i + 3:]] or [hi])
+            if fill > lo: out.append(dict(dir=1, lo=lo, hi=min(hi, fill), t=b[i + 1]["t"], e=c["e"]))
+        if c["h"] < a["l"]:
+            lo, hi = c["h"], a["l"]; fill = max([x["h"] for x in b[i + 3:]] or [lo])
+            if fill < hi: out.append(dict(dir=-1, lo=max(lo, fill), hi=hi, t=b[i + 1]["t"], e=c["e"]))
+    return out
+
+
+# ------------------------------------------------------------------ section 6A
+def zones(E, price, d1, h4, d1a, h4a, extras):
+    D, H = d1[-400:], h4[-400:]
+    piv = [(p, "D1", D[i]["t"], s) for i, s, p in fractals(D, 2)] + [(p, "H4", H[i]["t"], s) for i, s, p in fractals(H, 3)]
+    piv = sorted([x for x in piv if abs(x[0] - price) <= 3 * d1a])
+    Z = []
+    for p in piv:
+        if Z:
+            z = Z[-1]; mem = z["m"] + [p]; mean = sum(x[0] for x in z["m"]) / len(z["m"])
+            if abs(p[0] - mean) <= 0.5 * h4a and max(x[0] for x in mem) - min(x[0] for x in mem) <= h4a: z["m"].append(p); continue
+        Z.append(dict(m=[p]))
+    for z in Z:
+        z["lo"] = min(x[0] for x in z["m"]); z["hi"] = max(x[0] for x in z["m"])
+        if z["hi"] - z["lo"] < 0.2 * h4a: mid = (z["lo"] + z["hi"]) / 2; z["lo"], z["hi"] = mid - 0.1 * h4a, mid + 0.1 * h4a
+    M = []
+    for z in sorted(Z, key=lambda z: z["lo"]):
+        if M and z["lo"] <= M[-1]["hi"] and max(z["hi"], M[-1]["hi"]) - M[-1]["lo"] <= 1.5 * h4a:
+            M[-1]["hi"] = max(M[-1]["hi"], z["hi"]); M[-1]["m"] += z["m"]; continue
+        M.append(z)
+    for z in M:
+        prev = None; probe = False; cool = -1; z.update(react=0, brk=0, last_r=None, last_b=None, last_b_dir=None, r_after=0, sides=[])
+        for i, b in enumerate(H):
+            inside = z["lo"] <= b["c"] <= z["hi"]
+            if inside: probe = True; continue
+            side = 1 if b["c"] > z["hi"] else -1
+            if prev is not None:
+                if side != prev:
+                    z["brk"] += 1; z["last_b"] = b["e"]; z["last_b_i"] = i; z["last_b_dir"] = side; z["r_after"] = 0
+                elif (probe or (b["l"] <= z["hi"] and b["h"] >= z["lo"])) and i > cool:
+                    z["react"] += 1; z["last_r"] = b["e"]; z["last_r_i"] = i; cool = i + 6; z["sides"].append(side)
+                    if z["last_b"] is not None: z["r_after"] += 1
+            prev = side; probe = False
+        z["role"] = "in zone" if z["lo"] <= price <= z["hi"] else "resistance" if z["lo"] > price else "support"
+        cur = 1 if z["role"] == "support" else -1 if z["role"] == "resistance" else 0
+        z["worn"] = z["brk"] >= 3
+        z["retest"] = bool(z["last_b"] and z["last_b_dir"] == cur and z["r_after"] == 0)
+        z["flipped"] = bool(z["last_b"] and z["last_b_dir"] == cur and z["r_after"] > 0)
+        rec = NOW - 168 * 86400
+        d1m = sum(2 if x[2] >= rec else 1 for x in z["m"] if x[1] == "D1")
+        st = rstep(E.sym); r = round((z["lo"] + z["hi"]) / 2 / st) * st
+        rn = any(z["lo"] - 0.1 * h4a <= k * st <= z["hi"] + 0.1 * h4a for k in range(int(z["lo"] / st) - 1, int(z["hi"] / st) + 2))
+        recent = z.get("last_r_i") is not None and z["last_r_i"] >= len(H) - 20
+        conf = any(z["lo"] - 0.1 * h4a <= v <= z["hi"] + 0.1 * h4a for v in extras if v is not None)
+        z["score"] = min(z["react"], 5) + min(d1m, 6) + int(rn) + int(recent) + int(conf) - int(z["worn"])
+    sc = sorted(z["score"] for z in M)
+    def pct(q):
+        if not sc: return 0
+        x = (len(sc) - 1) * q; f = int(x); c = min(f + 1, len(sc) - 1); return sc[f] + (sc[c] - sc[f]) * (x - f)
+    p75, med = pct(0.75), pct(0.5)
+    for z in M:
+        if len(M) >= 4: z["rank"] = "Strong" if z["score"] >= p75 and z["score"] >= 6 else "Weak" if z["score"] < med else "Medium"
+        else: z["rank"] = "Strong" if z["score"] >= 8 else "Medium" if z["score"] >= 5 else "Weak"
+    return M
+
+
+# ------------------------------------------------------------------ section 6, daily reference levels
+def day_levels(E, h1, h4, T):
+    pd = E.prevday(NOW)
+    if not pd: return None
+    ds = pd["day"]; H1 = [b for b in h1 if b["t"] >= ds]; H4 = [b for b in h4 if b["t"] >= ds]
+    out = dict(PDH=pd["h"], PDL=pd["l"], day=ds)
+    for nm, L, sg in (("PDH", pd["h"], 1), ("PDL", pd["l"], -1)):
+        beyond = [b for b in H1 if (b["h"] >= L + T if sg == 1 else b["l"] <= L - T)]
+        acc_t = None
+        for a, b in zip(H1, H1[1:]):
+            if (a["c"] > L and b["c"] > L) if sg == 1 else (a["c"] < L and b["c"] < L): acc_t = b["e"]; break
+        h4b = next((b for b in H4 if (b["c"] > L if sg == 1 else b["c"] < L)), None)
+        if h4b and (acc_t is None or h4b["e"] < acc_t): acc_t = h4b["e"]
+        st, when = "Untouched", None
+        if acc_t:
+            back = next((b for b in H4 if b["e"] > acc_t and (b["c"] <= L if sg == 1 else b["c"] >= L)), None)
+            st, when = ("Failed acceptance", back["e"]) if back else ("Accepted", acc_t)
+        elif beyond:
+            last = H1[-1]
+            st, when = (("Swept", last["e"]) if (last["c"] <= L if sg == 1 else last["c"] >= L) else ("Probing", beyond[0]["e"]))
+        out[nm + "_st"] = st; out[nm + "_t"] = when
+    return out
+
+
+# ------------------------------------------------------------------ per symbol
+def analyse(sym):
+    bs = sym + A.CFG["broker_suffix"]
+    C = {"M15": [], "H1": A.bars(bs, "H1", [1001, 401]), "H4": A.bars(bs, "H4", [1001, 401]), "D1": A.bars(bs, "D1", [2000, 1000, 500])}
+    if not all(C[k] for k in ("H1", "H4", "D1")): return None, "no candles"
+    q = A.api("GetQuote", symbol=bs); p = A.api("SymbolParams", symbol=bs)
+    if not (isinstance(q, dict) and q.get("bid")) or not (isinstance(p, dict) and p.get("symbolInfo")): return None, "no quote / spec"
+    E = eng.Engine(C, NOW, sym); h1, h4, d1, w1 = E.comp["H1"], E.comp["H4"], E.comp["D1"], E.comp["W1"]
+    if NOW - h1[-1]["e"] > 3 * 3600: return None, "market closed"
+    si = p["symbolInfo"]; point = si["points"]; spread = q["ask"] - q["bid"]; price = q["bid"]; T = E.sp_pts * point
+    a1, a4, ad = eng.atr14(h1)[-1], eng.atr14(h4)[-1], eng.atr14(d1)[-1]
+    tD, dHi, dLo = trend(fractals(d1[-400:], 2)); tH4, _, _ = trend(fractals(h4[-400:], 3)); tW, _, _ = trend(fractals(w1, 2))
+    closes = [b["c"] for b in d1]; e50, e200 = ema(closes, 50), ema(closes, 200)
+    # conviction (section 8): base from D1/H4 + D1 EMA 50/200, then the W1 adjustment (intermarket not available here)
+    sideok = lambda e: e is not None and ((price > e) if tD == "bullish" else (price < e))
+    if tD != "range" and tD == tH4 and sideok(e50) and sideok(e200): base = 2
+    elif tD != "range" and (tD == tH4 or tH4 == "range") and (sideok(e50) or sideok(e200)): base = 1
+    else: base = 0
+    conv = base + (1 if tW == tD and tD != "range" else -1 if tW != "range" and tD != "range" and tW != tD else 0)
+    conv = ["Low", "Medium", "High"][max(0, min(2, conv))]
+    pw = E.prevper(NOW, "W1"); lv = day_levels(E, h1, h4, T)
+    extras = [lv and lv["PDH"], lv and lv["PDL"], pw and pw["h"], pw and pw["l"], e200]
+    Z = zones(E, price, d1, h4, ad, a4, extras)
+    band = None
+    if tD == "range" and dHi and dLo and dHi > dLo:
+        W = dHi - dLo; pos = (price - dLo) / W * 100
+        band = dict(lo=dLo, hi=dHi, pos=pos, name="lower edge band" if pos < 25 else "upper edge band" if pos > 75 else "range middle")
+    R = dict(sym=sym, price=price, spread=spread, T=T, a1=a1, a4=a4, ad=ad, tD=tD, tH4=tH4, tW=tW, conv=conv, base=base, lv=lv, Z=Z, band=band,
+             e50=e50, e200=e200, tick=si["tickSize"], tickv=si["tickValue"], h1=h1, h4=h4)
+    R["setups"] = setups(R)
+    return R, "ok"
+
+
+def zone_block(R, entry, sg):
+    """Section 8 S/R filters at the trigger. Returns (blocked_reason or None, risk %)."""
+    risk = 1.0
+    for z in R["Z"]:
+        if z["rank"] in ("Strong", "Medium") and z["lo"] <= entry <= z["hi"]: return "trigger inside a %s zone (range middle)" % z["rank"], 0
+        opp = (z["lo"] > entry) if sg == 1 else (z["hi"] < entry)
+        if not opp: continue
+        d = (z["lo"] - entry) if sg == 1 else (entry - z["hi"])
+        if d <= 0.5 * R["a4"]:
+            if z["rank"] == "Strong": return "within 0.5 H4 ATR of an opposing Strong zone", 0
+            if z["rank"] == "Medium": risk = min(risk, 0.5)
+    return None, risk
+
+
+def setups(R):
+    """Candidate limit plans: the newest unfilled H1 FVG in the allowed direction(s), through section 8."""
+    out = []; h1 = R["h1"]; lv = R["lv"] or {}
+    dirs = []
+    if R["tD"] == "bullish": dirs.append((1, "with-trend"))
+    elif R["tD"] == "bearish": dirs.append((-1, "with-trend"))
+    elif R["band"]:
+        if R["band"]["name"] == "lower edge band": dirs.append((1, "range edge"))
+        elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge"))
+    if R["tD"] in ("bullish", "bearish"):
+        sw = lv.get("PDL_st") in ("Swept", "Failed acceptance") if R["tD"] == "bearish" else lv.get("PDH_st") in ("Swept", "Failed acceptance")
+        if sw: dirs.append((1 if R["tD"] == "bearish" else -1, "counter-trend (sweep)"))
+    piv = fractals(h1[-400:], 3); H = h1[-400:]
+    for sg, kind in dirs:
+        g = [f for f in fvgs(h1, 12) if f["dir"] == sg]
+        if not g: continue
+        f = g[-1]; sp = R["spread"]
+        entry = f["hi"] + sp if sg == 1 else f["lo"]
+        if (R["price"] - f["hi"] if sg == 1 else f["lo"] - R["price"]) < -R["a1"]: continue          # price already well beyond the gap
+        swing = [p for i, s, p in piv if s == ("L" if sg == 1 else "H") and ((p < f["lo"]) if sg == 1 else (p > f["hi"]))]
+        anchor = (min(f["lo"], swing[-1]) if swing else f["lo"]) if sg == 1 else (max(f["hi"], swing[-1]) if swing else f["hi"])
+        stop = anchor - sg * (0.25 * R["a1"] + sp)
+        risk = (entry - stop) * sg
+        if risk <= 0: continue
+        if R["band"] and R["band"]["name"] == "range middle": continue
+        blk, rp = zone_block(R, entry, sg)
+        if blk: continue
+        if kind.startswith("counter"): rp = min(rp, 0.5)
+        tg = []
+        for z in R["Z"]:
+            if sg == 1 and z["lo"] > entry: tg.append(z["lo"])
+            if sg == -1 and z["hi"] < entry: tg.append(z["hi"] + sp)
+        for nm in ("PDH", "PDL"):
+            L = lv.get(nm)
+            if L is not None and lv.get(nm + "_st") in ("Untouched",) and (L - entry) * sg > 0: tg.append(L if sg == 1 else L + sp)
+        tg = sorted(set(round(t, 8) for t in tg), key=lambda t: abs(t - entry))
+        tg = [t for t in tg if abs(t - entry) >= 0.3 * risk][:3]
+        if len(tg) < 2 or abs(tg[1] - entry) / risk < 1.5: continue                                   # minimum 1.5R at TP2
+        d = dt.datetime.fromtimestamp(NOW, UTC); exp = int((d.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)).timestamp())
+        out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp))
+    return out
+
+
+def lots(R, s, eq):
+    ticks = s["risk"] / R["tick"]; v = eq * s["rp"] / 100 / (ticks * R["tickv"]) if ticks and R["tickv"] else 0
+    return int(v * 100) / 100
+
+
+def setup_text(R, s, eq):
+    side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
+    tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
+    lt = lots(R, s, eq)
+    return "\n".join(["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
+                      "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
+                      "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
+                      "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
+                      "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
+                      "40/35/25, stop to breakeven after TP1 · Expires %s WAT" % wat(s["exp"]),
+                      "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
+
+
+# ------------------------------------------------------------------ paper trades
+def resolve(log, R):
+    for r in log:
+        if r["status"] != "pending" and r["status"] != "open": continue
+        if r["sym"] != R["sym"]: continue
+        sg = r["sg"]; h1 = R["h1"]
+        if r["status"] == "pending":
+            fill = next((b for b in h1 if b["t"] >= r["created"] and b["e"] <= min(NOW, r["exp"]) and ((b["l"] <= r["entry"] - R["spread"]) if sg == 1 else (b["h"] >= r["entry"]))), None)
+            if not fill:
+                if NOW >= r["exp"]: r["status"] = "expired"
+                continue
+            r["status"] = "open"; r["filled"] = fill["e"]; r["filled_wat"] = wat(fill["e"]); r["_new_fill"] = True
+        stop = r["stop"]; left = 1.0; Rr = 0.0; tg = list(zip(r["T"], [0.40, 0.35, 0.25][:len(r["T"])])); last = None
+        if tg: tg[-1] = (tg[-1][0], tg[-1][1] + 1 - sum(w for _, w in tg))
+        cap = None
+        if r["sym"] not in eng.CRYPTO:
+            fc = dt.datetime.fromtimestamp(r["filled"], UTC); fc += dt.timedelta(days=(4 - fc.weekday()) % 7)
+            cap = int(fc.replace(hour=21, minute=0, second=0, microsecond=0).timestamp())
+        done = None
+        for b in h1:
+            if b["t"] < r["filled"] - 3600 or b["e"] > NOW: continue
+            if cap and b["e"] > cap: break
+            last = b
+            if (sg == 1 and b["l"] <= stop) or (sg == -1 and b["h"] >= stop): Rr += left * (stop - r["entry"]) * sg / r["risk"]; left = 0; done = "stop"; break
+            while tg and ((sg == 1 and b["h"] >= tg[0][0]) or (sg == -1 and b["l"] <= tg[0][0])):
+                L, w = tg.pop(0); Rr += w * (L - r["entry"]) * sg / r["risk"]; left -= w; stop = r["entry"]
+            if left <= 1e-9: done = "targets"; break
+        if not done and cap and NOW >= cap + 900 and last: Rr += left * (last["c"] - r["entry"]) * sg / r["risk"]; left = 0; done = "Friday close"
+        if done: r.update(status="closed", result_r=round(Rr, 2), reason=done, exit_wat=wat(last["e"]) if last else None)
+
+
+def scorecard(log):
+    d = dt.datetime.fromtimestamp(NOW, UTC); mon = d.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=d.weekday())
+    wk = [r for r in log if r["created"] >= mon.timestamp()]
+    c = [r for r in wk if r["status"] == "closed"]; R = [r["result_r"] for r in c]
+    allc = [r["result_r"] for r in log if r["status"] == "closed"]
+    L = ["\U0001F4CA v3.11 · WEEKLY PAPER SCORECARD · week of %s" % mon.strftime("%d %b %Y"),
+         "Setups alerted %d · filled %d · expired unfilled %d · closed %d" % (len(wk), sum(r["status"] in ("open", "closed") for r in wk), sum(r["status"] == "expired" for r in wk), len(c))]
+    if R: L.append("This week: %d wins · %+.2fR · avg %+.2fR" % (sum(x > 0 for x in R), sum(R), sum(R) / len(R)))
+    if allc: L.append("All weeks: %d closed · %+.2fR · avg %+.2fR" % (len(allc), sum(allc), sum(allc) / len(allc)))
+    for r in c[-8:]: L.append("  %s %s %s → %+.2fR (%s)" % (r["sym"], "BUY" if r["sg"] == 1 else "SELL", r["kind"], r["result_r"], r["reason"]))
+    L.append("Paper results, v3.11 stand-in entry model. Not financial advice.")
+    return "\n".join(L)
+
+
+# ------------------------------------------------------------------ main
+def main():
+    try: st = json.load(open(STATE))
+    except Exception: st = {}
+    try: log = json.load(open(LOGP))
+    except Exception: log = []
+    sent = st.setdefault("sent", {}); bias = st.setdefault("bias", {})
+    if not (A.KEY and A.UID): print("MT_API_KEY / MT_ACCOUNT_ID are not set"); sys.exit(1)
+    fd, A.HDR = tempfile.mkstemp(); os.write(fd, ("x-api-key: " + A.KEY).encode()); os.close(fd); os.chmod(A.HDR, 0o600)
+    eq = float(CFG.get("equity", 10000)); out = []; notes = []
+    try:
+        syms = [l.strip().upper() for l in open(os.path.join(HERE, CFG.get("symbols_file", "symbols.txt"))) if l.strip() and not l.startswith("#")]
+        u = dt.datetime.fromtimestamp(NOW, UTC)
+        if u.weekday() == 5 or (u.weekday() == 4 and u.hour >= 21) or (u.weekday() == 6 and u.hour < 22): syms = [s for s in syms if s in eng.CRYPTO]
+        for s in syms:
+            try: R, note = analyse(s)
+            except Exception as e: R, note = None, "error " + type(e).__name__
+            notes.append((s, note))
+            if R: out.append(R)
+    finally:
+        os.remove(A.HDR)
+    n = 0; nyd = dt.datetime.fromtimestamp(NOW, eng.NY); late_fri = nyd.weekday() == 4 and nyd.hour >= 12
+    def push(key, text):
+        nonlocal n
+        if key in sent: return False
+        if A.send(text): sent[key] = NOW; n += 1; return True
+        return False
+    for R in out:
+        s = R["sym"]; lv = R["lv"]
+        resolve(log, R)
+        for r in log:
+            if r.pop("_new_fill", False) and r["sym"] == s:
+                push("v311|F|%s|%d" % (r["id"], r["filled"]), "\U0001F7E3 v3.11 FILLED — %s %s at %s (%s)\nStop %s · targets %s\nPaper trade logged. %s" % (
+                    "BUY" if r["sg"] == 1 else "SELL", s, px(r["entry"]), r["filled_wat"], px(r["stop"]), " / ".join(px(t) for t in r["T"]), EVID))
+        if CFG.get("setup_alerts", True) and not (late_fri and s not in eng.CRYPTO):
+            for x in R["setups"]:
+                key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
+                if push(key, setup_text(R, x, eq)):
+                    log.append(dict(id=key, sym=s, sg=x["sg"], kind=x["kind"], entry=x["entry"], stop=x["stop"], risk=x["risk"], T=x["T"], rp=x["rp"],
+                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None))
+        if CFG.get("level_alerts", True) and lv:
+            for nm in ("PDH", "PDL"):
+                stt = lv[nm + "_st"]
+                if stt in ("Swept", "Accepted", "Failed acceptance") and lv[nm + "_t"] and NOW - lv[nm + "_t"] <= 2 * 3600:
+                    push("v311|L|%s|%d|%s|%s" % (s, lv["day"], nm, stt), "\U0001F7E1 v3.11 LEVEL — %s %s %s %s (as of %s WAT)\nD1 %s · conviction %s · %s\n%s" % (
+                        s, nm, px(lv[nm]), stt.upper(), wat(lv[nm + "_t"], "%H:%M"), R["tD"], R["conv"],
+                        "a sweep of the %s supports a %s (counter-trend rule)" % ("high" if nm == "PDH" else "low", "short" if nm == "PDH" else "long") if stt != "Accepted" else "acceptance: continuation side",
+                        "Information only, not a trade signal."))
+        if CFG.get("break_alerts", True):
+            for z in R["Z"]:
+                if z["rank"] in ("Strong", "Medium") and z.get("last_b") and z["last_b"] == R["h4"][-1]["e"] and NOW - z["last_b"] <= 2 * 3600:
+                    push("v311|B|%s|%s|%d" % (s, px(z["lo"]), z["last_b"]), "⚠️ v3.11 BREAK — %s H4 closed %s the %s zone %s – %s (score %d%s)\nBreakout plan needs a retest from the new side. D1 %s · conviction %s" % (
+                        s, "above" if z["last_b_dir"] == 1 else "below", z["rank"], px(z["lo"]), px(z["hi"]), z["score"], ", worn" if z["worn"] else "", R["tD"], R["conv"]))
+        b = "%s|%s" % (R["tD"], R["conv"])
+        if CFG.get("bias_alerts", True) and bias.get(s) and bias[s] != b:
+            push("v311|BIAS|%s|%d" % (s, NOW // 3600), "\U0001F504 v3.11 BIAS — %s D1 %s, conviction %s (was %s)\nH4 %s · W1 %s%s" % (
+                s, R["tD"], R["conv"], bias[s].replace("|", ", "), R["tH4"], R["tW"],
+                " · D1 range %s – %s, price %.0f%% (%s)" % (px(R["band"]["lo"]), px(R["band"]["hi"]), R["band"]["pos"], R["band"]["name"]) if R["band"] else ""))
+        bias[s] = b
+    if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
+        if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
+    st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}
+    json.dump(st, open(STATE, "w"), indent=0, sort_keys=True); json.dump(log[-3000:], open(LOGP, "w"), indent=1)
+    print("v3.11 scan %s WAT | %d symbols analysed | alerts %d | %s" % (A.wat(NOW, "%d %b %H:%M"), len(out), n, [x for x in notes if x[1] != "ok"]))
+
+
+if __name__ == "__main__":
+    main()
