@@ -36,6 +36,26 @@ PRI = {"PM": 0, "PW": 1, "PD": 2, "ASIA": 3, "LON": 4}
 NAME = {"PM": "previous month", "PW": "previous week", "PD": "previous day", "ASIA": "Asian", "LON": "London"}
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
 
+def t12(t):
+    """Sat 05 Dec 2026, 2:15 PM — WAT, 12-hour clock."""
+    d = dt.datetime.fromtimestamp(t, WAT)
+    return d.strftime("%a %d %b %Y, ") + d.strftime("%I:%M %p").lstrip("0")
+
+def friday_cap(t):
+    """Friday 12:00 New York time of the week containing t (or the next one if t is already past it)."""
+    d = dt.datetime.fromtimestamp(t, NY)
+    fri = (d + dt.timedelta(days=(4 - d.weekday()) % 7)).replace(hour=12, minute=0, second=0, microsecond=0)
+    if fri.timestamp() < t: fri += dt.timedelta(days=7)
+    return int(fri.timestamp())
+
+def expiry(c):
+    """Prompt v1.8 Step 5A."""
+    if c["setup"] == "A": e = c["fired"] + 7200 if c["fired"] else c["raid_end"] + 36000
+    else: e = c["c3_close"] if c.get("stage2") else c["fired"] + 14400
+    ref = c["fired"] or c.get("raid_end") or (c["c3_close"] - 14400)       # when the setup appeared
+    if c["sym"] not in CRYPTO: e = min(e, friday_cap(ref))
+    return e
+
 def session(t):
     """PcJ session windows, New York time: Asian 20-24, London 02-05, London lunch 05-07, NY AM 09:30-12, NY lunch 12-13:30, NY PM 13:30-16."""
     lt = dt.datetime.fromtimestamp(t, NY); m = lt.hour * 60 + lt.minute
@@ -193,6 +213,7 @@ def analyse(sym, C, meta, now):
         c.update(px=px, spread=spread, dg=dg, contract=meta["spec"]["contractSize"], grade=B["grade"], verdict=B["verdict"], pos=round(B["range"]["pos"]),
                  trends=tr, score=sum(c["st"].values()), evidence=EVIDENCE.get(sym, {}).get(c["setup"], "PAPER"),
                  spread_ok=c["risk"] > 0 and spread <= 0.2 * c["risk"], blocked=c.get("blocked", False), pd=E.prevday(now))
+        c["expires"] = expiry(c)
     return out
 
 
@@ -226,11 +247,11 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
-    L.append(("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Expires end of the current session" + ("; crypto trades through the weekend." if c["sym"] in CRYPTO else "; flat before Friday close.") + " Not advice.")
+    L.append(f"Expires {t12(c['expires'])} WAT · " + ("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Not advice.")
     return "\n".join(x for x in L if x)
 
 def digest(cands, quotes, now):
-    live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None
+    live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None and c["expires"] > now
             and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
     live.sort(key=lambda c: (-c["score"], -(c["rr"] or 0)))
     top = live[:5]
@@ -241,6 +262,7 @@ def digest(cands, quotes, now):
         elif c["setup"] == "A" and c["fired"] is None:
             what = f"raided {NAME[c['kind']]} {f(c, c['level'])} — waiting for M15 CHoCH; valid entry {'≤' if c['sg'] == 1 else '≥'} {f(c, c['limit'])}, SL ≈ {f(c, c['stop'])}, TP1 {f(c, c['T'][0])}"
         else: what = f"fired {wat(c['fired'], '%H:%M')} — entry {f(c, c['entry'])}, SL {f(c, c['stop'])}"
+        what += f"\n   Expires {t12(c['expires'])} WAT"
         L.append(f"{i}. {c['sym']} {side} · Setup {c['setup']} · {c['score']}/9 · missing: {miss}\n   {what}")
     if not top: L.append("Nothing passes the filters right now. Stand aside.")
     return "\n".join(L)
@@ -286,7 +308,7 @@ def main():
         if not c["fired"] or c.get("stage2"): continue
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
         fresh = now - c["fired"] <= 45 * 60
-        ok = (fresh and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
+        ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
         if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1
     slot = None
