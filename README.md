@@ -67,7 +67,8 @@ the trade (support for a buy, resistance for a sell), none in the range middle, 
 opposing Strong zone, minimum 1.5R at TP2).
 Counter-trend setups also trigger on a regular RSI(14) divergence between the last two H1 fractal swings
 (backtest about breakeven, 114 trades). With-trend setups whose entry is past 50% of the last H1 swing (discount for buys, premium for sells) are
-sent as "with-trend pullback" with a full exit at TP1. Counter-trend setups (sweep or divergence) are sent too;
+sent as "with-trend pullback" with a full exit at TP1, but only when the W1 trend agrees with D1
+(otherwise logged as record only). Counter-trend setups (sweep or divergence) are sent too;
 shallow with-trend and range-edge setups are record only (`alert_kinds` in config.json); the others are logged
 quietly as record-only paper trades and shown in the Saturday scorecard.
 

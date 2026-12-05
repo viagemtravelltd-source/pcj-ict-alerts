@@ -293,7 +293,7 @@ def setups(R):
             if pv:
                 i2, p0 = pv[-1]; ext = max(b["h"] for b in hh[i2:]) if sg == 1 else min(b["l"] for b in hh[i2:])
                 e0 = entry - (sp if sg == 1 else 0); deep = (e0 <= (p0 + ext) / 2) if sg == 1 else (e0 >= (p0 + ext) / 2)
-            if deep: kind = "with-trend pullback"; tg = tg[:1]
+            if deep: kind = "with-trend pullback" if R["tW"] == R["tD"] else "with-trend pullback (W1 not aligned)"; tg = tg[:1]
         d = dt.datetime.fromtimestamp(NOW, UTC); exp = int((d.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)).timestamp())
         out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp, zone=znote))
     return out
@@ -357,7 +357,7 @@ def scorecard(log):
          "Setups alerted %d · filled %d · expired unfilled %d · closed %d" % (len(wk), sum(r["status"] in ("open", "closed") for r in wk), sum(r["status"] == "expired" for r in wk), len(c))]
     if R: L.append("This week: %d wins · %+.2fR · avg %+.2fR" % (sum(x > 0 for x in R), sum(R), sum(R) / len(R)))
     for lab, f in (("Sweep", lambda r: r["kind"] == "counter-trend (sweep)"), ("Divergence", lambda r: r["kind"] == "counter-trend (divergence)"),
-                   ("Trend pullback", lambda r: r["kind"] == "with-trend pullback"),
+                   ("Trend pullback (W1 aligned)", lambda r: r["kind"] == "with-trend pullback"),
                    ("Record only (not sent)", lambda r: not r.get("alerted", True))):
         x = [r["result_r"] for r in log if r["status"] == "closed" and f(r)]
         if x: L.append("%s, all weeks: %d closed · %+.2fR · avg %+.2fR" % (lab, len(x), sum(x), sum(x) / len(x)))
