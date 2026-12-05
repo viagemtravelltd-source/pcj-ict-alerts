@@ -64,9 +64,12 @@ Mechanical parts of procedure v3.11: fractal trend per timeframe and conviction,
 zones (score and relative rank), PDH / PDL status, D1 range bands, and a candidate limit plan (newest H1 fair value
 gap through the section 8 filters: a trigger inside a Strong / Medium zone only when that zone has been acting for
 the trade (support for a buy, resistance for a sell), none in the range middle, none within 0.5 H4 ATR of an
-opposing Strong zone; one target, TP1, the nearest level at least 1.5R away with no Strong zone before it).
+opposing Strong zone, minimum 1.5R at TP2).
+Only counter-trend setups after a PDH / PDL sweep are sent (`alert_kinds` in config.json); the others are logged
+quietly as record-only paper trades and shown in the Saturday scorecard.
 
-Alerts: SETUP (limit plan), FILLED (paper trade logged in `v311_alerts.json`, scored with a full exit at TP1, FX closed at the Friday close), LEVEL (PDH / PDL Swept, Accepted or Failed acceptance), BREAK (H4 close through a
+Alerts: SETUP (limit plan), FILLED (paper trade logged in `v311_alerts.json`, scored 40/35/25 with breakeven after
+TP1, FX closed at the Friday close), LEVEL (PDH / PDL Swept, Accepted or Failed acceptance), BREAK (H4 close through a
 Strong / Medium zone), BIAS (D1 bias or conviction changed), and a Saturday paper scorecard.
 Switch any of them off under `"v311"` in `config.json`. Not automated: the news sweep, the event rule and the
 intermarket check. Backtests of v3.10–v3.12 on gold found no statistically real edge: paper only.

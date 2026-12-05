@@ -255,10 +255,8 @@ def setups(R):
             L = lv.get(nm)
             if L is not None and lv.get(nm + "_st") in ("Untouched",) and (L - entry) * sg > 0: tg.append(L if sg == 1 else L + sp)
         tg = sorted(set(round(t, 8) for t in tg), key=lambda t: abs(t - entry))
-        tg = [t for t in tg if abs(t - entry) / risk >= 1.5][:1]                                     # TP1 only, minimum 1.5R
-        if not tg: continue
-        tp = tg[0]
-        if any(z["rank"] == "Strong" and ((entry < z["lo"] < tp - 1e-12) if sg == 1 else (tp + 1e-12 < z["hi"] < entry)) for z in R["Z"]): continue   # Strong zone before TP1
+        tg = [t for t in tg if abs(t - entry) >= 0.3 * risk][:3]
+        if len(tg) < 2 or abs(tg[1] - entry) / risk < 1.5: continue                                   # minimum 1.5R at TP2
         d = dt.datetime.fromtimestamp(NOW, UTC); exp = int((d.replace(hour=0, minute=0, second=0, microsecond=0) + dt.timedelta(days=1)).timestamp())
         out.append(dict(sg=sg, kind=kind, fvg=f, entry=entry, stop=stop, risk=risk, T=tg, rp=rp, exp=exp, zone=znote))
     return out
@@ -271,14 +269,14 @@ def lots(R, s, eq):
 
 def setup_text(R, s, eq):
     side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
-    tps = "TP1 %s (%.1fR)" % (px(s["T"][0]), abs(s["T"][0] - s["entry"]) / s["risk"])
+    tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
     lt = lots(R, s, eq)
     return "\n".join(["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
                       "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
                       "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
                       "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
                       "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
-                      "Full exit at TP1 · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
+                      "40/35/25, stop to breakeven after TP1 · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
                       "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
 
 
@@ -321,6 +319,9 @@ def scorecard(log):
     L = ["\U0001F4CA v3.11 · WEEKLY PAPER SCORECARD · week of %s" % mon.strftime("%d %b %Y"),
          "Setups alerted %d · filled %d · expired unfilled %d · closed %d" % (len(wk), sum(r["status"] in ("open", "closed") for r in wk), sum(r["status"] == "expired" for r in wk), len(c))]
     if R: L.append("This week: %d wins · %+.2fR · avg %+.2fR" % (sum(x > 0 for x in R), sum(R), sum(R) / len(R)))
+    for lab, f in (("Alerted (sweep)", lambda r: r.get("alerted", True)), ("Record only", lambda r: not r.get("alerted", True))):
+        x = [r["result_r"] for r in log if r["status"] == "closed" and f(r)]
+        if x: L.append("%s, all weeks: %d closed · %+.2fR · avg %+.2fR" % (lab, len(x), sum(x), sum(x) / len(x)))
     if allc: L.append("All weeks: %d closed · %+.2fR · avg %+.2fR" % (len(allc), sum(allc), sum(allc) / len(allc)))
     for r in c[-8:]: L.append("  %s %s %s → %+.2fR (%s)" % (r["sym"], "BUY" if r["sg"] == 1 else "SELL", r["kind"], r["result_r"], r["reason"]))
     L.append("Paper results, v3.11 stand-in entry model. Not financial advice.")
@@ -358,15 +359,20 @@ def main():
         s = R["sym"]; lv = R["lv"]
         resolve(log, R)
         for r in log:
-            if r.pop("_new_fill", False) and r["sym"] == s:
+            if r.pop("_new_fill", False) and r["sym"] == s and r.get("alerted", True):
                 push("v311|F|%s|%d" % (r["id"], r["filled"]), "\U0001F7E3 v3.11 FILLED — %s %s at %s (%s)\nStop %s · targets %s\nPaper trade logged. %s" % (
                     "BUY" if r["sg"] == 1 else "SELL", s, px(r["entry"]), r["filled_wat"], px(r["stop"]), " / ".join(px(t) for t in r["T"]), EVID))
         if CFG.get("setup_alerts", True) and not (late_fri and s not in eng.CRYPTO):
             for x in R["setups"]:
                 key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
-                if push(key, setup_text(R, x, eq)):
+                alert = x["kind"] in CFG.get("alert_kinds", ["counter-trend (sweep)"])
+                if alert: ok = push(key, setup_text(R, x, eq))
+                else:
+                    ok = key not in sent
+                    if ok: sent[key] = NOW
+                if ok:
                     log.append(dict(id=key, sym=s, sg=x["sg"], kind=x["kind"], entry=x["entry"], stop=x["stop"], risk=x["risk"], T=x["T"], rp=x["rp"],
-                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None))
+                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert, zone=x.get("zone")))
         if CFG.get("level_alerts", True) and lv:
             for nm in ("PDH", "PDL"):
                 stt = lv[nm + "_st"]
