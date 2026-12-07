@@ -129,11 +129,13 @@
   "rp": 1.0,
   "exp": 1796688000,
   "created": 1796601667,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
-  "zone": "Trigger inside a Strong support zone 81.550 \u2013 82.104 (score 9)"
+  "zone": "Trigger inside a Strong support zone 81.550 \u2013 82.104 (score 9)",
+  "filled": 1796662800,
+  "filled_wat": "Mon 07 Dec, 6:00 PM"
  },
  {
   "id": "v311|S|USDCHF|1796598000|1",
@@ -294,13 +296,14 @@
   "rp": 0.5,
   "exp": 1796688000,
   "created": 1796637660,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": "Trigger inside a Strong support zone 82.727 \u2013 83.558 (score 10, worn)",
   "filled": 1796644800,
-  "filled_wat": "Mon 07 Dec, 1:00 PM"
+  "filled_wat": "Mon 07 Dec, 1:00 PM",
+  "exit_wat": "Mon 07 Dec, 6:00 PM"
  },
  {
   "id": "v311|S|AUDUSD|1796623200|1",
@@ -347,5 +350,27 @@
   "reason": null,
   "alerted": true,
   "zone": "Trigger inside a Medium resistance zone 0.83565 \u2013 0.83641 (score 6, worn)"
+ },
+ {
+  "id": "v311|S|BTCUSD|1796655600|1",
+  "sym": "BTCUSD",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 47301.21,
+  "stop": 45285.5186665513,
+  "risk": 2015.6913334486962,
+  "T": [
+   50520.85096135,
+   54860.44096135,
+   57196.5
+  ],
+  "rp": 1.0,
+  "exp": 1796688000,
+  "created": 1796662869,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null
  }
 ]
