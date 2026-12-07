@@ -26,6 +26,7 @@ import pcj_ict_engine as eng
 PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDJPY EURGBP EURAUD EURNZD EURCAD EURCHF EURJPY GBPAUD "
          "GBPNZD GBPCAD GBPCHF GBPJPY AUDNZD AUDCAD AUDCHF AUDJPY NZDCAD NZDCHF NZDJPY CADCHF CADJPY CHFJPY").split()
 CRYPTO = ["BTCUSD"]                      # scanned every day, weekends included
+OTHERS = ["XAUUSD", "USOIL", "USTEC"]    # metals / oil / index: the rest of the supported instruments (ICT list)
 # Evidence status per setup (prompt v1.5, EVIDENCE BY INSTRUMENT). Anything not listed = PAPER (untested).
 EVIDENCE = {"EURUSD": {"A": "NOT SUPPORTED", "C": "PAPER"}}
 BASE = "https://app.metatraderapi.net"
@@ -91,8 +92,8 @@ def pull(sym, now):
     return C, dict(symbol=sym, pull_unix=now, quote=dict(bid=q["bid"], ask=q["ask"], time=q["time"]), spec=dict(digits=si["digits"], point=si["points"], contractSize=si["contractSize"]))
 
 def watchlist(now):
-    """28 FX pairs + BTC while FX is open; BTC alone on the weekend."""
-    return (PAIRS + CRYPTO) if market_open(now) else list(CRYPTO)
+    """28 FX pairs + gold, oil, Nasdaq + BTC while FX is open; BTC alone on the weekend."""
+    return (PAIRS + OTHERS + CRYPTO) if market_open(now) else list(CRYPTO)
 
 def load_all(args):
     now = int(time.time()); out = {}
@@ -133,6 +134,7 @@ def analyse(sym, C, meta, now):
             o.append(L)
         return o[:3]
     B = E.bias(now, detail=True)
+    B["arr"] = list(B["arr"]) + [(x["dir"], x["lo"], x["hi"]) for x in htf_arrays(E, now) if x["tf"] == "W1"]   # weekly FVG / OB count too
     tr = {tf: B["st"][tf]["trend"] for tf in ("W1", "D1", "H4", "H1", "M15")}
     sess = session(now)
     m15t = [b["t"] for b in M15]; out = []
@@ -225,7 +227,7 @@ def analyse(sym, C, meta, now):
 def usd_per_unit(sym, quotes):
     """USD value of a 1.00 price move on 1 unit of the base currency (i.e. per unit of quote currency)."""
     q = sym[3:]
-    if q == "USD": return 1.0
+    if q == "USD" or sym in OTHERS: return 1.0
     if "USD" + q in quotes: return 1 / quotes["USD" + q]
     if q + "USD" in quotes: return quotes[q + "USD"]
     return None
@@ -236,8 +238,9 @@ def lots(c, quotes):
     return int(BAL * 0.01 / (c["risk"] * c["contract"] * u) * 100) / 100
 
 f = lambda c, x: f"{x:.{c['dg']}f}"
-pip = lambda c: 1.0 if c["sym"] in CRYPTO else 0.01 if c["sym"].endswith("JPY") else 0.0001
-unit = lambda c: "points" if c["sym"] in CRYPTO else "pips"
+PIPS = {"XAUUSD": 0.1, "USOIL": 0.01, "USTEC": 1.0, "BTCUSD": 1.0}
+pip = lambda c: PIPS.get(c["sym"], 0.01 if c["sym"].endswith("JPY") else 0.0001)
+unit = lambda c: "points" if c["sym"] in ("BTCUSD", "USTEC") else "pips"
 TICK = lambda b: "✓" if b else "✗"
 
 def card(c, quotes, head="SIGNAL"):
@@ -249,10 +252,108 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Entry {f(c, c['entry'])} · SL {f(c, c['stop'])} · {tps}" + (" · 40/35/25, BE after TP1" if c["setup"] == "A" else " · single exit"))
     lt = lots(c, quotes); L.append(f"Risk {c['risk'] / pip(c):.1f} {unit(c)} · {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'lots n/a'} — PAPER: journal only" if c["evidence"] != "CLEARED" else "")
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
-    L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4 array {TICK(st['array'])} · session {TICK(st['session'])}")
+    L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4/W1 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
     L.append(f"Expires {t12(c['expires'])} WAT · " + ("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Not advice.")
     return "\n".join(x for x in L if x)
+
+# ---------------------------------------------------------------- RAID MONITOR
+# Every raid of the previous day / week / month high or low, on every instrument, judged against the HTF picture.
+# Stages (one message each): RAID (price trades through the level on M15) -> SWEPT or ACCEPTED (first H1 close
+# after the raid) -> MSS (M15 change of character + displacement away from the raid, for swept raids).
+RAID_KINDS = {"PD": ("previous day", "PDH", "PDL"), "PW": ("previous week", "PWH", "PWL"), "PM": ("previous month", "PMH", "PML")}
+
+
+def htf_arrays(E, now):
+    """Unfilled FVGs and unbroken order blocks on D1 (last 60 bars) and W1 (last 52 bars), completed bars only."""
+    out = []
+    for tf, n in (("D1", 60), ("W1", 52)):
+        b = [x for x in E.comp[tf] if x["e"] <= now]
+        if len(b) < 10: continue
+        out += eng.pd_arrays(b, eng.structure(b)[1], tf, n)
+    return out
+
+
+def raid_scan(sym, C, meta, now):
+    E = eng.Engine(C, now, sym); H1, M15 = E.comp["H1"], E.comp["M15"]
+    H1c = [b for b in H1 if b["e"] <= now]; M15c = [b for b in M15 if b["e"] <= now]
+    if len(H1c) < 30 or len(M15c) < 30: return []
+    a1 = E.atr_h1[len(H1c) - 1] or 0
+    if not a1: return []
+    q = meta["quote"]; px = (q["bid"] + q["ask"]) / 2; dg = meta["spec"]["digits"]; fx = lambda x: f"{x:.{dg}f}"
+    lv = []
+    for k, per in (("PM", "MN"), ("PW", "W1"), ("PD", None)):
+        x = E.prevday(now) if k == "PD" else E.prevper(now, per)
+        if x: lv += [(k, 1, x["h"]), (k, -1, x["l"])]
+    # merge levels that sit together (e.g. PDH = PWH) so one raid gives one message naming every level
+    groups = []
+    for k, side, L in sorted(lv, key=lambda z: (z[1], z[2])):
+        g = next((g for g in groups if g["side"] == side and abs(g["L"] - L) <= 0.1 * a1), None)
+        if g: g["names"].append(RAID_KINDS[k][1 if side == 1 else 2]); g["L"] = max(g["L"], L) if side == 1 else min(g["L"], L)
+        else: groups.append(dict(side=side, L=L, names=[RAID_KINDS[k][1 if side == 1 else 2]]))
+    day0 = E.prevday(now)
+    if not day0: return []
+    ds = day0["e"]                                                             # today's session start
+    arrs = htf_arrays(E, now)
+    tr = {tf: (eng.structure([x for x in E.comp[tf] if x["e"] <= now])[0] or [None])[-1] for tf in ("W1", "D1", "H4")}
+    d1 = [x for x in E.comp["D1"] if x["e"] <= now][-120:]
+    piv = [(i, t_, p) for i, t_, p in ((i, "H", d1[i]["h"]) if eng.is_sh(d1, i) else (i, "L", d1[i]["l"]) if eng.is_sl(d1, i) else (None, None, None) for i in range(2, len(d1) - 2)) if i is not None]
+    rhi = max([p for _, t_, p in piv if t_ == "H"][-1:] or [max(x["h"] for x in d1)]); rlo = min([p for _, t_, p in piv if t_ == "L"][-1:] or [min(x["l"] for x in d1)])
+    rhi, rlo = max(rhi, max(x["h"] for x in M15c[-96:])), min(rlo, min(x["l"] for x in M15c[-96:]))
+    out = []
+    for g in groups:
+        side, L = g["side"], g["L"]; name = " = ".join(g["names"])
+        tm = [b for b in M15c if b["t"] >= ds]
+        hit = next((b for b in tm if (b["h"] > L if side == 1 else b["l"] < L)), None)
+        if not hit: continue
+        if (hit["o"] > L if side == 1 else hit["o"] < L) and hit is tm[0]: continue     # opened beyond it (gap): not a raid
+        after = [b for b in tm if b["t"] >= hit["t"]]
+        ext = max(b["h"] for b in after) if side == 1 else min(b["l"] for b in after)
+        h1 = [b for b in H1c if b["e"] > hit["t"]]
+        close = h1[0] if h1 else None
+        status = "RAID" if not close else ("SWEPT" if (close["c"] < L if side == 1 else close["c"] > L) else "ACCEPTED")
+        t_status = close["e"] if close else hit["e"]
+        if close and status == "ACCEPTED":                                    # accepted, then back inside on a later H1 close
+            back = next((b for b in h1[1:] if (b["c"] < L if side == 1 else b["c"] > L)), None)
+            if back: status = "FAILED ACCEPTANCE"; t_status = back["e"]
+        rev = -side                                                            # the reversal direction
+        inside = [x for x in arrs if x["lo"] <= ext and x["hi"] >= L] if side == 1 else [x for x in arrs if x["hi"] >= ext and x["lo"] <= L]
+        opp = [x for x in inside if x["dir"] == ("bear" if side == 1 else "bull")]
+        near = [x for x in arrs if x not in inside and abs(((x["lo"] + x["hi"]) / 2) - L) <= 2 * a1]
+        ev = [e for e in E.m15_ev if e["e"] > hit["t"] and e["e"] <= now and e["type"] == "CHoCH" and e["dir"] == ("bear" if side == 1 else "bull")]
+        mss = ev[0] if ev else None
+        disp = None
+        for b in after:
+            if (b["c"] - b["o"]) * rev >= 0.6 * a1: disp = b; break
+        move = (ext - px) * side                                               # distance price has come back from the raid extreme
+        pos = (L - rlo) / (rhi - rlo) * 100 if rhi > rlo else 50
+        prem = pos >= 50 if side == 1 else pos <= 50
+        htf_rev = [tf for tf in ("W1", "D1") if tr[tf] == ("bear" if side == 1 else "bull")]
+        htf_cont = [tf for tf in ("W1", "D1") if tr[tf] == ("bull" if side == 1 else "bear")]
+        rs = 2 * (status in ("SWEPT", "FAILED ACCEPTANCE")) + 2 * bool(opp) + int(prem) + len(htf_rev) + int(bool(mss)) + int(bool(disp))
+        cs = 2 * (status == "ACCEPTED") + len(htf_cont) + int(not opp) + int((tr["H4"] or "") == ("bull" if side == 1 else "bear"))
+        if status == "RAID": verdict = "watch the H1 close: back %s %s = sweep (reversal case), close beyond = acceptance (continuation case)" % ("below" if side == 1 else "above", fx(L))
+        elif rs >= 6 and rs > cs: verdict = "REVERSAL candidate (%d/9)" % rs
+        elif cs >= 4 and cs > rs: verdict = "CONTINUATION candidate (%d/6)" % cs
+        else: verdict = "UNCLEAR: reversal %d/9 vs continuation %d/6" % (rs, cs)
+        out.append(dict(sym=sym, side=side, L=L, name=name, status=status, ext=ext, hit=hit["t"], ds=ds, opp=opp, inside=inside, near=near,
+                        mss=mss, disp=disp, prem=prem, pos=round(pos), tr=tr, htf_rev=htf_rev, rs=rs, cs=cs, verdict=verdict, px=px, fx=fx, a1=a1,
+                        move=move, close=close, t_status=t_status))
+    return out
+
+
+def raid_card(r, stage):
+    s, fx = r["side"], r["fx"]; arrow = "⬆️" if s == 1 else "⬇️"; nm = lambda x: f"{x['tf']} {x['dir']} {x['kind']} {fx(x['lo'])} – {fx(x['hi'])}"
+    L = [f"PcJ LIQUIDITY MAP · {r['sym']} · {arrow} RAID of {r['name']} {fx(r['L'])} · {stage}",
+         f"Raided at {wat(r['hit'], '%H:%M')} WAT · extreme {fx(r['ext'])} · price now {fx(r['px'])}" + (f" · H1 closed {fx(r['close']['c'])}" if r["close"] else " · H1 not closed yet"),
+         "HTF array at the raid: " + ("; ".join(nm(x) for x in r["inside"]) if r["inside"] else "none") + (f" · near: {'; '.join(nm(x) for x in r['near'][:2])}" if r["near"] else ""),
+         f"Bias: W1 {r['tr']['W1']} · D1 {r['tr']['D1']} · H4 {r['tr']['H4']} · level at {r['pos']}% of the D1 range ({'premium' if r['pos'] >= 50 else 'discount'})",
+         f"Order flow after the raid: M15 MSS {'✓ ' + wat(r['mss']['e'], '%H:%M') if r['mss'] else '✗'} · displacement {'✓ ' + wat(r['disp']['e'], '%H:%M') if r['disp'] else '✗'}",
+         f"Read: {r['verdict']}",
+         f"Reversal invalid beyond {fx(r['ext'])}." if r["status"] != "ACCEPTED" else f"Continuation fails on an H1 close back {'below' if s == 1 else 'above'} {fx(r['L'])}.",
+         "Context alert, not a trade on its own. Setup A / SIGNAL alerts follow if the entry rules fire. Not advice."]
+    return "\n".join(L)
+
 
 def armed_card(c, quotes):
     side = "BUY" if c["sg"] == 1 else "SELL"; tr = c["trends"]; st = c["st"]; le = "≤" if c["sg"] == 1 else "≥"
@@ -400,6 +501,27 @@ def main():
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
         if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_alert(log, c, key, now)
+    allr = []
+    for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
+        try: rs = raid_scan(s, C, m, now)
+        except Exception as e: print(s, "raid scan failed:", type(e).__name__, e); continue
+        for r in rs:
+            if late_fri and s not in CRYPTO: continue
+            base = f"raid|{s}|{r['side']}|{round(r['L'], 6)}|{r['ds']}"
+            # significant = the raid traded into a D1 / W1 FVG or OB, or took a weekly / monthly level: sent live, every stage.
+            # Other previous-day raids are listed in the pre-London / pre-NY watchlists instead (RAID_LIVE_ALL=1 sends them too).
+            sig = bool(r["inside"]) or any(n[:2] in ("PW", "PM") for n in r["name"].split(" = "))
+            r["sig"] = sig; allr.append(r)
+            if not (sig or os.environ.get("RAID_LIVE_ALL") == "1"): continue
+            stages = [("RAID IN PROGRESS", base + "|raid")] if r["status"] == "RAID" else [(r["status"], base + "|" + r["status"])]
+            if sig and r["mss"] and r["status"] in ("SWEPT", "FAILED ACCEPTANCE"): stages.append(("MSS CONFIRMED", base + "|mss"))
+            EARLIER = {"SWEPT": ["raid"], "ACCEPTED": ["raid"], "FAILED ACCEPTANCE": ["raid", "ACCEPTED"], "MSS CONFIRMED": ["raid"]}
+            for stage, key in stages:
+                if key in state: continue
+                t_ev = r["hit"] if stage == "RAID IN PROGRESS" else r["mss"]["e"] if stage == "MSS CONFIRMED" else r["t_status"]
+                if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
+                if telegram(raid_card(r, stage), a.dry_run): state[key] = now; sent += 1
+                for k2 in EARLIER.get(stage, []): state.setdefault(base + "|" + k2, now)  # never send an earlier stage after a later one
     for c in sorted(cands, key=lambda c: -c["score"]):                         # ARMED: early warning, sent once per sweep / money candle
         pend_a = c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"] and now - c["raid_end"] <= 30 * 60
         pend_c = c.get("stage2") and not c["blocked"]
@@ -414,7 +536,12 @@ def main():
     if a.digest or slot:
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or k not in state:
-            if telegram(digest(cands, quotes, now), a.dry_run): state[k] = now
+            txt = digest(cands, quotes, now)
+            rr = sorted([r for r in allr if r["status"] != "RAID"], key=lambda r: (-r["sig"], -max(r["rs"], r["cs"])))
+            if rr:
+                txt += "\n\nRaids of PDH / PDL / PWH / PWL / PMH / PML today (★ = at a D1 / W1 array or weekly / monthly level):\n" + "\n".join(
+                    f"{'★' if r['sig'] else '·'} {r['sym']} {r['name']} {r['fx'](r['L'])} {r['status'].lower()} → {r['verdict'].split(':')[0]}" for r in rr[:15])
+            if telegram(txt, a.dry_run): state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)
     if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
         k = f"weekly|{nyd.date()}"
