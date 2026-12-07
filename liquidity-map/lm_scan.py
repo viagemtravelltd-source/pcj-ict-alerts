@@ -28,7 +28,7 @@ PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDJPY EURGBP EURAUD EURNZD 
 CRYPTO = ["BTCUSD"]                      # scanned every day, weekends included
 OTHERS = ["XAUUSD", "USOIL", "USTEC"]    # metals / oil / index: the rest of the supported instruments (ICT list)
 # Evidence status per setup (prompt v1.5, EVIDENCE BY INSTRUMENT). Anything not listed = PAPER (untested).
-EVIDENCE = {"EURUSD": {"A": "NOT SUPPORTED", "C": "PAPER"}}
+EVIDENCE = {"EURUSD": {"A": "PAPER", "C": "PAPER"}}   # Setup A on FX re-tested 07 Dec 2026 with the 50% retrace entry
 BASE = "https://app.metatraderapi.net"
 NY, WAT, UTC = eng.NY, eng.WAT, dt.timezone.utc
 HERE = os.path.dirname(os.path.abspath(__file__)); STATE = os.path.join(HERE, "state", "sent.json")
@@ -165,13 +165,29 @@ def analyse(sym, C, meta, now):
                 if key in seen: continue
                 seen.add(key)
                 seg = M15[bisect.bisect_left(m15t, b["t"]):ev["j"] + 1]; ext = min(x["l"] for x in seg) if sg == 1 else max(x["h"] for x in seg)
-                entry = M15[ev["j"]]["c"]; stop = ext - sg * .15 * a; risk = (entry - stop) * sg
+                stop = ext - sg * .15 * a
+                retrace = sym not in OTHERS and sym not in CRYPTO                  # FX: limit at 50% of the displacement leg (backtest PF 1.12 vs 0.95)
+                if retrace:
+                    legx = max(x["h"] for x in seg) if sg == 1 else min(x["l"] for x in seg)
+                    entry = ext + (legx - ext) * 0.5
+                else: entry = M15[ev["j"]]["c"]                                   # gold (and untested symbols): the CHoCH close, as tested (gold PF 1.79)
+                risk = (entry - stop) * sg
                 if risk <= 0: continue
                 T = targets(ev["e"], entry, sg, risk); rr = abs(T[0] - entry) / risk if T else 0
-                hit = next((("stopped" if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) else "TP1 hit") for x in M15[ev["j"] + 1:]
+                after = M15[ev["j"] + 1:]; fill_by = ev["e"] + 16 * 900
+                if retrace:                                                        # the limit must fill before TP1 is reached and within 4 h
+                    fi = None
+                    for q, x in enumerate(after):
+                        if T and ((x["h"] >= T[0]) if sg == 1 else (x["l"] <= T[0])): break
+                        if x["t"] >= fill_by: break
+                        if (x["l"] <= entry) if sg == 1 else (x["h"] >= entry): fi = q; break
+                    hit = None if fi is not None or (now < fill_by and not (after and T and any(((x["h"] >= T[0]) if sg == 1 else (x["l"] <= T[0])) for x in after))) else "not filled"
+                    after = after[fi:] if fi is not None else []
+                else: hit = None
+                hit = hit or next((("stopped" if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) else "TP1 hit") for x in after
                             if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) or (T and ((x["h"] >= T[0]) if sg == 1 else (x["l"] <= T[0])))), None)
                 out.append(dict(sym=sym, setup="A", sg=sg, kind=kind, level=L, fired=ev["e"], raid_end=b["e"], entry=entry, stop=stop, risk=risk, T=T, rr=rr,
-                                outcome=hit, st=stamps(sg, True, b["l"], b["h"], rr, ev["e"])))
+                                outcome=hit, st=stamps(sg, True, b["l"], b["h"], rr, ev["e"]), limit_entry=retrace, fill_by=fill_by if retrace else None))
             elif now - b["e"] <= 40 * 900 and (px - L) * sg > 0 and ("A", sg, "pending") not in seen:   # live price must still be back inside the level
                 seen.add(("A", sg, "pending"))
                 stop = (b["l"] if sg == 1 else b["h"]) - sg * .15 * a; T = targets(now, px, sg, abs(px - stop))
@@ -220,6 +236,7 @@ def analyse(sym, C, meta, now):
                  trends=tr, score=sum(c["st"].values()), evidence=EVIDENCE.get(sym, {}).get(c["setup"], "PAPER"),
                  spread_ok=c["risk"] > 0 and spread <= 0.2 * c["risk"], blocked=c.get("blocked", False), pd=E.prevday(now))
         c["expires"] = expiry(c)
+        if c.get("fill_by"): c["expires"] = max(c["expires"], c["fill_by"])     # a retrace limit stays valid until its fill deadline
     return out
 
 
@@ -249,12 +266,18 @@ def card(c, quotes, head="SIGNAL"):
          (f"{head}: M15 CHoCH closed {wat(c['fired'], '%H:%M')} WAT · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}" if c["setup"] == "A" else
           f"{head}: H4 Money Candle C3 closed {wat(c['fired'], '%H:%M')} WAT (C1 {c['c_times'][0]}, C2 {c['c_times'][1]}) · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}")]
     tps = " · ".join(f"TP{i + 1} {f(c, t)} ({abs(t - c['entry']) / c['risk']:.1f}R)" for i, t in enumerate(c["T"]))
-    L.append(f"Entry {f(c, c['entry'])} · SL {f(c, c['stop'])} · {tps}" + (" · 40/35/25, BE after TP1" if c["setup"] == "A" else " · single exit"))
+    if c.get("limit_entry"):
+        L.append(f"{'Buy' if c['sg'] == 1 else 'Sell'} LIMIT {f(c, c['entry'])} (50% retrace of the displacement leg) · valid until {wat(c['fill_by'], '%H:%M')} WAT, cancel if TP1 trades first")
+        L.append(f"SL {f(c, c['stop'])} · {tps} · 40/35/25, BE after TP1")
+    else: L.append(f"Entry {f(c, c['entry'])} · SL {f(c, c['stop'])} · {tps}" + (" · 40/35/25, BE after TP1" if c["setup"] == "A" else " · single exit"))
     lt = lots(c, quotes); L.append(f"Risk {c['risk'] / pip(c):.1f} {unit(c)} · {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'lots n/a'} — PAPER: journal only" if c["evidence"] != "CLEARED" else "")
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4/W1 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
-    L.append(f"Expires {t12(c['expires'])} WAT · " + ("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Not advice.")
+    ev = ("Backtest 07 Dec 2026, 28 FX pairs, 50% retrace entry: 3,065 trades, PF 1.12, profit comes from a few large runners" if c.get("limit_entry") else
+          "Backtest 07 Dec 2026, gold, CHoCH-close entry: 76 trades, PF 1.79" if c["sym"] == "XAUUSD" and c["setup"] == "A" else
+          "Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules")
+    L.append(f"Expires {t12(c['expires'])} WAT · {ev} — paper trade only. Not advice.")
     return "\n".join(x for x in L if x)
 
 # ---------------------------------------------------------------- RAID MONITOR
@@ -443,13 +466,20 @@ def log_alert(log, c, key, now):
     log.append(dict(id=key, sym=c["sym"], setup=c["setup"], side="BUY" if c["sg"] == 1 else "SELL", sg=c["sg"], fired=c["fired"], alerted=now,
                     fired_wat=t12(c["fired"]), entry=c["entry"], stop=c["stop"], risk=c["risk"], targets=c["T"], weights=w,
                     px_at_alert=c["px"], spread=c["spread"], score=c["score"], missing=[k for k, v in c["st"].items() if not v],
-                    evidence=c["evidence"], expires=c["expires"], status="open", result_r=None, exit=None, exit_wat=None, reason=None))
+                    evidence=c["evidence"], expires=c["expires"], status="pending" if c.get("limit_entry") else "open", result_r=None, exit=None, exit_wat=None, reason=None,
+                    fill_by=c.get("fill_by")))
 
 def resolve(log, data, now):
     """Score open paper trades on M15 bars, same rules as the backtest: stop first in a bar, BE after TP1 (Setup A),
     one spread deducted, FX closed at the last bar before the Friday close."""
     done = 0
     for r in log:
+        if r["status"] == "pending" and r["sym"] in data:                    # retrace limit: fill before TP1 and before fill_by, else cancelled
+            sg = r["sg"]
+            for b in data[r["sym"]][0]["M15"]:
+                if b["t"] < r["fired"] or b["t"] + 900 > now: continue
+                if b["t"] >= r["fill_by"] or ((b["h"] >= r["targets"][0]) if sg == 1 else (b["l"] <= r["targets"][0])): r["status"] = "cancelled"; r["reason"] = "not filled"; break
+                if (b["l"] <= r["entry"]) if sg == 1 else (b["h"] >= r["entry"]): r["status"] = "open"; r["fired"] = b["t"]; break
         if r["status"] != "open" or r["sym"] not in data: continue
         M15 = data[r["sym"]][0]["M15"]; sg = r["sg"]; stop = r["stop"]; left = 1.0; R = 0.0; tg = list(zip(r["targets"], r["weights"]))
         cap = None
