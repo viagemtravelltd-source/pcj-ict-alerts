@@ -401,11 +401,9 @@ def digest(cands, quotes, now):
     return "\n".join(L)
 
 def destinations():
-    """Telegram chats that get the alerts: the second bot (LM_TG_*) only. PcJ's own chat (TG_*) is paused;
-    set LM_ALSO_ICT_CHAT=1 in the workflow to send there again."""
+    """Every Telegram chat that gets the alerts: the Liquidity Map bot and the ICT bot (PcJ), when their secrets are set."""
     out = []
-    pairs = [("LM_TG_TOKEN", "LM_TG_CHAT_ID")] + ([("TG_BOT_TOKEN", "TG_CHAT_ID")] if os.environ.get("LM_ALSO_ICT_CHAT") == "1" else [])
-    for tok, chat in pairs:
+    for tok, chat in (("LM_TG_TOKEN", "LM_TG_CHAT_ID"), ("TG_BOT_TOKEN", "TG_CHAT_ID")):
         t, c = os.environ.get(tok), os.environ.get(chat)
         if t and c and (t, c) not in out: out.append((t, c))
     return out
