@@ -450,20 +450,27 @@ def digest(cands, quotes, now):
     if not top: L.append("Nothing passes the filters right now. Stand aside.")
     return "\n".join(L)
 
-def destinations():
-    """Every Telegram chat that gets the alerts: the Liquidity Map bot and the ICT bot (PcJ), when their secrets are set."""
+# PcJ's own chat (TG_*) gets the focus list only: the 9 instruments that held up per instrument in the 07 Dec 2026
+# backtest plus USOIL, EURUSD, USTEC and BTCUSD (PcJ's choice). The second chat (LM_TG_*) keeps every instrument.
+FOCUS = {"GBPAUD", "AUDCHF", "EURAUD", "GBPUSD", "AUDNZD", "EURCHF", "XAUUSD", "CADCHF", "EURGBP", "USOIL", "EURUSD", "USTEC", "BTCUSD"}
+
+
+def destinations(sym=None, only=None):
+    """Telegram chats for one message: ('second', ...) = LM bot chat, all instruments; ('pcj', ...) = PcJ, focus list only."""
     out = []
-    for tok, chat in (("LM_TG_TOKEN", "LM_TG_CHAT_ID"), ("TG_BOT_TOKEN", "TG_CHAT_ID")):
+    for who, tok, chat in (("second", "LM_TG_TOKEN", "LM_TG_CHAT_ID"), ("pcj", "TG_BOT_TOKEN", "TG_CHAT_ID")):
+        if only and who != only: continue
+        if who == "pcj" and sym and sym not in FOCUS: continue
         t, c = os.environ.get(tok), os.environ.get(chat)
-        if t and c and (t, c) not in out: out.append((t, c))
-    return out
+        if t and c and (t, c) not in [x[1:] for x in out]: out.append((who, t, c))
+    return [x[1:] for x in out]
 
 LABEL = "🟩 [LIQUIDITY MAP v1.9]"
 
-def telegram(text, dry):
+def telegram(text, dry, sym=None, only=None):
     text = LABEL + "\n" + text
-    dest = destinations()
-    if dry or not dest: print("----- (not sent)\n" + text); return True
+    dest = destinations(sym, only)
+    if dry or not dest: print(f"----- (not sent · {only or 'both chats'}{' · ' + sym if sym else ''})\n" + text); return True
     ok = 0
     for i, (tok, chat) in enumerate(dest, 1):
         data = urllib.parse.urlencode(dict(chat_id=chat, text=text, disable_web_page_preview="true")).encode()
@@ -624,7 +631,7 @@ def main():
         fresh = now - c["fired"] <= 45 * 60
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
-        if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_alert(log, c, key, now)
+        if ok and telegram(card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_alert(log, c, key, now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []
     pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
     for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
@@ -646,7 +653,7 @@ def main():
                 if key in state: continue
                 t_ev = r["hit"] if stage == "RAID IN PROGRESS" else r["mss"]["e"] if stage == "MSS CONFIRMED" else r["t_status"]
                 if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
-                if telegram(raid_card(r, stage), a.dry_run):
+                if telegram(raid_card(r, stage), a.dry_run, s):
                     state[key] = now; sent += 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
                     if stage in ("SWEPT", "ACCEPTED", "FAILED ACCEPTANCE"): log_raid(rlog, r, key, now)
@@ -658,7 +665,7 @@ def main():
         key = f"armed|{c['sym']}|{c['setup']}|{c['sg']}|{c.get('raid_end') or c.get('c3_close')}"
         if (key in state or c["blocked"] or c["evidence"] == "NOT SUPPORTED" or not c["spread_ok"] or c["score"] < MIN_SCORE - 1
                 or (late_fri and c["sym"] not in CRYPTO)): continue
-        if telegram(armed_card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
+        if telegram(armed_card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
@@ -666,12 +673,16 @@ def main():
     if a.digest or slot:
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or k not in state:
-            txt = digest(cands, quotes, now)
-            rr = sorted([r for r in allr if r["status"] != "RAID"], key=lambda r: (-r["sig"], -max(r["rs"], r["cs"])))
-            if rr:
-                txt += "\n\nRaids of PDH / PDL / PWH / PWL / PMH / PML today (★ = at a D1 / W1 array or weekly / monthly level):\n" + "\n".join(
-                    f"{'★' if r['sig'] else '·'} {r['sym']} {r['name']} {r['fx'](r['L'])} {r['status'].lower()} → {r['verdict'].split(':')[0]}" for r in rr[:15])
-            if telegram(txt, a.dry_run): state[k] = now
+            sent_any = False
+            for who, keep in (("second", lambda x: True), ("pcj", lambda x: x in FOCUS)):     # PcJ's watchlist: focus instruments only
+                txt = digest([c for c in cands if keep(c["sym"])], quotes, now)
+                if who == "pcj": txt = txt.replace("28 FX pairs + gold, oil, Nasdaq (+ BTC) scanned", "Focus list (13 instruments) scanned")
+                rr = sorted([r for r in allr if r["status"] != "RAID" and keep(r["sym"])], key=lambda r: (-r["sig"], -max(r["rs"], r["cs"])))
+                if rr:
+                    txt += "\n\nRaids of PDH / PDL / PWH / PWL / PMH / PML today (★ = at a D1 / W1 array or weekly / monthly level):\n" + "\n".join(
+                        f"{'★' if r['sig'] else '·'} {r['sym']} {r['name']} {r['fx'](r['L'])} {r['status'].lower()} → {r['verdict'].split(':')[0]}" for r in rr[:15])
+                sent_any |= telegram(txt, a.dry_run, only=who)
+            if sent_any: state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)
     if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
         k = f"weekly|{nyd.date()}"
