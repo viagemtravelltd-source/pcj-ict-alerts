@@ -248,5 +248,49 @@
   "reason": null,
   "alerted": false,
   "zone": null
+ },
+ {
+  "id": "v311|S|USDCHF|1796630400|-1",
+  "sym": "USDCHF",
+  "sg": -1,
+  "kind": "counter-trend (divergence)",
+  "entry": 0.85225,
+  "stop": 0.8541782155031938,
+  "risk": 0.0019282155031938863,
+  "T": [
+   0.8493763,
+   0.84913,
+   0.84825
+  ],
+  "rp": 0.5,
+  "exp": 1796688000,
+  "created": 1796637660,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
+ },
+ {
+  "id": "v311|S|USOIL|1796605200|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "range edge (divergence)",
+  "entry": 82.807,
+  "stop": 81.96866042300704,
+  "risk": 0.8383395769929649,
+  "T": [
+   83.796,
+   84.62536921,
+   85.396
+  ],
+  "rp": 0.5,
+  "exp": 1796688000,
+  "created": 1796637660,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": "Trigger inside a Strong support zone 82.727 \u2013 83.558 (score 10, worn)"
  }
 ]
