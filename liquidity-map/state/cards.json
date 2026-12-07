@@ -133,8 +133,8 @@
 "ext": 160.272,
 "opp": 161.165,
 "t": 1796648460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -158,8 +158,8 @@
 "stop": 0.5982070938098392,
 "tp1": 0.5997,
 "t": 1796648460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.23
 },
 {
 "kind": "armed",
@@ -182,8 +182,8 @@
 "stop": 1.105080861271798,
 "tp1": 1.10707,
 "t": 1796648460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.01
 },
 {
 "kind": "armed",
@@ -206,8 +206,8 @@
 "stop": 1.2975943770214284,
 "tp1": 1.29945,
 "t": 1796652060,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.44
 },
 {
 "kind": "armed",
@@ -232,5 +232,29 @@
 "t": 1796652960,
 "status": "closed",
 "R": -1.0
+},
+{
+"kind": "armed",
+"id": "armed|EURGBP|A|-1|1796655600",
+"sym": "EURGBP",
+"sg": -1,
+"entry": 0.83611,
+"stop": 0.8367883554734116,
+"tp1": 0.83488,
+"t": 1796655660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCHF|A|-1|1796655600",
+"sym": "GBPCHF",
+"sg": -1,
+"entry": 1.1077,
+"stop": 1.108082453801358,
+"tp1": 1.10174,
+"t": 1796655660,
+"status": "pending",
+"R": null
 }
 ]
