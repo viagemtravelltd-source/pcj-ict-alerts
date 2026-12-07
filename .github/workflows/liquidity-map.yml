@@ -60,7 +60,7 @@ jobs:
             git diff --cached --quiet || git commit -qm "liquidity map: alert state"
             git pull -q --rebase origin main || true
             git push -q || true
-            now=$(date +%s); wait=$(( 900 - now % 900 + 420 ))    # next slot at :07, :22, :37, :52
+            now=$(date +%s); wait=$(( 900 - now % 900 + 60 ))     # next slot at :01, :16, :31, :46 — one minute after each M15 close
             [ $wait -gt 900 ] && wait=$(( wait - 900 ))
             [ $(( now + wait )) -gt $end ] && break
             sleep $wait

@@ -137,13 +137,13 @@ def analyse(sym, C, meta, now):
     sess = session(now)
     m15t = [b["t"] for b in M15]; out = []
 
-    def stamps(sg, mss, arr_lo, arr_hi, rr):
+    def stamps(sg, mss, arr_lo, arr_hi, rr, t=None):
         dn, up = ("bullish", "bearish") if sg == 1 else ("bearish", "bullish")
         d = "bull" if sg == 1 else "bear"
         return dict(W1=tr["W1"] == dn, D1=tr["D1"] == dn, H4=tr["H4"] != up, H1=tr["H1"] == dn,
                     zone=B["range"]["loc"] == ("discount" if sg == 1 else "premium"), M15=mss,
                     array=any(a[0] == d and arr_lo <= a[2] and arr_hi >= a[1] for a in B["arr"]),
-                    RR=rr >= 1.5, session=sess in ("London", "NY AM"))
+                    RR=rr >= 1.5, session=session(t or now) in ("London", "NY AM"))
 
     # ---- Setup A: H1 sweep of a mapped level, then M15 CHoCH
     seen = set()
@@ -169,14 +169,18 @@ def analyse(sym, C, meta, now):
                 hit = next((("stopped" if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) else "TP1 hit") for x in M15[ev["j"] + 1:]
                             if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) or (T and ((x["h"] >= T[0]) if sg == 1 else (x["l"] <= T[0])))), None)
                 out.append(dict(sym=sym, setup="A", sg=sg, kind=kind, level=L, fired=ev["e"], raid_end=b["e"], entry=entry, stop=stop, risk=risk, T=T, rr=rr,
-                                outcome=hit, st=stamps(sg, True, b["l"], b["h"], rr)))
+                                outcome=hit, st=stamps(sg, True, b["l"], b["h"], rr, ev["e"])))
             elif now - b["e"] <= 40 * 900 and (px - L) * sg > 0 and ("A", sg, "pending") not in seen:   # live price must still be back inside the level
                 seen.add(("A", sg, "pending"))
                 stop = (b["l"] if sg == 1 else b["h"]) - sg * .15 * a; T = targets(now, px, sg, abs(px - stop))
                 lim = (T[0] + 1.5 * stop) / 2.5 if T else None                     # worst entry with TP1 >= 1.5R
+                trig = None                                                          # nearest confirmed M15 swing beyond price: the CHoCH line
+                for pp in range(len(M15) - 3, max(len(M15) - 120, 2), -1):
+                    v = M15[pp]["h"] if sg == 1 else M15[pp]["l"]
+                    if (eng.is_sh(M15, pp) if sg == 1 else eng.is_sl(M15, pp)) and (v - px) * sg > 0 and (trig is None or (v - trig) * sg < 0): trig = v
                 rr = abs(T[0] - px) / abs(px - stop) if T and (px - stop) * sg > 0 else 0
                 out.append(dict(sym=sym, setup="A", sg=sg, kind=kind, level=L, fired=None, raid_end=b["e"], entry=px, stop=stop, risk=abs(px - stop), T=T, rr=rr,
-                                limit=lim, outcome=None, st=stamps(sg, False, b["l"], b["h"], max(rr, 1.5 if lim and (lim - px) * sg >= 0 else rr))))
+                                limit=lim, trigger=trig, outcome=None, st=stamps(sg, False, b["l"], b["h"], max(rr, 1.5 if lim and (lim - px) * sg >= 0 else rr))))
     # ---- Setup C: H4 Money Candle at a mapped level
     A4 = eng.atr14(H4); evE = [e["e"] for e in E.m15_ev]
     for sg in (1, -1):
@@ -197,7 +201,7 @@ def analyse(sym, C, meta, now):
             later = [x for x in M15 if x["t"] >= c3["e"]]
             res = next((("stopped" if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) else "target hit") for x in later
                         if ((x["l"] <= stop) if sg == 1 else (x["h"] >= stop)) or ((x["h"] >= tg) if sg == 1 else (x["l"] <= tg))), None)
-            st = stamps(sg, bu, min(entry, stop), max(entry, stop), 2.0)
+            st = stamps(sg, bu, min(entry, stop), max(entry, stop), 2.0, c3["e"])
             out.append(dict(sym=sym, setup="C", sg=sg, kind=kind, level=L, fired=c3["e"], entry=entry, stop=stop, risk=risk, T=[tg], rr=2.0, outcome=res, st=st,
                             c_times=(wat(c1["t"], "%H:%M"), wat(c2["t"], "%H:%M"), wat(c3["t"], "%H:%M")), blocked=not st["D1"]))
         c1, c2 = H4[-2], H4[-1]                                                     # stage 2: C3 is the bar forming now
@@ -249,6 +253,22 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
     L.append(f"Expires {t12(c['expires'])} WAT · " + ("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Not advice.")
     return "\n".join(x for x in L if x)
+
+def armed_card(c, quotes):
+    side = "BUY" if c["sg"] == 1 else "SELL"; tr = c["trends"]; st = c["st"]; le = "≤" if c["sg"] == 1 else "≥"
+    if c["setup"] == "A":
+        head = f"PcJ LIQUIDITY MAP · {c['sym']} · ARMED · Setup A {side} · {c['evidence']}"
+        L = [head, f"Sweep confirmed: H1 closed back {'above' if c['sg'] == 1 else 'below'} the {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])} at {wat(c['raid_end'], '%H:%M')} WAT · price now {f(c, c['px'])}",
+             f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH; enter only if price is {le} {f(c, c['limit'])} (TP1 ≥ 1.5R)",
+             f"SL ≈ {f(c, c['stop'])} (beyond the sweep) · TP1 {f(c, c['T'][0])}" + (f" · TP2 {f(c, c['T'][1])}" if len(c['T']) > 1 else "") + (f" · TP3 {f(c, c['T'][2])}" if len(c['T']) > 2 else ""),
+             f"Watch window: until {t12(c['raid_end'] + 40 * 900)} WAT (40 M15 bars after the sweep)"]
+    else:
+        L = [f"PcJ LIQUIDITY MAP · {c['sym']} · ARMED · Setup C {side} (Money Candle stage 2) · {c['evidence']}",
+             f"C1 + C2 done at a mapped level ({NAME[c['kind']]} {f(c, c['level'])}); C3 is forming and closes {wat(c['c3_close'], '%H:%M')} WAT",
+             f"Signal if C3 closes {'above' if c['sg'] == 1 else 'below'} C2 · SL ≈ {f(c, c['stop'])} · target 2R"]
+    L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · array {TICK(st['array'])}")
+    L.append("Early warning, not a trade on its own: the SIGNAL alert follows if the trigger prints. Paper only. Not advice.")
+    return "\n".join(L)
 
 def digest(cands, quotes, now):
     live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None and c["expires"] > now
@@ -377,9 +397,17 @@ def main():
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
         if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_alert(log, c, key, now)
+    for c in sorted(cands, key=lambda c: -c["score"]):                         # ARMED: early warning, sent once per sweep / money candle
+        pend_a = c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"] and now - c["raid_end"] <= 30 * 60
+        pend_c = c.get("stage2") and not c["blocked"]
+        if not (pend_a or pend_c): continue
+        key = f"armed|{c['sym']}|{c['setup']}|{c['sg']}|{c.get('raid_end') or c.get('c3_close')}"
+        if (key in state or c["blocked"] or c["evidence"] == "NOT SUPPORTED" or not c["spread_ok"] or c["score"] < MIN_SCORE - 1
+                or (late_fri and c["sym"] not in CRYPTO)): continue
+        if telegram(armed_card(c, quotes), a.dry_run): state[key] = now; sent += 1
     slot = None
-    if 1 <= nyn.hour < 2 and nyn.minute >= 45: slot = "pre-London"
-    if nyn.hour == 8 and 15 <= nyn.minute < 30: slot = "pre-NY"
+    if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
+    if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
     if a.digest or slot:
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or k not in state:
