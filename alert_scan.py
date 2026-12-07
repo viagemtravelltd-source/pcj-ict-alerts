@@ -246,6 +246,8 @@ def send(text):
 
 def main():
     global HDR
+    if CFG.get("ict_paused"):
+        print("ICT v2.4 paused (config.json ict_paused: true): nothing scanned or sent"); return
     try: state = json.load(open(STATE_PATH))
     except Exception: state = {}
     sent = state.setdefault("sent", {}); today = wat(NOW, "%Y-%m-%d"); manual = False
