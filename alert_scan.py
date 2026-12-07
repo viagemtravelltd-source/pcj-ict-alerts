@@ -78,6 +78,7 @@ def gb_text(sym, r, stage, spread):
               "Plan dead on an M15 close back %s %s (reclaim) or a touch of the opposite gate %s" % ("below" if sg == 1 else "above", px(r["gate"] + sg * -0.5 * r["atr15"]), px(r["opp"]))]
     elif stage == "C":
         c_ = r["ctrade"]
+        L.insert(1 if L[0].startswith("\u2b50") else 0, "%s %s %s NOW at market \u2248 %s \u00b7 SL %s \u00b7 TP %s (%.0fR)" % ("\U0001F7E2" if sg == 1 else "\U0001F534", side, sym, px(c_["entry"]), px(c_["stop"]), px(c_["tp"]), c_["tpR"]))
         L += ["Retest of the gate at %s WAT · M15 confirmation close at %s WAT %s the pullback %s %s" % (wat(c_["retest_t"]), wat(c_["e"]), "above" if sg == 1 else "below", "high" if sg == 1 else "low", px(c_["pull"])),
               "Entry %s · Stop %s (beyond the retest %s) · Target %s = %.0fR" % (px(c_["entry"]), px(c_["stop"]), "low" if sg == 1 else "high", px(c_["tp"]), c_["tpR"]),
               "Out on an M15 close beyond the opposite gate %s, or at the next day open" % px(r["opp"])]

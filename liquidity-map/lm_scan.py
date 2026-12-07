@@ -263,17 +263,30 @@ TICK = lambda b: "✓" if b else "✗"
 TOP_TAG = "⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"
 
 
+BAR = "━━━━━━━━━━━━━━━━"
+
+
+def action_block(c, quotes):
+    """The order, plainly: direction, order type and price, stop, targets with what to close, size, validity."""
+    side = "BUY" if c["sg"] == 1 else "SELL"; dot = "🟢" if c["sg"] == 1 else "🔴"; lim = c.get("limit_entry")
+    order = f"{side} LIMIT at {f(c, c['entry'])}" if lim else f"{side} NOW at market ≈ {f(c, c['entry'])}"
+    parts = [40, 35, 25] if c["setup"] == "A" and len(c["T"]) > 1 else [100]
+    tps = [f"TP{i + 1} {f(c, t)} ({abs(t - c['entry']) / c['risk']:.1f}R) → close {w}%" for i, (t, w) in enumerate(zip(c["T"], parts if len(parts) == len(c["T"][:len(parts)]) else [100]))]
+    lt = lots(c, quotes)
+    L = [f"{dot} {side} {c['sym']} — {order}", BAR,
+         f"ORDER: {order}" + (f" · valid until {wat(c['fill_by'], '%H:%M')} WAT · cancel if TP1 trades before it fills" if lim else ""),
+         f"STOP LOSS: {f(c, c['stop'])} ({c['risk'] / pip(c):.1f} {unit(c)})",
+         "TAKE PROFIT: " + " · ".join(tps[:len(parts)]) + (" · after TP1 move SL to entry" if len(parts) > 1 else ""),
+         f"SIZE: {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'size to 1% risk'} (paper)", BAR]
+    return L
+
+
 def card(c, quotes, head="SIGNAL"):
     side = "BUY" if c["sg"] == 1 else "SELL"; st = c["st"]; tr = c["trends"]
-    L = ([TOP_TAG] if c["setup"] == "A" and c["sym"] == "XAUUSD" and not c.get("limit_entry") else []) + [f"PcJ LIQUIDITY MAP · {c['sym']} · Setup {c['setup']} · {side} · {c['evidence']}",
+    L = ([TOP_TAG] if c["setup"] == "A" and c["sym"] == "XAUUSD" and not c.get("limit_entry") else []) + action_block(c, quotes) + [f"Why: Liquidity Map Setup {c['setup']} · {c['evidence']}",
          (f"{head}: M15 CHoCH closed {wat(c['fired'], '%H:%M')} WAT · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}" if c["setup"] == "A" else
           f"{head}: H4 Money Candle C3 closed {wat(c['fired'], '%H:%M')} WAT (C1 {c['c_times'][0]}, C2 {c['c_times'][1]}) · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}")]
-    tps = " · ".join(f"TP{i + 1} {f(c, t)} ({abs(t - c['entry']) / c['risk']:.1f}R)" for i, t in enumerate(c["T"]))
-    if c.get("limit_entry"):
-        L.append(f"{'Buy' if c['sg'] == 1 else 'Sell'} LIMIT {f(c, c['entry'])} (50% retrace of the displacement leg) · valid until {wat(c['fill_by'], '%H:%M')} WAT, cancel if TP1 trades first")
-        L.append(f"SL {f(c, c['stop'])} · {tps} · 40/35/25, BE after TP1")
-    else: L.append(f"Entry {f(c, c['entry'])} · SL {f(c, c['stop'])} · {tps}" + (" · 40/35/25, BE after TP1" if c["setup"] == "A" else " · single exit"))
-    lt = lots(c, quotes); L.append(f"Risk {c['risk'] / pip(c):.1f} {unit(c)} · {'%.2f lots at 1%% of $%s' % (lt, format(int(BAL), ',')) if lt else 'lots n/a'} — PAPER: journal only" if c["evidence"] != "CLEARED" else "")
+    if c.get("limit_entry"): L.append("Entry rule: limit at 50% of the move from the sweep to the CHoCH (FX)")
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4/W1 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
@@ -388,12 +401,12 @@ def plan_lines(c):
 
 def raid_card(r, stage):
     s, fx = r["side"], r["fx"]; arrow = "⬆️" if s == 1 else "⬇️"; nm = lambda x: f"{x['tf']} {x['dir']} {x['kind']} {fx(x['lo'])} – {fx(x['hi'])}"
-    L = [f"PcJ LIQUIDITY MAP · {r['sym']} · {arrow} RAID of {r['name']} {fx(r['L'])} · {stage}",
+    L = [f"📍 CONTEXT — {r['sym']} {arrow} RAID of {r['name']} {fx(r['L'])} · {stage} · not a trade",
          f"Raided at {wat(r['hit'], '%H:%M')} WAT · extreme {fx(r['ext'])} · price now {fx(r['px'])}" + (f" · H1 closed {fx(r['close']['c'])}" if r["close"] else " · H1 not closed yet"),
          "HTF array at the raid: " + ("; ".join(nm(x) for x in r["inside"]) if r["inside"] else "none") + (f" · near: {'; '.join(nm(x) for x in r['near'][:2])}" if r["near"] else ""),
          f"Bias: W1 {r['tr']['W1']} · D1 {r['tr']['D1']} · H4 {r['tr']['H4']} · level at {r['pos']}% of the D1 range ({'premium' if r['pos'] >= 50 else 'discount'})",
          f"Order flow after the raid: M15 MSS {'✓ ' + wat(r['mss']['e'], '%H:%M') if r['mss'] else '✗'} · displacement {'✓ ' + wat(r['disp']['e'], '%H:%M') if r['disp'] else '✗'}",
-         f"Read: {r['verdict']}",
+         f"Read: {r['verdict']}" + ("" if r["status"] == "RAID" else (" → favours " + (("SELL" if s == 1 else "BUY") if r["verdict"].startswith("REVERSAL") else ("BUY" if s == 1 else "SELL") if r["verdict"].startswith("CONTINUATION") else "no side yet")) + " (context, not an order)"),
          f"Reversal invalid beyond {fx(r['ext'])}." if r["status"] != "ACCEPTED" else f"Continuation fails on an H1 close back {'below' if s == 1 else 'above'} {fx(r['L'])}.",
          *(plan_lines(r["plan"]) if r.get("plan") else []),
          raid_evidence(r),
@@ -404,8 +417,8 @@ def raid_card(r, stage):
 def armed_card(c, quotes):
     side = "BUY" if c["sg"] == 1 else "SELL"; tr = c["trends"]; st = c["st"]; le = "≤" if c["sg"] == 1 else "≥"
     if c["setup"] == "A":
-        head = f"PcJ LIQUIDITY MAP · {c['sym']} · ARMED · Setup A {side} · {c['evidence']}"
-        L = [head, f"Sweep confirmed: H1 closed back {'above' if c['sg'] == 1 else 'below'} the {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])} at {wat(c['raid_end'], '%H:%M')} WAT · price now {f(c, c['px'])}",
+        head = f"⏳ WATCH ONLY — possible {side} {c['sym']} · NO ORDER YET (Liquidity Map ARMED, Setup A · {c['evidence']})"
+        L = [head, BAR, f"Sweep confirmed: H1 closed back {'above' if c['sg'] == 1 else 'below'} the {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])} at {wat(c['raid_end'], '%H:%M')} WAT · price now {f(c, c['px'])}",
              (f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH; enter only if price is {le} {f(c, c['limit'])} (TP1 ≥ 1.5R)"
               if c["sym"] in OTHERS or c["sym"] in CRYPTO else
               f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH, then a {'BUY' if c['sg'] == 1 else 'SELL'} LIMIT at 50% of the move from the sweep {'low' if c['sg'] == 1 else 'high'} to the CHoCH; "
@@ -413,7 +426,7 @@ def armed_card(c, quotes):
              f"SL ≈ {f(c, c['stop'])} (beyond the sweep) · TP1 {f(c, c['T'][0])}" + (f" · TP2 {f(c, c['T'][1])}" if len(c['T']) > 1 else "") + (f" · TP3 {f(c, c['T'][2])}" if len(c['T']) > 2 else ""),
              f"Watch window: until {t12(c['raid_end'] + 40 * 900)} WAT (40 M15 bars after the sweep)"]
     else:
-        L = [f"PcJ LIQUIDITY MAP · {c['sym']} · ARMED · Setup C {side} (Money Candle stage 2) · {c['evidence']}",
+        L = [f"⏳ WATCH ONLY — possible {side} {c['sym']} · NO ORDER YET (Liquidity Map ARMED, Setup C Money Candle stage 2 · {c['evidence']})", BAR,
              f"C1 + C2 done at a mapped level ({NAME[c['kind']]} {f(c, c['level'])}); C3 is forming and closes {wat(c['c3_close'], '%H:%M')} WAT",
              f"Signal if C3 closes {'above' if c['sg'] == 1 else 'below'} C2 · SL ≈ {f(c, c['stop'])} · target 2R"]
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · array {TICK(st['array'])}")
