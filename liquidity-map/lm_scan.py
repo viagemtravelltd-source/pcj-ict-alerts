@@ -406,7 +406,10 @@ def armed_card(c, quotes):
     if c["setup"] == "A":
         head = f"PcJ LIQUIDITY MAP · {c['sym']} · ARMED · Setup A {side} · {c['evidence']}"
         L = [head, f"Sweep confirmed: H1 closed back {'above' if c['sg'] == 1 else 'below'} the {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])} at {wat(c['raid_end'], '%H:%M')} WAT · price now {f(c, c['px'])}",
-             f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH; enter only if price is {le} {f(c, c['limit'])} (TP1 ≥ 1.5R)",
+             (f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH; enter only if price is {le} {f(c, c['limit'])} (TP1 ≥ 1.5R)"
+              if c["sym"] in OTHERS or c["sym"] in CRYPTO else
+              f"Trigger (live rule): M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} = CHoCH, then a {'BUY' if c['sg'] == 1 else 'SELL'} LIMIT at 50% of the move from the sweep {'low' if c['sg'] == 1 else 'high'} to the CHoCH; "
+              f"it only qualifies if that limit is {le} {f(c, c['limit'])} (TP1 ≥ 1.5R). The SIGNAL alert gives the exact limit."),
              f"SL ≈ {f(c, c['stop'])} (beyond the sweep) · TP1 {f(c, c['T'][0])}" + (f" · TP2 {f(c, c['T'][1])}" if len(c['T']) > 1 else "") + (f" · TP3 {f(c, c['T'][2])}" if len(c['T']) > 2 else ""),
              f"Watch window: until {t12(c['raid_end'] + 40 * 900)} WAT (40 M15 bars after the sweep)"]
     else:
@@ -422,7 +425,7 @@ def digest(cands, quotes, now):
             and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
     live.sort(key=lambda c: (-c["score"], -(c["rr"] or 0)))
     top = live[:5]
-    L = [f"PcJ LIQUIDITY MAP · TOP {len(top)} WATCHLIST · {wat(now)} WAT", ("28 pairs + BTCUSD scanned" if market_open(now) else "Weekend: BTCUSD only") + " · paper only · ranked by confluences (not a probability)"]
+    L = [f"PcJ LIQUIDITY MAP · TOP {len(top)} WATCHLIST · {wat(now)} WAT", ("28 FX pairs + gold, oil, Nasdaq (+ BTC) scanned" if market_open(now) else "Weekend: BTCUSD only") + " · paper only · ranked by confluences (not a probability)"]
     for i, c in enumerate(top, 1):
         side = "BUY" if c["sg"] == 1 else "SELL"; miss = ", ".join(k for k, v in c["st"].items() if not v) or "none"
         if c.get("stage2"): what = f"Money Candle stage 2 — C3 closes {wat(c['c3_close'], '%H:%M')} WAT; SL ≈ {f(c, c['stop'])}"
