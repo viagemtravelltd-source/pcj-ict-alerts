@@ -68,10 +68,20 @@ def gb_text(sym, r, stage, spread):
              "D0 low %s swept D-1 low %s and closed back above" % (px(D0["l"]), px(Dm["l"])))
     lo, hi = sorted(r["box"][:2])
     ev = CFG["gate_break_evidence"].get(sym, CFG["gate_break_evidence"]["default"])
-    L = [("\U0001F7E1 GATE BREAK \u2014 GET READY: " if stage == "R" else "\U0001F7E3 GATE BREAK \u2014 FILLED: ") + side + " " + sym,
+    L = [("\U0001F7E1 GATE BREAK \u2014 GET READY: " if stage == "R" else "\U0001F7E2 GATE BREAK \u2014 CONFIRMED: " if stage == "C" else "\U0001F7E3 GATE BREAK \u2014 FILLED: ") + side + " " + sym,
          "Sweep bias %s: %s" % (r["bias"], sweep),
          "%s %s broken by M15 close at %s WAT" % (gname, px(r["gate"]), wat(r["conf_t"]))]
-    if stage == "R":
+    if stage == "R" and "cstate" in r:
+        L += ["Displacement %.1f x ATR15 · now: %s" % (r["X"] or 0, r["cstate"]),
+              "No limit order. Wait for the CONFIRMED alert: price retests %s, then an M15 close back %s the retest pullback" % (px(r["gate"]), "above" if sg == 1 else "below"),
+              "Then: entry at that close, stop beyond the retest %s + 0.5 x ATR15, target %.0fR" % ("low" if sg == 1 else "high", CFG.get("gate_break_rmult", 3.0)),
+              "Plan dead on an M15 close back %s %s (reclaim) or a touch of the opposite gate %s" % ("below" if sg == 1 else "above", px(r["gate"] + sg * -0.5 * r["atr15"]), px(r["opp"]))]
+    elif stage == "C":
+        c_ = r["ctrade"]
+        L += ["Retest of the gate at %s WAT · M15 confirmation close at %s WAT %s the pullback %s %s" % (wat(c_["retest_t"]), wat(c_["e"]), "above" if sg == 1 else "below", "high" if sg == 1 else "low", px(c_["pull"])),
+              "Entry %s · Stop %s (beyond the retest %s) · Target %s = %.0fR" % (px(c_["entry"]), px(c_["stop"]), "low" if sg == 1 else "high", px(c_["tp"]), c_["tpR"]),
+              "Out on an M15 close beyond the opposite gate %s, or at the next day open" % px(r["opp"])]
+    elif stage == "R":
         entry = r["box"][2] + (spread if sg == 1 else 0); stop = r["opp"] + sg * -(spread + 0.5 * r["A"])
         tp = r["dayx"] + (spread if sg == -1 else 0); R = abs(tp - entry) / abs(entry - stop)
         L += ["Displacement %.1f x ATR15 (%s)" % (r["X"], "STRONG VALID" if r["X"] >= 4 else "VALID"),
@@ -142,21 +152,24 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
-        if CFG.get("gate_break_alerts", True):
-            if spread > 0:
-                a15 = eng.atr14(M15); ds = gb.belong_day(E, NOW)
-                r = gb.evaluate(E, ds, NOW, spread, a15, [b["t"] for b in M15])
-                if r and r["bias"] != "NONE":
-                    if r["state"] == "broken" and r["valid_t"]:
+        if CFG.get("gate_break_alerts", True) and sym in CFG.get("gate_break_symbols", [sym]):
+            if spread > 0:                            # confirmed-retest Gate Break: no limit order, a signal only after the M15 confirmation close
+                a15 = eng.atr14(M15); ds = gb.belong_day(E, NOW); RM = CFG.get("gate_break_rmult", 3.0)
+                r = gb.evaluate_confirm(E, ds, NOW, spread, a15, [b["t"] for b in M15], RM)
+                if r and r["bias"] != "NONE" and r.get("valid_t"):
+                    if r["cstate"] in ("waiting for retest", "retest: waiting for M15 confirmation"):
                         out.append(dict(key="GB-R|%s|%d|%d" % (sym, ds, r["conf_t"]), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "R", spread)))
-                    if r["fill"] and r["fill"]["e"] >= NOW - CFG["fired_lookback_minutes"] * 60:
-                        f_ = r["fill"]
-                        out.append(dict(key="GB-F|%s|%d" % (sym, ds), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "F", spread),
-                                        trade=dict(sym=sym, kind="Gate Break", sg=r["sg"], fired=f_["e"], entry=f_["entry"], stop=f_["stop"], target=f_["tp"],
-                                                   spread=0.0, plan=True, kz=True, ds=ds) if f_.get("status") == "open" else None))
-                for rec in LOG:                       # Gate Break paper trades: scored by the procedure's own rules (stop, TP1, invalidation, day-open expiry)
+                    c_ = r.get("ctrade")
+                    if c_ and c_["e"] >= NOW - CFG["fired_lookback_minutes"] * 60:
+                        out.append(dict(key="GB-C|%s|%d" % (sym, ds), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "C", spread),
+                                        trade=dict(sym=sym, kind="Gate Break", sg=r["sg"], fired=c_["e"], entry=c_["entry"], stop=c_["stop"], target=c_["tp"],
+                                                   spread=0.0, plan=True, kz=True, ds=ds, gb="confirm") if c_.get("status") == "open" else None))
+                for rec in LOG:                       # Gate Break paper trades: scored by the playbook's own rules
                     if rec["status"] == "open" and rec["sym"] == sym and rec["kind"] == "Gate Break":
-                        rr = gb.evaluate(E, rec["ds"], NOW, spread, a15, [b["t"] for b in M15]); f2 = rr and rr.get("fill")
+                        if rec.get("gb") == "confirm":
+                            rr = gb.evaluate_confirm(E, rec["ds"], NOW, spread, a15, [b["t"] for b in M15], RM); f2 = rr and rr.get("ctrade")
+                        else:
+                            rr = gb.evaluate(E, rec["ds"], NOW, spread, a15, [b["t"] for b in M15]); f2 = rr and rr.get("fill")
                         if f2 and f2["status"] != "open":
                             rec.update(status="closed", result_r=round(f2["R"], 2), reason=f2["status"], exit=f2["exit_t"],
                                        exit_wat=wat(f2["exit_t"], "%a %d %b %Y, %I:%M %p") if f2.get("exit_t") else None)

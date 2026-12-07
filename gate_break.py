@@ -81,3 +81,44 @@ def evaluate(E, ds, upto, spread, atr15, m15t):
                box=(G, G + sg * -0.5 * A, G + sg * -0.25 * A) if valid is not None else None, A=A, atr15=atr15[ks[-1]])
     if tr: out["box"] = out["box"] or (G, G + sg * -0.5 * A, G + sg * -0.25 * A)
     return out
+
+
+def evaluate_confirm(E, ds, upto, spread, atr15, m15t, rmult=3.0):
+    """Confirmed-retest Gate Break (07 Dec 2026). Same sweep bias, gate and valid break as evaluate(); then
+    1) RETEST: price trades back to the gate, 2) CONFIRM: an M15 close back through the retest pullback's high (low
+    for shorts). Entry at that close, stop beyond the retest extreme + 0.5 x ATR15 (skipped if risk > 3 x ATR15),
+    target rmult x R, out on an M15 close beyond the opposite gate or at the next day open.
+    Backtest gold ~17 months: 25 trades, PF 2.80 at 3R (current playbook PF 1.87 with a ~5x wider stop); FX negative."""
+    base = evaluate(E, ds, upto, spread, atr15, m15t)
+    if not base or base["bias"] == "NONE" or not base.get("valid_t"): return base and dict(base, cstate=None, ctrade=None)
+    M = E.comp["M15"]; sg = base["sg"]; G = base["gate"]; OPP = base["opp"]; A = base["A"]
+    kv = bisect.bisect_left(m15t, base["valid_t"] - 900)
+    ks = [k for k in range(kv + 1, len(M)) if M[k]["e"] <= upto and belong_day(E, M[k]["t"]) == ds]
+    cstate = "waiting for retest"; touch = pull = ext = tr = None
+    for k in ks:
+        b = M[k]; a = atr15[k] or A
+        if tr is None:
+            if (b["c"] < G - 0.5 * a) if sg == 1 else (b["c"] > G + 0.5 * a): cstate = "reclaimed (plan dead)"; break
+            if (sg == 1 and b["l"] <= OPP) or (sg == -1 and b["h"] >= OPP): cstate = "opposite gate hit (plan dead)"; break
+            if touch is None:
+                if (b["l"] <= G) if sg == 1 else (b["h"] >= G):
+                    touch = k; pull = b["h"] if sg == 1 else b["l"]; ext = b["l"] if sg == 1 else b["h"]; cstate = "retest: waiting for M15 confirmation"
+                continue
+            if (sg == 1 and b["c"] > pull) or (sg == -1 and b["c"] < pull):
+                entry = b["c"] + (spread if sg == 1 else 0); stop = ext - sg * 0.5 * a; risk = (entry - stop) * sg
+                if risk <= 0 or risk > 3 * a: cstate = "confirmation too far from the retest low (skipped)"; break
+                tr = dict(k=k, t=b["t"], e=b["e"], entry=entry, stop=stop, tp=entry + sg * rmult * risk, risk=risk, tpR=rmult,
+                          status="open", R=None, exit_t=None, retest_t=M[touch]["e"], pull=pull, ext=ext)
+                cstate = "confirmed"; continue
+            ext = min(ext, b["l"]) if sg == 1 else max(ext, b["h"]); pull = max(pull, b["h"]) if sg == 1 else min(pull, b["l"])
+            continue
+        if (b["h"] + spread >= tr["stop"]) if sg == -1 else (b["l"] <= tr["stop"]):
+            tr.update(status="stopped out", R=-1.0, exit_t=b["e"]); break
+        if (b["l"] + spread <= tr["tp"]) if sg == -1 else (b["h"] >= tr["tp"]):
+            tr.update(status="target hit", R=tr["tpR"], exit_t=b["e"]); break
+        if (b["c"] > OPP) if sg == -1 else (b["c"] < OPP):
+            p = b["c"] + (spread if sg == -1 else 0); tr.update(status="invalidated", R=(p - tr["entry"]) * sg / tr["risk"], exit_t=b["e"]); break
+    if tr and tr["status"] == "open" and upto >= ds + 86400 and ks:
+        b = M[ks[-1]]; p = b["c"] + (spread if sg == -1 else 0)
+        tr.update(status="expired at day open", R=(p - tr["entry"]) * sg / tr["risk"], exit_t=b["e"])
+    return dict(base, cstate=cstate, ctrade=tr)
