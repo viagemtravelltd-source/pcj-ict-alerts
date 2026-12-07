@@ -25,6 +25,7 @@ ROOT = os.path.dirname(HERE)                               # pcj-ict-alerts root
 sys.path.insert(0, ROOT); sys.argv = sys.argv[:1]
 import v311_scan as V                                     # analysis rules (imports alert_scan: feed + Telegram / WhatsApp send)
 A = V.A; eng = V.eng
+A.LABEL = "🟨 [FTMO SIGNALS]"
 F = json.load(open(os.path.join(HERE, "ftmo.json")))
 STATE = os.path.join(HERE, "ftmo_state.json"); TRADES = os.path.join(HERE, "ftmo_trades.json")
 NOW = V.NOW; UTC = dt.timezone.utc; PRG = ZoneInfo("Europe/Prague"); NYZ = ZoneInfo("America/New_York")

@@ -226,7 +226,11 @@ def send_whatsapp(text):
     return False
 
 
+LABEL = "🟦 [ICT v2.4]"          # the first line of every message from this scanner; v3.11 and FTMO set their own
+
+
 def send(text):
+    text = LABEL + "\n" + text
     if not (TG_T and TG_C) and not (WA_P and WA_K): print("--- dry run (no Telegram / WhatsApp secrets) ---\n" + text + "\n"); return True
     ok = False
     if TG_T and TG_C:

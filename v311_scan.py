@@ -26,6 +26,7 @@ sys.path.insert(0, HERE)
 import alert_scan as A                                   # shares the feed calls, Telegram / WhatsApp send and config
 eng = A.eng
 CFG = A.CFG.get("v311", {})
+A.LABEL = "🟪 [PROCEDURE v3.11]"
 STATE = os.path.join(HERE, "v311_state.json"); LOGP = os.path.join(HERE, "v311_alerts.json")
 NOW = A.NOW; UTC = dt.timezone.utc
 wat = lambda t, f="%a %d %b, %I:%M %p": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f).replace(", 0", ", ")
