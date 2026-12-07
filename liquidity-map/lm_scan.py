@@ -342,6 +342,17 @@ def raid_scan(sym, C, meta, now):
     return out
 
 
+# Backtest of the read (28 FX + gold, ~17 months, 14,444 raid stages, each scored only with data known at the time):
+# share of raids where price reached the opposite previous-day level before the raid extreme, by reversal score.
+RAID_REACH = {0: 5, 1: 2, 2: 4, 3: 7, 4: 8, 5: 13, 6: 14, 7: 19, 8: 30, 9: 37}
+
+
+def raid_evidence(r):
+    if r["status"] == "RAID": return "Backtest: judge after the H1 close."
+    return (f"Backtest: at reversal score {r['rs']}/9, price reached the opposite previous-day level before the raid extreme "
+            f"{RAID_REACH.get(r['rs'], 0)}% of the time. As a trade from the H1 close (2R, spread in) neither read had an edge: context only.")
+
+
 def raid_card(r, stage):
     s, fx = r["side"], r["fx"]; arrow = "⬆️" if s == 1 else "⬇️"; nm = lambda x: f"{x['tf']} {x['dir']} {x['kind']} {fx(x['lo'])} – {fx(x['hi'])}"
     L = [f"PcJ LIQUIDITY MAP · {r['sym']} · {arrow} RAID of {r['name']} {fx(r['L'])} · {stage}",
@@ -351,6 +362,7 @@ def raid_card(r, stage):
          f"Order flow after the raid: M15 MSS {'✓ ' + wat(r['mss']['e'], '%H:%M') if r['mss'] else '✗'} · displacement {'✓ ' + wat(r['disp']['e'], '%H:%M') if r['disp'] else '✗'}",
          f"Read: {r['verdict']}",
          f"Reversal invalid beyond {fx(r['ext'])}." if r["status"] != "ACCEPTED" else f"Continuation fails on an H1 close back {'below' if s == 1 else 'above'} {fx(r['L'])}.",
+         raid_evidence(r),
          "Context alert, not a trade on its own. Setup A / SIGNAL alerts follow if the entry rules fire. Not advice."]
     return "\n".join(L)
 
