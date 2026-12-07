@@ -1,1 +1,50 @@
-[]
+[
+{
+"kind": "raid",
+"id": "raid|NZDUSD|1|0.54012|1796428800|ACCEPTED",
+"sym": "NZDUSD",
+"sg": 1,
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 2,
+"entry": 0.54039,
+"stop": 0.5397254701685634,
+"ext": 0.54046,
+"opp": 0.53604,
+"t": 1796641261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|-1|160.369|1796428800|ACCEPTED",
+"sym": "USDJPY",
+"sg": -1,
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 2,
+"entry": 160.325,
+"stop": 160.45227627628452,
+"ext": 160.287,
+"opp": 161.165,
+"t": 1796641261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1796641200",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.9689100000000002,
+"stop": 1.9680081484962046,
+"tp1": 1.972,
+"t": 1796641261,
+"status": "pending",
+"R": null
+}
+]
