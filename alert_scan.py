@@ -68,7 +68,7 @@ def gb_text(sym, r, stage, spread):
              "D0 low %s swept D-1 low %s and closed back above" % (px(D0["l"]), px(Dm["l"])))
     lo, hi = sorted(r["box"][:2])
     ev = CFG["gate_break_evidence"].get(sym, CFG["gate_break_evidence"]["default"])
-    L = [("\U0001F7E1 GATE BREAK \u2014 GET READY: " if stage == "R" else "\U0001F7E2 GATE BREAK \u2014 CONFIRMED: " if stage == "C" else "\U0001F7E3 GATE BREAK \u2014 FILLED: ") + side + " " + sym,
+    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if stage == "C" else []) + [("\U0001F7E1 GATE BREAK \u2014 GET READY: " if stage == "R" else "\U0001F7E2 GATE BREAK \u2014 CONFIRMED: " if stage == "C" else "\U0001F7E3 GATE BREAK \u2014 FILLED: ") + side + " " + sym,
          "Sweep bias %s: %s" % (r["bias"], sweep),
          "%s %s broken by M15 close at %s WAT" % (gname, px(r["gate"]), wat(r["conf_t"]))]
     if stage == "R" and "cstate" in r:

@@ -260,9 +260,12 @@ pip = lambda c: PIPS.get(c["sym"], 0.01 if c["sym"].endswith("JPY") else 0.0001)
 unit = lambda c: "points" if c["sym"] in ("BTCUSD", "USTEC") else "pips"
 TICK = lambda b: "✓" if b else "✗"
 
+TOP_TAG = "⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"
+
+
 def card(c, quotes, head="SIGNAL"):
     side = "BUY" if c["sg"] == 1 else "SELL"; st = c["st"]; tr = c["trends"]
-    L = [f"PcJ LIQUIDITY MAP · {c['sym']} · Setup {c['setup']} · {side} · {c['evidence']}",
+    L = ([TOP_TAG] if c["setup"] == "A" and c["sym"] == "XAUUSD" and not c.get("limit_entry") else []) + [f"PcJ LIQUIDITY MAP · {c['sym']} · Setup {c['setup']} · {side} · {c['evidence']}",
          (f"{head}: M15 CHoCH closed {wat(c['fired'], '%H:%M')} WAT · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}" if c["setup"] == "A" else
           f"{head}: H4 Money Candle C3 closed {wat(c['fired'], '%H:%M')} WAT (C1 {c['c_times'][0]}, C2 {c['c_times'][1]}) · raided {NAME[c['kind']]} {'low' if c['sg'] == 1 else 'high'} {f(c, c['level'])}")]
     tps = " · ".join(f"TP{i + 1} {f(c, t)} ({abs(t - c['entry']) / c['risk']:.1f}R)" for i, t in enumerate(c["T"]))

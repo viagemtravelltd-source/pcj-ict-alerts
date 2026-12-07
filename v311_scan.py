@@ -313,7 +313,7 @@ def setup_text(R, s, eq):
     side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
     tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
     lt = lots(R, s, eq)
-    return "\n".join(["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
+    return "\n".join((["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + ["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
                       "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
                       "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
                       "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
