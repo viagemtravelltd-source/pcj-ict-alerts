@@ -81,16 +81,20 @@ def rsi(b, n=14):
 
 
 def divergence(b, sg, k=3, recent=24, span=(5, 60)):
-    """Regular RSI(14) divergence on the last two confirmed fractal swings.
+    """Regular RSI(14) divergence between any two of the last three confirmed fractal swings.
     sg=+1 bullish: lower low in price, higher low in RSI.  sg=-1 bearish: higher high in price, lower high in RSI.
-    The second swing must be within `recent` bars and not broken by a close since."""
+    The divergent (later) swing must be within `recent` bars and not broken by a close since, so a newer swing
+    printing afterwards does not hide it."""
     b = b[-300:]; r = rsi(b); kind = "L" if sg == 1 else "H"
-    piv = [(i, p) for i, t, p in fractals(b, k) if t == kind and r[i] is not None]
-    if len(piv) < 2: return None
-    (i1, p1), (i2, p2) = piv[-2], piv[-1]
-    if not (span[0] <= i2 - i1 <= span[1]) or len(b) - 1 - i2 > recent: return None
-    if sg == 1 and p2 < p1 and r[i2] > r[i1] and min(x["c"] for x in b[i2:]) > p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
-    if sg == -1 and p2 > p1 and r[i2] < r[i1] and max(x["c"] for x in b[i2:]) < p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
+    piv = [(i, p) for i, t, p in fractals(b, k) if t == kind and r[i] is not None][-3:]
+    for x in range(len(piv) - 1, 0, -1):                 # newest divergent swing first
+        i2, p2 = piv[x]
+        if len(b) - 1 - i2 > recent: continue
+        if (min(y["c"] for y in b[i2:]) <= p2) if sg == 1 else (max(y["c"] for y in b[i2:]) >= p2): continue
+        for i1, p1 in reversed(piv[:x]):
+            if not (span[0] <= i2 - i1 <= span[1]): continue
+            if (sg == 1 and p2 < p1 and r[i2] > r[i1]) or (sg == -1 and p2 > p1 and r[i2] < r[i1]):
+                return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
     return None
 
 
@@ -255,8 +259,8 @@ def setups(R):
     if R["tD"] == "bullish": dirs.append((1, "with-trend"))
     elif R["tD"] == "bearish": dirs.append((-1, "with-trend"))
     elif R["band"]:
-        if R["band"]["name"] == "lower edge band": dirs.append((1, "range edge"))
-        elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge"))
+        if R["band"]["name"] == "lower edge band": dirs.append((1, "range edge (divergence)" if divergence(h1, 1) else "range edge"))
+        elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge (divergence)" if divergence(h1, -1) else "range edge"))
     if R["tD"] in ("bullish", "bearish"):
         sw = lv.get("PDL_st") in ("Swept", "Failed acceptance") if R["tD"] == "bearish" else lv.get("PDH_st") in ("Swept", "Failed acceptance")
         cs = 1 if R["tD"] == "bearish" else -1
@@ -277,7 +281,7 @@ def setups(R):
         if R["band"] and R["band"]["name"] == "range middle": continue
         blk, rp, znote = zone_block(R, entry, sg)
         if blk: continue
-        if kind.startswith("counter"): rp = min(rp, 0.5)
+        if kind.startswith("counter") or "divergence" in kind: rp = min(rp, 0.5)
         tg = []
         for z in R["Z"]:
             if sg == 1 and z["lo"] > entry: tg.append(z["lo"])

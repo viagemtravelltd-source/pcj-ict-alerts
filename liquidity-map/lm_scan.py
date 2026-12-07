@@ -57,10 +57,10 @@ def expiry(c):
     return e
 
 def session(t):
-    """PcJ session windows, New York time: Asian 20-24, London 02-05, London lunch 05-07, NY AM 09:30-12, NY lunch 12-13:30, NY PM 13:30-16."""
-    lt = dt.datetime.fromtimestamp(t, NY); m = lt.hour * 60 + lt.minute
-    return ("Asian" if m >= 1200 else "London" if 120 <= m < 300 else "London lunch" if 300 <= m < 420 else "NY AM" if 570 <= m < 720
-            else "NY lunch" if 720 <= m < 810 else "NY PM" if 810 <= m < 960 else "Off-hours")
+    """ICT killzones, New York time (the same clock as the ICT scanner): Asia 20-24, London 02-05, NY AM 07-10,
+    London close 10-12, otherwise off-hours. In WAT (winter): 02-06, 08-11, 13-16, 16-18."""
+    h = dt.datetime.fromtimestamp(t, NY).hour
+    return "Asia" if h >= 20 else "London" if 2 <= h < 5 else "NY AM" if 7 <= h < 10 else "London close" if 10 <= h < 12 else "Off-hours"
 
 
 # ------------------------------------------------------------------ data
