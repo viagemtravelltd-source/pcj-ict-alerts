@@ -309,17 +309,29 @@ def lots(R, s, eq):
     return int(v * 100) / 100
 
 
+V311_EVID = {"with-trend pullback": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 279 trades, PF 1.38 (W1 filter chosen on the same data)",
+             "counter-trend (sweep)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 316 trades, PF 1.22",
+             "counter-trend (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 292 trades, PF 1.09"}
+BAR = "━━━━━━━━━━━━━━━━"
+
+
 def setup_text(R, s, eq):
-    side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
-    tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
-    lt = lots(R, s, eq)
-    return "\n".join((["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + ["%s %s %s — %s LIMIT at %s (v3.11 %s)" % ("\U0001F7E2" if s["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(s["entry"]), s["kind"]),
-                      "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
-                      "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
-                      "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
-                      "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
-                      ("Full exit at TP1" if len(s["T"]) == 1 else "40/35/25, stop to breakeven after TP1") + " · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
-                      "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
+    side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]; lt = lots(R, s, eq)
+    one = len(s["T"]) == 1; parts = [100] if one else [40, 35, 25][:len(s["T"])]
+    if not one: parts[-1] += 100 - sum(parts)
+    tps = " · ".join("TP%d %s (%.1fR) → close %d%%" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"], w) for i, (t, w) in enumerate(zip(s["T"], parts)))
+    pips = s["risk"] / (0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001)
+    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + [
+        "%s %s %s — %s LIMIT at %s" % ("\U0001F7E2" if s["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(s["entry"])), BAR,
+        "ORDER: %s LIMIT at %s · cancel if not filled by %s WAT" % (side, px(s["entry"]), wat(s["exp"])),
+        "STOP LOSS: %s (%.1f %s)" % (px(s["stop"]), pips, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
+        "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
+        "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", s["rp"], format(int(eq), ",")), BAR,
+        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % (s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
+        "Entry at the H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]))] + ([s["zone"]] if s.get("zone") else []) + [
+        "Check the calendar first: the news / event rule is not automated.",
+        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."]
+    return "\n".join(L)
 
 
 # ------------------------------------------------------------------ paper trades
