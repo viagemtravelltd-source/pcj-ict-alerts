@@ -123,6 +123,8 @@ open_risk_cache = [0.0]
 
 
 def main():
+    if F.get("paused"):
+        print("FTMO signals paused (ftmo.json \"paused\": true): nothing scanned or sent"); return
     try: st = json.load(open(STATE))
     except Exception: st = {}
     try: log = json.load(open(TRADES))
