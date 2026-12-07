@@ -39,7 +39,7 @@
   "rp": 1.0,
   "exp": 1796601600,
   "created": 1796554862,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -61,7 +61,7 @@
   "rp": 1.0,
   "exp": 1796601600,
   "created": 1796558464,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -107,10 +107,32 @@
   "rp": 1.0,
   "exp": 1796601600,
   "created": 1796598066,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
   "zone": null
+ },
+ {
+  "id": "v311|S|USOIL|1796400000|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 81.97200000000001,
+  "stop": 80.90319004339136,
+  "risk": 1.0688099566086464,
+  "T": [
+   82.727,
+   83.796,
+   83.884
+  ],
+  "rp": 1.0,
+  "exp": 1796688000,
+  "created": 1796601667,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": "Trigger inside a Strong support zone 81.550 \u2013 82.104 (score 9)"
  }
 ]
