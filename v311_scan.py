@@ -369,6 +369,8 @@ def scorecard(log):
 
 # ------------------------------------------------------------------ main
 def main():
+    if CFG.get("paused"):
+        print("v3.11 paused (config.json v311.paused: true): nothing scanned or sent"); return
     try: st = json.load(open(STATE))
     except Exception: st = {}
     try: log = json.load(open(LOGP))
