@@ -46,5 +46,47 @@
 "t": 1796641261,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.83611|1796428800|SWEPT",
+"sym": "EURGBP",
+"sg": -1,
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 1,
+"entry": 0.836165,
+"stop": 0.8364121583609655,
+"ext": 0.83633,
+"opp": 0.8331,
+"t": 1796644860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1796644800",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.84816,
+"stop": 1.8486867225250017,
+"tp1": 1.84737,
+"t": 1796644860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1796644800",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.704,
+"stop": 86.74588816235493,
+"tp1": 86.567,
+"t": 1796644860,
+"status": "pending",
+"R": null
 }
 ]
