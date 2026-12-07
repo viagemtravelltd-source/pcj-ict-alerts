@@ -294,6 +294,7 @@ def raid_scan(sym, C, meta, now):
     day0 = E.prevday(now)
     if not day0: return []
     ds = day0["e"]                                                             # today's session start
+    T = E.sp_pts * meta["spec"]["point"]                                      # typical spread: a raid must trade past the level by at least this
     arrs = htf_arrays(E, now)
     tr = {tf: (eng.structure([x for x in E.comp[tf] if x["e"] <= now])[0] or [None])[-1] for tf in ("W1", "D1", "H4")}
     d1 = [x for x in E.comp["D1"] if x["e"] <= now][-120:]
@@ -304,7 +305,7 @@ def raid_scan(sym, C, meta, now):
     for g in groups:
         side, L = g["side"], g["L"]; name = " = ".join(g["names"])
         tm = [b for b in M15c if b["t"] >= ds]
-        hit = next((b for b in tm if (b["h"] > L if side == 1 else b["l"] < L)), None)
+        hit = next((b for b in tm if (b["h"] > L + T if side == 1 else b["l"] < L - T)), None)
         if not hit: continue
         if (hit["o"] > L if side == 1 else hit["o"] < L) and hit is tm[0]: continue     # opened beyond it (gap): not a raid
         after = [b for b in tm if b["t"] >= hit["t"]]
@@ -338,7 +339,7 @@ def raid_scan(sym, C, meta, now):
         else: verdict = "UNCLEAR: reversal %d/9 vs continuation %d/6" % (rs, cs)
         out.append(dict(sym=sym, side=side, L=L, name=name, status=status, ext=ext, hit=hit["t"], ds=ds, opp=opp, inside=inside, near=near,
                         mss=mss, disp=disp, prem=prem, pos=round(pos), tr=tr, htf_rev=htf_rev, rs=rs, cs=cs, verdict=verdict, px=px, fx=fx, a1=a1,
-                        move=move, close=close, t_status=t_status))
+                        move=move, close=close, t_status=t_status, opp_lvl=day0["l"] if side == 1 else day0["h"]))
     return out
 
 
@@ -353,6 +354,12 @@ def raid_evidence(r):
             f"{RAID_REACH.get(r['rs'], 0)}% of the time. As a trade from the H1 close (2R, spread in) neither read had an edge: context only.")
 
 
+def plan_lines(c):
+    le = "≤" if c["sg"] == 1 else "≥"
+    return [f"Setup A plan ({'BUY' if c['sg'] == 1 else 'SELL'}): trigger M15 close {'above' if c['sg'] == 1 else 'below'} {f(c, c['trigger']) if c.get('trigger') else 'the next M15 swing'} · enter only if price {le} {f(c, c['limit'])} · "
+            f"SL {f(c, c['stop'])} · TP1 {f(c, c['T'][0])}" + (f" · TP2 {f(c, c['T'][1])}" if len(c["T"]) > 1 else "") + f" · confluences {c['score']}/9"]
+
+
 def raid_card(r, stage):
     s, fx = r["side"], r["fx"]; arrow = "⬆️" if s == 1 else "⬇️"; nm = lambda x: f"{x['tf']} {x['dir']} {x['kind']} {fx(x['lo'])} – {fx(x['hi'])}"
     L = [f"PcJ LIQUIDITY MAP · {r['sym']} · {arrow} RAID of {r['name']} {fx(r['L'])} · {stage}",
@@ -362,6 +369,7 @@ def raid_card(r, stage):
          f"Order flow after the raid: M15 MSS {'✓ ' + wat(r['mss']['e'], '%H:%M') if r['mss'] else '✗'} · displacement {'✓ ' + wat(r['disp']['e'], '%H:%M') if r['disp'] else '✗'}",
          f"Read: {r['verdict']}",
          f"Reversal invalid beyond {fx(r['ext'])}." if r["status"] != "ACCEPTED" else f"Continuation fails on an H1 close back {'below' if s == 1 else 'above'} {fx(r['L'])}.",
+         *(plan_lines(r["plan"]) if r.get("plan") else []),
          raid_evidence(r),
          "Context alert, not a trade on its own. Setup A / SIGNAL alerts follow if the entry rules fire. Not advice."]
     return "\n".join(L)
@@ -465,7 +473,61 @@ def resolve(log, data, now):
             r["result_r"] = round(R - r["spread"] / r["risk"], 2); r["status"] = "closed"; r["exit_wat"] = t12(r["exit"]); done += 1
     return done
 
-def weekly_card(log, now):
+RLOG = os.path.join(HERE, "state", "cards.json")
+
+
+def log_raid(rl, r, key, now):
+    rev = r["status"] != "ACCEPTED"; sg = -r["side"] if rev else r["side"]
+    stop = (r["ext"] - sg * 0.15 * r["a1"]) if rev else (r["L"] - sg * 0.5 * r["a1"])
+    rl.append(dict(kind="raid", id=key, sym=r["sym"], sg=sg, read="reversal" if rev else "continuation", verdict=r["verdict"].split(" (")[0].split(":")[0],
+                   rs=r["rs"], cs=r["cs"], entry=r["px"], stop=stop, ext=r["ext"], opp=r["opp_lvl"], t=now, status="open", R=None, reach=None))
+
+
+def log_armed(rl, c, key, now):
+    if c["setup"] != "A": return
+    rl.append(dict(kind="armed", id=key, sym=c["sym"], sg=c["sg"], entry=c["level"], stop=c["stop"], tp1=c["T"][0], t=now, status="pending", R=None))
+
+
+def resolve_cards(rl, data, now):
+    """Raid cards: a 2R test trade from the price at the card (stop beyond the raid extreme for a reversal read, half an
+    ATR back through the level for a continuation read) and whether price reached the opposite previous-day level
+    before the raid extreme. ARMED cards: a limit back at the swept level, stop / TP1 as on the card. 24 h max."""
+    for r in rl:
+        if r["status"] not in ("open", "pending") or r["sym"] not in data: continue
+        M = [b for b in data[r["sym"]][0]["M15"] if b["t"] >= r["t"] and b["t"] + 900 <= now]
+        sg, e, st = r["sg"], r["entry"], r["stop"]; risk = (e - st) * sg
+        if risk <= 0: r["status"] = "void"; continue
+        if r["kind"] == "armed" and r["status"] == "pending":
+            i = next((i for i, b in enumerate(M) if (b["l"] <= e if sg == 1 else b["h"] >= e)), None)
+            if i is None:
+                if now - r["t"] > 10 * 3600: r["status"] = "unfilled"
+                continue
+            r["status"] = "open"; M = M[i:]
+        tgt = r.get("tp1") or e + sg * 2 * risk; out = None
+        for b in M:
+            if r["kind"] == "raid" and r["reach"] is None:
+                if (b["h"] > r["ext"]) if r["sg"] == -1 else (b["l"] < r["ext"]): r["reach"] = False
+                elif (b["l"] <= r["opp"]) if r["sg"] == -1 else (b["h"] >= r["opp"]): r["reach"] = True
+            if (sg == 1 and b["l"] <= st) or (sg == -1 and b["h"] >= st): out = -1.0; break
+            if (sg == 1 and b["h"] >= tgt) or (sg == -1 and b["l"] <= tgt): out = (tgt - e) * sg / risk; break
+        if out is None and now - r["t"] > 24 * 3600 and M: out = (M[-1]["c"] - e) * sg / risk
+        if out is not None: r["status"] = "closed"; r["R"] = round(out, 2)
+
+
+def cards_week(rl, now):
+    wk = [r for r in rl if r["t"] >= now - 7 * 86400]
+    if not wk: return []
+    L = ["Context cards this week (paper test trades from the card, 24 h max):"]
+    for lab, f_ in (("Raid · reversal read", lambda r: r["kind"] == "raid" and r["read"] == "reversal"), ("Raid · continuation read", lambda r: r["kind"] == "raid" and r["read"] == "continuation"),
+                    ("ARMED · limit at the swept level", lambda r: r["kind"] == "armed")):
+        g = [r for r in wk if f_(r)]; c = [r["R"] for r in g if r["status"] == "closed"]
+        if not g: continue
+        reach = [r["reach"] for r in g if r.get("reach") is not None]
+        L.append(f"  {lab}: {len(g)} cards · {len(c)} closed · {sum(x > 0 for x in c)} wins · {sum(c):+.2f}R" + (f" · reached the opposite PD level first {100 * sum(reach) // len(reach)}%" if reach else ""))
+    return L
+
+
+def weekly_card(log, now, rl=()):
     """Saturday scorecard: the week's paper trades and the running totals toward the clearing rule (30 trades)."""
     d = dt.datetime.fromtimestamp(now, UTC)
     mon = d.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=d.weekday())
@@ -485,7 +547,8 @@ def weekly_card(log, now):
         L.append(f"  Setup {st}: {len(c)}/30 closed" + (f" · avg {sum(r['result_r'] for r in c) / len(c):+.2f}R" if c else ""))
     for r in [r for r in wk if r["status"] == "closed"][-8:]:
         L.append(f"  {r['sym']} {r['setup']} {r['side']} {r['fired_wat']} → {r['result_r']:+.2f}R ({r['reason']})")
-    L.append("Full log: liquidity-map/state/alerts.json · run `review` for the full weekly review. Not advice.")
+    L += cards_week(list(rl), now)
+    L.append("Full log: liquidity-map/state/alerts.json, cards.json · run `review` for the full weekly review. Not advice.")
     return "\n".join(L)
 
 # ------------------------------------------------------------------ main
@@ -513,7 +576,8 @@ def main():
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
         if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_alert(log, c, key, now)
-    allr = []
+    allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []
+    pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
     for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
         try: rs = raid_scan(s, C, m, now)
         except Exception as e: print(s, "raid scan failed:", type(e).__name__, e); continue
@@ -525,6 +589,7 @@ def main():
             sig = bool(r["inside"]) or any(n[:2] in ("PW", "PM") for n in r["name"].split(" = "))
             r["sig"] = sig; allr.append(r)
             if not (sig or os.environ.get("RAID_LIVE_ALL") == "1"): continue
+            r["plan"] = next((c for c in pend if c["sym"] == s and c["sg"] == -r["side"] and abs(c["level"] - r["L"]) <= 0.2 * r["a1"]), None)
             stages = [("RAID IN PROGRESS", base + "|raid")] if r["status"] == "RAID" else [(r["status"], base + "|" + r["status"])]
             if sig and r["mss"] and r["status"] in ("SWEPT", "FAILED ACCEPTANCE"): stages.append(("MSS CONFIRMED", base + "|mss"))
             EARLIER = {"SWEPT": ["raid"], "ACCEPTED": ["raid"], "FAILED ACCEPTANCE": ["raid", "ACCEPTED"], "MSS CONFIRMED": ["raid"]}
@@ -532,7 +597,10 @@ def main():
                 if key in state: continue
                 t_ev = r["hit"] if stage == "RAID IN PROGRESS" else r["mss"]["e"] if stage == "MSS CONFIRMED" else r["t_status"]
                 if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
-                if telegram(raid_card(r, stage), a.dry_run): state[key] = now; sent += 1
+                if telegram(raid_card(r, stage), a.dry_run):
+                    state[key] = now; sent += 1
+                    if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
+                    if stage in ("SWEPT", "ACCEPTED", "FAILED ACCEPTANCE"): log_raid(rlog, r, key, now)
                 for k2 in EARLIER.get(stage, []): state.setdefault(base + "|" + k2, now)  # never send an earlier stage after a later one
     for c in sorted(cands, key=lambda c: -c["score"]):                         # ARMED: early warning, sent once per sweep / money candle
         pend_a = c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"] and now - c["raid_end"] <= 30 * 60
@@ -541,7 +609,8 @@ def main():
         key = f"armed|{c['sym']}|{c['setup']}|{c['sg']}|{c.get('raid_end') or c.get('c3_close')}"
         if (key in state or c["blocked"] or c["evidence"] == "NOT SUPPORTED" or not c["spread_ok"] or c["score"] < MIN_SCORE - 1
                 or (late_fri and c["sym"] not in CRYPTO)): continue
-        if telegram(armed_card(c, quotes), a.dry_run): state[key] = now; sent += 1
+        if telegram(armed_card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
+    resolve_cards(rlog, data, now)
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
     if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
@@ -557,11 +626,11 @@ def main():
     nyd = dt.datetime.fromtimestamp(now, NY)
     if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
         k = f"weekly|{nyd.date()}"
-        if k not in state and telegram(weekly_card(log, now), a.dry_run): state[k] = now
+        if k not in state and telegram(weekly_card(log, now, rlog), a.dry_run): state[k] = now
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)
-        json.dump(log[-3000:], open(LOGF, "w"), indent=1)
+        json.dump(log[-3000:], open(LOGF, "w"), indent=1); json.dump(rlog[-3000:], open(RLOG, "w"), indent=0)
     print("candidates", len(cands), "| alerts sent", sent, "| paper trades resolved", closed, "| open", sum(r["status"] == "open" for r in log))
 
 if __name__ == "__main__":
