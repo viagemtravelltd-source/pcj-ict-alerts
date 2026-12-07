@@ -154,5 +154,71 @@
   "reason": null,
   "alerted": true,
   "zone": null
+ },
+ {
+  "id": "v311|S|XAUUSD|1796605200|-1",
+  "sym": "XAUUSD",
+  "sg": -1,
+  "kind": "range edge (divergence)",
+  "entry": 3781.355,
+  "stop": 3829.368097082917,
+  "risk": 48.01309708291683,
+  "T": [
+   3711.12994295,
+   3689.935,
+   3630.685
+  ],
+  "rp": 0.5,
+  "exp": 1796688000,
+  "created": 1796616068,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null
+ },
+ {
+  "id": "v311|S|EURAUD|1796608800|-1",
+  "sym": "EURAUD",
+  "sg": -1,
+  "kind": "counter-trend (sweep)",
+  "entry": 1.64492,
+  "stop": 1.6470824647607307,
+  "risk": 0.0021624647607307868,
+  "T": [
+   1.64198,
+   1.63607,
+   1.63116
+  ],
+  "rp": 0.5,
+  "exp": 1796688000,
+  "created": 1796616068,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": "Trigger inside a Strong resistance zone 1.64195 \u2013 1.64532 (score 14)"
+ },
+ {
+  "id": "v311|S|BTCUSD|1796608800|1",
+  "sym": "BTCUSD",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 46717.76,
+  "stop": 45277.439101063384,
+  "risk": 1440.3208989366176,
+  "T": [
+   50511.99045332,
+   54851.58045332,
+   57196.5
+  ],
+  "rp": 1.0,
+  "exp": 1796688000,
+  "created": 1796616068,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null
  }
 ]
