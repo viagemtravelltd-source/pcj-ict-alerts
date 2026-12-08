@@ -341,10 +341,65 @@ def setup_text(R, s, eq):
 
 
 # ------------------------------------------------------------------ paper trades
+CONF_EVID = {"with-trend pullback": "Backtest 08 Dec 2026 (same setups): M15 confirmation 96 trades, PF 1.70 vs limit PF 1.19",
+             "counter-trend (divergence)": "Backtest 08 Dec 2026 (same setups): M15 confirmation 132 trades, PF 1.41 vs limit PF 1.11"}
+
+
+def confirm_scan(r, M, R):
+    """M15 confirmation for a setup waiting at its FVG: price taps the entry level before expiry, then an M15 close beyond the last
+    M15 fractal swing that formed against the trade (2/2). Entry = that close (+spread on buys); stop = the pullback extreme
+    +/- (0.25 x H1 ATR + spread); targets = the setup's targets still >= 0.3R away (two or more: TP2 >= 1.5R).
+    Returns ("wait", None) | ("dead", reason) | ("confirmed", dict)."""
+    sg, entry, sp = r["sg"], r["entry"], R["spread"]
+    M = [dict(b, e=b["t"] + 900) for b in M if b["t"] + 900 <= NOW]
+    tap = next((j for j, b in enumerate(M) if b["t"] >= r["created"] - 900 and b["e"] <= r["exp"]
+                and ((b["l"] <= entry - sp) if sg == 1 else (b["h"] >= entry))), None)
+    if tap is None: return ("dead", "not tapped") if NOW >= r["exp"] else ("wait", None)
+    k0 = max(2, tap - 16); ext = None
+    for j in range(tap, len(M)):
+        b = M[j]
+        if b["e"] > r["exp"]: return ("dead", "no confirmation before expiry")
+        if (sg == 1 and b["l"] <= r["stop"]) or (sg == -1 and b["h"] >= r["stop"]): return ("dead", "stop hit before confirmation")
+        v = b["l"] if sg == 1 else b["h"]; ext = v if ext is None else (min(ext, v) if sg == 1 else max(ext, v))
+        sw = None
+        for q in range(j - 3, k0 + 1, -1):
+            x = M[q]
+            if sg == 1 and x["h"] > max(M[q - 1]["h"], M[q - 2]["h"]) and x["h"] >= max(M[q + 1]["h"], M[q + 2]["h"]): sw = x["h"]; break
+            if sg == -1 and x["l"] < min(M[q - 1]["l"], M[q - 2]["l"]) and x["l"] <= min(M[q + 1]["l"], M[q + 2]["l"]): sw = x["l"]; break
+        if j > tap and sw is not None and ((sg == 1 and b["c"] > sw) or (sg == -1 and b["c"] < sw)):
+            if NOW - b["e"] > 45 * 60: return ("dead", "confirmed while the scanner was down")
+            ce = b["c"] + (sp if sg == 1 else 0); cs = ext - sg * (0.25 * R["a1"] + sp); cr = (ce - cs) * sg
+            if cr <= 0: return ("dead", "no room for a stop")
+            tg = [t for t in r["T"] if (t - ce) * sg >= 0.3 * cr][:3]
+            if not tg or (len(r["T"]) > 1 and (len(tg) < 2 or abs(tg[1] - ce) / cr < 1.5)): return ("dead", "targets too close after confirmation")
+            return ("confirmed", dict(entry=ce, stop=cs, risk=cr, T=tg, filled=b["e"], conf_close=b["c"], swing=sw))
+    return ("wait", None)
+
+
+def confirm_text(R, r, eq):
+    side = "BUY" if r["sg"] == 1 else "SELL"; one = len(r["T"]) == 1; parts = [100] if one else [40, 35, 25][:len(r["T"])]
+    if not one: parts[-1] += 100 - sum(parts)
+    tps = " · ".join("TP%d %s (%.1fR) → close %d%%" % (i + 1, px(t), abs(t - r["entry"]) / r["risk"], w) for i, (t, w) in enumerate(zip(r["T"], parts)))
+    unit = 0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001
+    lt = lots(R, r, eq)
+    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if r["kind"] == "with-trend pullback" else []) + [
+        "%s %s %s — %s NOW at market ≈ %s (M15 confirmed)" % ("\U0001F7E2" if r["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(r["entry"])), BAR,
+        "ORDER: %s at market now · skip if price is already past TP1" % side,
+        "STOP LOSS: %s (%.1f %s)" % (px(r["stop"]), r["risk"] / unit, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
+        "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
+        "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", r["rp"], format(int(eq), ",")), BAR,
+        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % (r["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
+        "SIGNAL: price tapped the H1 FVG at %s, then M15 closed %s the swing %s at %s WAT" % (px(r["tap_level"]), "above" if r["sg"] == 1 else "below", px(r["swing"]), wat(r["filled"], "%H:%M"))] + (
+        [r["zone"]] if r.get("zone") else []) + [
+        "Check the calendar first: the news / event rule is not automated.",
+        CONF_EVID.get(r["kind"], "") + " · paper only. Not financial advice."]
+    return "\n".join(L)
+
+
 def resolve(log, R):
     for r in log:
         if r["status"] != "pending" and r["status"] != "open": continue
-        if r["sym"] != R["sym"]: continue
+        if r["sym"] != R["sym"] or r.get("awaiting"): continue
         sg = r["sg"]; h1 = R["h1"]
         if r["status"] == "pending":
             fill = next((b for b in h1 if b["t"] >= r["created"] and b["e"] <= min(NOW, r["exp"]) and ((b["l"] <= r["entry"] - R["spread"]) if sg == 1 else (b["h"] >= r["entry"]))), None)
@@ -430,13 +485,30 @@ def main():
             for x in R["setups"]:
                 key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
                 alert = x["kind"] in CFG.get("alert_kinds", ["counter-trend (sweep)"])
-                if alert: ok = push(key, setup_text(R, x, eq))
+                conf = alert and x["kind"] in CFG.get("confirm_kinds", [])          # hybrid: these wait for M15 confirmation, no limit order
+                if conf:
+                    ok = key not in sent
+                    if ok: sent[key] = NOW
+                elif alert: ok = push(key, setup_text(R, x, eq))
                 else:
                     ok = key not in sent
                     if ok: sent[key] = NOW
                 if ok:
                     log.append(dict(id=key, sym=s, sg=x["sg"], kind=x["kind"], entry=x["entry"], stop=x["stop"], risk=x["risk"], T=x["T"], rp=x["rp"],
-                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert, zone=x.get("zone")))
+                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert and not conf, zone=x.get("zone"),
+                                    **(dict(awaiting=True, tap_level=x["entry"]) if conf else {})))
+        # hybrid confirmation: check every setup waiting for its M15 confirmation
+        wait = [r for r in log if r.get("awaiting") and r["sym"] == s and r["status"] == "pending"]
+        if wait:
+            M15 = A.bars(s + A.CFG["broker_suffix"], "M15", [400, 200])
+            for r in wait:
+                if not M15: break
+                stt, info = confirm_scan(r, M15, R)
+                if stt == "dead": r.update(status="expired", reason=info, awaiting=False)
+                elif stt == "confirmed":
+                    r.update(info, awaiting=False, status="open", filled_wat=wat(info["filled"]))
+                    if not (late_fri and s not in eng.CRYPTO) and push("v311|C|%s" % r["id"], confirm_text(R, r, eq)): r["alerted"] = True
+                    else: r.update(status="expired", reason="confirmed but not sent (Friday cut-off or duplicate)")
         if CFG.get("level_alerts", True) and lv:
             for nm in ("PDH", "PDL"):
                 stt = lv[nm + "_st"]
