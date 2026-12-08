@@ -757,9 +757,14 @@ def main():
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
     if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
-    if a.digest or slot:
+    # One-off watchlist on request: change the text in liquidity-map/digest_request.txt and the running shift sends it on its next pass.
+    rq = os.path.join(HERE, "digest_request.txt")
+    req = open(rq).read().strip() if os.path.exists(rq) else ""
+    forced = bool(req) and state.get("digest_request") != req and not a.dry_run
+    if forced: state["digest_request"] = req
+    if a.digest or slot or forced:
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
-        if a.digest or k not in state:
+        if a.digest or forced or k not in state:
             sent_any = False
             for who, keep in (("second", lambda x: True), ("pcj", lambda x: x in FOCUS)):     # PcJ's watchlist: focus instruments only
                 txt = digest([c for c in cands if keep(c["sym"])], quotes, now)
