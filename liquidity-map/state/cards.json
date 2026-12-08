@@ -1335,7 +1335,7 @@
 "t": 1796727660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -1433,9 +1433,9 @@
 "ext": 0.53894,
 "opp": 0.54029,
 "t": 1796733060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -1453,6 +1453,46 @@
 "ext": 1.42763,
 "opp": 1.42397,
 "t": 1796733060,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.11142|1796688000|SWEPT",
+"sym": "GBPCHF",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 4,
+"entry": 1.111195,
+"stop": 1.112066844394028,
+"ext": 1.11191,
+"opp": 1.10522,
+"t": 1796734861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADCHF|1|0.59999|1796688000|SWEPT",
+"sym": "CADCHF",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 4,
+"entry": 0.5996600000000001,
+"stop": 0.6001833692773597,
+"ext": 0.60009,
+"opp": 0.59767,
+"t": 1796734861,
 "status": "open",
 "R": null,
 "reach": null
