@@ -628,11 +628,13 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796745667,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": null
+  "zone": null,
+  "filled": 1796752800,
+  "filled_wat": "Tue 08 Dec, 7:00 PM"
  },
  {
   "id": "v311|S|BTCUSD|1796742000|-1",
@@ -650,6 +652,26 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796749267,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
+ },
+ {
+  "id": "v311|S|EURAUD|1796734800|1",
+  "sym": "EURAUD",
+  "sg": 1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 1.6505800000000002,
+  "stop": 1.6475325004585182,
+  "risk": 0.0030474995414819794,
+  "T": [
+   1.65838771
+  ],
+  "rp": 1.0,
+  "exp": 1796774400,
+  "created": 1796752867,
   "status": "pending",
   "result_r": null,
   "reason": null,
