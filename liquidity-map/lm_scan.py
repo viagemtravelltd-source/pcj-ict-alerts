@@ -22,6 +22,7 @@ import argparse, bisect, calendar, datetime as dt, json, os, statistics, subproc
 from concurrent.futures import ThreadPoolExecutor
 sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__))))   # the repo's pcj_ict_engine.py (engine v2.4)
 import pcj_ict_engine as eng
+import amdx as AX                        # price-action AMDX read (08 Dec 2026)
 import sessions as SS                     # session windows (New York time, DST-correct), session highs / lows, AMDX quarter
 
 PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDJPY EURGBP EURAUD EURNZD EURCAD EURCHF EURJPY GBPAUD "
@@ -282,6 +283,48 @@ def action_block(c, quotes):
     return L
 
 
+# ---------------------------------------------------------------- VALIDATION GATE (08 Dec 2026, config liquidity_map.strict)
+# Backtest of the live Setup A entries (~17 months, 3,141 trades) and Setup C (1,522 D1-aligned trades):
+#   Setup C (Money Candle): PF 0.94, no subset with an edge (killzone 0.94, focus pairs 0.96; NZDCAD 0.41, GBPNZD 0.80)  -> no SIGNAL
+#   Setup A on the 9 validated instruments: PF 1.65 · on every other instrument: PF 0.95                                    -> others no SIGNAL
+#   Location in the 20-day range (9 validated): buy in discount / sell in premium PF 1.82 vs the wrong half PF 1.45           -> wrong half no SIGNAL
+#   Tested and NOT adopted (made results worse or no better): H1 agreement (1.42 vs 1.76), W1+D1+H4 all agreeing (1.60 vs 1.66),
+#   killzone-only (1.48 vs 1.74), no opposing D1/W1 array ahead (no better), prior-day raid of the target side (mixed: 1.48 vs 1.72 on the 9,
+#   1.13 vs 0.88 elsewhere). These stay as information on the card, not as gates.
+VALIDATED = {"GBPAUD", "AUDCHF", "EURAUD", "GBPUSD", "AUDNZD", "EURCHF", "XAUUSD", "CADCHF", "EURGBP"}
+
+
+def range_pos(C, now):
+    d1 = [b for b in C["D1"] if b["t"] + 86400 <= now][-20:]
+    if len(d1) < 10: return None
+    hi, lo = max(b["h"] for b in d1), min(b["l"] for b in d1)
+    return None if hi <= lo else (hi, lo)
+
+
+def validate(c, data, now):
+    """(ok, reason). Strict gate for SIGNALs, both chats."""
+    if not LMC.get("strict", True): return True, ""
+    if c["setup"] == "C": return False, "Setup C rejected: no backtested edge (PF 0.94, 1,522 trades)"
+    if c["sym"] not in VALIDATED: return False, "%s rejected: Setup A not validated on this instrument (non-validated pairs PF 0.95)" % c["sym"]
+    rp = range_pos(data[c["sym"]][0], now)
+    if rp:
+        hi, lo = rp; pos = (c["entry"] - lo) / (hi - lo) * 100
+        if (c["sg"] == 1 and pos > 50) or (c["sg"] == -1 and pos < 50):
+            return False, "%s %s rejected: entry at %d%% of the 20-day range (buying premium / selling discount, PF 1.45 vs 1.82)" % (c["sym"], "BUY" if c["sg"] == 1 else "SELL", round(pos))
+        c["range20"] = round(pos)
+    return True, ""
+
+
+_AMDX = {}
+
+
+def amdx_lines(sym, data, now):
+    if sym not in _AMDX:
+        try: _AMDX[sym] = AX.lines(AX.read(eng.Engine(data[sym][0], now, sym), now, SS))
+        except Exception as e: print(sym, "amdx failed:", type(e).__name__); _AMDX[sym] = []
+    return _AMDX[sym]
+
+
 def card(c, quotes, head="SIGNAL"):
     side = "BUY" if c["sg"] == 1 else "SELL"; st = c["st"]; tr = c["trends"]
     L = ([TOP_TAG] if c["setup"] == "A" and c["sym"] == "XAUUSD" and not c.get("limit_entry") else []) + action_block(c, quotes) + [f"Why: Liquidity Map Setup {c['setup']} · {c['evidence']}",
@@ -294,6 +337,8 @@ def card(c, quotes, head="SIGNAL"):
     ev = ("Backtest 07 Dec 2026, 28 FX pairs, 50% retrace entry: 3,065 trades, PF 1.12, profit comes from a few large runners" if c.get("limit_entry") else
           "Backtest 07 Dec 2026, gold, CHoCH-close entry: 76 trades, PF 1.79" if c["sym"] == "XAUUSD" and c["setup"] == "A" else
           "Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules")
+    if c.get("range20") is not None: L.append(f"Validation ✓ validated instrument · entry at {c['range20']}% of the 20-day range ({'discount' if c['sg'] == 1 else 'premium'})")
+    L += c.get("amdx", [])
     L.append(f"Expires {t12(c['expires'])} WAT · {ev} — paper trade only. Not advice.")
     return "\n".join(x for x in L if x)
 
@@ -438,7 +483,8 @@ def plan_lines(c):
 def raid_card(r, stage):
     s, fx = r["side"], r["fx"]; arrow = "⬆️" if s == 1 else "⬇️"; nm = lambda x: f"{x['tf']} {x['dir']} {x['kind']} {fx(x['lo'])} – {fx(x['hi'])}"
     L = [f"📍 CONTEXT — {r['sym']} {arrow} RAID of {r['name']} {fx(r['L'])} · {stage} · not a trade",
-         f"When: {r['win']} · {r['qtr']} (AMDX)" + (f" · {'; '.join(r['org'])}" if r.get("org") else ""),
+         f"Session: {r['win']}" + (f" · {'; '.join(r['org'])}" if r.get("org") else ""),
+         *r.get("amdx", []),
          f"Raided at {wat(r['hit'], '%H:%M')} WAT · extreme {fx(r['ext'])} · price now {fx(r['px'])}" + (f" · H1 closed {fx(r['close']['c'])}" if r["close"] else " · H1 not closed yet"),
          "HTF array at the raid: " + ("; ".join(nm(x) for x in r["inside"]) if r["inside"] else "none") + (f" · near: {'; '.join(nm(x) for x in r['near'][:2])}" if r["near"] else ""),
          f"Bias: W1 {r['tr']['W1']} · D1 {r['tr']['D1']} · H4 {r['tr']['H4']} · level at {r['pos']}% of the D1 range ({'premium' if r['pos'] >= 50 else 'discount'})",
@@ -823,6 +869,10 @@ def main():
         fresh = now - c["fired"] <= 45 * 60
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
+        if ok:
+            good, why = validate(c, data, now)
+            if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
+            c["amdx"] = amdx_lines(c["sym"], data, now)
         if ok and telegram(card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_alert(log, c, key, now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []; sbook = {}
     pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
@@ -852,6 +902,7 @@ def main():
                 t_ev = r["hit"] if stage == "RAID IN PROGRESS" else r["mss"]["e"] if stage == "MSS CONFIRMED" else r["t_status"]
                 if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
                 quiet = not LMC.get("context_cards", True)                 # off = PcJ's chat skips it; the second chat still gets it
+                r["amdx"] = amdx_lines(s, data, now)
                 if telegram(raid_card(r, stage), a.dry_run, s, only="second" if quiet else None):
                     state[key] = now; sent += 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
