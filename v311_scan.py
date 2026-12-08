@@ -315,7 +315,7 @@ V311_EVID = {"with-trend pullback": "Backtest 07 Dec 2026, 28 FX + gold ~16 mont
              "with-trend pullback (W1 not aligned)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 512 trades, PF 1.12 — weekly trend against the trade",
              "range edge": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 413 trades, PF 1.06 (thin edge)",
              "range edge (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 205 trades, PF 0.96 (no edge)",
-             "with-trend": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 1,017 trades, −53R, PF 0.88 (LOSING)"}
+             "with-trend": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 1,017 trades, PF 0.88"}
 BAR = "━━━━━━━━━━━━━━━━"
 
 
@@ -327,16 +327,16 @@ def setup_text(R, s, eq):
     pips = s["risk"] / (0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001)
     danger = s["kind"] == "with-trend"                                           # shallow with-trend: negative backtest, sent on PcJ's request
     L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + (
-        ["🚨🚨🚨 DANGER — LOSING SETUP IN BACKTEST 🚨🚨🚨", "⚠️ Shallow with-trend · PF 0.88 · trade smallest or skip ⚠️"] if danger else []) + [
+        ["📐 PULL BACK SETUP (shallow)"] if danger else []) + [
         "%s %s %s — %s LIMIT at %s" % ("\U0001F7E2" if s["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(s["entry"])), BAR,
         "ORDER: %s LIMIT at %s · cancel if not filled by %s WAT" % (side, px(s["entry"]), wat(s["exp"])),
         "STOP LOSS: %s (%.1f %s)" % (px(s["stop"]), pips, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
         "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
         "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", s["rp"], format(int(eq), ",")), BAR,
-        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % (s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
+        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % ("pull back setup (shallow)" if danger else s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
         "Entry at the H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]))] + ([s["zone"]] if s.get("zone") else []) + [
         "Check the calendar first: the news / event rule is not automated.",
-        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."] + (["🚨🚨🚨 DANGER 🚨🚨🚨"] if danger else [])
+        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."]
     return "\n".join(L)
 
 
