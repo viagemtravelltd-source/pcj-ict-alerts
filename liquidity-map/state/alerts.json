@@ -144,5 +144,44 @@
   "exit_wat": "Tue 08 Dec 2026, 5:00 AM",
   "reason": "stop",
   "fill_by": 1796710500
+ },
+ {
+  "id": "USDJPY|A|-1|1796714100",
+  "sym": "USDJPY",
+  "setup": "A",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796714100,
+  "alerted": 1796714161,
+  "fired_wat": "Tue 08 Dec 2026, 8:15 AM",
+  "entry": 160.5025,
+  "stop": 160.64269858161867,
+  "risk": 0.1401985816186766,
+  "targets": [
+   160.245,
+   160.21,
+   160.188
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 160.414,
+  "spread": 0.010000000000019327,
+  "score": 6,
+  "missing": [
+   "W1",
+   "D1",
+   "H1"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796728500,
+  "status": "pending",
+  "result_r": null,
+  "exit": null,
+  "exit_wat": null,
+  "reason": null,
+  "fill_by": 1796728500
  }
 ]
