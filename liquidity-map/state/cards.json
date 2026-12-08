@@ -1650,8 +1650,8 @@
 "stop": 1.55068292443126,
 "tp1": 1.54631,
 "t": 1796742061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -1734,6 +1734,62 @@
 "stop": 0.9384840454264013,
 "tp1": 0.93649,
 "t": 1796742960,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46176|1796724000|FAILED ACCEPTANCE",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.46181,
+"stop": 0.4628317982706867,
+"ext": 0.46274,
+"opp": 0.46112,
+"t": 1796745660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1796745600",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.65301,
+"stop": 1.6506354825675842,
+"tp1": 1.65876,
+"t": 1796745660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|-1|1796745600",
+"sym": "AUDCAD",
+"sg": -1,
+"entry": 0.93729,
+"stop": 0.9380421136102297,
+"tp1": 0.93538,
+"t": 1796745660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1796745600",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3790.986,
+"stop": 3794.1992646997346,
+"tp1": 3772.014,
+"t": 1796745660,
 "status": "pending",
 "R": null
 }
