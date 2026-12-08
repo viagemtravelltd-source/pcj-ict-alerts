@@ -470,6 +470,48 @@ def armed_card(c, quotes):
     L.append("Early warning, not a trade on its own: the SIGNAL alert follows if the trigger prints. Paper only. Not advice.")
     return "\n".join(L)
 
+CAL_URL = "https://nfs.faireconomy.media/ff_calendar_thisweek.json"   # Forex Factory weekly calendar (times converted to WAT here)
+CAL_CACHE = os.path.join(HERE, "state", "calendar.json")
+AFFECTS = {"USD": "all USD pairs, XAUUSD, XAGUSD, USTEC, BTCUSD", "EUR": "EUR pairs", "GBP": "GBP pairs", "JPY": "JPY pairs", "AUD": "AUD pairs",
+           "NZD": "NZD pairs", "CAD": "CAD pairs, USOIL", "CHF": "CHF pairs", "CNY": "AUD, NZD, XAUUSD"}
+
+
+def econ_calendar(now):
+    """High-impact (and US medium-impact) events this week: [(unix, ccy, impact, title, forecast, previous)]. Cached 1 h; [] if unreachable."""
+    c = json.load(open(CAL_CACHE)) if os.path.exists(CAL_CACHE) else {}
+    if c.get("t", 0) > now - 3600 and "ev" in c: return c["ev"]
+    try:
+        req = urllib.request.Request(CAL_URL, headers={"User-Agent": "Mozilla/5.0"})
+        ev = []
+        for e in json.load(urllib.request.urlopen(req, timeout=20)):
+            imp = e.get("impact"); cur = (e.get("country") or "").upper()
+            if imp != "High" and not (imp == "Medium" and cur == "USD"): continue
+            try: t = int(dt.datetime.fromisoformat(e["date"]).timestamp())
+            except Exception: continue
+            ev.append((t, cur, imp, e.get("title", ""), e.get("forecast") or "", e.get("previous") or ""))
+        json.dump({"t": now, "ev": ev}, open(CAL_CACHE, "w")); return ev
+    except Exception as e:
+        print("calendar unavailable:", type(e).__name__); return c.get("ev", [])
+
+
+def calendar_block(now, week=False):
+    """Event calendar for the watchlists, in WAT (DST handled by the feed's own UTC offsets): the next 24 h, or the whole week."""
+    ev = sorted(econ_calendar(now))
+    if not ev: return "\n\n📅 Event calendar: not available this run, check Forex Factory yourself."
+    a, b = (now - 3600, now + 7 * 86400) if week else (now - 3600, now + 24 * 3600)
+    rows = [e for e in ev if a <= e[0] <= b]
+    head = "\n\n📅 THIS WEEK — high-impact events (WAT)" if week else "\n\n📅 NEXT 24 H — high-impact events (WAT)"
+    if not rows: return head + ":\nnone scheduled."
+    out, day = [], None
+    for t, cur, imp, title, fc, pv in rows:
+        d = wat(t, "%a %d %b")
+        if week and d != day: out.append(f"— {d}"); day = d
+        out.append(f"{'🔴' if imp == 'High' else '🟠'} {wat(t, '%H:%M')} {cur} {title}" + (f" · f {fc}" if fc else "") + (f" · p {pv}" if pv else ""))
+    hit = sorted({cur for _, cur, imp, *_ in rows if imp == "High"})
+    tail = "\nMoves: " + " · ".join(f"{c} → {AFFECTS.get(c, c + ' pairs')}" for c in hit) if hit else ""
+    return head + ":\n" + "\n".join(out[:40]) + tail + "\nAvoid new entries 15 min before / 30 min after a 🔴 event on that currency (f = forecast, p = previous)."
+
+
 def digest(cands, quotes, now):
     live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None and c["expires"] > now
             and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
@@ -774,6 +816,7 @@ def main():
                     txt += "\n\nRaids of PDH / PDL / PWH / PWL / PMH / PML today (★ = at a D1 / W1 array or weekly / monthly level):\n" + "\n".join(
                         f"{'★' if r['sig'] else '·'} {r['sym']} {r['name']} {r['fx'](r['L'])} {r['status'].lower()} → {r['verdict'].split(':')[0]}" for r in rr[:15])
                 txt += session_digest({k: v for k, v in sbook.items() if keep(k)}, now)
+                txt += calendar_block(now, week=(slot == "pre-London" and nyn.weekday() == 0))   # Monday pre-London: whole week
                 sent_any |= telegram(txt, a.dry_run, only=who)
             if sent_any: state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)
