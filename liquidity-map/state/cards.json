@@ -1025,8 +1025,8 @@
 "ext": 0.54111,
 "opp": 0.5369,
 "t": 1796716860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -1282,7 +1282,7 @@
 "stop": 1.9743818889161218,
 "tp1": 1.9766,
 "t": 1796724060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -1315,7 +1315,7 @@
 "t": 1796727660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -1346,7 +1346,7 @@
 "stop": 0.5626139394142363,
 "tp1": 0.5607,
 "t": 1796727660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -1359,6 +1359,62 @@
 "tp1": 81.05,
 "t": 1796728560,
 "status": "open",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDNZD|-1|1.21822|1796688000|FAILED ACCEPTANCE",
+"sym": "AUDNZD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 1.21871,
+"stop": 1.21238556836147,
+"ext": 1.21261,
+"opp": 1.22476,
+"t": 1796731260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|1|1796731200",
+"sym": "EURJPY",
+"sg": 1,
+"entry": 174.126,
+"stop": 174.0658648317322,
+"tp1": 174.403,
+"t": 1796731260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1796731200",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.97581,
+"stop": 1.974653911871554,
+"tp1": 1.9766,
+"t": 1796731260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1796731200",
+"sym": "USOIL",
+"sg": -1,
+"entry": 81.717,
+"stop": 81.99732325772145,
+"tp1": 81.05,
+"t": 1796731260,
+"status": "pending",
 "R": null
 }
 ]

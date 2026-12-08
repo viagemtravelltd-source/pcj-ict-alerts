@@ -177,11 +177,81 @@
   ],
   "evidence": "PAPER",
   "expires": 1796728500,
+  "status": "closed",
+  "result_r": -1.07,
+  "exit": 1796730300,
+  "exit_wat": "Tue 08 Dec 2026, 12:45 PM",
+  "reason": "stop",
+  "fill_by": 1796728500
+ },
+ {
+  "id": "GBPNZD|C|1|1796731200",
+  "sym": "GBPNZD",
+  "setup": "C",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1796731200,
+  "alerted": 1796731260,
+  "fired_wat": "Tue 08 Dec 2026, 1:00 PM",
+  "entry": 2.40806,
+  "stop": 2.4008499131208403,
+  "risk": 0.007210086879159583,
+  "targets": [
+   2.422480173758319
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 2.40789,
+  "spread": 0.00023999999999979593,
+  "score": 6,
+  "missing": [
+   "H4",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796745600,
   "status": "open",
   "result_r": null,
   "exit": null,
   "exit_wat": null,
   "reason": null,
-  "fill_by": 1796728500
+  "fill_by": null
+ },
+ {
+  "id": "NZDCAD|C|-1|1796731200",
+  "sym": "NZDCAD",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796731200,
+  "alerted": 1796731260,
+  "fired_wat": "Tue 08 Dec 2026, 1:00 PM",
+  "entry": 0.76936,
+  "stop": 0.7714167051112283,
+  "risk": 0.002056705111228241,
+  "targets": [
+   0.7652465897775436
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 0.76946,
+  "spread": 0.00017999999999995797,
+  "score": 6,
+  "missing": [
+   "H1",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796745600,
+  "status": "open",
+  "result_r": null,
+  "exit": null,
+  "exit_wat": null,
+  "reason": null,
+  "fill_by": null
  }
 ]
