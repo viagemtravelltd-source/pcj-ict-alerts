@@ -396,6 +396,36 @@ def confirm_text(R, r, eq):
     return "\n".join(L)
 
 
+def watchlist_text(out, log, slot):
+    """Twice-daily v3.11 watchlist: per instrument the trend stack, conviction, D1 range position, PDH / PDL status and the
+    nearest Strong / Medium zone above and below price; then every setup still waiting (limit or M15 confirmation)."""
+    L = ["\U0001F4CB v3.11 WATCHLIST — %s · %s WAT" % (slot, wat(NOW, "%a %d %b %H:%M")), BAR]
+    rank = {"High": 0, "Medium": 1, "Low": 2}
+    for R in sorted(out, key=lambda R: (rank.get(R["conv"], 3), R["sym"])):
+        ar = {"bullish": "▲", "bearish": "▼"}.get
+        stack = "D1 %s H4 %s W1 %s" % (ar(R["tD"], "↔"), ar(R["tH4"], "↔"), ar(R["tW"], "↔"))
+        pos = R["band"]["pos"] if R["band"] else None
+        band = "" if pos is None else " · above the D1 range" if pos > 100 else " · below the D1 range" if pos < 0 else " · %.0f%% of D1 range" % pos
+        lv = R["lv"] or {}
+        lvt = " · ".join("%s %s%s" % (nm, px(lv[nm]), (" " + lv[nm + "_st"].lower()) if lv.get(nm + "_st") and lv[nm + "_st"] not in ("Untouched", None) else "")
+                         for nm in ("PDH", "PDL") if lv.get(nm))
+        zs = [z for z in R["Z"] if z["rank"] in ("Strong", "Medium")]
+        up = min((z for z in zs if z["lo"] > R["price"]), key=lambda z: z["lo"] - R["price"], default=None)
+        dn = min((z for z in zs if z["hi"] < R["price"]), key=lambda z: R["price"] - z["hi"], default=None)
+        zt = " · ".join(t for t in (("res %s–%s (%s)" % (px(up["lo"]), px(up["hi"]), up["rank"])) if up else "",
+                                       ("sup %s–%s (%s)" % (px(dn["lo"]), px(dn["hi"]), dn["rank"])) if dn else "") if t)
+        L.append("%s %s · %s · %s%s\n   %s%s" % ("\U0001F7E2" if R["tD"] == "bullish" else "\U0001F534" if R["tD"] == "bearish" else "⚪", R["sym"], stack, R["conv"], band,
+                                                lvt, (" · " + zt) if zt else ""))
+    wait = [r for r in log if r["status"] == "pending" and r.get("alerted", True) or r.get("awaiting") and r["status"] == "pending"]
+    L += [BAR, "WAITING SETUPS (%d)" % len(wait)]
+    for r in sorted(wait, key=lambda r: r["created"]):
+        L.append("• %s %s %s · %s · %s · expires %s WAT" % ("BUY" if r["sg"] == 1 else "SELL", r["sym"], px(r.get("tap_level", r["entry"])), r["kind"],
+                                                         "waiting for M15 confirmation" if r.get("awaiting") else "limit order", wat(r["exp"], "%a %H:%M")))
+    if not wait: L.append("none")
+    L.append("Context only — orders come as separate 🟢/🔴 SETUP alerts. Not financial advice.")
+    return "\n".join(L)
+
+
 def resolve(log, R):
     for r in log:
         if r["status"] != "pending" and r["status"] != "open": continue
@@ -528,6 +558,12 @@ def main():
                 s, R["tD"], R["conv"], bias[s].replace("|", ", "), R["tH4"], R["tW"],
                 " · D1 range %s – %s, price %.0f%% (%s)" % (px(R["band"]["lo"]), px(R["band"]["hi"]), R["band"]["pos"], R["band"]["name"]) if R["band"] else ""))
         bias[s] = b
+    # watchlists at 01:00 and 06:30 New York (07:00 and 12:30 WAT under EST), weekdays, once each
+    mm = nyd.hour * 60 + nyd.minute
+    for slot, m0 in (("pre-London", 60), ("pre-NY", 390)):
+        k = "v311|WL|%s|%s" % (nyd.date(), slot)
+        if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and out:
+            if A.send(watchlist_text(out, log, slot)): sent[k] = NOW
     if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
         if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
     st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}
