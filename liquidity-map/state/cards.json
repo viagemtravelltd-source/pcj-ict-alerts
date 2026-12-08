@@ -802,8 +802,8 @@
 "stop": 160.34926615477397,
 "tp1": 160.622,
 "t": 1796703360,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 3.28
 },
 {
 "kind": "raid",
@@ -910,8 +910,8 @@
 "stop": 1.652240312520834,
 "tp1": 1.65876,
 "t": 1796709660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -968,5 +968,25 @@
 "t": 1796713260,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.10842|1796706000|RETEST HELD",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.1088149999999999,
+"stop": 1.1079578914125023,
+"ext": 1.10905,
+"opp": 1.10785,
+"t": 1796715061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
