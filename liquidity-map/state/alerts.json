@@ -105,5 +105,44 @@
   "exit_wat": "Tue 08 Dec 2026, 1:45 AM",
   "reason": "stop",
   "fill_by": 1796701500
+ },
+ {
+  "id": "NZDUSD|A|-1|1796696100",
+  "sym": "NZDUSD",
+  "setup": "A",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796696100,
+  "alerted": 1796696160,
+  "fired_wat": "Tue 08 Dec 2026, 3:15 AM",
+  "entry": 0.539865,
+  "stop": 0.5406015175439383,
+  "risk": 0.0007365175439382199,
+  "targets": [
+   0.53831,
+   0.53812,
+   0.5369
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 0.53945,
+  "spread": 0.000140000000000029,
+  "score": 6,
+  "missing": [
+   "H4",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796710500,
+  "status": "pending",
+  "result_r": null,
+  "exit": null,
+  "exit_wat": null,
+  "reason": null,
+  "fill_by": 1796710500
  }
 ]
