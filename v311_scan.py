@@ -572,6 +572,9 @@ def main():
     # FXStreet-style bias table (ICT desk + v3.11 desk) 15 min before Asia and London, 30 min before NY AM
     import bias_table as BT
     slot = BT.due(nyd)
+    rq = os.path.join(HERE, "bias_request.txt")                               # one-off: change this file's text and the next scan sends a table
+    req = open(rq).read().strip() if os.path.exists(rq) else ""
+    if req and "v311|BTREQ|" + req not in sent: slot = slot or "on request"; sent["v311|BTREQ|" + req] = NOW
     if slot and CFG.get("bias_table", True) and out:
         k = "v311|BT|%s|%s" % (nyd.date(), slot)
         if k not in sent:
