@@ -874,7 +874,8 @@ def main():
             good, why = validate(c, data, now)
             if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
             c["amdx"] = amdx_lines(c["sym"], data, now)
-        if ok and telegram(card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_alert(log, c, key, now)
+        to = None if LMC.get("signals_pcj", True) else "second"            # signals_pcj false = PcJ's chat gets no SIGNALs; the second chat still does
+        if ok and telegram(card(c, quotes), a.dry_run, c["sym"], only=to): state[key] = now; sent += 1; log_alert(log, c, key, now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []; sbook = {}
     pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
     for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
