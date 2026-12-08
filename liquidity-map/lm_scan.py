@@ -935,6 +935,18 @@ def main():
             for key, txt in AS.cards(data, now, state):
                 if telegram(txt, a.dry_run, label=""): state[key] = now; sent += 1
         except Exception as e: print("asian module failed:", type(e).__name__, e)
+    # Confluence-zone heads-up (information only): PcJ's chat, focus list, one per zone per day (config liquidity_map.zone_alerts)
+    if LMC.get("zone_alerts", True):
+        import zones as ZN
+        today = wat(now, "%Y-%m-%d")
+        for s in sorted(FOCUS):
+            if s not in data or (late_fri and s not in CRYPTO): continue
+            try: C, m = data[s]; z = ZN.find(eng.Engine(C, now, s), m, now, SS)
+            except Exception as e: print(s, "zone check failed:", type(e).__name__, e); continue
+            if not z: continue
+            near = [x for x in state if x.startswith(f"zone|{s}|{z['sg']}|") and x.endswith(today) and abs(float(x.split("|")[3]) - z["zlo"]) <= z["a"]]
+            if near: continue
+            if telegram(ZN.text(s, z, m["spec"]["digits"], wat), a.dry_run, s, only="pcj"): state[f"zone|{s}|{z['sg']}|{z['zlo']:.6f}|{today}"] = now
     # Macro briefs (Step 9): the scheduled brief tasks save each brief as liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
     # every brief from the last two days that has not gone out yet is sent to BOTH Telegram chats.
     bdir = os.path.join(HERE, "briefs")
