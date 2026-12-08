@@ -110,6 +110,13 @@ def scan(sym):
         if NOW - M15[-1]["e"] > 3600: return sym, [], "market closed"
         q = api("GetQuote", symbol=bs); spread = (q["ask"] - q["bid"]) if isinstance(q, dict) and q.get("ask") and q.get("bid") else 0.0
         ev = CFG["evidence"].get(sym, CFG["evidence"]["default"]); out = []; fired = set()
+        try:                                                                   # watchlist summary (sent twice a day by main)
+            x = E.bias(NOW); px_ = (q["ask"] + q["bid"]) / 2 if isinstance(q, dict) and q.get("bid") else M15[-1]["c"]
+            lv = [z for z in E.levels_for(H1, len(H1) - 1) if z[0] != "SWING"]
+            up = min((z for z in lv if z[2] > px_), key=lambda z: z[2] - px_, default=None)
+            dn = min((z for z in lv if z[2] < px_), key=lambda z: px_ - z[2], default=None)
+            WL[sym] = dict(dir=x["dir"], grade=x["grade"], w1=x["w1"], h4=x["h4"], loc=x["loc"], px=px_, up=up, dn=dn)
+        except Exception as e: print(sym, "watchlist summary failed:", type(e).__name__)
         sig = E.setup_signals()
         for j, g in sorted(sig.items()):
             b = M15[j]; dn = "bull" if g["side"] == 1 else "bear"
@@ -258,6 +265,26 @@ def send(text):
     return ok
 
 
+WL = {}
+NAMES = {"PM": ("PMH", "PML"), "PW": ("PWH", "PWL"), "PD": ("PDH", "PDL"), "ASIA": ("Asia high", "Asia low")}
+
+
+def watchlist_text(slot):
+    """Twice-daily ICT watchlist: bias, grade, W1 / H4, premium or discount, nearest buy-side liquidity above and sell-side below."""
+    L = ["\U0001F4CB ICT WATCHLIST — %s · %s WAT" % (slot, wat(NOW, "%a %d %b %H:%M")), "━━━━━━━━━━━━━━━━"]
+    g = {"A": 0, "B": 1, "C": 2}
+    for sym, w in sorted(WL.items(), key=lambda kv: (g.get(kv[1]["grade"], 3), kv[0])):
+        d = {"bull": "\U0001F7E2 bullish", "bear": "\U0001F534 bearish"}.get(w["dir"], "⚪ no bias")
+        tf = lambda v: {"bull": "▲", "bear": "▼", "bullish": "▲", "bearish": "▼"}.get(v, "↔")
+        liq = " · ".join(t for t in (("BSL %s %s" % (NAMES[w["up"][0]][0], px(w["up"][2]))) if w["up"] else "",
+                                       ("SSL %s %s" % (NAMES[w["dn"][0]][1], px(w["dn"][2]))) if w["dn"] else "") if t)
+        L.append("%s %s · grade %s · W1 %s H4 %s · %s\n   %s" % (sym, d, w["grade"] or "–", tf(w["w1"]), tf(w["h4"]), w["loc"] or "mid-range", liq or "no mapped level near"))
+    gb_on = CFG.get("gate_break_alerts", True)
+    L += ["━━━━━━━━━━━━━━━━", "Plan = bias + W1 agree + HTF array at the raid, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times). "
+          + ("Gold Gate Break is on." if gb_on else ""), "Context only — not a trade signal. Not financial advice."]
+    return "\n".join(L)
+
+
 def main():
     global HDR
     if CFG.get("ict_paused"):
@@ -284,6 +311,11 @@ def main():
             elif bad: print("no data:", [(s, n) for s, a, n in res if a is None])
     finally:
         os.remove(HDR)
+    nyd = dt.datetime.fromtimestamp(NOW, eng.NY); mm = nyd.hour * 60 + nyd.minute
+    for slot, m0 in (("pre-London", 60), ("pre-NY", 390)):                  # 01:00 and 06:30 New York = 07:00 / 12:30 WAT under EST
+        k = "WL|%s|%s" % (nyd.date(), slot)
+        if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and WL:
+            if send(watchlist_text(slot)): sent[k] = NOW
     n = 0
     for s, alerts, note in res:
         for a in alerts or []:
