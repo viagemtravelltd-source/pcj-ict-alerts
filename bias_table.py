@@ -5,6 +5,8 @@ Two "desks" side by side, like the two analysts in the FXStreet Premium table:
              R1 / R2 = nearest buy-side liquidity above (PDH, PWH, PMH, Asia high) · S1 / S2 = nearest sell-side below
   v3.11 desk BIAS ST = H4 trend (1-2 days)         · BIAS LT = D1 trend (2-4 weeks)
              R1 / R2 = nearest Strong / Medium zones above (lower edge) · S1 / S2 = nearest zones below (upper edge)
+  LM desk    BIAS ST = H1 market structure (engine) · BIAS LT = D1 market structure (engine)
+             R1 / R2 · S1 / S2 = nearest session highs / lows (Asia, London, NY AM, NY PM — New York windows) and PDH / PDL
 Built inside v311_scan from the bars it already pulls; called by its main loop at the session slots."""
 import os, json, subprocess, sys, urllib.request, uuid
 
@@ -23,6 +25,14 @@ def due(nyd):
         if slot != "pre-Asia" and wd >= 5: continue
         return slot
     return None
+
+
+def session_levels(m15, now):
+    """Latest Asia / London / NY AM / NY PM highs and lows (sessions.py, DST-correct) from raw M15 bars."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "liquidity-map"))
+    import sessions as SS
+    bars = [dict(b, e=b["t"] + 900) for b in m15 if b["t"] + 900 <= now]
+    return [(k, side, L) for k, side, L, S in SS.Book(bars, now).levels(now)]
 
 
 def word(t):
@@ -46,8 +56,11 @@ def rows(Rs, px):
         if vr2 is None: vr1, vr2 = nearest([z["lo"] for z in R["Z"]], p, True)        # thin side: fall back to any zone
         if vs2 is None: vs1, vs2 = nearest([z["hi"] for z in R["Z"]], p, False)
         f = lambda v: px(v) if v is not None else "–"
+        lm = R.get("lm") or {}; lv = [L for k, side, L in lm.get("sess", [])] + list(lm.get("pd") or [])
+        lr1, lr2 = nearest(lv, p, True); ls1, ls2 = nearest(lv, p, False)
         out.append([NAME.get(sym, sym), word(ict["bias"]["dir"]), word(ict["bias"]["w1"]), f(r1), f(r2), f(s1), f(s2),
-                    word(R["tH4"]), word(R["tD"]), f(vr1), f(vr2), f(vs1), f(vs2)])
+                    word(R["tH4"]), word(R["tD"]), f(vr1), f(vr2), f(vs1), f(vs2),
+                    word(lm.get("st")), word(lm.get("lt")), f(lr1), f(lr2), f(ls1), f(ls2)])
     return out
 
 
@@ -68,16 +81,16 @@ def render(data, title, path):
     import matplotlib; matplotlib.use("Agg")
     import matplotlib.pyplot as plt
     from matplotlib.patches import Rectangle
-    hdr = ["", "BIAS ST", "BIAS LT", "R1", "R2", "S1", "S2", "BIAS ST", "BIAS LT", "R1", "R2", "S1", "S2"]
+    hdr = [""] + ["BIAS ST", "BIAS LT", "R1", "R2", "S1", "S2"] * 3
     n = len(data) + 1; rh = 0.36; fig_h = 1.35 + rh * (n + 1) + 0.55
-    fig = plt.figure(figsize=(15.5, fig_h), dpi=110); fig.patch.set_facecolor("white")
+    fig = plt.figure(figsize=(21.5, fig_h), dpi=105); fig.patch.set_facecolor("white")
     ax = fig.add_axes([0.01, 0.55 / fig_h, 0.98, (rh * (n + 1)) / fig_h]); ax.axis("off")
     fig.text(0.5, 1 - 0.38 / fig_h, "PcJ TRADING INTELLIGENCE", ha="center", va="center", fontsize=20, fontweight="bold", color="#1f2a44")
     fig.text(0.5, 1 - 0.80 / fig_h, title, ha="center", va="center", fontsize=12, color="#c0570a")
     frac = n / (n + 1)                                                          # table uses the lower part of the axes; desk band on top
     tb = ax.table(cellText=[hdr] + data, cellLoc="center", bbox=[0, 0, 1, frac])
     tb.auto_set_font_size(False); tb.set_fontsize(10.5)
-    w0, wc = 0.13, 0.0725
+    w0, wc = 0.10, 0.05
     for (r, c), cell in tb.get_celld().items():
         cell.set_width(w0 if c == 0 else wc); cell.set_edgecolor("#d9c2a3")
         t = cell.get_text().get_text()
@@ -87,13 +100,13 @@ def render(data, title, path):
             bg, fg = {"BULLISH": ("#cfeccb", "#1b7a1b"), "BEARISH": ("#f6cccc", "#c01818"), "NEUTRAL": ("#ececec", "#555555")}[t]
             cell.set_facecolor(bg); cell.get_text().set_color(fg); cell.get_text().set_text(t + (" ▲" if t == "BULLISH" else " ▼" if t == "BEARISH" else " ▸"))
         else: cell.set_facecolor("white")
-    for x0, label in ((w0, "ICT DESK"), (w0 + 6 * wc, "v3.11 DESK")):
+    for x0, label in ((w0, "ICT DESK"), (w0 + 6 * wc, "v3.11 DESK"), (w0 + 12 * wc, "LIQUIDITY MAP DESK")):
         ax.add_patch(Rectangle((x0, frac), 6 * wc, 1 - frac, facecolor="#f6d9b8", edgecolor="#d9c2a3", transform=ax.transAxes, clip_on=False))
         ax.text(x0 + 3 * wc, frac + (1 - frac) / 2, label, transform=ax.transAxes, ha="center", va="center", fontsize=12, fontweight="bold", color="#1f2a44")
     fig.text(0.01, 0.30 / fig_h, "ST = short-term outlook, 1–2 days · LT = long-term outlook, 2–4 weeks · ICT: ST = engine bias, LT = W1 trend, R/S = liquidity (PDH/PWH/PMH/Asia) · "
-             "v3.11: ST = H4 trend, LT = D1 trend, R/S = zones", fontsize=8.5, color="#555")
+             "v3.11: ST = H4 trend, LT = D1 trend, R/S = zones · Liquidity Map: ST = H1 structure, LT = D1 structure, R/S = session highs/lows + PDH/PDL", fontsize=8.5, color="#555")
     fig.text(0.01, 0.10 / fig_h, "Rule-based, from the PcJ scanners on closed bars. Context only, not a trade signal. Not financial advice.", fontsize=8.5, color="#555")
-    fig.savefig(path, dpi=110, facecolor="white"); plt.close(fig)
+    fig.savefig(path, dpi=105, facecolor="white"); plt.close(fig)
     return True
 
 
@@ -111,8 +124,8 @@ def send_photo(path, caption):
 
 
 def text_fallback(data, title):
-    L = ["📊 BIAS TABLE — " + title, "ICT desk ST/LT · v3.11 desk ST/LT"]
+    L = ["📊 BIAS TABLE — " + title, "ICT ST/LT · v3.11 ST/LT · LM ST/LT"]
     a = lambda w: {"BULLISH": "▲", "BEARISH": "▼"}.get(w, "▸")
     for r in data:
-        L.append("%s · ICT %s%s · v3.11 %s%s · R1 %s S1 %s" % (r[0], a(r[1]), a(r[2]), a(r[7]), a(r[8]), r[3], r[5]))
+        L.append("%s · ICT %s%s · v3.11 %s%s · LM %s%s · R1 %s S1 %s" % (r[0], a(r[1]), a(r[2]), a(r[7]), a(r[8]), a(r[13]), a(r[14]), r[3], r[5]))
     return "\n".join(L + ["Context only. Not financial advice."])

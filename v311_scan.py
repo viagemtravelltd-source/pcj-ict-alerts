@@ -221,8 +221,11 @@ def analyse(sym):
     R = dict(sym=sym, price=price, spread=spread, T=T, a1=a1, a4=a4, ad=ad, tD=tD, tH4=tH4, tW=tW, conv=conv, base=base, lv=lv, Z=Z, band=band,
              e50=e50, e200=e200, tick=si["tickSize"], tickv=si["tickValue"], h1=h1, h4=h4)
     R["setups"] = setups(R)
-    try: R["ict"] = dict(bias=E.bias(NOW), lv=[z for z in E.levels_for(h1, len(h1) - 1) if z[0] != "SWING"])   # for the bias table
-    except Exception as e: print(sym, "ICT view failed:", type(e).__name__)
+    try:                                                                       # for the bias table: ICT view and Liquidity Map structure
+        R["ict"] = dict(bias=E.bias(NOW), lv=[z for z in E.levels_for(h1, len(h1) - 1) if z[0] != "SWING"])
+        st_ = E.bias(NOW, detail=True)["st"]; pd_ = E.prevday(NOW)
+        R["lm"] = dict(st=st_["H1"]["trend"], lt=st_["D1"]["trend"], pd=(pd_["h"], pd_["l"]) if pd_ else None)
+    except Exception as e: print(sym, "bias-table views failed:", type(e).__name__)
     return R, "ok"
 
 
@@ -572,6 +575,11 @@ def main():
     if slot and CFG.get("bias_table", True) and out:
         k = "v311|BT|%s|%s" % (nyd.date(), slot)
         if k not in sent:
+            for R in out:                                                      # Liquidity Map desk: session highs / lows need M15 bars
+                try:
+                    m15 = A.bars(R["sym"] + A.CFG["broker_suffix"], "M15", [400, 200])
+                    R.setdefault("lm", {})["sess"] = BT.session_levels(m15, NOW)
+                except Exception as e: print(R["sym"], "session levels failed:", type(e).__name__)
             data = BT.rows({R["sym"]: R for R in out}, px); title = "BIAS TABLE · %s · %s WAT" % (slot, wat(NOW, "%a %d %b %Y, %H:%M"))
             path = os.path.join(tempfile.gettempdir(), "pcj_bias.png")
             ok = BT.render(data, title, path) and BT.send_photo(path, "🟪🟦 PcJ BIAS TABLE — %s · ICT desk + v3.11 desk · context only" % slot)
