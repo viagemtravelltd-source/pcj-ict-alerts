@@ -1,7 +1,7 @@
 {
   "broker_suffix": "m",
   "fired_alerts": false,
-  "get_ready_alerts": true,
+  "get_ready_alerts": false,
   "plan_only": false,
   "killzone_only": false,
   "fired_lookback_minutes": 90,
@@ -21,9 +21,9 @@
   "whatsapp": true,
   "v311": {
     "setup_alerts": true,
-    "level_alerts": true,
-    "break_alerts": true,
-    "bias_alerts": true,
+    "level_alerts": false,
+    "break_alerts": false,
+    "bias_alerts": false,
     "equity": 10000,
     "symbols_file": "symbols.txt",
     "alert_kinds": [
@@ -37,5 +37,9 @@
   "gate_break_symbols": [
     "XAUUSD"
   ],
-  "gate_break_rmult": 3.0
+  "gate_break_rmult": 3.0,
+  "liquidity_map": {
+    "context_cards": false,
+    "watch_cards": false
+  }
 }

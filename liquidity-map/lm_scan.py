@@ -545,6 +545,10 @@ def destinations(sym=None, only=None):
     return [x[1:] for x in out]
 
 LABEL = "🟩 [LIQUIDITY MAP v2.1]"
+# Switches in config.json "liquidity_map": context_cards (📍 raid cards) and watch_cards (⏳ WATCH ONLY). When off, the cards are
+# still recorded and scored in state/cards.json (Saturday scorecard) but not sent. SIGNALs, watchlists and briefs are unaffected.
+try: LMC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.json"))).get("liquidity_map", {})
+except Exception: LMC = {}
 
 def telegram(text, dry, sym=None, only=None):
     text = LABEL + "\n" + text
@@ -781,8 +785,9 @@ def main():
                 if key in state: continue
                 t_ev = r["hit"] if stage == "RAID IN PROGRESS" else r["mss"]["e"] if stage == "MSS CONFIRMED" else r["t_status"]
                 if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
-                if telegram(raid_card(r, stage), a.dry_run, s):
-                    state[key] = now; sent += 1
+                quiet = not LMC.get("context_cards", True)
+                if quiet or telegram(raid_card(r, stage), a.dry_run, s):
+                    state[key] = now; sent += 0 if quiet else 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
                     if stage in ("SWEPT", "ACCEPTED", "RETEST HELD", "FAILED ACCEPTANCE"): log_raid(rlog, r, key, now)
                 for k2 in EARLIER.get(stage, []): state.setdefault(base + "|" + k2, now)  # never send an earlier stage after a later one
@@ -793,7 +798,8 @@ def main():
         key = f"armed|{c['sym']}|{c['setup']}|{c['sg']}|{c.get('raid_end') or c.get('c3_close')}"
         if (key in state or c["blocked"] or c["evidence"] == "NOT SUPPORTED" or not c["spread_ok"] or c["score"] < MIN_SCORE - 1
                 or (late_fri and c["sym"] not in CRYPTO)): continue
-        if telegram(armed_card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
+        quiet = not LMC.get("watch_cards", True)
+        if quiet or telegram(armed_card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 0 if quiet else 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
     save_sessions(sbook, now, a)
     # Macro briefs (Step 9): the scheduled brief tasks save each brief as liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
