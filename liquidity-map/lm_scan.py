@@ -616,8 +616,8 @@ LABEL = "🟩 [LIQUIDITY MAP v2.1]"
 try: LMC = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "..", "config.json"))).get("liquidity_map", {})
 except Exception: LMC = {}
 
-def telegram(text, dry, sym=None, only=None):
-    text = LABEL + "\n" + text
+def telegram(text, dry, sym=None, only=None, label=None):
+    text = (LABEL + "\n" if label is None else label) + text
     dest = destinations(sym, only)
     if dry or not dest: print(f"----- (not sent · {only or 'both chats'}{' · ' + sym if sym else ''})\n" + text); return True
     ok = 0; parts = [""]
@@ -868,6 +868,18 @@ def main():
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"], only="second" if quiet else None): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
     save_sessions(sbook, now, a)
+    # Asian Session Intelligence v1.4 (config.json liquidity_map.asian): the Asia report when the PcJ Asian window closes
+    # (00:00 New York = 6:00 AM WAT in winter) and REFERENCE B1 / B2 cards in the London window. Both chats, all 13 Asia instruments.
+    if LMC.get("asian", True):
+        try:
+            import asian as AS
+            nyx = dt.datetime.fromtimestamp(now, NY); k = f"asia|report|{nyx.date()}"
+            if nyx.weekday() < 5 and nyx.hour == 0 and k not in state:
+                txt = AS.report(data, now)
+                if txt and telegram(txt, a.dry_run, label=""): state[k] = now
+            for key, txt in AS.cards(data, now, state):
+                if telegram(txt, a.dry_run, label=""): state[key] = now; sent += 1
+        except Exception as e: print("asian module failed:", type(e).__name__, e)
     # Macro briefs (Step 9): the scheduled brief tasks save each brief as liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
     # every brief from the last two days that has not gone out yet is sent to BOTH Telegram chats.
     bdir = os.path.join(HERE, "briefs")
