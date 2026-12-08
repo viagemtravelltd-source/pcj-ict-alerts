@@ -869,6 +869,7 @@ def main():
         fresh = now - c["fired"] <= 45 * 60
         ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
+        if ok and LMC.get("paused"): state[key] = now; continue                # alerts paused (config liquidity_map.paused)
         if ok:
             good, why = validate(c, data, now)
             if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
@@ -903,6 +904,7 @@ def main():
                 if now - t_ev > 2 * 3600: state[key] = now; continue                 # stale stage (e.g. first run): record, do not send
                 quiet = not LMC.get("context_cards", True)                 # off = PcJ's chat skips it; the second chat still gets it
                 r["amdx"] = amdx_lines(s, data, now)
+                if LMC.get("paused"): state[key] = now; continue
                 if telegram(raid_card(r, stage), a.dry_run, s, only="second" if quiet else None):
                     state[key] = now; sent += 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
@@ -915,6 +917,7 @@ def main():
         key = f"armed|{c['sym']}|{c['setup']}|{c['sg']}|{c.get('raid_end') or c.get('c3_close')}"
         if (key in state or c["blocked"] or c["evidence"] == "NOT SUPPORTED" or not c["spread_ok"] or c["score"] < MIN_SCORE - 1
                 or (late_fri and c["sym"] not in CRYPTO)): continue
+        if LMC.get("paused"): state[key] = now; continue
         quiet = not LMC.get("watch_cards", True)                          # off = PcJ's chat skips it; the second chat still gets it
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"], only="second" if quiet else None): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
