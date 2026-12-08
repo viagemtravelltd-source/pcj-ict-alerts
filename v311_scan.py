@@ -312,7 +312,9 @@ def lots(R, s, eq):
 V311_EVID = {"with-trend pullback": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 279 trades, PF 1.38 (W1 filter chosen on the same data)",
              "counter-trend (sweep)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 316 trades, PF 1.22",
              "counter-trend (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 292 trades, PF 1.09",
-             "with-trend pullback (W1 not aligned)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 514 trades, PF 1.00 (breakeven) — weekly trend against the trade"}
+             "with-trend pullback (W1 not aligned)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 512 trades, PF 1.12 — weekly trend against the trade",
+             "range edge": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 413 trades, PF 1.06 (thin edge)",
+             "range edge (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 205 trades, PF 0.96 (no edge)"}
 BAR = "━━━━━━━━━━━━━━━━"
 
 
