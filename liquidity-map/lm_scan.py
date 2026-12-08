@@ -760,8 +760,8 @@ def main():
     # One-off watchlist on request: change the text in liquidity-map/digest_request.txt and the running shift sends it on its next pass.
     rq = os.path.join(HERE, "digest_request.txt")
     req = open(rq).read().strip() if os.path.exists(rq) else ""
-    forced = bool(req) and state.get("digest_request") != req and not a.dry_run
-    if forced: state["digest_request"] = req
+    forced = bool(req) and f"digest_request|{req}" not in state and not a.dry_run
+    if forced: state[f"digest_request|{req}"] = now
     if a.digest or slot or forced:
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or forced or k not in state:
