@@ -471,5 +471,48 @@
   "reason": null,
   "alerted": false,
   "zone": "Trigger inside a Strong support zone 80.601 \u2013 81.138 (score 9, worn)"
+ },
+ {
+  "id": "v311|S|EURUSD|1796716800|-1",
+  "sym": "EURUSD",
+  "sg": -1,
+  "kind": "with-trend",
+  "entry": 1.08565,
+  "stop": 1.0879635733230713,
+  "risk": 0.0023135733230712496,
+  "T": [
+   1.08158,
+   1.07921216
+  ],
+  "rp": 1.0,
+  "exp": 1796774400,
+  "created": 1796724072,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
+ },
+ {
+  "id": "v311|S|NZDUSD|1796716800|-1",
+  "sym": "NZDUSD",
+  "sg": -1,
+  "kind": "with-trend pullback",
+  "entry": 0.53996,
+  "stop": 0.5407275257241718,
+  "risk": 0.0007675257241718247,
+  "T": [
+   0.53704
+  ],
+  "rp": 1.0,
+  "exp": 1796774400,
+  "created": 1796724072,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "awaiting": true,
+  "tap_level": 0.53996
  }
 ]
