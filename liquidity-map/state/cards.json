@@ -689,7 +689,7 @@
 "t": 1796698861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -707,7 +707,7 @@
 "t": 1796698861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -718,7 +718,25 @@
 "stop": 2.40467573288887,
 "tp1": 2.41323,
 "t": 1796698861,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46044|1796688000|SWEPT",
+"sym": "NZDCHF",
+"sg": -1,
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 0.46077,
+"stop": 0.46076940352618334,
+"ext": 0.46068,
+"opp": 0.45732,
+"t": 1796700660,
+"status": "void",
+"R": null,
+"reach": null
 }
 ]
