@@ -339,7 +339,7 @@ def setup_text(R, s, eq):
         "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
         "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", s["rp"], format(int(eq), ",")), BAR,
         "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % ("pull back setup (shallow)" if danger else s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
-        "Entry at the far edge of the H1 %s FVG %s – %s (%s)" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]), "FVG low" if s["sg"] == 1 else "FVG high")] + ([s["zone"]] if s.get("zone") else []) + [
+        "Entry at the H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]))] + ([s["zone"]] if s.get("zone") else []) + [
         "Check the calendar first: the news / event rule is not automated.",
         V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."]
     return "\n".join(L)
@@ -521,10 +521,6 @@ def main():
                 key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
                 alert = x["kind"] in CFG.get("alert_kinds", ["counter-trend (sweep)"])
                 conf = alert and x["kind"] in CFG.get("confirm_kinds", [])          # hybrid: these wait for M15 confirmation, no limit order
-                if alert and not conf:                                       # PcJ rule: limit at the far edge of the FVG (buy: FVG low, sell: FVG high)
-                    deep = x["fvg"]["lo"] + R["spread"] if x["sg"] == 1 else x["fvg"]["hi"]
-                    if (deep - x["stop"]) * x["sg"] > 0:
-                        x = dict(x, entry=deep, risk=(deep - x["stop"]) * x["sg"]); x["T"] = [t for t in x["T"] if (t - deep) * x["sg"] > 0]
                 if conf:
                     ok = key not in sent
                     if ok: sent[key] = NOW
