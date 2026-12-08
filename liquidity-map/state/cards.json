@@ -1333,8 +1333,8 @@
 "ext": 0.92814,
 "opp": 0.91994,
 "t": 1796727660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -1390,8 +1390,8 @@
 "stop": 174.0658648317322,
 "tp1": 174.403,
 "t": 1796731260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 4.61
 },
 {
 "kind": "armed",
@@ -1530,6 +1530,18 @@
 "stop": 0.9383629719976628,
 "tp1": 0.93649,
 "t": 1796738460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1796738400",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26665.6,
+"stop": 26701.30822934549,
+"tp1": 26417.35,
+"t": 1796739360,
 "status": "pending",
 "R": null
 }
