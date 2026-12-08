@@ -560,11 +560,13 @@
   "rp": 0.5,
   "exp": 1796774400,
   "created": 1796738466,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": null
+  "zone": null,
+  "filled": 1796745600,
+  "filled_wat": "Tue 08 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|EURGBP|1796713200|-1",
@@ -589,5 +591,47 @@
   "zone": "Trigger inside a Medium resistance zone 0.83565 \u2013 0.83641 (score 6, worn)",
   "awaiting": true,
   "tap_level": 0.83635
+ },
+ {
+  "id": "v311|S|EURGBP|1796731200|1",
+  "sym": "EURGBP",
+  "sg": 1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 0.83489,
+  "stop": 0.8340807290538413,
+  "risk": 0.00080927094615868,
+  "T": [
+   0.83565
+  ],
+  "rp": 1.0,
+  "exp": 1796774400,
+  "created": 1796745667,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": "Trigger inside a Medium support zone 0.83476 \u2013 0.83535 (score 6, worn)"
+ },
+ {
+  "id": "v311|S|BTCUSD|1796738400|-1",
+  "sym": "BTCUSD",
+  "sg": -1,
+  "kind": "with-trend",
+  "entry": 46947.6,
+  "stop": 48306.53305478927,
+  "risk": 1358.933054789275,
+  "T": [
+   45837.41,
+   41879.27858887,
+   40932.18858887
+  ],
+  "rp": 1.0,
+  "exp": 1796774400,
+  "created": 1796745667,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
  }
 ]
