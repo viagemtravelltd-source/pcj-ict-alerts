@@ -242,8 +242,8 @@
 "stop": 0.8367883554734116,
 "tp1": 0.83488,
 "t": 1796655660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -266,8 +266,8 @@
 "stop": 2.4042952039203094,
 "tp1": 2.41323,
 "t": 1796659260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -483,6 +483,24 @@
 "ext": 80.259,
 "opp": 84.083,
 "t": 1796691661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.97684|1796688000|ACCEPTED",
+"sym": "GBPAUD",
+"sg": 1,
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 5,
+"entry": 1.978785,
+"stop": 1.9757406608772885,
+"ext": 1.9811100000000001,
+"opp": 1.96825,
+"t": 1796692560,
 "status": "open",
 "R": null,
 "reach": null
