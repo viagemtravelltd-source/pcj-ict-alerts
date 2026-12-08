@@ -489,11 +489,13 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796724072,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": null
+  "zone": null,
+  "filled": 1796731200,
+  "filled_wat": "Tue 08 Dec, 1:00 PM"
  },
  {
   "id": "v311|S|NZDUSD|1796716800|-1",
@@ -516,5 +518,27 @@
   "zone": null,
   "awaiting": true,
   "tap_level": 0.53996
+ },
+ {
+  "id": "v311|S|USOIL|1796724000|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "range edge (divergence)",
+  "entry": 81.539,
+  "stop": 80.19479457046428,
+  "risk": 1.3442054295357195,
+  "T": [
+   82.727,
+   83.796,
+   84.083
+  ],
+  "rp": 0.5,
+  "exp": 1796774400,
+  "created": 1796731280,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
  }
 ]
