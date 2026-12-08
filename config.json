@@ -1,9 +1,9 @@
 {
   "broker_suffix": "m",
-  "fired_alerts": false,
+  "fired_alerts": true,
   "get_ready_alerts": false,
-  "plan_only": false,
-  "killzone_only": false,
+  "plan_only": true,
+  "killzone_only": true,
   "fired_lookback_minutes": 90,
   "raid_lookback_minutes": 120,
   "heartbeat_hour_wat": 7,
@@ -52,5 +52,9 @@
     "strict": true,
     "paused": false,
     "signals_pcj": false
-  }
+  },
+  "ref_models": true,
+  "ref_symbols": [
+    "XAUUSD"
+  ]
 }

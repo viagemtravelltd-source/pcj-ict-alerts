@@ -160,6 +160,32 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
+        if CFG.get("ref_models", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
+            # ICT reference models (section 9): Money Candle C3 · PDL / PDH sweep reversal · Turtle Soup — H1 close entry, 2R,
+            # skipped when the H4 trend is against. Backtest 08 Dec 2026 (~17 months, H4 filter): gold Money Candle C3 352 trades PF 1.32,
+            # PDL / PDH sweep 64 PF 1.68, Turtle Soup 235 PF 1.19, positive in both halves; on the other 12 ICT instruments PF 0.88-0.96 -> gold only.
+            REF_EV = {"Money Candle C3": "352 trades, PF 1.32", "PDL / PDH sweep reversal": "64 trades, PF 1.68", "Turtle Soup": "235 trades, PF 1.19"}
+            REF_RULE = {"Money Candle C3": "H1: a counter candle, then a candle that takes the last 5 bars' extreme, then a close back beyond it",
+                        "PDL / PDH sweep reversal": "H1 swept the previous day's low / high, closed back inside, then closed beyond the sweep bar's extreme",
+                        "Turtle Soup": "H1 took the last confirmed H1 swing, closed back inside, then closed beyond the raid bar's extreme"}
+            names, rs = E.ref_signals(); h4tr = (eng.structure([x for x in E.comp["H4"] if x["e"] <= NOW])[0] or [None])[-1]
+            for mname in names:
+                for j, gs in rs[mname].items():
+                    if j >= len(H1) or H1[j]["e"] > NOW or H1[j]["e"] < NOW - CFG["fired_lookback_minutes"] * 60: continue
+                    for g in gs:
+                        if h4tr == ("bear" if g["side"] == 1 else "bull"): continue
+                        side = "BUY" if g["side"] == 1 else "SELL"; ses = eng.session(H1[j]["t"]); kz_ = ses in eng.KZ
+                        txt = "\n".join(["🟦 REFERENCE MODEL — %s %s %s · %s" % ("\U0001F7E2" if g["side"] == 1 else "\U0001F534", side, sym, mname),
+                                         "━━━━━━━━━━━━━━━━",
+                                         "ORDER: %s NOW at market ≈ %s" % (side, px(g["entry"])),
+                                         "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(g["stop"]), px(g["tgt"])),
+                                         "━━━━━━━━━━━━━━━━",
+                                         "Why: %s · H1 closed %s WAT · H4 %s" % (REF_RULE[mname], wat(H1[j]["e"]), h4tr or "range"),
+                                         "Backtest 08 Dec 2026, gold ~17 months: %s, positive in both halves (lost on the other ICT instruments, so gold only)." % REF_EV[mname],
+                                         "Reference model — not the ICT plan setup. Paper trade first. Not financial advice."])
+                        out.append(dict(key="REF|%s|%s|%d|%d" % (sym, mname, H1[j]["t"], g["side"]), stage="REFERENCE", plan=True, kz=True, text=txt,
+                                        trade=dict(sym=sym, kind="Ref: " + mname, sg=g["side"], fired=H1[j]["e"], entry=g["entry"], stop=g["stop"], target=g["tgt"],
+                                                   spread=spread, plan=False, kz=kz_, w1=None, htf=None, with_bias=None)))
         if CFG.get("gate_break_alerts", True) and sym in CFG.get("gate_break_symbols", [sym]):
             if spread > 0:                            # confirmed-retest Gate Break: no limit order, a signal only after the M15 confirmation close
                 a15 = eng.atr14(M15); ds = gb.belong_day(E, NOW); RM = CFG.get("gate_break_rmult", 3.0)
@@ -219,11 +245,11 @@ def scorecard():
         pos = sum(x for x in R if x > 0); neg = -sum(x for x in R if x < 0)
         return "%d alerted · %d closed · %d wins · %+.2fR · avg %+.2fR%s" % (len(rs), len(c), sum(x > 0 for x in R), sum(R), sum(R) / len(c), " · PF %.2f" % (pos / neg) if neg else "")
     L = ["📊 PcJ ICT · WEEKLY PAPER SCORECARD · week of %s" % mon.strftime("%d %b %Y"), "All alerts: " + line(wk)]
-    for k in ("ICT plan", "ICT other", "Gate Break"):
+    for k in ("ICT plan", "ICT other", "Gate Break", "Ref: Money Candle C3", "Ref: PDL / PDH sweep reversal", "Ref: Turtle Soup"):
         rs = [r for r in wk if r["kind"] == k]
         if rs: L.append("  %s: %s" % (k, line(rs)))
     L.append("Running totals (all weeks):")
-    for k in ("ICT plan", "ICT other", "Gate Break"):
+    for k in ("ICT plan", "ICT other", "Gate Break", "Ref: Money Candle C3", "Ref: PDL / PDH sweep reversal", "Ref: Turtle Soup"):
         c = [r for r in LOG if r["kind"] == k and r["status"] == "closed"]
         if c: L.append("  %s: %d closed · %+.2fR · avg %+.2fR" % (k, len(c), sum(r["result_r"] for r in c), sum(r["result_r"] for r in c) / len(c)))
     for r in [r for r in wk if r["status"] == "closed"][-8:]:
@@ -323,6 +349,7 @@ def main():
             if a["stage"] == "FIRED" and not CFG["fired_alerts"]: continue
             if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
             if a["stage"] == "GATE BREAK" and not CFG.get("gate_break_alerts", True): continue
+            if a["stage"] == "REFERENCE" and not CFG.get("ref_models", False): continue
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if send(a["text"]):
