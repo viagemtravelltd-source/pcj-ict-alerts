@@ -591,8 +591,8 @@
 "ext": 0.55863,
 "opp": 0.56279,
 "t": 1796695261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -705,8 +705,8 @@
 "ext": 1.55023,
 "opp": 1.53761,
 "t": 1796698861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -771,8 +771,8 @@
 "ext": 1.55023,
 "opp": 1.53761,
 "t": 1796702460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -942,8 +942,8 @@
 "stop": 80.78227941534254,
 "tp1": 80.215,
 "t": 1796713260,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -954,7 +954,7 @@
 "stop": 112.64344142249548,
 "tp1": 112.423,
 "t": 1796713260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -985,6 +985,26 @@
 "ext": 1.10905,
 "opp": 1.10785,
 "t": 1796715061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.92742|1796688000|RETEST HELD",
+"sym": "EURCHF",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 4,
+"entry": 0.92767,
+"stop": 0.9270579027775769,
+"ext": 0.92791,
+"opp": 0.91994,
+"t": 1796715961,
 "status": "open",
 "R": null,
 "reach": null
