@@ -1155,7 +1155,7 @@
 "t": 1796720461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -1272,5 +1272,29 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1796724000",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.97581,
+"stop": 1.9743818889161218,
+"tp1": 1.9766,
+"t": 1796724060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|-1|1796724000",
+"sym": "GBPNZD",
+"sg": -1,
+"entry": 2.40761,
+"stop": 2.4081306294006626,
+"tp1": 2.40431,
+"t": 1796724060,
+"status": "pending",
+"R": null
 }
 ]
