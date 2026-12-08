@@ -411,8 +411,8 @@
 "ext": 1.21448,
 "opp": 1.22476,
 "t": 1796691661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -898,7 +898,7 @@
 "stop": 1.297756136588978,
 "tp1": 1.29981,
 "t": 1796709660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -929,9 +929,9 @@
 "ext": 1.42705,
 "opp": 1.41978,
 "t": 1796713260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -1313,8 +1313,8 @@
 "ext": 0.85563,
 "opp": 0.85031,
 "t": 1796727660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -1390,7 +1390,7 @@
 "stop": 174.0658648317322,
 "tp1": 174.403,
 "t": 1796731260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -1402,7 +1402,7 @@
 "stop": 1.974653911871554,
 "tp1": 1.9766,
 "t": 1796731260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -1416,5 +1416,45 @@
 "t": 1796731260,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|-1|0.53941|1796724000|RETEST HELD",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.53927,
+"stop": 0.5397952739529087,
+"ext": 0.53894,
+"opp": 0.54029,
+"t": 1796733060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.42627|1796724000|RETEST HELD",
+"sym": "USDCAD",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.42747,
+"stop": 1.425670669286368,
+"ext": 1.42763,
+"opp": 1.42397,
+"t": 1796733060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
