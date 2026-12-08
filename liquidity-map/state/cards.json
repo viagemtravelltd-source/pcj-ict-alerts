@@ -966,7 +966,7 @@
 "stop": 188.22365447126305,
 "tp1": 187.913,
 "t": 1796713260,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -1790,6 +1790,38 @@
 "stop": 3794.1992646997346,
 "tp1": 3772.014,
 "t": 1796745660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|-1|46502.45|1796706000|RETEST HELD",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 46343.17,
+"stop": 46795.8713874658,
+"ext": 46156.67,
+"opp": 47445.29,
+"t": 1796749261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1796749200",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.42468,
+"stop": 1.4241298568423926,
+"tp1": 1.4259,
+"t": 1796749261,
 "status": "pending",
 "R": null
 }
