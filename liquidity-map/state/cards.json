@@ -640,8 +640,8 @@
 "stop": 0.5406015175439383,
 "tp1": 0.53831,
 "t": 1796695261,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -792,5 +792,17 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1796702400",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 160.413,
+"stop": 160.34926615477397,
+"tp1": 160.622,
+"t": 1796703360,
+"status": "pending",
+"R": null
 }
 ]
