@@ -221,6 +221,8 @@ def analyse(sym):
     R = dict(sym=sym, price=price, spread=spread, T=T, a1=a1, a4=a4, ad=ad, tD=tD, tH4=tH4, tW=tW, conv=conv, base=base, lv=lv, Z=Z, band=band,
              e50=e50, e200=e200, tick=si["tickSize"], tickv=si["tickValue"], h1=h1, h4=h4)
     R["setups"] = setups(R)
+    try: R["ict"] = dict(bias=E.bias(NOW), lv=[z for z in E.levels_for(h1, len(h1) - 1) if z[0] != "SWING"])   # for the bias table
+    except Exception as e: print(sym, "ICT view failed:", type(e).__name__)
     return R, "ok"
 
 
@@ -564,6 +566,17 @@ def main():
         k = "v311|WL|%s|%s" % (nyd.date(), slot)
         if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and out:
             if A.send(watchlist_text(out, log, slot)): sent[k] = NOW
+    # FXStreet-style bias table (ICT desk + v3.11 desk) 15 min before Asia and London, 30 min before NY AM
+    import bias_table as BT
+    slot = BT.due(nyd)
+    if slot and CFG.get("bias_table", True) and out:
+        k = "v311|BT|%s|%s" % (nyd.date(), slot)
+        if k not in sent:
+            data = BT.rows({R["sym"]: R for R in out}, px); title = "BIAS TABLE · %s · %s WAT" % (slot, wat(NOW, "%a %d %b %Y, %H:%M"))
+            path = os.path.join(tempfile.gettempdir(), "pcj_bias.png")
+            ok = BT.render(data, title, path) and BT.send_photo(path, "🟪🟦 PcJ BIAS TABLE — %s · ICT desk + v3.11 desk · context only" % slot)
+            if not ok: ok = A.send(BT.text_fallback(data, title))
+            if ok: sent[k] = NOW
     if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
         if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
     st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}
