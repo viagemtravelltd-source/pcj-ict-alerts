@@ -314,7 +314,8 @@ V311_EVID = {"with-trend pullback": "Backtest 07 Dec 2026, 28 FX + gold ~16 mont
              "counter-trend (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 292 trades, PF 1.09",
              "with-trend pullback (W1 not aligned)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 512 trades, PF 1.12 — weekly trend against the trade",
              "range edge": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 413 trades, PF 1.06 (thin edge)",
-             "range edge (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 205 trades, PF 0.96 (no edge)"}
+             "range edge (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 205 trades, PF 0.96 (no edge)",
+             "with-trend": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 1,017 trades, −53R, PF 0.88 (LOSING)"}
 BAR = "━━━━━━━━━━━━━━━━"
 
 
@@ -324,7 +325,9 @@ def setup_text(R, s, eq):
     if not one: parts[-1] += 100 - sum(parts)
     tps = " · ".join("TP%d %s (%.1fR) → close %d%%" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"], w) for i, (t, w) in enumerate(zip(s["T"], parts)))
     pips = s["risk"] / (0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001)
-    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + [
+    danger = s["kind"] == "with-trend"                                           # shallow with-trend: negative backtest, sent on PcJ's request
+    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + (
+        ["🚨🚨🚨 DANGER — LOSING SETUP IN BACKTEST 🚨🚨🚨", "⚠️ Shallow with-trend · PF 0.88 · trade smallest or skip ⚠️"] if danger else []) + [
         "%s %s %s — %s LIMIT at %s" % ("\U0001F7E2" if s["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(s["entry"])), BAR,
         "ORDER: %s LIMIT at %s · cancel if not filled by %s WAT" % (side, px(s["entry"]), wat(s["exp"])),
         "STOP LOSS: %s (%.1f %s)" % (px(s["stop"]), pips, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
@@ -333,7 +336,7 @@ def setup_text(R, s, eq):
         "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % (s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
         "Entry at the H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]))] + ([s["zone"]] if s.get("zone") else []) + [
         "Check the calendar first: the news / event rule is not automated.",
-        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."]
+        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."] + (["🚨🚨🚨 DANGER 🚨🚨🚨"] if danger else [])
     return "\n".join(L)
 
 
