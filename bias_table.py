@@ -123,6 +123,22 @@ def send_photo(path, caption):
     except Exception as e: print("bias table send failed:", type(e).__name__); return False
 
 
+def aligned_text(data, title):
+    """Shortlist: instruments where all three desks agree on BIAS ST; LT agreement shown alongside."""
+    a = lambda w: {"BULLISH": "▲", "BEARISH": "▼"}.get(w, "▸")
+    rows = []
+    for r in data:
+        st = {r[1], r[7], r[13]}
+        if len(st) != 1 or "NEUTRAL" in st: continue
+        side = st.pop(); lt = [r[2], r[8], r[14]]
+        full = all(x == side for x in lt); against = any(x not in (side, "NEUTRAL") for x in lt)
+        rows.append((0 if full else 2 if against else 1, "%s %s %s · LT %s%s%s%s" % ("\U0001F7E2 BUY " if side == "BULLISH" else "\U0001F534 SELL", r[0], "⭐" if full else "",
+                                                                       a(lt[0]), a(lt[1]), a(lt[2]), " (LT mixed: short-term only)" if against else "")))
+    L = ["\U0001F3AF ST ALIGNED — all three systems agree (ICT · v3.11 · Liquidity Map)", title]
+    L += [t for _, t in sorted(rows)] or ["none — no pair has all three short-term biases in agreement"]
+    return "\n".join(L + ["⭐ = long-term agrees too. Bias context, not an entry — wait for a 🟢/🔴 order alert. Not financial advice."])
+
+
 def text_fallback(data, title):
     L = ["📊 BIAS TABLE — " + title, "ICT ST/LT · v3.11 ST/LT · LM ST/LT"]
     a = lambda w: {"BULLISH": "▲", "BEARISH": "▼"}.get(w, "▸")
