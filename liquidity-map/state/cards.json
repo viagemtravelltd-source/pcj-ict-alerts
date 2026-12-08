@@ -912,5 +912,61 @@
 "t": 1796709660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.4259|1796688000|FAILED ACCEPTANCE",
+"sym": "USDCAD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 4,
+"entry": 1.4255399999999998,
+"stop": 1.4272174229934809,
+"ext": 1.42705,
+"opp": 1.41978,
+"t": 1796713260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1796713200",
+"sym": "USOIL",
+"sg": -1,
+"entry": 80.668,
+"stop": 80.78227941534254,
+"tp1": 80.215,
+"t": 1796713260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CADJPY|A|-1|1796713200",
+"sym": "CADJPY",
+"sg": -1,
+"entry": 112.554,
+"stop": 112.64344142249548,
+"tp1": 112.423,
+"t": 1796713260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1796713200",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 188.188,
+"stop": 188.22365447126305,
+"tp1": 187.913,
+"t": 1796713260,
+"status": "pending",
+"R": null
 }
 ]
