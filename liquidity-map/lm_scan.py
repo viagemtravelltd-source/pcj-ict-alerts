@@ -796,6 +796,16 @@ def main():
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"]): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
     save_sessions(sbook, now, a)
+    # Macro briefs (Step 9): the scheduled brief tasks save each brief as liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
+    # every brief from the last two days that has not gone out yet is sent to BOTH Telegram chats.
+    bdir = os.path.join(HERE, "briefs")
+    for fn in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+        if not fn.endswith(".txt") or f"brief|{fn}" in state: continue
+        try: day = dt.date.fromisoformat(fn[:10])
+        except ValueError: continue
+        if day < dt.datetime.fromtimestamp(now, SS.WAT).date() - dt.timedelta(days=1): continue
+        txt = open(os.path.join(bdir, fn), encoding="utf-8").read().strip()
+        if txt and telegram(txt, a.dry_run): state[f"brief|{fn}"] = now; sent += 1
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
     if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
