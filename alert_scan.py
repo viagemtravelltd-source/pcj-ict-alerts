@@ -144,7 +144,7 @@ def scan(sym):
                     "━━━━━━━━━━━━━━━━",
                     "ORDER: %s NOW at market ≈ %s" % (side, px(g["entry"])),
                     "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(g["stop"]), px(tgt)),
-                    "RISK: %s" % ("0.5% (PROVISIONAL)" if w1 else "0.25% — reduced size, W1 is %s" % (x["w1"] or "no trend")),
+                    "RISK: %s" % ("0.5% (PROVISIONAL)" if w1 else "0.25%% — reduced size, W1 is %s" % (x["w1"] or "no trend")),
                     "━━━━━━━━━━━━━━━━",
                     "Raid: %s of %s %s · 15m CHoCH closed %s WAT" % ("sell-side" if sg == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"]), wat(b["e"])),
                     "Checks: with bias ✓ · raid in D1/H4 array ✓ · W1 %s" % ("agrees ✓" if w1 else "not aligned ✗"),
@@ -264,7 +264,7 @@ def scan(sym):
                         out.append(dict(key="GB-F|%s|%d" % (sym, ds), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "F", spread)))
         return sym, out, "ok"
     except Exception as e:
-        return sym, None, "error: %s" % type(e).__name__
+        import traceback; traceback.print_exc(); return sym, None, "error: %s" % type(e).__name__
 
 
 def send_whatsapp(text):
