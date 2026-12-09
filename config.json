@@ -15,7 +15,7 @@
     "GBPJPY": "Backtest: this setup LOST on GBPJPY (-0.21R over 117 trades).",
     "default": "Backtest: not yet tested on this symbol."
   },
-  "gate_break_alerts": true,
+  "gate_break_alerts": false,
   "gate_break_evidence": {
     "XAUUSD": "Backtest (v3.13) XAUUSD May 2024 - Nov 2026, TP1 exit: 75 trades, 64% wins, -0.7R total - no validated edge.",
     "default": "Gate Break not backtested on this symbol."
@@ -27,5 +27,12 @@
     "strict": true,
     "paused": false,
     "signals_pcj": false
-  }
+  },
+  "ref_models": true,
+  "ref_symbols": [
+    "XAUUSD"
+  ],
+  "ref_model_names": [
+    "PDL / PDH sweep reversal"
+  ]
 }

@@ -144,6 +144,31 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
+        if CFG.get("ref_models", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
+            # ICT reference models (section 9): Money Candle C3 · PDL / PDH sweep reversal · Turtle Soup — H1 close entry, 2R,
+            # skipped when the H4 trend is against. Backtest 08 Dec 2026 (~17 months, H4 filter): gold Money Candle C3 352 trades PF 1.32,
+            # PDL / PDH sweep 64 PF 1.68, Turtle Soup 235 PF 1.19, positive in both halves; on the other 12 ICT instruments PF 0.88-0.96 -> gold only.
+            REF_EV = {"Money Candle C3": "352 trades, PF 1.32", "PDL / PDH sweep reversal": "64 trades, PF 1.68", "Turtle Soup": "235 trades, PF 1.19"}
+            REF_RULE = {"Money Candle C3": "H1: a counter candle, then a candle that takes the last 5 bars' extreme, then a close back beyond it",
+                        "PDL / PDH sweep reversal": "H1 swept the previous day's low / high, closed back inside, then closed beyond the sweep bar's extreme",
+                        "Turtle Soup": "H1 took the last confirmed H1 swing, closed back inside, then closed beyond the raid bar's extreme"}
+            qq = api("GetQuote", symbol=bs); spread = (qq["ask"] - qq["bid"]) if isinstance(qq, dict) and qq.get("ask") else 0.0
+            names, rs = E.ref_signals(); names = [m for m in names if m in CFG.get("ref_model_names", names)]; h4tr = (eng.structure([x for x in E.comp["H4"] if x["e"] <= NOW])[0] or [None])[-1]
+            for mname in names:
+                for j, gs in rs[mname].items():
+                    if j >= len(H1) or H1[j]["e"] > NOW or H1[j]["e"] < NOW - CFG["fired_lookback_minutes"] * 60: continue
+                    for g in gs:
+                        if h4tr == ("bear" if g["side"] == 1 else "bull"): continue
+                        side = "BUY" if g["side"] == 1 else "SELL"; ses = eng.session(H1[j]["t"]); kz_ = ses in eng.KZ
+                        txt = "\n".join(["🟦 REFERENCE MODEL — %s %s %s · %s" % ("\U0001F7E2" if g["side"] == 1 else "\U0001F534", side, sym, mname),
+                                         "━━━━━━━━━━━━━━━━",
+                                         "ORDER: %s NOW at market ≈ %s" % (side, px(g["entry"])),
+                                         "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(g["stop"]), px(g["tgt"])),
+                                         "━━━━━━━━━━━━━━━━",
+                                         "Why: %s · H1 closed %s WAT · H4 %s" % (REF_RULE[mname], wat(H1[j]["e"]), h4tr or "range"),
+                                         "Backtest 08 Dec 2026, gold ~17 months: %s, positive in both halves (lost on the other ICT instruments, so gold only)." % REF_EV[mname],
+                                         "Reference model — not the ICT plan setup. Paper trade first. Not financial advice."])
+                        out.append(dict(key="REF|%s|%s|%d|%d" % (sym, mname, H1[j]["t"], g["side"]), stage="REFERENCE", plan=True, kz=True, text=txt))
         if CFG.get("gate_break_alerts", True):
             q = api("GetQuote", symbol=bs)
             if isinstance(q, dict) and q.get("ask") and q.get("bid"):
@@ -204,7 +229,7 @@ def watchlist_text(slot):
         L.append("%s %s · grade %s · W1 %s H4 %s · %s\n   %s" % (sym, d, w["grade"] or "–", tf(w["w1"]), tf(w["h4"]), w["loc"] or "mid-range", liq or "no mapped level near"))
     gb_on = CFG.get("gate_break_alerts", True)
     L += ["━━━━━━━━━━━━━━━━", "Plan = bias + W1 agree + HTF array at the raid, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times). "
-          + ("Gold Gate Break is on." if gb_on else ""), "Context only — not a trade signal. Not financial advice."]
+          + ("Gold Gate Break is on. " if gb_on else "") + ("Gold PDL / PDH sweep reversal alerts are on (any hour)." if CFG.get("ref_models") else ""), "Context only — not a trade signal. Not financial advice."]
     return "\n".join(L)
 
 
@@ -242,6 +267,7 @@ def main():
             if a["stage"] == "FIRED" and not CFG["fired_alerts"]: continue
             if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
             if a["stage"] == "GATE BREAK" and not CFG.get("gate_break_alerts", True): continue
+            if a["stage"] == "REFERENCE" and not CFG.get("ref_models", False): continue
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if send(a["text"]): sent[a["key"]] = NOW; n += 1
