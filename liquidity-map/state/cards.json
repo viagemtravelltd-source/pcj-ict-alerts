@@ -3433,8 +3433,8 @@
 "ext": 210.511,
 "opp": 208.099,
 "t": 1796824861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -3517,9 +3517,9 @@
 "ext": 210.586,
 "opp": 208.099,
 "t": 1796828461,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -3744,5 +3744,25 @@
 "t": 1796829360,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|1|87.647|1796792400|SWEPT",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 87.56899999999999,
+"stop": 87.7307329033309,
+"ext": 87.709,
+"opp": 86.799,
+"t": 1796830261,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
