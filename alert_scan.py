@@ -350,6 +350,17 @@ def main():
         k = "WL|%s|%s" % (nyd.date(), slot)
         if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and WL:
             if send(watchlist_text(slot)): sent[k] = NOW
+    # Macro briefs (09 Dec 2026, Liquidity Map deleted): the scheduled brief tasks save liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
+    # each brief from today or yesterday is sent once to PcJ's chat, split under Telegram's 4096-character limit.
+    bdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "liquidity-map", "briefs")
+    for fn in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+        k = "brief|" + fn
+        if not fn.endswith(".txt") or k in sent or fn[:10] < wat(NOW - 86400, "%Y-%m-%d"): continue
+        txt = open(os.path.join(bdir, fn), encoding="utf-8").read().strip(); parts = []
+        while txt:
+            cut = len(txt) if len(txt) <= 3800 else (txt.rfind("\n", 0, 3800) if txt.rfind("\n", 0, 3800) > 0 else 3800)
+            parts.append(txt[:cut]); txt = txt[cut:].lstrip("\n")
+        if parts and all(send(("📰 [MACRO BRIEF]\n" if i == 0 else "") + p_) for i, p_ in enumerate(parts)): sent[k] = NOW
     n = 0
     for s, alerts, note in res:
         for a in alerts or []:
