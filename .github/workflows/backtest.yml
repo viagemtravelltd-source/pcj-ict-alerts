@@ -28,6 +28,7 @@ jobs:
             mkdir -p "$D/$s"
             python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
             python3 backtest/lm_bt.py "$D" "backtest/results/lm_$s.json" "$s" || echo "backtest failed: $s"
+            python3 backtest/pd_bt.py "$s" "$D" > "backtest/results/pd_$s.json" || echo "sweep backtest failed: $s"
           done
           rm -rf "$K"
       - name: Commit the results
