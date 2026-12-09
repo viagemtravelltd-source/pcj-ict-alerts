@@ -249,7 +249,7 @@
 "high": {
 "quarter": "Q3 Distribution",
 "raided_at": "Tue 08 Dec 14:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
+"read": "REVERSAL candidate",
 "stage": "SWEPT",
 "window": "Off-hours"
 },
@@ -3189,6 +3189,13 @@
 "read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
+},
+"low": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Wed 09 Dec 03:30",
+"read": "watch the H1 close: back above 0.85531 = sweep",
+"stage": "RAID",
+"window": "Asia"
 }
 },
 "session": "NY PM"
@@ -3298,7 +3305,7 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 01:00",
-"read": "CONTINUATION candidate",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
 "stage": "ACCEPTED",
 "window": "Off-hours"
 },
@@ -3486,7 +3493,15 @@
 "high_at": "Tue 08 Dec 15:45",
 "low": 26477.1,
 "low_at": "Tue 08 Dec 17:00",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Wed 09 Dec 03:30",
+"read": "watch the H1 close: back above 26477.10 = sweep",
+"stage": "RAID",
+"window": "Asia"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
