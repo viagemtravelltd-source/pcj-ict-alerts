@@ -1,0 +1,40 @@
+name: PcJ backtest on request
+# Runs when backtest/request.txt changes. The file lists symbols, one per line (for example BTCUSD).
+# Pulls ~17 months of candles from the price feed (read-only), runs the Liquidity Map Setup A / C backtest
+# (backtest/lm_bt.py) and commits only the results (backtest/results/lm_<SYMBOL>.json). Candles and keys are not kept.
+on:
+  push:
+    paths: ["backtest/request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: backtest
+  cancel-in-progress: false
+jobs:
+  backtest:
+    runs-on: ubuntu-latest
+    timeout-minutes: 90
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and run the backtest
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; mkdir -p "$K" "$D" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          for s in $(grep -v '^#' backtest/request.txt | tr -d '\r' | awk 'NF'); do
+            mkdir -p "$D/$s"
+            python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+            python3 backtest/lm_bt.py "$D" "backtest/results/lm_$s.json" "$s" || echo "backtest failed: $s"
+          done
+          rm -rf "$K"
+      - name: Commit the results
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          git add backtest/results
+          git diff --cached --quiet || git commit -qm "backtest results"
+          git pull -q --rebase origin main || true
+          git push -q || true
