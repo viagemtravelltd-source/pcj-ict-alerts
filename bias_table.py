@@ -29,7 +29,7 @@ def due(nyd):
 
 def session_levels(m15, now):
     """Latest Asia / London / NY AM / NY PM highs and lows (sessions.py, DST-correct) from raw M15 bars."""
-    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "liquidity-map"))
+    sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))          # sessions.py (moved from liquidity-map/, 09 Dec 2026)
     import sessions as SS
     bars = [dict(b, e=b["t"] + 900) for b in m15 if b["t"] + 900 <= now]
     return [(k, side, L) for k, side, L, S in SS.Book(bars, now).levels(now)]
