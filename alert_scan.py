@@ -123,6 +123,10 @@ def scan(sym):
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
                              checks(al, w1, htf, kz), "Status: " + st, ev, CFG.get("fired_evidence", ""), "Engine rule on closed bars. Not financial advice."])
             out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
+        S1EV = {"XAUUSD": {True: "Backtest gold ~17 months (W1 agrees, any hour, 2R): 158 trades, 48% win, PF 1.34.",
+                           False: "Backtest gold ~17 months (W1 not aligned): 51 trades, 39% win, PF 0.77 (recent half 1.03). No proven edge — small size."},
+                "BTCUSD": {True: "Backtest BTC 12 months (W1 agrees, any hour, 2R): 111 trades, PF 1.41, positive in both halves.",
+                           False: "Backtest BTC 12 months (W1 not aligned, 2R): 121 trades, PF 1.11 (halves 0.98 / 1.24). Thin edge — small size."}}
         S1ON = CFG.get("s1_alerts", False) and sym in CFG.get("s1_symbols", ["XAUUSD"]); s1t = set()
         if S1ON:
             # S1 (Asian Session Intelligence v1.5, 10A / ICT v2.4 plan setup) at any hour: with the bias + raid in a D1 / H4 array, 2R.
@@ -149,8 +153,7 @@ def scan(sym):
                     "Raid: %s of %s %s · 15m CHoCH closed %s WAT" % ("sell-side" if sg == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"]), wat(b["e"])),
                     "Checks: with bias ✓ · raid in D1/H4 array ✓ · W1 %s" % ("agrees ✓" if w1 else "not aligned ✗"),
                     "Status: " + st,
-                    ("Backtest gold ~17 months (W1 agrees, any hour, 2R): 158 trades, 48% win, PF 1.34." if w1 else
-                     "Backtest gold ~17 months (W1 not aligned): 51 trades, 39% win, PF 0.77 (recent half 1.03). No proven edge — small size."),
+                    S1EV.get(sym, {}).get(w1, "Backtest: not tested on this symbol."),
                     "Engine rule on closed bars. Not financial advice."])
                 out.append(dict(key="S1|%s|%d" % (sym, b["t"]), stage="S1", plan=True, kz=True, text=txt))
         for k in range(max(30, len(H1) - 6), len(H1)):
