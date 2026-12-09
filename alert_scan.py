@@ -271,7 +271,7 @@ def watchlist_text(slot):
                                        ("SSL %s %s" % (NAMES[w["dn"][0]][1], px(w["dn"][2]))) if w["dn"] else "") if t)
         L.append("%s %s · grade %s · W1 %s H4 %s · %s\n   %s" % (sym, d, w["grade"] or "–", tf(w["w1"]), tf(w["h4"]), w["loc"] or "mid-range", liq or "no mapped level near"))
     gb_on = CFG.get("gate_break_alerts", True)
-    L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), 7 majors + gold, TP 1R. "
+    L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), all 14 instruments, TP 2R. "
           + ("Gold Gate Break is on. " if gb_on else "") + ("Gold PDL / PDH sweep reversal alerts are on (any hour)." if CFG.get("ref_models") else ""), "Context only — not a trade signal. Not financial advice."]
     return "\n".join(L)
 
