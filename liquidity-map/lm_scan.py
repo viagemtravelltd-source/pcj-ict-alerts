@@ -33,6 +33,9 @@ NY, WAT, UTC = eng.NY, eng.WAT, dt.timezone.utc
 HERE = os.path.dirname(os.path.abspath(__file__)); STATE = os.path.join(HERE, "state", "sent.json")
 BAL = float(os.environ.get("LM_BALANCE") or 10000); MIN_SCORE = int(os.environ.get("LM_MIN_SCORE") or 6)
 PRI = {"PM": 0, "PW": 1, "PD": 2, "ASIA": 3, "LON": 4}
+# Setup C (H4 Money Candle) pairs, 09 Dec 2026: the 28-pair backtest (~17 months, D1 agrees, 2R) lost overall (PF 0.94);
+# these 13 pairs had PF >= 1.0 and were kept (together PF 1.17, 706 trades, both halves positive — chosen on the same data).
+C_PAIRS = set("CADJPY USDCAD GBPAUD EURCAD AUDJPY EURUSD AUDUSD NZDUSD USDJPY AUDNZD NZDCHF EURCHF CHFJPY".split())
 NAME = {"PM": "previous month", "PW": "previous week", "PD": "previous day", "ASIA": "Asian", "LON": "London"}
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
 
@@ -188,6 +191,7 @@ def analyse(sym, C, meta, now):
             kind, L = min(lv, key=lambda x: PRI[x[0]]); stop = ext - sg * .15 * A4[-1]
             out.append(dict(sym=sym, setup="C", sg=sg, kind=kind, level=L, fired=None, stage2=True, c3_close=H4[-1]["e"] + 14400, entry=px, stop=stop, risk=abs(px - stop),
                             T=[], rr=2.0, outcome=None, st=stamps(sg, False, min(px, stop), max(px, stop), 2.0), blocked=tr["D1"] != ("bullish" if sg == 1 else "bearish")))
+    if sym not in C_PAIRS: out = [c for c in out if c["setup"] != "C"]           # Setup C only on the pairs that did not lose in the backtest
     sp = [b["s"] for b in H1[-300:] if b.get("s") is not None]
     for c in out:
         c.update(px=px, spread=spread, dg=dg, contract=meta["spec"]["contractSize"], grade=B["grade"], verdict=B["verdict"], pos=round(B["range"]["pos"]),
