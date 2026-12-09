@@ -1377,9 +1377,9 @@
 "ext": 1.21261,
 "opp": 1.22476,
 "t": 1796731260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -1581,9 +1581,9 @@
 "ext": 3801.491,
 "opp": 3747.258,
 "t": 1796742061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": true
 },
 {
 "kind": "raid",
@@ -1662,7 +1662,7 @@
 "stop": 1.9753781918301034,
 "tp1": 1.97764,
 "t": 1796742061,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -1734,7 +1734,7 @@
 "stop": 0.9384840454264013,
 "tp1": 0.93649,
 "t": 1796742960,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -1778,8 +1778,8 @@
 "stop": 0.9380421136102297,
 "tp1": 0.93538,
 "t": 1796745660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -1945,8 +1945,8 @@
 "ext": 1.21456,
 "opp": 1.21627,
 "t": 1796776261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -2118,6 +2118,78 @@
 "stop": 47644.19015881576,
 "tp1": 47247.69,
 "t": 1796778060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|1|209.293|1796774400|ACCEPTED",
+"sym": "GBPJPY",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 3,
+"entry": 209.405,
+"stop": 209.20058901624307,
+"ext": 209.498,
+"opp": 208.099,
+"t": 1796778960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56322|1796774400|ACCEPTED",
+"sym": "AUDCHF",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 3,
+"entry": 0.563625,
+"stop": 0.5627928326266454,
+"ext": 0.56392,
+"opp": 0.55863,
+"t": 1796778960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|112.89|1796774400|ACCEPTED",
+"sym": "CADJPY",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 3,
+"entry": 112.8665,
+"stop": 112.84115522970686,
+"ext": 112.948,
+"opp": 112.335,
+"t": 1796778960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1796778000",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.42468,
+"stop": 1.424502898790473,
+"tp1": 1.42627,
+"t": 1796778960,
 "status": "pending",
 "R": null
 }
