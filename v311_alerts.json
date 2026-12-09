@@ -395,13 +395,14 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796691673,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796709600,
-  "filled_wat": "Tue 08 Dec, 7:00 AM"
+  "filled_wat": "Tue 08 Dec, 7:00 AM",
+  "exit_wat": "Wed 09 Dec, 9:00 AM"
  },
  {
   "id": "v311|S|BTCUSD|1796688000|-1",
@@ -419,13 +420,14 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796695268,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796702400,
-  "filled_wat": "Tue 08 Dec, 5:00 AM"
+  "filled_wat": "Tue 08 Dec, 5:00 AM",
+  "exit_wat": "Wed 09 Dec, 9:00 AM"
  },
  {
   "id": "v311|S|EURUSD|1796695200|-1",
@@ -560,13 +562,14 @@
   "rp": 0.5,
   "exp": 1796774400,
   "created": 1796738466,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.12,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "filled": 1796745600,
-  "filled_wat": "Tue 08 Dec, 5:00 PM"
+  "filled_wat": "Tue 08 Dec, 5:00 PM",
+  "exit_wat": "Wed 09 Dec, 5:00 AM"
  },
  {
   "id": "v311|S|EURGBP|1796713200|-1",
@@ -606,13 +609,14 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796745667,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": true,
   "zone": "Trigger inside a Medium support zone 0.83476 \u2013 0.83535 (score 6, worn)",
   "filled": 1796760000,
-  "filled_wat": "Tue 08 Dec, 9:00 PM"
+  "filled_wat": "Tue 08 Dec, 9:00 PM",
+  "exit_wat": "Wed 09 Dec, 9:00 AM"
  },
  {
   "id": "v311|S|BTCUSD|1796738400|-1",
@@ -630,13 +634,14 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796745667,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "filled": 1796752800,
-  "filled_wat": "Tue 08 Dec, 7:00 PM"
+  "filled_wat": "Tue 08 Dec, 7:00 PM",
+  "exit_wat": "Wed 09 Dec, 9:00 AM"
  },
  {
   "id": "v311|S|BTCUSD|1796742000|-1",
@@ -654,13 +659,14 @@
   "rp": 1.0,
   "exp": 1796774400,
   "created": 1796749267,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "filled": 1796756400,
-  "filled_wat": "Tue 08 Dec, 8:00 PM"
+  "filled_wat": "Tue 08 Dec, 8:00 PM",
+  "exit_wat": "Wed 09 Dec, 9:00 AM"
  },
  {
   "id": "v311|S|EURAUD|1796734800|1",
@@ -786,10 +792,35 @@
   "rp": 0.5,
   "exp": 1796860800,
   "created": 1796785267,
+  "status": "closed",
+  "result_r": 0.39,
+  "reason": "stop",
+  "alerted": true,
+  "zone": null,
+  "filled": 1796792400,
+  "filled_wat": "Wed 09 Dec, 6:00 AM",
+  "exit_wat": "Wed 09 Dec, 12:00 PM"
+ },
+ {
+  "id": "v311|S|EURAUD|1796810400|1",
+  "sym": "EURAUD",
+  "sg": 1,
+  "kind": "with-trend",
+  "entry": 1.64999,
+  "stop": 1.6461249382305085,
+  "risk": 0.003865061769491529,
+  "T": [
+   1.65115272,
+   1.65842272,
+   1.65876
+  ],
+  "rp": 1.0,
+  "exp": 1796860800,
+  "created": 1796820379,
   "status": "pending",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": null
+  "zone": "Trigger inside a Strong support zone 1.64780 \u2013 1.65036 (score 13, worn)"
  }
 ]
