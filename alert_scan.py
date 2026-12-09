@@ -110,6 +110,7 @@ def scan(sym):
             x = E.bias(b["e"]); al = x["dir"] == dn; w1 = x["w1"] == dn
             htf = any(a[0] == dn and g["rl"] <= a[2] and g["rh"] >= a[1] for a in x["arr"])
             ses = eng.session(b["t"]); kz = ses in eng.KZ; st = "open"
+            rm = CFG.get("fired_rmult", 2.0); g = dict(g, tgt=g["entry"] + rm * (g["entry"] - g["stop"]))   # target = rm x risk
             for y in M15[j + 1:]:
                 if (g["side"] == 1 and y["l"] <= g["stop"]) or (g["side"] == -1 and y["h"] >= g["stop"]): st = "already stopped out"; break
                 if (g["side"] == 1 and y["h"] >= g["tgt"]) or (g["side"] == -1 and y["l"] <= g["tgt"]): st = "target already hit"; break
@@ -117,9 +118,9 @@ def scan(sym):
             txt = "\n".join([("\U0001F7E2 FIRED — BUY " if g["side"] == 1 else "\U0001F534 FIRED — SELL ") + sym,
                              "MEETS EVERY PLAN CONDITION" if plan and kz else "Plan setup, outside the killzones" if plan else "NOT the plan setup (see checks)",
                              "Raid: %s of %s %s" % ("sell-side" if g["side"] == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"])),
-                             "Entry %s · Stop %s · Target %s (2R)" % (px(g["entry"]), px(g["stop"]), px(g["tgt"])),
+                             "Entry %s · Stop %s · Target %s (%gR) → close 100%%" % (px(g["entry"]), px(g["stop"]), px(g["tgt"]), rm),
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
-                             checks(al, w1, htf, kz), "Status: " + st, ev, "Engine rule on closed bars. Not financial advice."])
+                             checks(al, w1, htf, kz), "Status: " + st, ev, CFG.get("fired_evidence", ""), "Engine rule on closed bars. Not financial advice."])
             out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
         for k in range(max(30, len(H1) - 6), len(H1)):
             b = H1[k]
