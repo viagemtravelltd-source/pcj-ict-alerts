@@ -5,7 +5,7 @@
   "plan_only": true,
   "killzone_only": true,
   "fired_rmult": 1.0,
-  "fired_evidence": "Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.",
+  "fired_evidence": "Backtest ~17 months, 7 majors + gold, with bias + killzone, TP 1R: 921 trades, 54% win, PF 1.05 (at 2R: PF 1.11). Thin edge: size small.",
   "fired_lookback_minutes": 90,
   "raid_lookback_minutes": 120,
   "heartbeat_hour_wat": 7,
@@ -33,5 +33,18 @@
     "XAUUSD"
   ],
   "ref_model_names": [],
-  "pd_sweep_alerts": true
+  "pd_sweep_alerts": true,
+  "plan_checks": [
+    "bias"
+  ],
+  "fired_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF",
+    "AUDUSD",
+    "NZDUSD",
+    "USDCAD",
+    "XAUUSD"
+  ]
 }

@@ -23,6 +23,7 @@ KEY = os.environ.get("MT_API_KEY", "").strip(); UID = os.environ.get("MT_ACCOUNT
 TG_T = os.environ.get("TG_BOT_TOKEN", "").strip(); TG_C = os.environ.get("TG_CHAT_ID", "").strip()
 WA_P = os.environ.get("WA_PHONE", "").strip().replace(" ", ""); WA_K = os.environ.get("WA_APIKEY", "").strip()
 NOW = int(time.time()); HDR = None
+PC = CFG.get("plan_checks", ["bias", "w1", "array"])   # plan = these checks (+ killzone via killzone_only); 09 Dec 2026: bias only
 wat = lambda t, f="%H:%M": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f)
 SES = {"NY AM": "New York AM"}
 
@@ -114,9 +115,9 @@ def scan(sym):
             for y in M15[j + 1:]:
                 if (g["side"] == 1 and y["l"] <= g["stop"]) or (g["side"] == -1 and y["h"] >= g["stop"]): st = "already stopped out"; break
                 if (g["side"] == 1 and y["h"] >= g["tgt"]) or (g["side"] == -1 and y["l"] <= g["tgt"]): st = "target already hit"; break
-            plan = al and w1 and htf
+            plan = al and ("w1" not in PC or w1) and ("array" not in PC or htf)
             txt = "\n".join([("\U0001F7E2 FIRED — BUY " if g["side"] == 1 else "\U0001F534 FIRED — SELL ") + sym,
-                             "MEETS EVERY PLAN CONDITION" if plan and kz else "Plan setup, outside the killzones" if plan else "NOT the plan setup (see checks)",
+                             "MEETS THE PLAN (with bias + killzone)" if plan and kz and PC == ["bias"] else "MEETS EVERY PLAN CONDITION" if plan and kz else "Plan setup, outside the killzones" if plan else "NOT the plan setup (see checks)",
                              "Raid: %s of %s %s" % ("sell-side" if g["side"] == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"])),
                              "Entry %s · Stop %s · Target %s (%gR) → close 100%%" % (px(g["entry"]), px(g["stop"]), px(g["tgt"]), rm),
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
@@ -135,7 +136,7 @@ def scan(sym):
                 if any((y["c"] < L) if sg == 1 else (y["c"] > L) for y in H1[k + 1:]): continue          # raid void
                 x = E.bias(b["e"]); al = x["dir"] == dn; w1 = x["w1"] == dn
                 htf = any(a[0] == dn and b["l"] <= a[2] and b["h"] >= a[1] for a in x["arr"])
-                ses = eng.session(NOW); kz = ses in eng.KZ; plan = al and w1 and htf
+                ses = eng.session(NOW); kz = ses in eng.KZ; plan = al and ("w1" not in PC or w1) and ("array" not in PC or htf)
                 ext = b["l"] if sg == 1 else b["h"]
                 txt = "\n".join(["\U0001F7E1 GET READY — possible %s %s" % ("BUY" if sg == 1 else "SELL", sym),
                                  "H1 raid of %s %s closed back at %s WAT" % (eng.LVN[kind], px(L), wat(b["e"])),
@@ -270,7 +271,7 @@ def watchlist_text(slot):
                                        ("SSL %s %s" % (NAMES[w["dn"][0]][1], px(w["dn"][2]))) if w["dn"] else "") if t)
         L.append("%s %s · grade %s · W1 %s H4 %s · %s\n   %s" % (sym, d, w["grade"] or "–", tf(w["w1"]), tf(w["h4"]), w["loc"] or "mid-range", liq or "no mapped level near"))
     gb_on = CFG.get("gate_break_alerts", True)
-    L += ["━━━━━━━━━━━━━━━━", "Plan = bias + W1 agree + HTF array at the raid, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times). "
+    L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), 7 majors + gold, TP 1R. "
           + ("Gold Gate Break is on. " if gb_on else "") + ("Gold PDL / PDH sweep reversal alerts are on (any hour)." if CFG.get("ref_models") else ""), "Context only — not a trade signal. Not financial advice."]
     return "\n".join(L)
 
@@ -310,6 +311,7 @@ def main():
             if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
             if a["stage"] == "GATE BREAK" and not CFG.get("gate_break_alerts", True): continue
             if a["stage"] == "REFERENCE" and not CFG.get("ref_models", False): continue
+            if a["stage"] in ("FIRED", "GET READY") and a["key"].split("|")[1] not in CFG.get("fired_symbols", syms): continue
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if send(a["text"]): sent[a["key"]] = NOW; n += 1
