@@ -26,7 +26,6 @@ sys.path.insert(0, HERE)
 import alert_scan as A                                   # shares the feed calls, Telegram / WhatsApp send and config
 eng = A.eng
 CFG = A.CFG.get("v311", {})
-A.LABEL = "🟪 [PROCEDURE v3.11]"
 STATE = os.path.join(HERE, "v311_state.json"); LOGP = os.path.join(HERE, "v311_alerts.json")
 NOW = A.NOW; UTC = dt.timezone.utc
 wat = lambda t, f="%a %d %b, %I:%M %p": dt.datetime.fromtimestamp(t, eng.WAT).strftime(f).replace(", 0", ", ")
@@ -81,20 +80,16 @@ def rsi(b, n=14):
 
 
 def divergence(b, sg, k=3, recent=24, span=(5, 60)):
-    """Regular RSI(14) divergence between any two of the last three confirmed fractal swings.
+    """Regular RSI(14) divergence on the last two confirmed fractal swings.
     sg=+1 bullish: lower low in price, higher low in RSI.  sg=-1 bearish: higher high in price, lower high in RSI.
-    The divergent (later) swing must be within `recent` bars and not broken by a close since, so a newer swing
-    printing afterwards does not hide it."""
+    The second swing must be within `recent` bars and not broken by a close since."""
     b = b[-300:]; r = rsi(b); kind = "L" if sg == 1 else "H"
-    piv = [(i, p) for i, t, p in fractals(b, k) if t == kind and r[i] is not None][-3:]
-    for x in range(len(piv) - 1, 0, -1):                 # newest divergent swing first
-        i2, p2 = piv[x]
-        if len(b) - 1 - i2 > recent: continue
-        if (min(y["c"] for y in b[i2:]) <= p2) if sg == 1 else (max(y["c"] for y in b[i2:]) >= p2): continue
-        for i1, p1 in reversed(piv[:x]):
-            if not (span[0] <= i2 - i1 <= span[1]): continue
-            if (sg == 1 and p2 < p1 and r[i2] > r[i1]) or (sg == -1 and p2 > p1 and r[i2] < r[i1]):
-                return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
+    piv = [(i, p) for i, t, p in fractals(b, k) if t == kind and r[i] is not None]
+    if len(piv) < 2: return None
+    (i1, p1), (i2, p2) = piv[-2], piv[-1]
+    if not (span[0] <= i2 - i1 <= span[1]) or len(b) - 1 - i2 > recent: return None
+    if sg == 1 and p2 < p1 and r[i2] > r[i1] and min(x["c"] for x in b[i2:]) > p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
+    if sg == -1 and p2 > p1 and r[i2] < r[i1] and max(x["c"] for x in b[i2:]) < p2: return dict(p1=p1, p2=p2, r1=r[i1], r2=r[i2], t=b[i2]["t"])
     return None
 
 
@@ -221,11 +216,6 @@ def analyse(sym):
     R = dict(sym=sym, price=price, spread=spread, T=T, a1=a1, a4=a4, ad=ad, tD=tD, tH4=tH4, tW=tW, conv=conv, base=base, lv=lv, Z=Z, band=band,
              e50=e50, e200=e200, tick=si["tickSize"], tickv=si["tickValue"], h1=h1, h4=h4)
     R["setups"] = setups(R)
-    try:                                                                       # for the bias table: ICT view and Liquidity Map structure
-        R["ict"] = dict(bias=E.bias(NOW), lv=[z for z in E.levels_for(h1, len(h1) - 1) if z[0] != "SWING"])
-        st_ = E.bias(NOW, detail=True)["st"]; pd_ = E.prevday(NOW)
-        R["lm"] = dict(st=st_["H1"]["trend"], lt=st_["D1"]["trend"], pd=(pd_["h"], pd_["l"]) if pd_ else None)
-    except Exception as e: print(sym, "bias-table views failed:", type(e).__name__)
     return R, "ok"
 
 
@@ -264,8 +254,8 @@ def setups(R):
     if R["tD"] == "bullish": dirs.append((1, "with-trend"))
     elif R["tD"] == "bearish": dirs.append((-1, "with-trend"))
     elif R["band"]:
-        if R["band"]["name"] == "lower edge band": dirs.append((1, "range edge (divergence)" if divergence(h1, 1) else "range edge"))
-        elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge (divergence)" if divergence(h1, -1) else "range edge"))
+        if R["band"]["name"] == "lower edge band": dirs.append((1, "range edge"))
+        elif R["band"]["name"] == "upper edge band": dirs.append((-1, "range edge"))
     if R["tD"] in ("bullish", "bearish"):
         sw = lv.get("PDL_st") in ("Swept", "Failed acceptance") if R["tD"] == "bearish" else lv.get("PDH_st") in ("Swept", "Failed acceptance")
         cs = 1 if R["tD"] == "bearish" else -1
@@ -286,7 +276,7 @@ def setups(R):
         if R["band"] and R["band"]["name"] == "range middle": continue
         blk, rp, znote = zone_block(R, entry, sg)
         if blk: continue
-        if kind.startswith("counter") or "divergence" in kind: rp = min(rp, 0.5)
+        if kind.startswith("counter"): rp = min(rp, 0.5)
         tg = []
         for z in R["Z"]:
             if sg == 1 and z["lo"] > entry: tg.append(z["lo"])
@@ -314,127 +304,24 @@ def lots(R, s, eq):
     return int(v * 100) / 100
 
 
-V311_EVID = {"with-trend pullback": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 279 trades, PF 1.38 (W1 filter chosen on the same data)",
-             "counter-trend (sweep)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 316 trades, PF 1.22",
-             "counter-trend (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 292 trades, PF 1.09",
-             "with-trend pullback (W1 not aligned)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 512 trades, PF 1.12 — weekly trend against the trade",
-             "range edge": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 413 trades, PF 1.06 (thin edge)",
-             "range edge (divergence)": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 205 trades, PF 0.96 (no edge)",
-             "with-trend": "Backtest 07 Dec 2026, 28 FX + gold ~16 months: 1,017 trades, PF 0.88"}
-BAR = "━━━━━━━━━━━━━━━━"
-
-
 def setup_text(R, s, eq):
-    side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]; lt = lots(R, s, eq)
-    one = len(s["T"]) == 1; parts = [100] if one else [40, 35, 25][:len(s["T"])]
-    if not one: parts[-1] += 100 - sum(parts)
-    tps = " · ".join("TP%d %s (%.1fR) → close %d%%" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"], w) for i, (t, w) in enumerate(zip(s["T"], parts)))
-    pips = s["risk"] / (0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001)
-    danger = s["kind"] == "with-trend"                                           # shallow with-trend: negative backtest, sent on PcJ's request
-    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if s["kind"] == "with-trend pullback" else []) + (
-        ["📐 PULL BACK SETUP (shallow)"] if danger else []) + [
-        "%s %s %s — %s LIMIT at %s" % ("\U0001F7E2" if s["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(s["entry"])), BAR,
-        "ORDER: %s LIMIT at %s · cancel if not filled by %s WAT" % (side, px(s["entry"]), wat(s["exp"])),
-        "STOP LOSS: %s (%.1f %s)" % (px(s["stop"]), pips, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
-        "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
-        "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", s["rp"], format(int(eq), ",")), BAR,
-        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % ("pull back setup (shallow)" if danger else s["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
-        "Entry at the H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"]))] + ([s["zone"]] if s.get("zone") else []) + [
-        "Check the calendar first: the news / event rule is not automated.",
-        V311_EVID.get(s["kind"], "Not sent normally (record only).") + " · paper only. Not financial advice."]
-    return "\n".join(L)
+    side = "BUY" if s["sg"] == 1 else "SELL"; f = s["fvg"]
+    tps = " · ".join("TP%d %s (%.1fR)" % (i + 1, px(t), abs(t - s["entry"]) / s["risk"]) for i, t in enumerate(s["T"]))
+    lt = lots(R, s, eq)
+    return "\n".join(["\U0001F535 v3.11 SETUP — %s LIMIT %s (%s)" % (side, R["sym"], s["kind"]),
+                      "Bias: D1 %s · H4 %s · W1 %s · conviction %s" % (R["tD"], R["tH4"], R["tW"], R["conv"]),
+                      "H1 %s FVG %s – %s" % ("bull" if s["sg"] == 1 else "bear", px(f["lo"]), px(f["hi"])),
+                      "%s limit %s · Stop %s · %s" % ("Buy" if s["sg"] == 1 else "Sell", px(s["entry"]), px(s["stop"]), tps),
+                      "Risk %.1f%% of $%s → %s (paper)" % (s["rp"], format(int(eq), ","), ("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot"),
+                      ("Full exit at TP1" if len(s["T"]) == 1 else "40/35/25, stop to breakeven after TP1") + " · Expires %s WAT" % wat(s["exp"])] + ([s["zone"]] if s.get("zone") else []) + [
+                      "Check the calendar first: the event rule is not automated.", EVID, "Rule-based alert, not financial advice."])
 
 
 # ------------------------------------------------------------------ paper trades
-CONF_EVID = {"with-trend pullback": "Backtest 08 Dec 2026 (same setups): M15 confirmation 96 trades, PF 1.70 vs limit PF 1.19",
-             "counter-trend (divergence)": "Backtest 08 Dec 2026 (same setups): M15 confirmation 132 trades, PF 1.41 vs limit PF 1.11"}
-
-
-def confirm_scan(r, M, R):
-    """M15 confirmation for a setup waiting at its FVG: price taps the entry level before expiry, then an M15 close beyond the last
-    M15 fractal swing that formed against the trade (2/2). Entry = that close (+spread on buys); stop = the pullback extreme
-    +/- (0.25 x H1 ATR + spread); targets = the setup's targets still >= 0.3R away (two or more: TP2 >= 1.5R).
-    Returns ("wait", None) | ("dead", reason) | ("confirmed", dict)."""
-    sg, entry, sp = r["sg"], r["entry"], R["spread"]
-    M = [dict(b, e=b["t"] + 900) for b in M if b["t"] + 900 <= NOW]
-    tap = next((j for j, b in enumerate(M) if b["t"] >= r["created"] - 900 and b["e"] <= r["exp"]
-                and ((b["l"] <= entry - sp) if sg == 1 else (b["h"] >= entry))), None)
-    if tap is None: return ("dead", "not tapped") if NOW >= r["exp"] else ("wait", None)
-    k0 = max(2, tap - 16); ext = None
-    for j in range(tap, len(M)):
-        b = M[j]
-        if b["e"] > r["exp"]: return ("dead", "no confirmation before expiry")
-        if (sg == 1 and b["l"] <= r["stop"]) or (sg == -1 and b["h"] >= r["stop"]): return ("dead", "stop hit before confirmation")
-        v = b["l"] if sg == 1 else b["h"]; ext = v if ext is None else (min(ext, v) if sg == 1 else max(ext, v))
-        sw = None
-        for q in range(j - 3, k0 + 1, -1):
-            x = M[q]
-            if sg == 1 and x["h"] > max(M[q - 1]["h"], M[q - 2]["h"]) and x["h"] >= max(M[q + 1]["h"], M[q + 2]["h"]): sw = x["h"]; break
-            if sg == -1 and x["l"] < min(M[q - 1]["l"], M[q - 2]["l"]) and x["l"] <= min(M[q + 1]["l"], M[q + 2]["l"]): sw = x["l"]; break
-        if j > tap and sw is not None and ((sg == 1 and b["c"] > sw) or (sg == -1 and b["c"] < sw)):
-            if NOW - b["e"] > 45 * 60: return ("dead", "confirmed while the scanner was down")
-            ce = b["c"] + (sp if sg == 1 else 0); cs = ext - sg * (0.25 * R["a1"] + sp); cr = (ce - cs) * sg
-            if cr <= 0: return ("dead", "no room for a stop")
-            tg = [t for t in r["T"] if (t - ce) * sg >= 0.3 * cr][:3]
-            if not tg or (len(r["T"]) > 1 and (len(tg) < 2 or abs(tg[1] - ce) / cr < 1.5)): return ("dead", "targets too close after confirmation")
-            return ("confirmed", dict(entry=ce, stop=cs, risk=cr, T=tg, filled=b["e"], conf_close=b["c"], swing=sw))
-    return ("wait", None)
-
-
-def confirm_text(R, r, eq):
-    side = "BUY" if r["sg"] == 1 else "SELL"; one = len(r["T"]) == 1; parts = [100] if one else [40, 35, 25][:len(r["T"])]
-    if not one: parts[-1] += 100 - sum(parts)
-    tps = " · ".join("TP%d %s (%.1fR) → close %d%%" % (i + 1, px(t), abs(t - r["entry"]) / r["risk"], w) for i, (t, w) in enumerate(zip(r["T"], parts)))
-    unit = 0.01 if R["sym"].endswith("JPY") else 0.1 if R["sym"] == "XAUUSD" else 1.0 if R["sym"] in ("BTCUSD", "USTEC") else 0.01 if R["sym"] == "USOIL" else 0.0001
-    lt = lots(R, r, eq)
-    L = (["⭐ TOP SETUP — one of the strongest-tested groups (backtest PF about 1.3 or better)"] if r["kind"] == "with-trend pullback" else []) + [
-        "%s %s %s — %s NOW at market ≈ %s (M15 confirmed)" % ("\U0001F7E2" if r["sg"] == 1 else "\U0001F534", side, R["sym"], side, px(r["entry"])), BAR,
-        "ORDER: %s at market now · skip if price is already past TP1" % side,
-        "STOP LOSS: %s (%.1f %s)" % (px(r["stop"]), r["risk"] / unit, "points" if R["sym"] in ("BTCUSD", "USTEC") else "pips"),
-        "TAKE PROFIT: " + tps + ("" if one else " · after TP1 move SL to entry"),
-        "SIZE: %s at %.1f%% of $%s (paper)" % (("%.2f lots" % lt) if lt >= 0.01 else "below the minimum lot", r["rp"], format(int(eq), ",")), BAR,
-        "Why: v3.11 %s · D1 %s · H4 %s · W1 %s · conviction %s" % (r["kind"], R["tD"], R["tH4"], R["tW"], R["conv"]),
-        "SIGNAL: price tapped the H1 FVG at %s, then M15 closed %s the swing %s at %s WAT" % (px(r["tap_level"]), "above" if r["sg"] == 1 else "below", px(r["swing"]), wat(r["filled"], "%H:%M"))] + (
-        [r["zone"]] if r.get("zone") else []) + [
-        "Check the calendar first: the news / event rule is not automated.",
-        CONF_EVID.get(r["kind"], "") + " · paper only. Not financial advice."]
-    return "\n".join(L)
-
-
-def watchlist_text(out, log, slot):
-    """Twice-daily v3.11 watchlist: per instrument the trend stack, conviction, D1 range position, PDH / PDL status and the
-    nearest Strong / Medium zone above and below price; then every setup still waiting (limit or M15 confirmation)."""
-    L = ["\U0001F4CB v3.11 WATCHLIST — %s · %s WAT" % (slot, wat(NOW, "%a %d %b %H:%M")), BAR]
-    rank = {"High": 0, "Medium": 1, "Low": 2}
-    for R in sorted(out, key=lambda R: (rank.get(R["conv"], 3), R["sym"])):
-        ar = {"bullish": "▲", "bearish": "▼"}.get
-        stack = "D1 %s H4 %s W1 %s" % (ar(R["tD"], "↔"), ar(R["tH4"], "↔"), ar(R["tW"], "↔"))
-        pos = R["band"]["pos"] if R["band"] else None
-        band = "" if pos is None else " · above the D1 range" if pos > 100 else " · below the D1 range" if pos < 0 else " · %.0f%% of D1 range" % pos
-        lv = R["lv"] or {}
-        lvt = " · ".join("%s %s%s" % (nm, px(lv[nm]), (" " + lv[nm + "_st"].lower()) if lv.get(nm + "_st") and lv[nm + "_st"] not in ("Untouched", None) else "")
-                         for nm in ("PDH", "PDL") if lv.get(nm))
-        zs = [z for z in R["Z"] if z["rank"] in ("Strong", "Medium")]
-        up = min((z for z in zs if z["lo"] > R["price"]), key=lambda z: z["lo"] - R["price"], default=None)
-        dn = min((z for z in zs if z["hi"] < R["price"]), key=lambda z: R["price"] - z["hi"], default=None)
-        zt = " · ".join(t for t in (("res %s–%s (%s)" % (px(up["lo"]), px(up["hi"]), up["rank"])) if up else "",
-                                       ("sup %s–%s (%s)" % (px(dn["lo"]), px(dn["hi"]), dn["rank"])) if dn else "") if t)
-        L.append("%s %s · %s · %s%s\n   %s%s" % ("\U0001F7E2" if R["tD"] == "bullish" else "\U0001F534" if R["tD"] == "bearish" else "⚪", R["sym"], stack, R["conv"], band,
-                                                lvt, (" · " + zt) if zt else ""))
-    wait = [r for r in log if r["status"] == "pending" and r.get("alerted", True) or r.get("awaiting") and r["status"] == "pending"]
-    L += [BAR, "WAITING SETUPS (%d)" % len(wait)]
-    for r in sorted(wait, key=lambda r: r["created"]):
-        L.append("• %s %s %s · %s · %s · expires %s WAT" % ("BUY" if r["sg"] == 1 else "SELL", r["sym"], px(r.get("tap_level", r["entry"])), r["kind"],
-                                                         "waiting for M15 confirmation" if r.get("awaiting") else "limit order", wat(r["exp"], "%a %H:%M")))
-    if not wait: L.append("none")
-    L.append("Context only — orders come as separate 🟢/🔴 SETUP alerts. Not financial advice.")
-    return "\n".join(L)
-
-
 def resolve(log, R):
     for r in log:
         if r["status"] != "pending" and r["status"] != "open": continue
-        if r["sym"] != R["sym"] or r.get("awaiting"): continue
+        if r["sym"] != R["sym"]: continue
         sg = r["sg"]; h1 = R["h1"]
         if r["status"] == "pending":
             fill = next((b for b in h1 if b["t"] >= r["created"] and b["e"] <= min(NOW, r["exp"]) and ((b["l"] <= r["entry"] - R["spread"]) if sg == 1 else (b["h"] >= r["entry"]))), None)
@@ -482,8 +369,6 @@ def scorecard(log):
 
 # ------------------------------------------------------------------ main
 def main():
-    if CFG.get("paused"):
-        print("v3.11 paused (config.json v311.paused: true): nothing scanned or sent"); return
     try: st = json.load(open(STATE))
     except Exception: st = {}
     try: log = json.load(open(LOGP))
@@ -520,30 +405,13 @@ def main():
             for x in R["setups"]:
                 key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
                 alert = x["kind"] in CFG.get("alert_kinds", ["counter-trend (sweep)"])
-                conf = alert and x["kind"] in CFG.get("confirm_kinds", [])          # hybrid: these wait for M15 confirmation, no limit order
-                if conf:
-                    ok = key not in sent
-                    if ok: sent[key] = NOW
-                elif alert: ok = push(key, setup_text(R, x, eq))
+                if alert: ok = push(key, setup_text(R, x, eq))
                 else:
                     ok = key not in sent
                     if ok: sent[key] = NOW
                 if ok:
                     log.append(dict(id=key, sym=s, sg=x["sg"], kind=x["kind"], entry=x["entry"], stop=x["stop"], risk=x["risk"], T=x["T"], rp=x["rp"],
-                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert and not conf, zone=x.get("zone"),
-                                    **(dict(awaiting=True, tap_level=x["entry"]) if conf else {})))
-        # hybrid confirmation: check every setup waiting for its M15 confirmation
-        wait = [r for r in log if r.get("awaiting") and r["sym"] == s and r["status"] == "pending"]
-        if wait:
-            M15 = A.bars(s + A.CFG["broker_suffix"], "M15", [400, 200])
-            for r in wait:
-                if not M15: break
-                stt, info = confirm_scan(r, M15, R)
-                if stt == "dead": r.update(status="expired", reason=info, awaiting=False)
-                elif stt == "confirmed":
-                    r.update(info, awaiting=False, status="open", filled_wat=wat(info["filled"]))
-                    if not (late_fri and s not in eng.CRYPTO) and push("v311|C|%s" % r["id"], confirm_text(R, r, eq)): r["alerted"] = True
-                    else: r.update(status="expired", reason="confirmed but not sent (Friday cut-off or duplicate)")
+                                    exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert, zone=x.get("zone")))
         if CFG.get("level_alerts", True) and lv:
             for nm in ("PDH", "PDL"):
                 stt = lv[nm + "_st"]
@@ -563,31 +431,6 @@ def main():
                 s, R["tD"], R["conv"], bias[s].replace("|", ", "), R["tH4"], R["tW"],
                 " · D1 range %s – %s, price %.0f%% (%s)" % (px(R["band"]["lo"]), px(R["band"]["hi"]), R["band"]["pos"], R["band"]["name"]) if R["band"] else ""))
         bias[s] = b
-    # watchlists at 01:00 and 06:30 New York (07:00 and 12:30 WAT under EST), weekdays, once each
-    mm = nyd.hour * 60 + nyd.minute
-    for slot, m0 in (("pre-London", 60), ("pre-NY", 390)):
-        k = "v311|WL|%s|%s" % (nyd.date(), slot)
-        if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and out:
-            if A.send(watchlist_text(out, log, slot)): sent[k] = NOW
-    # FXStreet-style bias table (ICT desk + v3.11 desk) 15 min before Asia and London, 30 min before NY AM
-    import bias_table as BT
-    slot = BT.due(nyd)
-    rq = os.path.join(HERE, "bias_request.txt")                               # one-off: change this file's text and the next scan sends a table
-    req = open(rq).read().strip() if os.path.exists(rq) else ""
-    if req and "v311|BTREQ|" + req not in sent: slot = slot or "on request"; sent["v311|BTREQ|" + req] = NOW
-    if slot and CFG.get("bias_table", True) and out:
-        k = "v311|BT|%s|%s" % (nyd.date(), slot)
-        if k not in sent:
-            for R in out:                                                      # Liquidity Map desk: session highs / lows need M15 bars
-                try:
-                    m15 = A.bars(R["sym"] + A.CFG["broker_suffix"], "M15", [400, 200])
-                    R.setdefault("lm", {})["sess"] = BT.session_levels(m15, NOW)
-                except Exception as e: print(R["sym"], "session levels failed:", type(e).__name__)
-            data = BT.rows({R["sym"]: R for R in out}, px); title = "BIAS TABLE · %s · %s WAT" % (slot, wat(NOW, "%a %d %b %Y, %H:%M"))
-            path = os.path.join(tempfile.gettempdir(), "pcj_bias.png")
-            ok = BT.render(data, title, path) and BT.send_photo(path, "🟪🟦 PcJ BIAS TABLE — %s · ICT desk + v3.11 desk · context only" % slot)
-            if not ok: ok = A.send(BT.text_fallback(data, title))
-            if ok: sent[k] = NOW; A.send(BT.aligned_text(data, title.replace("BIAS TABLE · ", "")))
     if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
         if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
     st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}

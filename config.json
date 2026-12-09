@@ -1,12 +1,10 @@
 {
   "broker_suffix": "m",
   "fired_alerts": true,
-  "get_ready_alerts": false,
-  "plan_only": true,
-  "killzone_only": true,
+  "get_ready_alerts": true,
+  "plan_only": false,
+  "killzone_only": false,
   "fired_lookback_minutes": 90,
-  "fired_rmult": 1.0,
-  "fired_evidence": "Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.",
   "raid_lookback_minutes": 120,
   "heartbeat_hour_wat": 7,
   "threads": 6,
@@ -17,7 +15,7 @@
   },
   "gate_break_alerts": true,
   "gate_break_evidence": {
-    "XAUUSD": "Backtest 07 Dec 2026, gold ~17 months, confirmed retest, 3R: 25 trades, PF 2.80 (small sample). Paper only.",
+    "XAUUSD": "Backtest (v3.13) XAUUSD May 2024 - Nov 2026, TP1 exit: 75 trades, 64% wins, -0.7R total - no validated edge.",
     "default": "Gate Break not backtested on this symbol."
   },
   "whatsapp": true,
@@ -31,32 +29,7 @@
     "alert_kinds": [
       "counter-trend (sweep)",
       "counter-trend (divergence)",
-      "with-trend pullback",
-      "with-trend pullback (W1 not aligned)",
-      "range edge",
-      "range edge (divergence)",
-      "with-trend"
-    ],
-    "paused": false,
-    "confirm_kinds": [
-      "with-trend pullback",
-      "counter-trend (divergence)"
+      "with-trend pullback"
     ]
-  },
-  "ict_paused": false,
-  "gate_break_symbols": [
-    "XAUUSD"
-  ],
-  "gate_break_rmult": 3.0,
-  "liquidity_map": {
-    "context_cards": false,
-    "watch_cards": false,
-    "strict": true,
-    "paused": false,
-    "signals_pcj": false
-  },
-  "ref_models": true,
-  "ref_symbols": [
-    "XAUUSD"
-  ]
+  }
 }
