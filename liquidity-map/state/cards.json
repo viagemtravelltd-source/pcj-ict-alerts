@@ -1102,8 +1102,8 @@
 "stop": 0.8368757500619323,
 "tp1": 0.83262,
 "t": 1796716860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.76
 },
 {
 "kind": "armed",
@@ -2873,9 +2873,9 @@
 "ext": 1.08511,
 "opp": 1.08696,
 "t": 1796801509,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -2913,9 +2913,9 @@
 "ext": 1.30007,
 "opp": 1.3024200000000001,
 "t": 1796801509,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -3055,7 +3055,7 @@
 "t": 1796801509,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -3076,5 +3076,121 @@
 "status": "void",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|-1|0.83434|1796774400|ACCEPTED",
+"sym": "EURGBP",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 4,
+"entry": 0.834185,
+"stop": 0.8345360049082031,
+"ext": 0.83393,
+"opp": 0.83683,
+"t": 1796803279,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.40155|1796774400|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 2.40242,
+"stop": 2.389404305172521,
+"ext": 2.38999,
+"opp": 2.40868,
+"t": 1796803279,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USOIL|1|81.956|1796774400|ACCEPTED",
+"sym": "USOIL",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 2,
+"cs": 4,
+"entry": 81.902,
+"stop": 81.72135866482024,
+"ext": 82.149,
+"opp": 80.215,
+"t": 1796803279,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|48149.52|1796774400|ACCEPTED",
+"sym": "BTCUSD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 3,
+"entry": 48186.16,
+"stop": 47882.875853208185,
+"ext": 48552.24,
+"opp": 46156.67,
+"t": 1796803279,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCHF|A|1|1796803200",
+"sym": "GBPCHF",
+"sg": 1,
+"entry": 1.11309,
+"stop": 1.1128793632951441,
+"tp1": 1.11456,
+"t": 1796803279,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|1|1796803200",
+"sym": "AUDCAD",
+"sg": 1,
+"entry": 0.93758,
+"stop": 0.9372482189351843,
+"tp1": 0.9383,
+"t": 1796803279,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1796803200",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 106.166,
+"stop": 106.23790246347215,
+"tp1": 105.851,
+"t": 1796803279,
+"status": "pending",
+"R": null
 }
 ]
