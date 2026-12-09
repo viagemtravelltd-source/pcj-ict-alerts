@@ -1296,8 +1296,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 09:45",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "BREAKOUT CONFIRMED \u2014 retest held",
+"stage": "RETEST HELD",
 "window": "London"
 },
 "low": {
@@ -1394,6 +1394,13 @@
 "low": 1.54726,
 "low_at": "Tue 08 Dec 20:30",
 "raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Wed 09 Dec 10:30",
+"read": "watch the H1 close: back below 1.54842 = sweep",
+"stage": "RAID",
+"window": "London"
+},
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 04:15",
@@ -2232,8 +2239,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 08:45",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "BREAKOUT CONFIRMED \u2014 retest held",
+"stage": "RETEST HELD",
 "window": "London"
 },
 "low": {
@@ -2287,8 +2294,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 09:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "BREAKOUT CONFIRMED \u2014 retest held",
+"stage": "RETEST HELD",
 "window": "London"
 }
 },
@@ -3466,7 +3473,15 @@
 "high_at": "Wed 09 Dec 02:15",
 "low": 1.42364,
 "low_at": "Wed 09 Dec 04:00",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Wed 09 Dec 10:30",
+"read": "watch the H1 close: back below 1.42547 = sweep",
+"stage": "RAID",
+"window": "London"
+}
+},
 "session": "Asia"
 },
 "LON|2026-12-08": {
@@ -3662,7 +3677,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 03:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
+"read": "REVERSAL candidate",
 "stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
@@ -3833,6 +3848,13 @@
 "raided_at": "Wed 09 Dec 08:30",
 "read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "FAILED ACCEPTANCE",
+"window": "London"
+},
+"low": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Wed 09 Dec 10:30",
+"read": "watch the H1 close: back above 81.250 = sweep",
+"stage": "RAID",
 "window": "London"
 }
 },
