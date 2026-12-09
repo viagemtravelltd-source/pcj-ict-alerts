@@ -3190,7 +3190,7 @@
 "stop": 106.23790246347215,
 "tp1": 105.851,
 "t": 1796803279,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -3204,5 +3204,25 @@
 "t": 1796804179,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|48149.52|1796774400|RETEST HELD",
+"sym": "BTCUSD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 3,
+"entry": 48309.880000000005,
+"stop": 47882.875853208185,
+"ext": 48552.24,
+"opp": 46156.67,
+"t": 1796805980,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
