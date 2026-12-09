@@ -3,8 +3,9 @@ name: PcJ Liquidity Map alerts
 # itself — the same way as the ICT scanner, because GitHub's cron timer can be late or skip runs.
 # The cron line below only restarts the chain if it ever breaks.
 # Weekdays: 28 FX pairs + BTCUSD. Weekend (Friday 22:00 to Sunday 23:00 WAT): BTCUSD only.
-# Telegram (09 Dec 2026): PcJ's chat (TG_*) gets the Friday-close Liquidity Map (lm_scan.py) + alignment;
-# the second chat (LM_TG_*) keeps Liquidity Map v2.1 (lm_scan_v21.py: briefs, sessions, AMDX, Asian module, alignment).
+# Telegram (09 Dec 2026, 13:25 WAT): Liquidity Map v2.1 (lm_scan_v21.py) goes to the second chat (Dayo, LM_TG_*) ONLY.
+# PcJ's chat (TG_*) gets nothing from the Liquidity Map: TG_* is blanked for this step. lm_scan.py (the 04 Dec build) is kept
+# in the repo but no longer run.
 
 on:
   schedule:
@@ -55,7 +56,6 @@ jobs:
           args="$FIRST_ARGS"
           while :; do
             git pull -q --rebase origin main || true          # pick up code changes mid-shift
-            LM_TG_TOKEN= LM_TG_CHAT_ID= python liquidity-map/lm_scan.py $args || echo "scan failed, will retry next slot"            # PcJ's chat only
             TG_BOT_TOKEN= TG_CHAT_ID= python liquidity-map/lm_scan_v21.py $args || echo "v2.1 scan failed, will retry next slot"   # second chat only
             args=""
             git add liquidity-map/state
