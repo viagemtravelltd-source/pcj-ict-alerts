@@ -2085,8 +2085,8 @@
 "ext": 0.46388,
 "opp": 0.4598,
 "t": 1796778060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -3276,5 +3276,25 @@
 "t": 1796807780,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|-1|0.83423|1796792400|FAILED ACCEPTANCE",
+"sym": "EURGBP",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 0.834395,
+"stop": 0.8336586150569086,
+"ext": 0.83372,
+"opp": 0.83459,
+"t": 1796810480,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
