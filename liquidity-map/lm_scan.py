@@ -35,10 +35,11 @@ BAL = float(os.environ.get("LM_BALANCE") or 10000); MIN_SCORE = int(os.environ.g
 PRI = {"PM": 0, "PW": 1, "PD": 2, "ASIA": 3, "LON": 4}
 # Setup C (H4 Money Candle) pairs, 09 Dec 2026: the 28-pair backtest (~17 months, D1 agrees, 2R) lost overall (PF 0.94);
 # these 13 pairs had PF >= 1.0 and were kept (together PF 1.17, 706 trades, both halves positive — chosen on the same data).
-C_PAIRS = set("CADJPY USDCAD GBPAUD EURCAD AUDJPY EURUSD AUDUSD NZDUSD USDJPY AUDNZD NZDCHF EURCHF CHFJPY USOIL USTEC".split())
+C_PAIRS = set("CADJPY USDCAD GBPAUD EURCAD AUDJPY EURUSD AUDUSD NZDUSD USDJPY AUDNZD NZDCHF EURCHF CHFJPY USOIL USTEC BTCUSD".split())
 # USOIL / USTEC added 09 Dec 2026 for Setup C only (backtest D1 agrees, 2R: USOIL 66 trades PF 1.82, USTEC 72 trades PF 1.59, both halves
-# positive; their Setup A lost: PF 0.65 / 0.80). BTCUSD: no Setup C (not backtested).
+# positive; their Setup A lost: PF 0.65 / 0.80). BTCUSD (12 months): Setup C + D1 44 trades PF 1.61, both halves positive; Setup A PF 0.90.
 C_ONLY = ["USOIL", "USTEC"]
+C_ONLY_ALL = C_ONLY + ["BTCUSD"]                    # Setup C only (no Setup A) on these
 NAME = {"PM": "previous month", "PW": "previous week", "PD": "previous day", "ASIA": "Asian", "LON": "London"}
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
 
@@ -195,7 +196,7 @@ def analyse(sym, C, meta, now):
             out.append(dict(sym=sym, setup="C", sg=sg, kind=kind, level=L, fired=None, stage2=True, c3_close=H4[-1]["e"] + 14400, entry=px, stop=stop, risk=abs(px - stop),
                             T=[], rr=2.0, outcome=None, st=stamps(sg, False, min(px, stop), max(px, stop), 2.0), blocked=tr["D1"] != ("bullish" if sg == 1 else "bearish")))
     if sym not in C_PAIRS: out = [c for c in out if c["setup"] != "C"]           # Setup C only on the pairs that did not lose in the backtest
-    if sym in C_ONLY: out = [c for c in out if c["setup"] == "C"]               # oil / Nasdaq: Setup C only
+    if sym in C_ONLY_ALL: out = [c for c in out if c["setup"] == "C"]           # oil / Nasdaq / BTC: Setup C only
     sp = [b["s"] for b in H1[-300:] if b.get("s") is not None]
     for c in out:
         c.update(px=px, spread=spread, dg=dg, contract=meta["spec"]["contractSize"], grade=B["grade"], verdict=B["verdict"], pos=round(B["range"]["pos"]),
