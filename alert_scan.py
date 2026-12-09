@@ -144,6 +144,45 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
+        if CFG.get("pd_sweep_alerts", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
+            # Gold PDL / PDH sweep and reclaim, earlier version (09 Dec 2026). HEADS-UP when an H1 bar sweeps the previous day's
+            # low / high and closes back inside; ENTRY at the first M15 CHoCH after that close (within 24 h, void on a close back
+            # beyond the level). Stop = sweep extreme -/+ 0.15 H1 ATR, 2R. H4 trend not against. Backtest gold ~17 months:
+            # 78 trades, 53% win, PF 1.49 (early 1.23, late 1.69); on average 30 min earlier than the H1-close version (PF 1.52).
+            import bisect as _bs
+            h4s, _ = eng.structure(E.comp["H4"]); h4E = E.ends["H4"]; me_ = [x_["e"] for x_ in M15]
+            h4at = lambda t: (h4s[_bs.bisect_right(h4E, t) - 1] if _bs.bisect_right(h4E, t) > 0 else None)
+            LB = NOW - CFG["fired_lookback_minutes"] * 60
+            for j in range(max(41, len(H1) - 26), len(H1)):
+                x = H1[j]; p_ = E.prevday(x["t"])
+                if x["e"] > NOW or not p_ or E.atr_h1[j] is None: continue
+                for sg, ok, lev, ext in ((1, x["l"] < p_["l"] < x["c"], p_["l"], x["l"]), (-1, x["h"] > p_["h"] > x["c"], p_["h"], x["h"])):
+                    if not ok or h4at(x["e"]) == ("bear" if sg == 1 else "bull"): continue
+                    side = "BUY" if sg == 1 else "SELL"; nm = "previous day's %s %s" % ("low" if sg == 1 else "high", px(lev))
+                    if x["e"] >= LB:
+                        out.append(dict(key="PDW|%s|%d|%d" % (sym, x["t"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
+                            "\U0001F7E8 HEADS-UP — %s XAUUSD · sweep and reclaim" % side,
+                            "H1 swept the %s (%s %s) and closed back inside at %s · %s WAT" % (nm, "low" if sg == 1 else "high", px(ext), px(x["c"]), wat(x["e"])),
+                            "No order yet. ENTRY alert follows on the first M15 change of character %s." % ("up" if sg == 1 else "down"),
+                            "Void if price closes back %s %s." % ("below" if sg == 1 else "above", px(lev)), "Not financial advice."])))
+                    dn = "bull" if sg == 1 else "bear"
+                    for ev in E.m15_ev:
+                        if ev["e"] < x["e"] or ev["e"] > min(NOW, x["t"] + 86400) or ev["type"] != "CHoCH" or ev["dir"] != dn: continue
+                        k = _bs.bisect_right(me_, ev["e"]) - 1; seg = M15[_bs.bisect_left(me_, x["t"] + 900):k + 1]
+                        if any((y["c"] < lev) if sg == 1 else (y["c"] > lev) for y in seg if y["e"] > x["e"]): break
+                        if ev["e"] < LB: break
+                        xt = min(y["l"] for y in seg) if sg == 1 else max(y["h"] for y in seg)
+                        e_ = M15[k]["c"]; st_ = xt - sg * 0.15 * E.atr_h1[j]; rk = (e_ - st_) * sg
+                        if rk <= 0: break
+                        out.append(dict(key="PDE|%s|%d|%d" % (sym, x["t"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
+                            "\U0001F7E6 GOLD SWEEP ENTRY — %s %s XAUUSD · PDL / PDH sweep and reclaim" % ("\U0001F7E2" if sg == 1 else "\U0001F534", side),
+                            "━━━━━━━━━━━━━━━━",
+                            "ORDER: %s NOW at market ≈ %s" % (side, px(e_)),
+                            "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(st_), px(e_ + sg * 2 * rk)),
+                            "━━━━━━━━━━━━━━━━",
+                            "Why: H1 swept the %s at %s WAT, closed back inside; M15 CHoCH closed %s WAT · H4 %s" % (nm, wat(x["e"]), wat(ev["e"]), h4at(ev["e"]) or "range"),
+                            "Backtest gold ~17 months: 78 trades, 53% win, PF 1.49, positive in both halves. Paper trade first. Not financial advice."])))
+                        break
         if CFG.get("ref_models", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
             # ICT reference models (section 9): Money Candle C3 · PDL / PDH sweep reversal · Turtle Soup — H1 close entry, 2R,
             # skipped when the H4 trend is against. Backtest 08 Dec 2026 (~17 months, H4 filter): gold Money Candle C3 352 trades PF 1.32,
