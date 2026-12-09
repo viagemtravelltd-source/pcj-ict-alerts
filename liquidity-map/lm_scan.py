@@ -40,6 +40,9 @@ C_PAIRS = set("CADJPY USDCAD GBPAUD EURCAD AUDJPY EURUSD AUDUSD NZDUSD USDJPY AU
 # positive; their Setup A lost: PF 0.65 / 0.80). BTCUSD (12 months): Setup C + D1 44 trades PF 1.61, both halves positive; Setup A PF 0.90.
 C_ONLY = ["USOIL", "USTEC"]
 C_ONLY_ALL = C_ONLY + ["BTCUSD"]                    # Setup C only (no Setup A) on these
+# Setup A pairs, 09 Dec 2026: 28-pair backtest (~17 months, TP1 >= 1.5R, level targets 40/35/25) lost overall (PF 0.82);
+# kept only the pairs positive in both halves: GBPUSD PF 1.32 (72), USDJPY 1.23 (61), NZDCAD 1.22 (73) — chosen on the same data.
+A_PAIRS = set("GBPUSD USDJPY NZDCAD".split())
 NAME = {"PM": "previous month", "PW": "previous week", "PD": "previous day", "ASIA": "Asian", "LON": "London"}
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
 
@@ -197,6 +200,7 @@ def analyse(sym, C, meta, now):
                             T=[], rr=2.0, outcome=None, st=stamps(sg, False, min(px, stop), max(px, stop), 2.0), blocked=tr["D1"] != ("bullish" if sg == 1 else "bearish")))
     if sym not in C_PAIRS: out = [c for c in out if c["setup"] != "C"]           # Setup C only on the pairs that did not lose in the backtest
     if sym in C_ONLY_ALL: out = [c for c in out if c["setup"] == "C"]           # oil / Nasdaq / BTC: Setup C only
+    if sym not in A_PAIRS: out = [c for c in out if c["setup"] != "A"]           # Setup A only on its 3 tested pairs
     sp = [b["s"] for b in H1[-300:] if b.get("s") is not None]
     for c in out:
         c.update(px=px, spread=spread, dg=dg, contract=meta["spec"]["contractSize"], grade=B["grade"], verdict=B["verdict"], pos=round(B["range"]["pos"]),
