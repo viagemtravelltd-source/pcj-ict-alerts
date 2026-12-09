@@ -845,10 +845,34 @@
   "rp": 0.5,
   "exp": 1796860800,
   "created": 1796832066,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": "Trigger inside a Strong support zone 0.65898 \u2013 0.66031 (score 11, worn)"
+  "zone": "Trigger inside a Strong support zone 0.65898 \u2013 0.66031 (score 11, worn)",
+  "filled": 1796839200,
+  "filled_wat": "Wed 09 Dec, 7:00 PM"
+ },
+ {
+  "id": "v311|S|NZDUSD|1796832000|-1",
+  "sym": "NZDUSD",
+  "sg": -1,
+  "kind": "with-trend pullback",
+  "entry": 0.54323,
+  "stop": 0.5450728448221306,
+  "risk": 0.001842844822130596,
+  "T": [
+   0.54147
+  ],
+  "rp": 1.0,
+  "exp": 1796860800,
+  "created": 1796839269,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "awaiting": true,
+  "tap_level": 0.54323
  }
 ]
