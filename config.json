@@ -53,5 +53,27 @@
   "s1_symbols": [
     "XAUUSD",
     "BTCUSD"
-  ]
+  ],
+  "v311": {
+    "setup_alerts": true,
+    "level_alerts": true,
+    "break_alerts": true,
+    "bias_alerts": true,
+    "equity": 10000,
+    "symbols_file": "symbols.txt",
+    "alert_kinds": [
+      "counter-trend (sweep)",
+      "counter-trend (divergence)",
+      "with-trend pullback",
+      "with-trend pullback (W1 not aligned)",
+      "range edge",
+      "range edge (divergence)",
+      "with-trend"
+    ],
+    "paused": false,
+    "confirm_kinds": [
+      "with-trend pullback",
+      "counter-trend (divergence)"
+    ]
+  }
 }

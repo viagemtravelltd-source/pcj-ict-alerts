@@ -268,7 +268,11 @@ def destinations():
         if t and c and (t, c) not in out: out.append((t, c))
     return out
 
+LABEL = "🟩 [LIQUIDITY MAP v1.7 · PcJ chat · 09 Dec filters]"   # 04 Dec build + 09 Dec filters; the second chat runs v2.1 (lm_scan_v21.py)
+
+
 def telegram(text, dry):
+    text = LABEL + "\n" + text
     dest = destinations()
     if dry or not dest: print("----- (not sent)\n" + text); return True
     ok = 0
