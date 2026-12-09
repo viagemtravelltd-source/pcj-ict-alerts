@@ -3133,8 +3133,8 @@
 "ext": 82.149,
 "opp": 80.215,
 "t": 1796803279,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -3190,8 +3190,8 @@
 "stop": 106.23790246347215,
 "tp1": 105.851,
 "t": 1796803279,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -3221,6 +3221,46 @@
 "ext": 48552.24,
 "opp": 46156.67,
 "t": 1796805980,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.4633|1796774400|FAILED ACCEPTANCE",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 0.46332,
+"stop": 0.46610837993470605,
+"ext": 0.46599,
+"opp": 0.4598,
+"t": 1796806879,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USOIL|1|81.956|1796774400|FAILED ACCEPTANCE",
+"sym": "USOIL",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 2,
+"entry": 81.527,
+"stop": 82.30411080051435,
+"ext": 82.231,
+"opp": 80.215,
+"t": 1796806879,
 "status": "open",
 "R": null,
 "reach": null
