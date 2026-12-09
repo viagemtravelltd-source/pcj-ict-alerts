@@ -271,6 +271,72 @@ def market_open(now):
     u = dt.datetime.fromtimestamp(now, UTC)
     return not (u.weekday() == 5 or (u.weekday() == 6 and u.hour < 22) or (u.weekday() == 4 and u.hour >= 21))
 
+# ------------------------------------------------------------------ three-system alignment (Liquidity Map · v3.11 · ICT)
+def _fr(b, k):
+    out = []
+    for i in range(k, len(b) - k):
+        if b[i]["h"] > max(x["h"] for x in b[i - k:i]) and b[i]["h"] >= max(x["h"] for x in b[i + 1:i + k + 1]): out.append((i, "H", b[i]["h"]))
+        if b[i]["l"] < min(x["l"] for x in b[i - k:i]) and b[i]["l"] <= min(x["l"] for x in b[i + 1:i + k + 1]): out.append((i, "L", b[i]["l"]))
+    return out
+
+
+def _tr(piv):                                                                  # v3.11 trend rule (same as v311_scan.trend)
+    hs = [p for p in piv if p[1] == "H"][-2:]; ls = [p for p in piv if p[1] == "L"][-2:]
+    if len(hs) < 2 or len(ls) < 2: return "range"
+    return "bullish" if hs[1][2] > hs[0][2] and ls[1][2] > ls[0][2] else "bearish" if hs[1][2] < hs[0][2] and ls[1][2] < ls[0][2] else "range"
+
+
+def _ema(v, n):
+    if len(v) < n: return None
+    e = sum(v[:n]) / n; k = 2 / (n + 1)
+    for x in v[n:]: e = x * k + e * (1 - k)
+    return e
+
+
+def align_block(data, cands, now):
+    """One view per system per instrument: ICT = engine bias (grade A-D), v3.11 = D1 trend + conviction, Liquidity Map = its best live
+    setup (direction, score). ICT and v3.11 views only for their own 14 instruments (symbols.txt)."""
+    try: SYM14 = {l.strip().upper() for l in open(os.path.join(HERE, "..", "symbols.txt")) if l.strip() and not l.startswith("#")}
+    except Exception: SYM14 = set()
+    live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None and c.get("expires", now + 1) > now
+            and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
+    best = {}
+    for c in sorted(live, key=lambda c: -c["score"]): best.setdefault(c["sym"], c)
+    rows = []
+    for sym, (C, meta) in data.items():
+        v = {}
+        if sym in SYM14:
+            try:
+                E = eng.Engine(C, now, sym); x = E.bias(now)
+                if x["dir"] in ("bull", "bear"): v["ICT"] = (1 if x["dir"] == "bull" else -1, "grade %s" % (x["grade"] or "–"))
+                d1 = [b for b in E.comp["D1"] if b["e"] <= now]; h4 = [b for b in E.comp["H4"] if b["e"] <= now]; w1 = [b for b in E.comp["W1"] if b["e"] <= now]
+                tD, tH4, tW = _tr(_fr(d1[-400:], 2)), _tr(_fr(h4[-400:], 3)), _tr(_fr(w1, 2))
+                if tD != "range":
+                    q = meta["quote"]; price = q["bid"]; cl = [b["c"] for b in d1]; e50, e200 = _ema(cl, 50), _ema(cl, 200)
+                    ok = lambda e: e is not None and ((price > e) if tD == "bullish" else (price < e))
+                    base = 2 if tD == tH4 and ok(e50) and ok(e200) else 1 if (tD == tH4 or tH4 == "range") and (ok(e50) or ok(e200)) else 0
+                    conv = ["Low", "Medium", "High"][max(0, min(2, base + (1 if tW == tD else -1 if tW != "range" and tW != tD else 0)))]
+                    v["v3.11"] = (1 if tD == "bullish" else -1, conv)
+            except Exception as e: print(sym, "align failed:", type(e).__name__)
+        if sym in best: c = best[sym]; v["LM"] = (c["sg"], "Setup %s %d/9" % (c["setup"], c["score"]))
+        if len(v) < 2: continue
+        ups = [k for k, (d, _) in v.items() if d == 1]; dns = [k for k, (d, _) in v.items() if d == -1]
+        rows.append((sym, v, ups, dns))
+    arrow = lambda d: "▲" if d == 1 else "▼"
+    fmt = lambda v: " · ".join("%s %s %s" % (k, arrow(d), note) for k, (d, note) in v.items())
+    three = [r for r in rows if len(r[1]) == 3 and (len(r[2]) == 3 or len(r[3]) == 3)]
+    two = [r for r in rows if r not in three and (len(r[2]) == 0 or len(r[3]) == 0)]
+    clash = [r for r in rows if r[2] and r[3]]
+    L = ["\U0001F9ED ALIGNMENT — Liquidity Map · v3.11 · ICT · %s WAT" % wat(now, "%a %d %b %H:%M"), "━━━━━━━━━━━━━━━━", "✅ ALL THREE AGREE"]
+    L += ["%s %s %s\n   %s" % ("\U0001F7E2" if r[2] else "\U0001F534", "BUY" if r[2] else "SELL", r[0], fmt(r[1])) for r in three] or ["none"]
+    L += ["", "\U0001F7E1 TWO AGREE, NONE AGAINST"]
+    L += ["%s %s %s\n   %s" % ("\U0001F7E2" if r[2] else "\U0001F534", "BUY" if r[2] else "SELL", r[0], fmt(r[1])) for r in two] or ["none"]
+    L += ["", "⚔️ CONFLICT — stand aside or wait"]
+    L += ["%s · %s" % (r[0], fmt(r[1])) for r in clash] or ["none"]
+    L += ["━━━━━━━━━━━━━━━━", "ICT = bias grade · v3.11 = D1 trend + conviction · LM = best live setup. Agreement is context, not a signal. Not financial advice."]
+    return "\n".join(L)
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--digest", action="store_true"); ap.add_argument("--from-dir")
     a = ap.parse_args()
@@ -296,6 +362,8 @@ def main():
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or k not in state:
             if telegram(digest(cands, quotes, now), a.dry_run): state[k] = now
+            try: telegram(align_block(data, cands, now), a.dry_run)                # three-system alignment (LM · v3.11 view · ICT), both chats
+            except Exception as e: print("alignment failed:", type(e).__name__, e)
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)
