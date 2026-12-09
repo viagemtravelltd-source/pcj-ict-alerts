@@ -364,6 +364,19 @@ def main():
             if telegram(digest(cands, quotes, now), a.dry_run): state[k] = now
             try: telegram(align_block(data, cands, now), a.dry_run)                # three-system alignment (LM · v3.11 view · ICT), both chats
             except Exception as e: print("alignment failed:", type(e).__name__, e)
+    # Macro briefs: the scheduled brief tasks save each brief as liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
+    # every brief from today or yesterday that has not gone out yet is sent (this copy runs for PcJ's chat).
+    bdir = os.path.join(HERE, "briefs"); wd = dt.datetime.fromtimestamp(now, WAT).date()
+    for fn in sorted(os.listdir(bdir)) if os.path.isdir(bdir) else []:
+        if not fn.endswith(".txt") or f"brief|{fn}" in state: continue
+        try: day = dt.date.fromisoformat(fn[:10])
+        except ValueError: continue
+        if day < wd - dt.timedelta(days=1): continue
+        txt = open(os.path.join(bdir, fn), encoding="utf-8").read().strip(); parts = []
+        while txt:                                                             # Telegram limit 4096 characters: split on line breaks
+            cut_at = len(txt) if len(txt) <= 3900 else (txt.rfind("\n", 0, 3900) if txt.rfind("\n", 0, 3900) > 0 else 3900)
+            parts.append(txt[:cut_at]); txt = txt[cut_at:].lstrip("\n")
+        if parts and all(telegram(p_, a.dry_run) for p_ in parts): state[f"brief|{fn}"] = now
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)
