@@ -153,14 +153,17 @@ def scan(sym):
             h4s, _ = eng.structure(E.comp["H4"]); h4E = E.ends["H4"]; me_ = [x_["e"] for x_ in M15]
             h4at = lambda t: (h4s[_bs.bisect_right(h4E, t) - 1] if _bs.bisect_right(h4E, t) > 0 else None)
             LB = NOW - CFG["fired_lookback_minutes"] * 60
+            seen_pd = set()
             for j in range(max(41, len(H1) - 26), len(H1)):
                 x = H1[j]; p_ = E.prevday(x["t"])
                 if x["e"] > NOW or not p_ or E.atr_h1[j] is None: continue
                 for sg, ok, lev, ext in ((1, x["l"] < p_["l"] < x["c"], p_["l"], x["l"]), (-1, x["h"] > p_["h"] > x["c"], p_["h"], x["h"])):
                     if not ok or h4at(x["e"]) == ("bear" if sg == 1 else "bull"): continue
+                    if (p_["day"], sg) in seen_pd: continue                  # one heads-up / entry per level per day (first sweep bar)
+                    seen_pd.add((p_["day"], sg))
                     side = "BUY" if sg == 1 else "SELL"; nm = "previous day's %s %s" % ("low" if sg == 1 else "high", px(lev))
                     if x["e"] >= LB:
-                        out.append(dict(key="PDW|%s|%d|%d" % (sym, x["t"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
+                        out.append(dict(key="PDW|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
                             "\U0001F7E8 HEADS-UP — %s XAUUSD · sweep and reclaim" % side,
                             "H1 swept the %s (%s %s) and closed back inside at %s · %s WAT" % (nm, "low" if sg == 1 else "high", px(ext), px(x["c"]), wat(x["e"])),
                             "No order yet. ENTRY alert follows on the first M15 change of character %s." % ("up" if sg == 1 else "down"),
@@ -174,7 +177,7 @@ def scan(sym):
                         xt = min(y["l"] for y in seg) if sg == 1 else max(y["h"] for y in seg)
                         e_ = M15[k]["c"]; st_ = xt - sg * 0.15 * E.atr_h1[j]; rk = (e_ - st_) * sg
                         if rk <= 0: break
-                        out.append(dict(key="PDE|%s|%d|%d" % (sym, x["t"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
+                        out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
                             "\U0001F7E6 GOLD SWEEP ENTRY — %s %s XAUUSD · PDL / PDH sweep and reclaim" % ("\U0001F7E2" if sg == 1 else "\U0001F534", side),
                             "━━━━━━━━━━━━━━━━",
                             "ORDER: %s NOW at market ≈ %s" % (side, px(e_)),
