@@ -177,13 +177,14 @@
   "rp": 0.5,
   "exp": 1796688000,
   "created": 1796616068,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796634000,
-  "filled_wat": "Mon 07 Dec, 10:00 AM"
+  "filled_wat": "Mon 07 Dec, 10:00 AM",
+  "exit_wat": "Wed 09 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|EURAUD|1796608800|-1",
@@ -821,13 +822,14 @@
   "rp": 1.0,
   "exp": 1796860800,
   "created": 1796820379,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.12,
+  "reason": "stop",
   "alerted": true,
   "zone": "Trigger inside a Strong support zone 1.64780 \u2013 1.65036 (score 13, worn)",
   "filled": 1796828400,
-  "filled_wat": "Wed 09 Dec, 4:00 PM"
+  "filled_wat": "Wed 09 Dec, 4:00 PM",
+  "exit_wat": "Wed 09 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|AUDUSD|1796824800|1",
@@ -892,11 +894,13 @@
   "rp": 0.5,
   "exp": 1796860800,
   "created": 1796842867,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": null
+  "zone": null,
+  "filled": 1796850000,
+  "filled_wat": "Wed 09 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|AUDUSD|1796817600|1",
@@ -914,10 +918,53 @@
   "rp": 1.0,
   "exp": 1796860800,
   "created": 1796845566,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
+  "alerted": true,
+  "zone": "Trigger inside a Strong support zone 0.65898 \u2013 0.66031 (score 11, worn)",
+  "filled": 1796850000,
+  "filled_wat": "Wed 09 Dec, 10:00 PM",
+  "exit_wat": "Wed 09 Dec, 10:00 PM"
+ },
+ {
+  "id": "v311|S|EURAUD|1796842800|1",
+  "sym": "EURAUD",
+  "sg": 1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 1.6501000000000001,
+  "stop": 1.6458123874226922,
+  "risk": 0.00428761257730792,
+  "T": [
+   1.65841214
+  ],
+  "rp": 1.0,
+  "exp": 1796860800,
+  "created": 1796850067,
   "status": "pending",
   "result_r": null,
   "reason": null,
   "alerted": true,
-  "zone": "Trigger inside a Strong support zone 0.65898 \u2013 0.66031 (score 11, worn)"
+  "zone": "Trigger inside a Strong support zone 1.64675 \u2013 1.65036 (score 13, worn)"
+ },
+ {
+  "id": "v311|S|BTCUSD|1796842800|-1",
+  "sym": "BTCUSD",
+  "sg": -1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 50513.46,
+  "stop": 51281.753816447665,
+  "risk": 768.2938164476654,
+  "T": [
+   48745.46
+  ],
+  "rp": 1.0,
+  "exp": 1796860800,
+  "created": 1796850067,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
  }
 ]
