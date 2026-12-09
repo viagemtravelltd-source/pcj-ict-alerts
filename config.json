@@ -5,7 +5,7 @@
   "plan_only": true,
   "killzone_only": true,
   "fired_rmult": 2.0,
-  "fired_evidence": "Backtest ~17 months, 7 majors + gold, with bias + killzone, TP 2R: 921 trades, 43% win, PF 1.11. Thin edge: size small.",
+  "fired_evidence": "Backtest ~17 months, 7 majors + gold + USTEC, with bias + killzone, TP 2R: 1,034 trades, PF 1.13. BTCUSD untested. Thin edge: size small.",
   "fired_lookback_minutes": 90,
   "raid_lookback_minutes": 120,
   "heartbeat_hour_wat": 7,
@@ -36,5 +36,17 @@
   "pd_sweep_alerts": true,
   "plan_checks": [
     "bias"
+  ],
+  "fired_symbols": [
+    "EURUSD",
+    "GBPUSD",
+    "USDJPY",
+    "USDCHF",
+    "AUDUSD",
+    "NZDUSD",
+    "USDCAD",
+    "XAUUSD",
+    "USTEC",
+    "BTCUSD"
   ]
 }
