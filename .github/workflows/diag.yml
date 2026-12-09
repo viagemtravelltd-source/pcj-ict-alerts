@@ -1,0 +1,30 @@
+name: PcJ diagnose on request
+# Runs when backtest/diag.txt changes (one symbol per line). Prints what the ICT scanner sees for those symbols over
+# the last 24 hours (backtest/diag_ict.py) and commits the report to backtest/results/diag.txt. Sends no alerts.
+on:
+  push:
+    paths: ["backtest/diag.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: diag
+  cancel-in-progress: false
+jobs:
+  diag:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Diagnose
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          mkdir -p backtest/results
+          python3 backtest/diag_ict.py $(grep -v '^#' backtest/diag.txt | tr -d '\r' | awk 'NF') > backtest/results/diag.txt 2>&1 || true
+          git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
+          git add backtest/results/diag.txt
+          git diff --cached --quiet || git commit -qm "diagnose report"
+          git pull -q --rebase origin main || true
+          git push -q || true
