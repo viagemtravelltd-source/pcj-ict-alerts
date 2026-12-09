@@ -329,7 +329,7 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Tue 08 Dec 15:15",
-"read": "REVERSAL candidate",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
 "stage": "SWEPT",
 "window": "Off-hours"
 }
@@ -385,8 +385,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 00:00",
-"read": "watch the H1 close: back above 1.21524 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -803,8 +803,8 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 22:15",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
+"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -1006,7 +1006,7 @@
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Tue 08 Dec 08:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"read": "REVERSAL candidate",
 "stage": "FAILED ACCEPTANCE",
 "window": "London"
 }
@@ -1029,7 +1029,7 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Tue 08 Dec 12:45",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"read": "REVERSAL candidate",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -1197,8 +1197,8 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 23:45",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -1309,8 +1309,8 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 22:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
-"stage": "ACCEPTED",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -1548,7 +1548,7 @@
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 23:00",
 "read": "UNCLEAR: reversal 3/9 vs continuation 2/6",
-"stage": "SWEPT",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -1733,8 +1733,8 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 00:00",
-"read": "watch the H1 close: back below 1.97915 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "SWEPT",
 "window": "Off-hours"
 }
 },
@@ -1770,7 +1770,15 @@
 "high_at": "Tue 08 Dec 10:30",
 "low": 1.84995,
 "low_at": "Tue 08 Dec 09:30",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Tue 08 Dec 11:00",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
+"window": "London lunch raid"
+}
+},
 "session": "London"
 },
 "NYAM|2026-12-07": {
@@ -2150,8 +2158,8 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 23:45",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -2465,7 +2473,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Tue 08 Dec 06:30",
-"read": "REVERSAL candidate",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
@@ -2481,7 +2489,7 @@
 "high": {
 "quarter": "Q3 Distribution",
 "raided_at": "Tue 08 Dec 14:00",
-"read": "REVERSAL candidate",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "Off-hours"
 },
@@ -2527,7 +2535,7 @@
 "high": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Tue 08 Dec 18:00",
-"read": "REVERSAL candidate",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "NY lunch raid"
 }
@@ -3113,8 +3121,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 00:00",
-"read": "watch the H1 close: back above 26621.06 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -3183,8 +3191,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 00:00",
-"read": "watch the H1 close: back above 26621.06 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -3256,8 +3264,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Wed 09 Dec 00:00",
-"read": "watch the H1 close: back above 44.927 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },

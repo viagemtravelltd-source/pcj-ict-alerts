@@ -1882,8 +1882,8 @@
 "stop": 47624.65618766065,
 "tp1": 47247.69,
 "t": 1796767260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.1
 },
 {
 "kind": "raid",
@@ -1904,5 +1904,17 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "armed",
+"id": "armed|BTCUSD|A|-1|1796774400",
+"sym": "BTCUSD",
+"sg": -1,
+"entry": 47445.29,
+"stop": 47643.12486334005,
+"tp1": 47247.69,
+"t": 1796774460,
+"status": "pending",
+"R": null
 }
 ]
