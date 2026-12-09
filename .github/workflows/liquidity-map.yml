@@ -1,26 +1,17 @@
 name: PcJ Liquidity Map alerts
-# Each run is a "shift": it scans every 15 minutes for about 5.5 hours, then starts the next shift
-# itself — the same way as the ICT scanner, because GitHub's cron timer can be late or skip runs.
-# The cron line below only restarts the chain if it ever breaks.
-# Weekdays: 28 FX pairs + BTCUSD. Weekend (Friday 22:00 to Sunday 23:00 WAT): BTCUSD only.
-# Telegram: every alert goes to BOTH chats — the Liquidity Map bot (LM_TG_*) and the ICT bot (TG_*).
 
 on:
   schedule:
-    - cron: "7,22,37,52 * * * *"
+    - cron: "7,22,37,52 * * * *"   # every 15 minutes, every day; on the weekend only BTCUSD is scanned
   workflow_dispatch:
     inputs:
       digest:
         description: "Send the Top-5 watchlist now"
         type: boolean
         default: false
-      shift_minutes:
-        description: "How long this shift scans before starting the next one"
-        default: "330"
 
 permissions:
   contents: write
-  actions: write
 
 concurrency:
   group: liquidity-map
@@ -29,14 +20,16 @@ concurrency:
 jobs:
   scan:
     runs-on: ubuntu-latest
-    timeout-minutes: 355
+    timeout-minutes: 12
     steps:
       - uses: actions/checkout@v4
       - uses: actions/setup-python@v5
         with:
           python-version: "3.12"
-      - name: Scan every 15 minutes for this shift
+      - name: Scan the 28 pairs
         env:
+          # Feed: same secrets as the ICT scanner. Telegram: every alert goes to BOTH chats —
+          # the Liquidity Map bot (LM_TG_*) and the ICT bot (TG_*). Remove a pair here to stop that copy.
           MT5API_KEY: ${{ secrets.MT_API_KEY }}
           MT5API_ACCOUNT: ${{ secrets.MT_ACCOUNT_ID }}
           LM_TG_TOKEN: ${{ secrets.LM_TG_TOKEN }}
@@ -45,28 +38,10 @@ jobs:
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           LM_BALANCE: ${{ vars.LM_BALANCE }}
           LM_MIN_SCORE: ${{ vars.LM_MIN_SCORE }}
-          SHIFT_MINUTES: ${{ github.event.inputs.shift_minutes || '330' }}
-          FIRST_ARGS: ${{ github.event.inputs.digest == 'true' && '--digest' || '' }}
+        run: python liquidity-map/lm_scan.py ${{ github.event.inputs.digest == 'true' && '--digest' || '' }}
+      - name: Remember which alerts were sent
         run: |
           git config user.name "pcj-liquidity-map"
           git config user.email "actions@users.noreply.github.com"
-          end=$(( $(date +%s) + SHIFT_MINUTES * 60 ))
-          args="$FIRST_ARGS"
-          while :; do
-            git pull -q --rebase origin main || true          # pick up code changes mid-shift
-            python liquidity-map/lm_scan.py $args || echo "scan failed, will retry next slot"
-            args=""
-            git add liquidity-map/state
-            git diff --cached --quiet || git commit -qm "liquidity map: alert state"
-            git pull -q --rebase origin main || true
-            git push -q || true
-            now=$(date +%s); wait=$(( 900 - now % 900 + 420 ))    # next slot at :07, :22, :37, :52
-            [ $wait -gt 900 ] && wait=$(( wait - 900 ))
-            [ $(( now + wait )) -gt $end ] && break
-            sleep $wait
-          done
-      - name: Start the next shift
-        if: always()
-        env:
-          GH_TOKEN: ${{ github.token }}
-        run: gh workflow run liquidity-map.yml --ref main -R ${{ github.repository }}
+          git add liquidity-map/state/sent.json
+          git diff --cached --quiet || (git commit -m "liquidity map: alert state" && git pull --rebase && git push)

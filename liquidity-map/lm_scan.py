@@ -36,26 +36,6 @@ PRI = {"PM": 0, "PW": 1, "PD": 2, "ASIA": 3, "LON": 4}
 NAME = {"PM": "previous month", "PW": "previous week", "PD": "previous day", "ASIA": "Asian", "LON": "London"}
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
 
-def t12(t):
-    """Sat 05 Dec 2026, 2:15 PM — WAT, 12-hour clock."""
-    d = dt.datetime.fromtimestamp(t, WAT)
-    return d.strftime("%a %d %b %Y, ") + d.strftime("%I:%M %p").lstrip("0")
-
-def friday_cap(t):
-    """Friday 12:00 New York time of the week containing t (or the next one if t is already past it)."""
-    d = dt.datetime.fromtimestamp(t, NY)
-    fri = (d + dt.timedelta(days=(4 - d.weekday()) % 7)).replace(hour=12, minute=0, second=0, microsecond=0)
-    if fri.timestamp() < t: fri += dt.timedelta(days=7)
-    return int(fri.timestamp())
-
-def expiry(c):
-    """Prompt v1.8 Step 5A."""
-    if c["setup"] == "A": e = c["fired"] + 7200 if c["fired"] else c["raid_end"] + 36000
-    else: e = c["c3_close"] if c.get("stage2") else c["fired"] + 14400
-    ref = c["fired"] or c.get("raid_end") or (c["c3_close"] - 14400)       # when the setup appeared
-    if c["sym"] not in CRYPTO: e = min(e, friday_cap(ref))
-    return e
-
 def session(t):
     """PcJ session windows, New York time: Asian 20-24, London 02-05, London lunch 05-07, NY AM 09:30-12, NY lunch 12-13:30, NY PM 13:30-16."""
     lt = dt.datetime.fromtimestamp(t, NY); m = lt.hour * 60 + lt.minute
@@ -213,7 +193,6 @@ def analyse(sym, C, meta, now):
         c.update(px=px, spread=spread, dg=dg, contract=meta["spec"]["contractSize"], grade=B["grade"], verdict=B["verdict"], pos=round(B["range"]["pos"]),
                  trends=tr, score=sum(c["st"].values()), evidence=EVIDENCE.get(sym, {}).get(c["setup"], "PAPER"),
                  spread_ok=c["risk"] > 0 and spread <= 0.2 * c["risk"], blocked=c.get("blocked", False), pd=E.prevday(now))
-        c["expires"] = expiry(c)
     return out
 
 
@@ -247,11 +226,11 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Top-down: W1 {tr['W1']} {TICK(st['W1'])} · D1 {tr['D1']} {TICK(st['D1'])} · H4 {tr['H4']} {TICK(st['H4'])}")
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
-    L.append(f"Expires {t12(c['expires'])} WAT · " + ("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Not advice.")
+    L.append(("Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules") + " — paper trade only. Expires end of the current session" + ("; crypto trades through the weekend." if c["sym"] in CRYPTO else "; flat before Friday close.") + " Not advice.")
     return "\n".join(x for x in L if x)
 
 def digest(cands, quotes, now):
-    live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None and c["expires"] > now
+    live = [c for c in cands if not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["outcome"] is None
             and (c.get("stage2") or (c["setup"] == "A" and c["fired"] is None and c.get("limit")) or (c["fired"] and now - c["fired"] <= 3600))]
     live.sort(key=lambda c: (-c["score"], -(c["rr"] or 0)))
     top = live[:5]
@@ -262,7 +241,6 @@ def digest(cands, quotes, now):
         elif c["setup"] == "A" and c["fired"] is None:
             what = f"raided {NAME[c['kind']]} {f(c, c['level'])} — waiting for M15 CHoCH; valid entry {'≤' if c['sg'] == 1 else '≥'} {f(c, c['limit'])}, SL ≈ {f(c, c['stop'])}, TP1 {f(c, c['T'][0])}"
         else: what = f"fired {wat(c['fired'], '%H:%M')} — entry {f(c, c['entry'])}, SL {f(c, c['stop'])}"
-        what += f"\n   Expires {t12(c['expires'])} WAT"
         L.append(f"{i}. {c['sym']} {side} · Setup {c['setup']} · {c['score']}/9 · missing: {miss}\n   {what}")
     if not top: L.append("Nothing passes the filters right now. Stand aside.")
     return "\n".join(L)
@@ -288,70 +266,6 @@ def telegram(text, dry):
     return ok > 0
 
 
-
-# ------------------------------------------------------------------ paper-trade log (prompt v1.9, Step 8 source)
-LOGF = os.path.join(HERE, "state", "alerts.json")
-DUR = {"M15": 900}
-
-def log_alert(log, c, key, now):
-    w = [0.40, 0.35, 0.25][:len(c["T"])] if c["setup"] == "A" else [1.0]
-    if c["setup"] == "A": w[-1] += 1 - sum(w)
-    log.append(dict(id=key, sym=c["sym"], setup=c["setup"], side="BUY" if c["sg"] == 1 else "SELL", sg=c["sg"], fired=c["fired"], alerted=now,
-                    fired_wat=t12(c["fired"]), entry=c["entry"], stop=c["stop"], risk=c["risk"], targets=c["T"], weights=w,
-                    px_at_alert=c["px"], spread=c["spread"], score=c["score"], missing=[k for k, v in c["st"].items() if not v],
-                    evidence=c["evidence"], expires=c["expires"], status="open", result_r=None, exit=None, exit_wat=None, reason=None))
-
-def resolve(log, data, now):
-    """Score open paper trades on M15 bars, same rules as the backtest: stop first in a bar, BE after TP1 (Setup A),
-    one spread deducted, FX closed at the last bar before the Friday close."""
-    done = 0
-    for r in log:
-        if r["status"] != "open" or r["sym"] not in data: continue
-        M15 = data[r["sym"]][0]["M15"]; sg = r["sg"]; stop = r["stop"]; left = 1.0; R = 0.0; tg = list(zip(r["targets"], r["weights"]))
-        cap = None
-        if r["sym"] not in CRYPTO:
-            fc = dt.datetime.fromtimestamp(r["fired"], UTC); fc = fc + dt.timedelta(days=(4 - fc.weekday()) % 7)
-            cap = int(fc.replace(hour=21, minute=0, second=0, microsecond=0).timestamp())
-        last = None
-        for b in M15:
-            if b["t"] < r["fired"] or b["t"] + 900 > now: continue
-            if cap and b["t"] + 900 > cap: break
-            last = b
-            if (sg == 1 and b["l"] <= stop) or (sg == -1 and b["h"] >= stop):
-                R += left * (stop - r["entry"]) * sg / r["risk"]; left = 0; r["exit"] = b["t"]; r["reason"] = "stop" if R < 0.01 else "breakeven/stop after TP1"; break
-            while tg and ((sg == 1 and b["h"] >= tg[0][0]) or (sg == -1 and b["l"] <= tg[0][0])):
-                L, w = tg.pop(0); R += w * (L - r["entry"]) * sg / r["risk"]; left -= w
-                if r["setup"] == "A": stop = r["entry"]
-            if left <= 1e-9: r["exit"] = b["t"]; r["reason"] = "targets hit"; break
-        if left > 1e-9 and cap and now >= cap + 900 and last:
-            R += left * (last["c"] - r["entry"]) * sg / r["risk"]; left = 0; r["exit"] = last["t"]; r["reason"] = "closed at Friday close"
-        if left <= 1e-9:
-            r["result_r"] = round(R - r["spread"] / r["risk"], 2); r["status"] = "closed"; r["exit_wat"] = t12(r["exit"]); done += 1
-    return done
-
-def weekly_card(log, now):
-    """Saturday scorecard: the week's paper trades and the running totals toward the clearing rule (30 trades)."""
-    d = dt.datetime.fromtimestamp(now, UTC)
-    mon = d.replace(hour=0, minute=0, second=0, microsecond=0) - dt.timedelta(days=d.weekday())
-    wk = [r for r in log if r["fired"] >= mon.timestamp()]
-    def line(rs):
-        c = [r for r in rs if r["status"] == "closed"]; R = [r["result_r"] for r in c]
-        if not c: return f"{len(rs)} alerted, 0 closed"
-        pos = sum(x for x in R if x > 0); neg = -sum(x for x in R if x < 0)
-        return f"{len(rs)} alerted · {len(c)} closed · {sum(x > 0 for x in R)} wins · {sum(R):+.2f}R · avg {sum(R) / len(c):+.2f}R · PF {pos / neg:.2f}" if neg else f"{len(rs)} alerted · {len(c)} closed · {sum(R):+.2f}R · no losses"
-    L = [f"PcJ LIQUIDITY MAP · WEEKLY PAPER SCORECARD · week of {mon.strftime('%d %b %Y')}", "This week: " + line(wk)]
-    for st in ("A", "C"):
-        rs = [r for r in wk if r["setup"] == st]
-        if rs: L.append(f"  Setup {st}: " + line(rs))
-    L.append("Running totals toward clearing (30 closed paper trades, avg R > 0, PF ≥ 1.3):")
-    for st in ("A", "C"):
-        c = [r for r in log if r["setup"] == st and r["status"] == "closed"]
-        L.append(f"  Setup {st}: {len(c)}/30 closed" + (f" · avg {sum(r['result_r'] for r in c) / len(c):+.2f}R" if c else ""))
-    for r in [r for r in wk if r["status"] == "closed"][-8:]:
-        L.append(f"  {r['sym']} {r['setup']} {r['side']} {r['fired_wat']} → {r['result_r']:+.2f}R ({r['reason']})")
-    L.append("Full log: liquidity-map/state/alerts.json · run `review` for the full weekly review. Not advice.")
-    return "\n".join(L)
-
 # ------------------------------------------------------------------ main
 def market_open(now):
     u = dt.datetime.fromtimestamp(now, UTC)
@@ -367,16 +281,14 @@ def main():
         try: cands += analyse(s, C, m, now)
         except Exception as e: print(s, "analysis failed:", type(e).__name__, e)
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    log = json.load(open(LOGF)) if os.path.exists(LOGF) else []
-    closed = resolve(log, data, now)
     nyn = dt.datetime.fromtimestamp(now, NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12; sent = 0
     for c in sorted(cands, key=lambda c: -c["score"]):
         if not c["fired"] or c.get("stage2"): continue
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
         fresh = now - c["fired"] <= 45 * 60
-        ok = (fresh and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
+        ok = (fresh and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED" and c["spread_ok"] and c["rr"] >= 1.5
               and c["score"] >= MIN_SCORE and not (late_fri and c["sym"] not in CRYPTO) and key not in state)
-        if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1; log_alert(log, c, key, now)
+        if ok and telegram(card(c, quotes), a.dry_run): state[key] = now; sent += 1
     slot = None
     if 1 <= nyn.hour < 2 and nyn.minute >= 45: slot = "pre-London"
     if nyn.hour == 8 and 15 <= nyn.minute < 30: slot = "pre-NY"
@@ -384,15 +296,10 @@ def main():
         k = f"digest|{nyn.date()}|{slot or 'manual'}"
         if a.digest or k not in state:
             if telegram(digest(cands, quotes, now), a.dry_run): state[k] = now
-    nyd = dt.datetime.fromtimestamp(now, NY)
-    if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
-        k = f"weekly|{nyd.date()}"
-        if k not in state and telegram(weekly_card(log, now), a.dry_run): state[k] = now
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)
-        json.dump(log[-3000:], open(LOGF, "w"), indent=1)
-    print("candidates", len(cands), "| alerts sent", sent, "| paper trades resolved", closed, "| open", sum(r["status"] == "open" for r in log))
+    print("candidates", len(cands), "| alerts sent", sent)
 
 if __name__ == "__main__":
     main()

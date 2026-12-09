@@ -2,8 +2,6 @@ name: PcJ ICT alert scan
 # Each run is a "shift": it scans every 15 minutes for about 5.5 hours, then starts the next shift
 # itself. This does not depend on GitHub's cron timer, which can be late or skip runs.
 # The cron line below only restarts the chain if it ever breaks.
-# Each slot runs the ICT scanner (alert_scan.py), the procedure v3.11 scanner (v311_scan.py) and the
-# FTMO signals scanner (ftmo/ftmo_scan.py, 28 FX pairs, FTMO filters, paper $25,000 account).
 # On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto (BTCUSD) is scanned.
 on:
   schedule:
@@ -44,10 +42,8 @@ jobs:
           while :; do
             git pull -q --rebase origin main || true          # pick up config / symbol changes mid-shift
             python3 -I alert_scan.py || echo "scan failed, will retry next slot"
-            python3 -I v311_scan.py || echo "v3.11 scan failed, will retry next slot"
-            python3 -I ftmo/ftmo_scan.py || echo "FTMO scan failed, will retry next slot"
             if [ -f state.json ]; then
-              git add state.json; for f in ict_alerts.json v311_state.json v311_alerts.json ftmo/ftmo_state.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done
+              git add state.json
               git diff --cached --quiet || git commit -qm "scanner state"
               git pull -q --rebase origin main || true
               git push -q || true
