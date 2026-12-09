@@ -604,6 +604,26 @@ def main():
     if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
         if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
     st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}
+    # live chart snapshot (09 Dec 2026): read by the hourly sync that feeds the "v3.11 Live" page
+    try:
+        r6 = lambda v: None if v is None else float("%.6g" % v)
+        live = st.get("live", {}).get("syms", {}) if st.get("live") else {}
+        for R in out:
+            s = R["sym"]; lv = R["lv"] or {}; b = R.get("ict", {}).get("bias", {})
+            zs = sorted(R["Z"], key=lambda z: abs((z["lo"] + z["hi"]) / 2 - R["price"]))[:8]
+            sts = [dict(kind=r["kind"], sg=r["sg"], entry=r6(r["entry"]), stop=r6(r["stop"]), T=[r6(t) for t in r["T"]], status=r["status"],
+                        awaiting=bool(r.get("awaiting")), created=r["created"], exp=r.get("exp"), alerted=r.get("alerted", True),
+                        result=r.get("result_r"))
+                   for r in log if r["sym"] == s and (r["status"] in ("pending", "open") or r["created"] >= NOW - 86400)][-8:]
+            live[s] = dict(sym=s, t=NOW, price=r6(R["price"]), tD=R["tD"], tH4=R["tH4"], tW=R["tW"], conv=R["conv"],
+                           e50=r6(R["e50"]), e200=r6(R["e200"]), atr=r6(R["a1"]),
+                           band=R["band"] and dict(lo=r6(R["band"]["lo"]), hi=r6(R["band"]["hi"]), pos=round(R["band"]["pos"]), name=R["band"]["name"]),
+                           lv=dict(PDH=r6(lv.get("PDH")), PDL=r6(lv.get("PDL")), PDH_st=lv.get("PDH_st"), PDL_st=lv.get("PDL_st")),
+                           ict=dict(dir=b.get("dir"), grade=b.get("grade")),
+                           zones=[dict(lo=r6(z["lo"]), hi=r6(z["hi"]), role=z["role"], rank=z["rank"], score=z["score"], worn=z["worn"]) for z in zs],
+                           h1=[[x["t"], r6(x["o"]), r6(x["h"]), r6(x["l"]), r6(x["c"])] for x in R["h1"][-72:]], setups=sts)
+        st["live"] = dict(updated=NOW, syms=live)
+    except Exception as e: print("live snapshot failed:", type(e).__name__, e)
     # health record for the live monitor in alert_scan.py (09 Dec 2026)
     errs = [x[0] for x in notes if str(x[1]).startswith("error")]
     day = A.wat(NOW, "%Y-%m-%d"); h = st.get("health", {})
