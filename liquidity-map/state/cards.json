@@ -2291,7 +2291,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2311,7 +2311,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -2331,7 +2331,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2351,7 +2351,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2369,9 +2369,9 @@
 "ext": 1.9946899999999999,
 "opp": 2.0147,
 "t": 1796781660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -2389,9 +2389,9 @@
 "ext": 2.39001,
 "opp": 2.40868,
 "t": 1796781660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -2411,7 +2411,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2431,7 +2431,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -2451,7 +2451,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -2471,7 +2471,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -2491,7 +2491,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2511,7 +2511,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2531,7 +2531,7 @@
 "t": 1796781660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -2549,9 +2549,9 @@
 "ext": 3738.555,
 "opp": 3801.491,
 "t": 1796781660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -2609,6 +2609,106 @@
 "ext": 112.994,
 "opp": 112.335,
 "t": 1796782561,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.64834|1796774400|RETEST HELD",
+"sym": "EURAUD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 2,
+"entry": 1.647955,
+"stop": 1.6494056248743658,
+"ext": 1.64675,
+"opp": 1.65876,
+"t": 1796783460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.99515|1796774400|RETEST HELD",
+"sym": "EURNZD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 1.99751,
+"stop": 1.9966780239650705,
+"ext": 1.9946700000000002,
+"opp": 2.0147,
+"t": 1796783460,
+"status": "void",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.39263|1796774400|RETEST HELD",
+"sym": "GBPNZD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 6,
+"cs": 3,
+"entry": 2.39364,
+"stop": 2.394455232359528,
+"ext": 2.38999,
+"opp": 2.40868,
+"t": 1796783460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3751.111|1796774400|RETEST HELD",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 4,
+"entry": 3748.56,
+"stop": 3759.520337741338,
+"ext": 3738.555,
+"opp": 3801.491,
+"t": 1796783460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|44.778|1796774400|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 3,
+"entry": 44.825500000000005,
+"stop": 44.968498734633165,
+"ext": 44.262,
+"opp": 46.1,
+"t": 1796783460,
 "status": "open",
 "R": null,
 "reach": null
