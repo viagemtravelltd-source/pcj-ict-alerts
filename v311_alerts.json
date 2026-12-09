@@ -771,13 +771,14 @@
   "rp": 0.5,
   "exp": 1796860800,
   "created": 1796774469,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "filled": 1796781600,
-  "filled_wat": "Wed 09 Dec, 3:00 AM"
+  "filled_wat": "Wed 09 Dec, 3:00 AM",
+  "exit_wat": "Wed 09 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|USDCHF|1796778000|-1",
@@ -827,5 +828,27 @@
   "zone": "Trigger inside a Strong support zone 1.64780 \u2013 1.65036 (score 13, worn)",
   "filled": 1796828400,
   "filled_wat": "Wed 09 Dec, 4:00 PM"
+ },
+ {
+  "id": "v311|S|AUDUSD|1796824800|1",
+  "sym": "AUDUSD",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 0.66001,
+  "stop": 0.6576609997189636,
+  "risk": 0.002349000281036351,
+  "T": [
+   0.66171,
+   0.66489,
+   0.66812
+  ],
+  "rp": 0.5,
+  "exp": 1796860800,
+  "created": 1796832066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": "Trigger inside a Strong support zone 0.65898 \u2013 0.66031 (score 11, worn)"
  }
 ]
