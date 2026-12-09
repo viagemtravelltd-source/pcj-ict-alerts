@@ -1,0 +1,77 @@
+now Wed 09 Dec 05:10 WAT | filters: plan_only True killzone_only True fired True get_ready True gate_break True
+
+===== XAUUSD | ok | 4 alerts built in the last 24 h
+
+--- FIRED | plan False | killzone True | WOULD SEND: no (filtered)
+🔴 FIRED — SELL XAUUSD
+NOT the plan setup (see checks)
+Raid: buy-side of H1 swing 3789.04
+Entry 3775.69 · Stop 3796.49 · Target 3754.88 (1R) → close 100%
+15m CHoCH closed 08:45 WAT · London
+Checks: with bias ✗ · W1 agrees ✓ · raid in D1/H4 array ✓ · killzone ✓
+Status: already stopped out
+Backtest: grade A on gold, in-sample only (filter was chosen on this data).
+Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.
+Engine rule on closed bars. Not financial advice.
+
+--- FIRED | plan False | killzone True | WOULD SEND: no (filtered)
+🟢 FIRED — BUY XAUUSD
+NOT the plan setup (see checks)
+Raid: sell-side of Asia high / low 3762.55
+Entry 3783.77 · Stop 3754.41 · Target 3813.12 (1R) → close 100%
+15m CHoCH closed 15:30 WAT · New York AM
+Checks: with bias ✓ · W1 agrees ✗ · raid in D1/H4 array ✓ · killzone ✓
+Status: already stopped out
+Backtest: grade A on gold, in-sample only (filter was chosen on this data).
+Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.
+Engine rule on closed bars. Not financial advice.
+
+--- FIRED | plan False | killzone False | WOULD SEND: no (filtered)
+🔴 FIRED — SELL XAUUSD
+NOT the plan setup (see checks)
+Raid: buy-side of H1 swing 3787.64
+Entry 3766.66 · Stop 3794.20 · Target 3739.12 (1R) → close 100%
+15m CHoCH closed 20:15 WAT · Off-hours
+Checks: with bias ✗ · W1 agrees ✓ · raid in D1/H4 array ✓ · killzone ✗
+Status: target already hit
+Backtest: grade A on gold, in-sample only (filter was chosen on this data).
+Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.
+Engine rule on closed bars. Not financial advice.
+
+--- FIRED | plan False | killzone False | WOULD SEND: no (filtered)
+🟢 FIRED — BUY XAUUSD
+NOT the plan setup (see checks)
+Raid: sell-side of PDH / PDL 3751.11
+Entry 3775.80 · Stop 3733.99 · Target 3817.60 (1R) → close 100%
+15m CHoCH closed 04:45 WAT · Asia
+Checks: with bias ✓ · W1 agrees ✗ · raid in D1/H4 array ✓ · killzone ✗
+Status: open
+Backtest: grade A on gold, in-sample only (filter was chosen on this data).
+Backtest ~17 months, plan + killzone, TP 1R: 608 trades, 52% win, PF 1.08 (2R: 42% win, PF 1.09). Thin edge: size small.
+Engine rule on closed bars. Not financial advice.
+
+Recent H1 raids (closed back inside a mapped level), last 24 h:
+  H1 Tue 13:00 WAT  SWING buy-side (sell idea) 3772.01  bias bull W1 bear session NY AM
+  H1 Tue 14:00 WAT  ASIA sell-side (buy idea) 3762.55  bias bull W1 bear session NY AM
+  H1 Tue 14:00 WAT  SWING buy-side (sell idea) 3772.01  bias bull W1 bear session NY AM
+  H1 Tue 15:00 WAT  PW buy-side (sell idea) 3796.89  bias bull W1 bear session NY AM
+  H1 Tue 15:00 WAT  ASIA buy-side (sell idea) 3793.48  bias bull W1 bear session NY AM
+  H1 Tue 15:00 WAT  SWING sell-side (buy idea) 3772.01  bias bull W1 bear session NY AM
+  H1 Tue 15:00 WAT  SWING buy-side (sell idea) 3787.64  bias bull W1 bear session NY AM
+  H1 Tue 16:00 WAT  SWING sell-side (buy idea) 3772.01  bias bull W1 bear session London close
+  H1 Tue 16:00 WAT  SWING buy-side (sell idea) 3787.64  bias bull W1 bear session London close
+  H1 Tue 20:00 WAT  ASIA sell-side (buy idea) 3762.55  bias bull W1 bear session Off-hours
+  H1 Tue 21:00 WAT  ASIA buy-side (sell idea) 3762.55  bias bull W1 bear session Off-hours
+  H1 Tue 22:00 WAT  SWING sell-side (buy idea) 3757.00  bias bull W1 bear session Off-hours
+  H1 Wed 00:00 WAT  SWING buy-side (sell idea) 3757.00  bias bull W1 bear session Off-hours
+  H1 Wed 01:00 WAT  ASIA sell-side (buy idea) 3762.55  bias bull W1 bear session Off-hours
+  H1 Wed 01:00 WAT  SWING sell-side (buy idea) 3757.00  bias bull W1 bear session Off-hours
+  H1 Wed 02:00 WAT  PD buy-side (sell idea) 3751.11  bias bull W1 bear session Asia
+  H1 Wed 02:00 WAT  ASIA buy-side (sell idea) 3762.55  bias bull W1 bear session Asia
+  H1 Wed 02:00 WAT  SWING buy-side (sell idea) 3757.00  bias bull W1 bear session Asia
+  H1 Wed 03:00 WAT  PD sell-side (buy idea) 3751.11  bias bull W1 bear session Asia
+  H1 Wed 04:00 WAT  PD sell-side (buy idea) 3751.11  bias bull W1 bear session Asia
+  H1 Wed 04:00 WAT  ASIA sell-side (buy idea) 3762.55  bias bull W1 bear session Asia
+  H1 Wed 04:00 WAT  SWING sell-side (buy idea) 3757.00  bias bull W1 bear session Asia
+  H1 Wed 04:00 WAT  SWING sell-side (buy idea) 3772.54  bias bull W1 bear session Asia
+Previous day high/low: (3801.49, 3751.11) | last price 3779.822
