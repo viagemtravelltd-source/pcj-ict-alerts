@@ -320,6 +320,12 @@ def watchlist_text(slot):
     gb_on = CFG.get("gate_break_alerts", True)
     L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), 7 majors + gold + USTEC + BTCUSD, TP 2R. "
           + ("Gold Gate Break is on. " if gb_on else "") + ("Gold PDL / PDH sweep reversal alerts are on (any hour)." if CFG.get("ref_models") else ""), "Context only — not a trade signal. Not financial advice."]
+    try:                                                                       # v3.11 status line (live monitor, 09 Dec 2026)
+        hv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v311_state.json"))).get("health", {})
+        if hv: L.append("🟪 v3.11 status: last scan %s WAT · %d/%d symbols · runs today %d · alerts today %d%s" % (
+            wat(hv["last_run"]), hv.get("analysed", 0), hv.get("symbols", 0), hv.get("runs_today", 0), hv.get("sent_today", 0),
+            (" · errors: " + ", ".join(hv["errors"])) if hv.get("errors") else ""))
+    except Exception: pass
     return "\n".join(L)
 
 
@@ -350,6 +356,25 @@ def main():
         k = "WL|%s|%s" % (nyd.date(), slot)
         if CFG.get("watchlist", True) and nyd.weekday() < 5 and m0 <= mm < m0 + 45 and k not in sent and WL:
             if send(watchlist_text(slot)): sent[k] = NOW
+    # v3.11 live monitor (09 Dec 2026): v311_scan.py writes v311_state.json "health" every hourly run. Alert PcJ when it stalls
+    # (no run for 80+ minutes while the FX market is open, or v3.11 paused), when 3+ symbols fail in one run, and when it recovers.
+    try:
+        hv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v311_state.json"))).get("health", {})
+        u = dt.datetime.fromtimestamp(NOW, dt.timezone.utc)
+        mkt = not (u.weekday() == 5 or (u.weekday() == 4 and u.hour >= 21) or (u.weekday() == 6 and u.hour < 22))
+        lr = hv.get("last_run", 0); mon = state.setdefault("v311_monitor", {})
+        if CFG.get("v311", {}).get("paused"): pass
+        elif mkt and lr and NOW - lr > 80 * 60:
+            if not mon.get("stalled") and send("🟪 [PROCEDURE v3.11] ⚠️ MONITOR\nv3.11 has not scanned since %s WAT (%d min). Alerts from v3.11 are stopped until it runs again. ICT alerts are unaffected." % (wat(lr), (NOW - lr) // 60)):
+                mon["stalled"] = NOW
+        elif mon.get("stalled") and NOW - lr <= 80 * 60:
+            if send("🟪 [PROCEDURE v3.11] ✅ MONITOR\nv3.11 is scanning again (last run %s WAT, %d/%d symbols analysed)." % (wat(lr), hv.get("analysed", 0), hv.get("symbols", 0))):
+                mon.pop("stalled", None)
+        if len(hv.get("errors", [])) >= 3 and mon.get("err_run") != lr:
+            if send("🟪 [PROCEDURE v3.11] ⚠️ MONITOR\nv3.11 run at %s WAT failed on %d symbols: %s. Other symbols scanned normally." % (wat(lr), len(hv["errors"]), ", ".join(hv["errors"]))):
+                mon["err_run"] = lr
+    except Exception as e: print("v3.11 monitor failed:", type(e).__name__)
+
     # Macro briefs (09 Dec 2026, Liquidity Map deleted): the scheduled brief tasks save liquidity-map/briefs/YYYY-MM-DD_HHMM_<kind>.txt;
     # each brief from today or yesterday is sent once to PcJ's chat, split under Telegram's 4096-character limit.
     bdir = os.path.join(os.path.dirname(os.path.abspath(__file__)), "liquidity-map", "briefs")

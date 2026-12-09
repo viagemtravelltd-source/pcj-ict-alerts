@@ -604,6 +604,12 @@ def main():
     if nyd.weekday() == 5 and int(A.wat(NOW, "%H")) >= 7 and st.get("scorecard_day") != A.wat(NOW, "%Y-%m-%d"):
         if A.send(scorecard(log)): st["scorecard_day"] = A.wat(NOW, "%Y-%m-%d")
     st["sent"] = {k: v for k, v in sent.items() if v > NOW - 7 * 86400}
+    # health record for the live monitor in alert_scan.py (09 Dec 2026)
+    errs = [x[0] for x in notes if str(x[1]).startswith("error")]
+    day = A.wat(NOW, "%Y-%m-%d"); h = st.get("health", {})
+    st["health"] = dict(last_run=NOW, symbols=len(notes), analysed=len(out), errors=errs, sent_last=n,
+                        day=day, sent_today=(h.get("sent_today", 0) if h.get("day") == day else 0) + n,
+                        runs_today=(h.get("runs_today", 0) if h.get("day") == day else 0) + 1)
     json.dump(st, open(STATE, "w"), indent=0, sort_keys=True); json.dump(log[-3000:], open(LOGP, "w"), indent=1)
     print("v3.11 scan %s WAT | %d symbols analysed | alerts %d | %s" % (A.wat(NOW, "%d %b %H:%M"), len(out), n, [x for x in notes if x[1] != "ok"]))
 
