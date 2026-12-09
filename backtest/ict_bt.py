@@ -38,7 +38,9 @@ if __name__ == "__main__":
         x = [r[v] - r["spr"] for r in x]; g = sum(a for a in x if a > 0); l = -sum(a for a in x if a < 0)
         return [len(x), round(g / l, 2) if l else 0, round(g - l, 1)]
     out = {}
-    for nm, f in (("bias+KZ", lambda r: r["al"] and r["kz"]), ("all four", lambda r: r["al"] and r["w1"] and r["htf"] and r["kz"]), ("none", lambda r: True)):
+    for nm, f in (("bias+KZ", lambda r: r["al"] and r["kz"]), ("all four", lambda r: r["al"] and r["w1"] and r["htf"] and r["kz"]), ("none", lambda r: True),
+                  ("S1 W1 agrees", lambda r: r["al"] and r["w1"] and r["htf"]), ("S1 W1 not aligned", lambda r: r["al"] and r["htf"] and not r["w1"]),
+                  ("S1 W1 optional", lambda r: r["al"] and r["htf"])):
         x = [r for r in rows if f(r)]
         out[nm] = {v: [st(x, v), st([r for r in x if r["t"] < mid], v), st([r for r in x if r["t"] >= mid], v)] for v in ("tp1", "tp2")}
     print(json.dumps({sys.argv[1]: out}))
