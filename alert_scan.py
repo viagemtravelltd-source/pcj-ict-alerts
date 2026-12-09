@@ -265,6 +265,21 @@ def scan(sym):
                         out.append(dict(key="GB-R|%s|%d|%d" % (sym, ds, r["conf_t"]), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "R", spread)))
                     if r["fill"] and r["fill"]["e"] >= NOW - CFG["fired_lookback_minutes"] * 60:
                         out.append(dict(key="GB-F|%s|%d" % (sym, ds), stage="GATE BREAK", plan=True, kz=True, text=gb_text(sym, r, "F", spread)))
+        try:                                                                   # ICT live snapshot (09 Dec 2026)
+            r6 = lambda v: None if v is None else float("%.6g" % v)
+            xd = E.bias(NOW, detail=True); px_ = M15[-1]["c"]
+            arrs = sorted(xd.get("htf_arrays") or [], key=lambda a: abs((a["lo"] + a["hi"]) / 2 - px_))[:8]
+            lvs = sorted({(k_, s_, round(L_, 8)) for k_, s_, L_ in E.levels_for(H1, len(H1) - 1)}, key=lambda z: abs(z[2] - px_))[:10]
+            LIVE[sym] = dict(sym=sym, t=NOW, price=r6(px_), direction=xd.get("direction"), verdict=xd.get("verdict"), caption=xd.get("caption"),
+                             conf=xd.get("conf"), grade=xd.get("grade"), loc=xd.get("loc"),
+                             st={tf: v["trend"] for tf, v in (xd.get("st") or {}).items()},
+                             rng=xd.get("range") and dict(hi=r6(xd["range"]["hi"]), lo=r6(xd["range"]["lo"]), pos=xd["range"]["pos"] and round(xd["range"]["pos"])),
+                             sweep=xd.get("sweep"), mss=xd.get("mss"), poi=xd.get("poi"), htf_poi=xd.get("htf_poi"),
+                             arrays=[dict(tf=a["tf"], kind=a["kind"], dir=a["dir"], lo=r6(a["lo"]), hi=r6(a["hi"])) for a in arrs],
+                             levels=[dict(kind=eng.LVN.get(k_, k_), side=s_, level=r6(L_)) for k_, s_, L_ in lvs],
+                             alerts=[dict(t=NOW, stage=a["stage"], plan=a["plan"], kz=a["kz"], head=a["text"].split("\n")[0][:120],
+                                          line2=(a["text"].split("\n") + [""])[1][:160]) for a in out])
+        except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
         return sym, out, "ok"
     except Exception as e:
         import traceback; traceback.print_exc(); return sym, None, "error: %s" % type(e).__name__
@@ -304,6 +319,7 @@ def send(text):
 
 
 WL = {}
+LIVE = {}                 # ICT live snapshot per symbol for the "Live" page (09 Dec 2026)
 NAMES = {"PM": ("PMH", "PML"), "PW": ("PWH", "PWL"), "PD": ("PDH", "PDL"), "ASIA": ("Asia high", "Asia low")}
 
 
@@ -405,6 +421,14 @@ def main():
     if not problem and (manual or (state.get("heartbeat") != today and int(wat(NOW, "%H")) >= CFG["heartbeat_hour_wat"])):
         if send("✅ PcJ ICT scanner is running — %s WAT. %d of %d symbols live, engine v%s. Alerts: ICT %s%s." % (wat(NOW, "%a %d %b %H:%M"), live, len(syms), eng.VERSION, "plan setup only" if CFG["plan_only"] else "all setup signals", " + Gate Break (v3.13 8B)" if CFG.get("gate_break_alerts", True) else "")) and not manual: state["heartbeat"] = today
     state["sent"] = {k: v for k, v in sent.items() if v > NOW - 4 * 86400}
+    if LIVE:                                                                   # keep each symbol's alerts of the last 24 h (newest first, 8 max)
+        old = (state.get("live") or {}).get("syms", {})
+        for k_, v_ in LIVE.items():
+            seen_h, keep = set(), []
+            for a_ in v_["alerts"] + [x for x in old.get(k_, {}).get("alerts", []) if x.get("t", 0) >= NOW - 86400]:
+                if a_["head"] not in seen_h: seen_h.add(a_["head"]); keep.append(a_)
+            v_["alerts"] = keep[:8]
+        state["live"] = dict(updated=NOW, syms=dict(old, **LIVE))
     json.dump(state, open(STATE_PATH, "w"), indent=0, sort_keys=True)
     print("scan %s WAT | symbols %d live %d | new alerts %d | %s" % (wat(NOW, "%d %b %H:%M"), len(syms), live, n, problem or "feed ok"))
     if problem: sys.exit(1)

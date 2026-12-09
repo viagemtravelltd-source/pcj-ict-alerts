@@ -1,5 +1,6 @@
-"""Builds the documents for the "v3.11 Live" page (artifact database, collection "live" + doc "meta/status") from the
-snapshot v311_scan.py keeps in v311_state.json["live"]. Prints one JSON array of db_write ops. H1 bars are packed:
+"""Builds the data for the "v3.11 Live" page from the
+snapshot v311_scan.py keeps in v311_state.json["live"]. With --page prints live.json (published beside the page);
+without it, db_write ops. H1 bars are packed:
 h1 = {"t0": first bar open (unix), "sc": price unit, "b": base, "s": "o,h,l,c,hrs;..." in base-36 units of sc relative to b}."""
 import json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__))
@@ -20,4 +21,10 @@ for sym, d in sorted((L.get("syms") or {}).items()):
         d = dict(d, h1=dict(t0=bars[0][0], sc=sc, b=b, s=s))
     ops.append(dict(op="set", path="live/" + sym, data=d))
 ops.append(dict(op="set", path="meta/status", data=dict(updated=L.get("updated"), n=len(ops))))
-json.dump(ops, sys.stdout, separators=(",", ":"))
+if "--page" in sys.argv:          # live.json for the page (published beside index.html): v3.11 + ICT v2.4 snapshots
+    try: I = json.load(open(os.path.join(HERE, "state.json"))).get("live") or {}
+    except Exception: I = {}
+    json.dump(dict(updated=L.get("updated"), syms={o["data"]["sym"]: o["data"] for o in ops if o["path"].startswith("live/")},
+                   ict_updated=I.get("updated"), ict=I.get("syms") or {}), sys.stdout, separators=(",", ":"))
+else:
+    json.dump(ops, sys.stdout, separators=(",", ":"))
