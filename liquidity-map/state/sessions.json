@@ -1304,7 +1304,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 11:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -1343,7 +1343,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 11:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -1565,7 +1565,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 10:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"read": "REVERSAL candidate",
 "stage": "ACCEPTED",
 "window": "London"
 },
@@ -1784,7 +1784,15 @@
 "high_at": "Wed 09 Dec 08:00",
 "low": 0.83372,
 "low_at": "Wed 09 Dec 09:00",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q3 Distribution",
+"raided_at": "Wed 09 Dec 15:00",
+"read": "watch the H1 close: back above 0.83372 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+}
+},
 "session": "London"
 },
 "NYAM|2026-12-07": {
@@ -2214,7 +2222,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 },
@@ -2253,7 +2261,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -2316,7 +2324,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 },
@@ -4348,7 +4356,15 @@
 "high_at": "Wed 09 Dec 09:15",
 "low": 81.218,
 "low_at": "Wed 09 Dec 10:30",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q3 Distribution",
+"raided_at": "Wed 09 Dec 15:00",
+"read": "watch the H1 close: back below 82.231 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+}
+},
 "session": "London"
 },
 "NYAM|2026-12-07": {
@@ -4446,6 +4462,13 @@
 "low": 26406.0,
 "low_at": "Wed 09 Dec 05:15",
 "raids": {
+"high": {
+"quarter": "Q3 Distribution",
+"raided_at": "Wed 09 Dec 15:00",
+"read": "watch the H1 close: back below 26661.25 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+},
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Wed 09 Dec 06:15",
