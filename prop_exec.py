@@ -14,14 +14,20 @@ import datetime as dt, hashlib, json, os
 
 PROP_ID = os.environ.get("PROP_MT_ACCOUNT_ID", "").strip()
 # FundedNext Stellar limits (daily %, max %) from fundednext.com/general-rules, 10 Dec 2026; the guards stop at 80% of each.
-PLANS = {"stellar_2step": (5.0, 10.0), "stellar_1step": (3.0, 6.0), "stellar_lite": (4.0, 8.0), "stellar_instant": (None, 6.0)}
+PLANS = {"stellar_2step": (5.0, 10.0), "stellar_1step": (3.0, 6.0), "stellar_lite": (4.0, 8.0), "stellar_instant": (None, 6.0),
+         # FTMO (ftmo.com FAQ, 10 Dec 2026): daily floor = balance at midnight CE(S)T - X% of the initial capital; 2-Step max loss static
+         # 10% of initial; 1-Step max loss 10% trailing the highest midnight balance (end of day).
+         "ftmo_2step": (5.0, 10.0), "ftmo_1step": (3.0, 10.0)}
+TRAILING = {"ftmo_1step"}
 
 
-def server_offset(now):
-    """FundedNext server time: GMT+2, GMT+3 during European summer time (last Sunday of March to last Sunday of October)."""
+def server_offset(now, firm="FTMO"):
+    """Hour offset of the firm's daily reset clock: FTMO = Prague CE(S)T (UTC+1 / +2), FundedNext = server GMT+2 / +3;
+    summer time from the last Sunday of March to the last Sunday of October."""
     y = dt.datetime.fromtimestamp(now, dt.timezone.utc).year
     last_sun = lambda m: max(d for d in (dt.datetime(y, m, k, 1, tzinfo=dt.timezone.utc) for k in range(25, 32)) if d.weekday() == 6)
-    return 3 if last_sun(3).timestamp() <= now < last_sun(10).timestamp() else 2
+    summer = last_sun(3).timestamp() <= now < last_sun(10).timestamp()
+    return (2 if summer else 1) if firm.upper().startswith("FTMO") else (3 if summer else 2)
 
 
 def limits(C):
@@ -91,15 +97,19 @@ def run(A, CFG, state, sym, x, key, now):
     acc = _api(A, "AccountSummary")
     bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))
     if not bal or eq is None: return head + "not placed: the prop account did not answer (%s)" % (acc.get("error") if isinstance(acc, dict) else "no data")
-    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=server_offset(now)))).strftime("%Y-%m-%d")
-    if P.get("day") != day: P["day"], P["day_start"] = day, bal
+    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=server_offset(now, C.get("firm", "FTMO"))))).strftime("%Y-%m-%d")
+    if P.get("day") != day: P["day"], P["day_start"] = day, bal; P["hw"] = max(P.get("hw", 0), bal)
     P.setdefault("initial", C.get("initial_balance") or bal)
-    dl, ml = limits(C)
+    dl, ml = limits(C); ini = P["initial"]
+    floor_day = P["day_start"] - ini * dl / 100                                  # balance at the daily reset minus X% of the initial capital
+    floor_max = (P.get("hw", ini) if C.get("plan") in TRAILING else ini) - ini * ml / 100
     u = dt.datetime.fromtimestamp(now, dt.timezone.utc)
     if C.get("weekend_flat", True) and u.weekday() == 4 and u.hour >= 19: return head + "not placed: no new prop trades after 8 PM WAT on Friday (positions are closed before the weekend)"
-    if eq <= P["initial"] * (1 - ml / 100):
-        P["killed"] = "equity %.2f hit the %.1f%% total-loss guard on %s" % (eq, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
-    if eq <= P["day_start"] * (1 - dl / 100): return head + "not placed: daily-loss guard (equity %.2f, day start %.2f, limit %.1f%%)" % (eq, P["day_start"], dl)
+    if eq <= floor_max:
+        P["killed"] = "equity %.2f reached the total-loss guard %.2f (%.1f%%) on %s" % (eq, floor_max, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
+    if eq <= floor_day: return head + "not placed: daily-loss guard (equity %.2f, guard %.2f = day start %.2f - %.1f%% of %.0f)" % (eq, floor_day, P["day_start"], dl, ini)
+    room = min(eq - floor_day, eq - floor_max)                                  # never risk more than half the room left to a guard
+    if bal * C.get("risk_pct", 0.5) / 100 > room / 2: return head + "not placed: only %.2f left before a loss guard; the trade's risk would use more than half of it" % room
     op = _api(A, "OpenedOrders")
     mine = [o for o in (op if isinstance(op, list) else []) if _find(o, ("expertId", "magic", "magicNumber")) == MAGIC]
     if len(mine) >= C.get("max_open", 3): return head + "not placed: %d prop positions already open (max %d)" % (len(mine), C.get("max_open", 3))

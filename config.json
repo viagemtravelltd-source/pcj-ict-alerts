@@ -130,16 +130,17 @@
     ],
     "daily_loss_pct": null,
     "max_loss_pct": null,
-    "initial_balance": null,
+    "initial_balance": 100000,
     "max_open": 3,
     "min_rr": 1.5,
     "max_lots": 50.0,
     "slippage_points": 30,
     "symbol_map": {},
     "suffix": "",
-    "firm": "FundedNext",
-    "plan": "stellar_2step",
-    "report_telegram": false,
-    "weekend_flat": true
+    "firm": "FTMO",
+    "plan": "ftmo_2step",
+    "report_telegram": true,
+    "weekend_flat": true,
+    "account_type": "normal"
   }
 }
