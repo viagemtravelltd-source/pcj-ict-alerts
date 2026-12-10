@@ -346,6 +346,16 @@ def setup_text(R, s, eq):
     return "\n".join(L)
 
 
+def filled_text(R, r, eq):
+    """10 Dec 2026: v3.11 sends no limit-order card; this full card goes out when the limit fills."""
+    side = "BUY" if r["sg"] == 1 else "SELL"
+    t = setup_text(R, dict(r, fvg=r["fvg"]), eq).split("\n")
+    t = [("%s %s %s — FILLED at %s (%s WAT)" % ("\U0001F7E2" if r["sg"] == 1 else "\U0001F534", side, R["sym"], px(r["entry"]), r["filled_wat"]) if ln.startswith(("\U0001F7E2 ", "\U0001F534 ")) and " LIMIT at " in ln else
+          "ORDER: %s at %s — the limit filled %s WAT; the trade is LIVE now (price %s)" % (side, px(r["entry"]), r["filled_wat"], px(R["price"])) if ln.startswith("ORDER: ") else ln) for ln in t]
+    if r["status"] == "closed": t.insert(1, "⚠️ Already closed in the same hour (%s, %+.2fR) — no action." % (r.get("reason"), r.get("result_r") or 0))
+    return "\U0001F7E3 v3.11 FILLED\n" + "\n".join(t)
+
+
 def lm21_check(sym, sg):
     """Secondary engine (09 Dec 2026): what Liquidity Map v2.1 (second chat, lm_scan_v21.py) holds on this instrument in the last
     12 hours — its newest SIGNAL / armed / watch card and today's session-raid read, from liquidity-map/state/*.json. Context only."""
@@ -557,6 +567,7 @@ def main():
         resolve(log, R)
         for r in log:
             if r.pop("_new_fill", False) and r["sym"] == s and r.get("alerted", True):
+                if r.get("fvg"): push("v311|F|%s|%d" % (r["id"], r["filled"]), filled_text(R, r, eq)); continue
                 push("v311|F|%s|%d" % (r["id"], r["filled"]), "\U0001F7E3 v3.11 FILLED — %s %s at %s (%s)\nStop %s · targets %s\nPaper trade logged. %s" % (
                     "BUY" if r["sg"] == 1 else "SELL", s, px(r["entry"]), r["filled_wat"], px(r["stop"]), " / ".join(px(t) for t in r["T"]), EVID))
         if CFG.get("setup_alerts", True) and not (late_fri and s not in eng.CRYPTO):
@@ -567,13 +578,16 @@ def main():
                 if conf:
                     ok = key not in sent
                     if ok: sent[key] = NOW
-                elif alert: ok = push(key, setup_text(R, x, eq))
+                elif alert:                                                        # 10 Dec 2026: no limit card; the full card goes out when the limit FILLS
+                    ok = key not in sent
+                    if ok: sent[key] = NOW
                 else:
                     ok = key not in sent
                     if ok: sent[key] = NOW
                 if ok:
                     log.append(dict(id=key, sym=s, sg=x["sg"], kind=x["kind"], entry=x["entry"], stop=x["stop"], risk=x["risk"], T=x["T"], rp=x["rp"],
                                     exp=x["exp"], created=NOW, status="pending", result_r=None, reason=None, alerted=alert and not conf, zone=x.get("zone"),
+                                    fvg=dict(lo=x["fvg"]["lo"], hi=x["fvg"]["hi"], t=x["fvg"]["t"]),
                                     **(dict(awaiting=True, tap_level=x["entry"]) if conf else {})))
         # hybrid confirmation: check every setup waiting for its M15 confirmation
         wait = [r for r in log if r.get("awaiting") and r["sym"] == s and r["status"] == "pending"]
