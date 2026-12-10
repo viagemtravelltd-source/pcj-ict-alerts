@@ -2,7 +2,7 @@
 
 Rule (backtest/raid_bt.py, 17 months, replay of the live raid_scan every 15 min, spread in):
   a Liquidity Map raid (previous day / week / month or Asia / London / NY session high-low) that is SWEPT or FAILED ACCEPTANCE,
-  reversal score 8/9 or more the first time the stage is seen, on the shortlisted instruments only (XAUUSD, XAGUSD: the only
+  reversal score 8/9 or more the first time the stage is seen, M15 MSS already printed (10 Dec 2026 22:19; without it PF 0.79), on the shortlisted instruments only (XAUUSD, XAGUSD: the only
   instruments positive in both halves of the data on every exit tested). SELL after a high is raided, BUY after a low.
   Entry at the price at the card, SL 0.15 x H1 ATR beyond the raid extreme, TP1 1R, TP2 2R, close after 24 h.
   Gold + silver, score 8+: 195 trades · TP1 only 55% win PF 1.31 (+21R) · hold to 2R 49% win PF 1.51 (+39R).
@@ -18,7 +18,7 @@ LABEL = "🅾️ [OPTION2 · RAID REVERSAL]"
 CFG = L.LMC.get("option2", {})
 SYMS = CFG.get("symbols", ["XAUUSD", "XAGUSD"]); MIN = int(CFG.get("min_score", 8))
 L.watchlist = lambda now: list(SYMS)
-EVID = {"XAUUSD": "gold score 8+: 92 trades · TP1 PF 1.27 · 2R PF 1.66", "XAGUSD": "silver score 8+: 103 trades · TP1 PF 1.34 · 2R PF 1.38"}
+EVID = {"XAUUSD": "gold, score 8+ with MSS: 77 trades · TP1 PF 1.40 · 2R PF 1.74", "XAGUSD": "silver, score 8+ with MSS: 74 trades · TP1 PF 1.73 · 2R PF 1.98"}
 
 
 def card(r, test=False):
@@ -31,8 +31,8 @@ def card(r, test=False):
         f"SL {fx(st)} (just beyond the raid extreme) · risk {fx(risk)}",
         f"TP1 {fx(e + sg * risk)} (1R) · TP2 {fx(e + sg * 2 * risk)} (2R) · close after 24 h if neither",
         f"Why: HTF array {arr} · W1 {r['tr']['W1']} / D1 {r['tr']['D1']} · {'premium' if r['pos'] >= 50 else 'discount'} ({r['pos']}%) · "
-        f"MSS {'✓' if r['mss'] else '✗'} · displacement {'✓' if r['disp'] else '✗'}",
-        f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). Gold + silver together: 195 trades, TP1 only 55% win PF 1.31, holding to 2R 49% win PF 1.51.",
+        f"M15 MSS {'✓ ' + L.wat(r['mss']['e'], '%H:%M') + ' WAT' if r['mss'] else '✗'} · displacement {'✓' if r['disp'] else '✗'}",
+        f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). Gold + silver together: 151 trades, TP1 only 58% win PF 1.55, holding to 2R 53% win PF 1.85.",
         "Reversal invalid beyond the SL. Not advice."]
     return "\n".join(L_)
 
@@ -60,6 +60,7 @@ def main():
             if key in state: continue
             state[key] = now                                                    # first sight decides, as in the backtest
             if r["rs"] < MIN or now - r["t_status"] > 2 * 3600 or late_fri or CFG.get("paused"): continue
+            if CFG.get("require_mss", True) and not r["mss"]: print("OPTION2 skip (no M15 MSS yet)", key); continue   # 10 Dec 2026 22:19: MSS before BUY / SELL
             if (r["px"] - r["ext"]) * r["side"] >= 0: continue                  # price already beyond the raid extreme
             if NG.gate(state, key + "|card", card(r), s, send, now): sent += 1
     if not state.get("intro"):                                                  # one-time: pathway live + a test card
