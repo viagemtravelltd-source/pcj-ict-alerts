@@ -251,13 +251,14 @@
   "rp": 1.0,
   "exp": 1796688000,
   "created": 1796626866,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.44,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796641200,
-  "filled_wat": "Mon 07 Dec, 12:00 PM"
+  "filled_wat": "Mon 07 Dec, 12:00 PM",
+  "exit_wat": "Thu 10 Dec, 10:00 AM"
  },
  {
   "id": "v311|S|USDCHF|1796630400|-1",
@@ -1040,5 +1041,49 @@
   "reason": null,
   "alerted": true,
   "zone": null
+ },
+ {
+  "id": "v311|S|EURUSD|1796886000|-1",
+  "sym": "EURUSD",
+  "sg": -1,
+  "kind": "with-trend",
+  "entry": 1.08684,
+  "stop": 1.0901496998869782,
+  "risk": 0.003309699886978157,
+  "T": [
+   1.08382999,
+   1.08165999,
+   1.08141
+  ],
+  "rp": 0.5,
+  "exp": 1796947200,
+  "created": 1796893274,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
+ },
+ {
+  "id": "v311|S|USDCHF|1796886000|1",
+  "sym": "USDCHF",
+  "sg": 1,
+  "kind": "with-trend pullback",
+  "entry": 0.8527500000000001,
+  "stop": 0.8511308237166687,
+  "risk": 0.0016191762833314138,
+  "T": [
+   0.85376
+  ],
+  "rp": 0.5,
+  "exp": 1796947200,
+  "created": 1796893274,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "awaiting": true,
+  "tap_level": 0.8527500000000001
  }
 ]
