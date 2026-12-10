@@ -376,13 +376,14 @@
   "rp": 1.0,
   "exp": 1796688000,
   "created": 1796662869,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.64,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796670000,
-  "filled_wat": "Mon 07 Dec, 8:00 PM"
+  "filled_wat": "Mon 07 Dec, 8:00 PM",
+  "exit_wat": "Thu 10 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|BTCUSD|1796684400|-1",
@@ -1103,9 +1104,9 @@
   "rp": 1.0,
   "exp": 1796947200,
   "created": 1796904066,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.47,
+  "reason": "targets",
   "alerted": true,
   "zone": null,
   "fvg": {
@@ -1114,7 +1115,8 @@
    "t": 1796886000
   },
   "filled": 1796914800,
-  "filled_wat": "Thu 10 Dec, 4:00 PM"
+  "filled_wat": "Thu 10 Dec, 4:00 PM",
+  "exit_wat": "Thu 10 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|USTEC|1796896800|1",
@@ -1162,7 +1164,7 @@
   "rp": 0.5,
   "exp": 1796947200,
   "created": 1796911267,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1171,6 +1173,35 @@
    "lo": 81.672,
    "hi": 81.731,
    "t": 1796904000
+  },
+  "filled": 1796918400,
+  "filled_wat": "Thu 10 Dec, 5:00 PM"
+ },
+ {
+  "id": "v311|S|GBPJPY|1796911200|-1",
+  "sym": "GBPJPY",
+  "sg": -1,
+  "kind": "counter-trend (divergence)",
+  "entry": 209.529,
+  "stop": 210.2088819659552,
+  "risk": 0.6798819659551896,
+  "T": [
+   208.96,
+   208.375,
+   207.882
+  ],
+  "rp": 0.5,
+  "exp": 1796947200,
+  "created": 1796918469,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": "Trigger inside a Strong resistance zone 209.383 \u2013 209.739 (score 12, worn)",
+  "fvg": {
+   "lo": 209.529,
+   "hi": 209.572,
+   "t": 1796911200
   }
  }
 ]
