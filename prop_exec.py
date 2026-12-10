@@ -136,13 +136,13 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     C = CFG.get("prop", {})
     if not C.get("enabled") or not PROP_ID: return None
     P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
-    side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, " (WEIGHTY)" if system == "WEIGHTY" else "")
+    side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, (" (%s)" % system) if system != "ICT FIRED" else "")
     if C.get("paused") or P.get("killed"): return head + "not placed: prop trading is paused" + (" (kill switch: %s)" % P["killed"] if P.get("killed") else "")
-    S = C.get("weighty", {}) if system == "WEIGHTY" else {}
-    if system == "WEIGHTY":
-        if not S.get("enabled") or sym not in S.get("symbols", ["XAUUSD"]): return None
+    S = {"WEIGHTY": C.get("weighty", {}), "PD SWEEP": C.get("pd_sweep", {})}.get(system, {})
+    if system in ("WEIGHTY", "PD SWEEP"):
+        if not S.get("enabled") or sym not in S.get("symbols", []): return None
     elif sym not in C.get("symbols", CFG.get("fired_symbols", [])): return None
-    min_rr = S.get("min_rr", 0.8) if system == "WEIGHTY" else C.get("min_rr", 1.5)
+    min_rr = S.get("min_rr", 0.8 if system == "WEIGHTY" else 1.5) if S else C.get("min_rr", 1.5)
     if any(o.get("key") == key for o in orders): return None
     acc = _api(A, "AccountSummary")
     bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))

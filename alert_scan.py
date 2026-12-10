@@ -186,7 +186,7 @@ def scan(sym):
                         xt = min(y["l"] for y in seg) if sg == 1 else max(y["h"] for y in seg)
                         e_ = M15[k]["c"]; st_ = xt - sg * 0.15 * E.atr_h1[j]; rk = (e_ - st_) * sg
                         if rk <= 0: break
-                        out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
+                        out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, exec=dict(sg=sg, entry=e_, stop=st_, tgt=e_ + sg * 2 * rk), text="\n".join([
                             "\U0001F7E6 %s SWEEP ENTRY — %s %s %s · PDL / PDH sweep and reclaim" % ("GOLD" if sym == "XAUUSD" else sym, "\U0001F7E2" if sg == 1 else "\U0001F534", side, sym),
                             "━━━━━━━━━━━━━━━━",
                             "ORDER: %s NOW at market ≈ %s" % (side, px(e_)),
@@ -403,8 +403,8 @@ def main():
                         if not any(f_["id"] == a["key"] for f_ in FT):
                             FT.append(dict(id=a["key"], sym=sy_, sg=x_["sg"], kind="ICT FIRED", entry=x_["entry"], stop=x_["stop"], risk=abs(x_["entry"] - x_["stop"]),
                                            rp=CFG.get("ftmo_risk_pct", 0.5), T=[x_["tgt"]], created=NOW, exp=NOW + CFG.get("ftmo_expiry_min", 120) * 60, status="pending"))
-                    if a["stage"] == "FIRED" and a.get("exec") and not held_:          # prop account (prop_exec.py): live cards only, never held ones
-                        try: m_ = PX.run(sys.modules[__name__], CFG, state, sy_, a["exec"], a["key"], NOW)
+                    if (a["stage"] == "FIRED" or a["key"].startswith("PDE|")) and a.get("exec") and not held_:   # prop account (prop_exec.py): live cards only
+                        try: m_ = PX.run(sys.modules[__name__], CFG, state, sy_, a["exec"], a["key"], NOW, system="PD SWEEP" if a["key"].startswith("PDE|") else "ICT FIRED")
                         except Exception as e: m_ = "🤖 PROP %s — not placed: error %s" % (sy_, type(e).__name__)
                         if m_:
                             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_]); state["prop"]["log"] = state["prop"]["log"][-300:]

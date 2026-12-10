@@ -151,6 +151,15 @@
       "min_rr": 0.8
     },
     "target_pct": 10.0,
-    "target_pause": true
+    "target_pause": true,
+    "pd_sweep": {
+      "enabled": true,
+      "symbols": [
+        "XAUUSD",
+        "NZDUSD",
+        "USDCAD"
+      ],
+      "min_rr": 1.5
+    }
   }
 }

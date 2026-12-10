@@ -13,7 +13,7 @@ else:
     out.append("Account: balance %s · equity %s · currency %s · leverage %s" % tuple(PX._find(s, (k,)) if k != "currency" else (s.get("currency") if isinstance(s, dict) else None) for k in ("balance", "equity", "currency", "leverage")))
     if isinstance(s, dict) and s.get("error"): out.append("AccountSummary error: %s" % s["error"])
     P = {}
-    for sym in A.CFG.get("prop", {}).get("symbols", A.CFG.get("fired_symbols", [])) + A.CFG.get("prop", {}).get("weighty", {}).get("symbols", []):
+    for sym in A.CFG.get("prop", {}).get("symbols", A.CFG.get("fired_symbols", [])) + A.CFG.get("prop", {}).get("weighty", {}).get("symbols", []) + [x for x in A.CFG.get("prop", {}).get("pd_sweep", {}).get("symbols", []) if x != "XAUUSD"]:
         b = PX._symbol(A, dict(symbol_map=A.CFG.get("prop", {}).get("symbol_map", {}), suffix=A.CFG.get("prop", {}).get("suffix", ""), symbols=P), sym)
         q = PX._api(A, "GetQuote", symbol=b) if b else {}
         out.append("%-7s -> %s %s" % (sym, b or "NOT FOUND", ("bid %s ask %s" % (q.get("bid"), q.get("ask"))) if isinstance(q, dict) and q.get("bid") else ""))
