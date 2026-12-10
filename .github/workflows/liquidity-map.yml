@@ -4,7 +4,7 @@ name: PcJ Liquidity Map alerts
 # The cron line below only restarts the chain if it ever breaks.
 # Weekdays: 28 FX pairs + BTCUSD. Weekend (Friday 22:00 to Sunday 23:00 WAT): BTCUSD only.
 # Telegram (09 Dec 2026, 13:25 WAT): Liquidity Map v2.1 (lm_scan_v21.py) goes to the second chat (Dayo, LM_TG_*) ONLY.
-# PcJ's chat (TG_*) gets nothing from lm_scan_v21.py: TG_* is blanked for it. Separate gold pathway (10 Dec 2026): lm_gold_pcj.py sends
+# PcJ's chat (TG_*) gets nothing from lm_scan_v21.py: TG_* is blanked for it. Separate gold pathway WEIGHTY (10 Dec 2026): lm_gold_pcj.py sends
 # PcJ gold SIGNALs only, 1R version, with the second chat's token blanked. lm_scan.py (the 04 Dec build) is kept
 # in the repo but no longer run.
 
@@ -58,7 +58,7 @@ jobs:
           while :; do
             git pull -q --rebase origin main || true          # pick up code changes mid-shift
             TG_BOT_TOKEN= TG_CHAT_ID= python liquidity-map/lm_scan_v21.py $args || echo "v2.1 scan failed, will retry next slot"   # second chat only
-            LM_TG_TOKEN= LM_TG_CHAT_ID= python liquidity-map/lm_gold_pcj.py || echo "gold pathway failed, will retry next slot"   # PcJ's chat: gold 1R SIGNALs only (10 Dec 2026)
+            LM_TG_TOKEN= LM_TG_CHAT_ID= python liquidity-map/lm_gold_pcj.py || echo "WEIGHTY failed, will retry next slot"   # WEIGHTY: PcJ's chat, gold 1R SIGNALs only (10 Dec 2026)
             args=""
             git add liquidity-map/state
             git diff --cached --quiet || git commit -qm "liquidity map: alert state"
