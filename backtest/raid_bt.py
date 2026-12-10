@@ -41,7 +41,7 @@ def scan(now):
         sig = ((r["rs"] >= 8) if r["sess_only"] else (bool(r["inside"]) or any(k in ("PW", "PM") for k in r["kinds"])))
         out.append(dict(key=f"{r['side']}|{round(r['L'], 6)}|{r['ds']}", now=now, ts=r["t_status"], side=r["side"], L=r["L"], ext=r["ext"], a1=r["a1"],
                         px=px, rs=r["rs"], cs=r["cs"], verdict=r["verdict"].split(" (")[0].split(":")[0], status=r["status"], sess=r["sess_only"],
-                        inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
+                        inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), mse=r["mss"]["e"] if r["mss"] else None, disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
     return out
 
 
@@ -82,6 +82,12 @@ def main():
         if x["key"] in first: continue
         if x["now"] - x["ts"] > 2 * 3600: first[x["key"]] = None; continue          # stale stage: live records it, sends nothing
         first[x["key"]] = x
+    # MSS-confirmed variant (OPTION2, 10 Dec 2026): per raid, the first scan where the M15 MSS is in (fresh: <= 2 h old), the stage is <= 12 h old
+    # and price is still inside the raid extreme. Entry there.
+    mfirst = {}
+    for x in ev:
+        if x["key"] in mfirst or not x["mss"]: continue
+        mfirst[x["key"]] = x if (x["now"] - x["mse"] <= 2 * 3600 and x["now"] - x["ts"] <= 12 * 3600) else None
     H1 = C["H1"]; sp = sorted(b["s"] for b in H1 if b.get("s") is not None); spread = (sp[len(sp) // 2] if sp else 0) * M["spec"]["point"]
     mt = [b["t"] for b in M15]; rows = []
     for x in (v for v in first.values() if v):
@@ -91,7 +97,13 @@ def main():
         R, mfe = walk(M15, bisect.bisect_left(mt, x["now"]), sg, e, st, {"R1": e + sg * risk, "R15": e + sg * 1.5 * risk, "R2": e + sg * 2 * risk, "Ropp": opp}, spread)
         rows.append(dict(sym=sym, t=x["now"], sg=sg, rs=x["rs"], cs=x["cs"], verdict=x["verdict"], status=x["status"], sess=x["sess"], sig=x["sig"], inside=x["inside"],
                          kinds=x["kinds"], mss=x["mss"], disp=x["disp"], win=x["win"], entry=e, stop=st, risk=risk, spread_r=round(spread / risk, 3), mfe=mfe, **R))
-    json.dump({sym: dict(rows=rows, scans=len(grid), secs=round(time.time() - t0))}, open(outp, "w"))
+    mrows = []
+    for x in (v for v in mfirst.values() if v):
+        sg = -x["side"]; e = x["px"]; st = x["ext"] - sg * 0.15 * x["a1"]; risk = (e - st) * sg
+        if risk <= 0: continue
+        R, mfe = walk(M15, bisect.bisect_left(mt, x["now"]), sg, e, st, {"R1": e + sg * risk, "R15": e + sg * 1.5 * risk, "R2": e + sg * 2 * risk, "Ropp": None}, spread)
+        mrows.append(dict(sym=sym, t=x["now"], sg=sg, rs=x["rs"], sess=x["sess"], sig=x["sig"], win=x["win"], entry=e, stop=st, wait=x["now"] - x["ts"], mfe=mfe, **R))
+    json.dump({sym: dict(rows=rows, mss_rows=mrows, scans=len(grid), secs=round(time.time() - t0))}, open(outp, "w"))
     print(sym, "raid reversal trades", len(rows), "scans", len(grid), "secs", round(time.time() - t0), file=sys.stderr)
 
 
