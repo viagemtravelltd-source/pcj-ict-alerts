@@ -16,13 +16,25 @@ import lm_scan_v21 as LM
 
 WIN = {"M15": 1001, "H1": 1001, "H4": 1001, "D1": 600}
 LEN = {"M15": 900, "H1": 3600, "H4": 14400, "D1": 86400}
-C = M = T = None
+C = M = T = M5E = M5T = None
 
 
 def init(d):
-    global C, M, T
+    global C, M, T, M5E, M5T
     M = json.load(open(os.path.join(d, "meta.json"))); C = json.load(open(os.path.join(d, "candles.json")))
     T = {tf: [b["t"] for b in C[tf]] for tf in WIN}
+    p = os.path.join(d, "m5.json")                                             # optional M5 bars (fetch_m5.py): M5 MSS test
+    if os.path.exists(p):
+        b5 = [dict(b, e=b["t"] + 300) for b in json.load(open(p))]
+        M5E = [e for e in LM.eng.structure(b5)[1] if e["type"] == "CHoCH"]; M5T = [e["e"] for e in M5E]
+
+
+def m5_mss(hit, now, dirn):
+    """First M5 CHoCH in the reversal direction after the raid bar opened, completed by now (None without M5 data)."""
+    if M5E is None or not M5T or M5T[0] > hit: return None
+    for e in M5E[bisect.bisect_right(M5T, hit):bisect.bisect_right(M5T, now)]:
+        if e["dir"] == dirn: return e["e"]
+    return False
 
 
 def scan(now):
@@ -41,7 +53,7 @@ def scan(now):
         sig = ((r["rs"] >= 8) if r["sess_only"] else (bool(r["inside"]) or any(k in ("PW", "PM") for k in r["kinds"])))
         out.append(dict(key=f"{r['side']}|{round(r['L'], 6)}|{r['ds']}", now=now, ts=r["t_status"], side=r["side"], L=r["L"], ext=r["ext"], a1=r["a1"],
                         px=px, rs=r["rs"], cs=r["cs"], verdict=r["verdict"].split(" (")[0].split(":")[0], status=r["status"], sess=r["sess_only"],
-                        inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), mse=r["mss"]["e"] if r["mss"] else None, disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
+                        inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), mse=r["mss"]["e"] if r["mss"] else None, m5=m5_mss(r["hit"], now, "bear" if r["side"] == 1 else "bull"), disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
     return out
 
 
@@ -96,7 +108,7 @@ def main():
         opp = x["opp"] if x["opp"] is not None and (x["opp"] - e) * sg >= risk else None
         R, mfe = walk(M15, bisect.bisect_left(mt, x["now"]), sg, e, st, {"R1": e + sg * risk, "R15": e + sg * 1.5 * risk, "R2": e + sg * 2 * risk, "Ropp": opp}, spread)
         rows.append(dict(sym=sym, t=x["now"], sg=sg, rs=x["rs"], cs=x["cs"], verdict=x["verdict"], status=x["status"], sess=x["sess"], sig=x["sig"], inside=x["inside"],
-                         kinds=x["kinds"], mss=x["mss"], disp=x["disp"], win=x["win"], entry=e, stop=st, risk=risk, spread_r=round(spread / risk, 3), mfe=mfe, **R))
+                         kinds=x["kinds"], mss=x["mss"], m5=x["m5"], disp=x["disp"], win=x["win"], entry=e, stop=st, risk=risk, spread_r=round(spread / risk, 3), mfe=mfe, **R))
     mrows = []
     for x in (v for v in mfirst.values() if v):
         sg = -x["side"]; e = x["px"]; st = x["ext"] - sg * 0.15 * x["a1"]; risk = (e - st) * sg

@@ -26,6 +26,7 @@ jobs:
           K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
           printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
           python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          python3 -I backtest/fetch_m5.py "$s" "$K" "$D/$s" || echo "M5 fetch failed: $s"
           rm -rf "$K"
           export MT_API_KEY= MT_ACCOUNT_ID=
           python3 backtest/raid_bt.py "$D" "backtest/results/raid_$s.json" "$s" 2> "backtest/results/raid_$s.log" || echo "raid failed: $s"
