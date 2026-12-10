@@ -11,6 +11,7 @@ ap = argparse.ArgumentParser(); ap.add_argument("start", type=int); ap.add_argum
 a = ap.parse_args()
 data, now = L.load_all(argparse.Namespace(from_dir=None)); end = a.end or now
 quotes = {s: (m["quote"]["bid"] + m["quote"]["ask"]) / 2 for s, (C, m) in data.items()}
+print("loaded", len(data), "instruments:", " ".join(sorted(data)), file=sys.stderr); seen = 0
 W = lambda t, f="%a %H:%M": dt.datetime.fromtimestamp(t, L.WAT).strftime(f)
 found, rejected = {}, 0
 for t in range(a.start, end, 1800):
@@ -20,6 +21,7 @@ for t in range(a.start, end, 1800):
         except Exception as e: print(s, W(t), "analyse failed:", type(e).__name__); continue
         for c in cands:
             if not c["fired"] or c.get("stage2") or not (a.start <= c["fired"] <= end): continue
+            seen += 1
             key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
             if key in found: continue
             ok = (t - c["fired"] <= 45 * 60 and t < c["expires"] and c["outcome"] is None and not c["blocked"] and c["evidence"] != "NOT SUPPORTED"
@@ -28,6 +30,7 @@ for t in range(a.start, end, 1800):
             good, why = L.validate(c, data, t)
             if not good: rejected += 1; continue
             found[key] = c
+print("fired candidates seen in the window:", seen, file=sys.stderr)
 # how each one has done since: the same candidate seen now
 done = {}
 for key, c in found.items():
