@@ -3549,8 +3549,8 @@
 "ext": 1.42141,
 "opp": 1.42547,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 1.53,
 "reach": true
 },
 {
@@ -3569,8 +3569,8 @@
 "ext": 1.42141,
 "opp": 1.42587,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 1.53,
 "reach": true
 },
 {
@@ -3589,8 +3589,8 @@
 "ext": 1.55477,
 "opp": 1.54585,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.27,
 "reach": false
 },
 {
@@ -3649,8 +3649,8 @@
 "ext": 113.438,
 "opp": 112.335,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.94,
 "reach": true
 },
 {
@@ -3669,8 +3669,8 @@
 "ext": 113.438,
 "opp": 112.838,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.94,
 "reach": true
 },
 {
@@ -3689,8 +3689,8 @@
 "ext": 113.438,
 "opp": 113.056,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.94,
 "reach": true
 },
 {
@@ -3709,8 +3709,8 @@
 "ext": 113.438,
 "opp": 112.335,
 "t": 1796829360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.94,
 "reach": true
 },
 {
@@ -4673,8 +4673,8 @@
 "ext": 1.85907,
 "opp": 1.86631,
 "t": 1796913960,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -4695,7 +4695,7 @@
 "t": 1796914861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4715,7 +4715,7 @@
 "t": 1796914861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4735,7 +4735,7 @@
 "t": 1796914861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4775,7 +4775,7 @@
 "t": 1796914861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4840,5 +4840,45 @@
 "t": 1796914861,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|-1|209.521|1796896800|RETEST HELD",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 209.31799999999998,
+"stop": 209.6565534651342,
+"ext": 209.231,
+"opp": 209.993,
+"t": 1796916660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|-1|86.897|1796896800|RETEST HELD",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 86.84700000000001,
+"stop": 86.98510819690144,
+"ext": 86.787,
+"opp": 87.249,
+"t": 1796916660,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
