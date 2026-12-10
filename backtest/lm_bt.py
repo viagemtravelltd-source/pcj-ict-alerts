@@ -116,6 +116,14 @@ def one(sym):
         r["F1"] = walk(j, sg, entry, stop, [(entry + sg * 1 * risk, 1.0)], T) / risk
         r["F15"] = walk(j, sg, entry, stop, [(entry + sg * 1.5 * risk, 1.0)], T) / risk
         r["F2"] = walk(j, sg, entry, stop, [(entry + sg * 2 * risk, 1.0)], T) / risk
+        if sym == "XAUUSD":                                    # scalp grid (10 Dec 2026): pips of $0.10; TP 50 / 75 / 100 pips; stop structural or fixed; 4 h max
+            Ts = min(T, M15[j]["e"] + 4 * 3600); r["risk_px"] = risk; r["room"] = (abs(fl["T"][0] - entry) if fl["T"] else None)
+            sc = {}
+            for tp in (50, 75, 100):
+                for sl in ("S", 50, 75, 100):
+                    stp = stop if sl == "S" else entry - sg * sl * 0.1
+                    sc[f"{tp}_{sl}"] = round(walk(j, sg, entry, stp, [(entry + sg * tp * 0.1, 1.0)], Ts) / 0.1, 1)
+            r["sc"] = sc
         rows.append(r)
     return sym, rows, spread / p
 
