@@ -1,0 +1,34 @@
+name: PcJ Liquidity Map catch-up on request
+# Runs when liquidity-map/catchup_request.txt changes. Line 1: start (unix), line 2: "send" or "dry".
+# Replays Liquidity Map v2.1 over the gap and sends the second chat (Dayo) what it missed (catchup_v21.py).
+# The printed result is committed to liquidity-map/catchup_last.txt.
+on:
+  push:
+    paths: ["liquidity-map/catchup_request.txt"]
+permissions:
+  contents: write
+concurrency:
+  group: lm-catchup
+  cancel-in-progress: false
+jobs:
+  catchup:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v4
+      - name: Replay and send
+        env:
+          MT5API_KEY: ${{ secrets.MT_API_KEY }}
+          MT5API_ACCOUNT: ${{ secrets.MT_ACCOUNT_ID }}
+          LM_TG_TOKEN: ${{ secrets.LM_TG_TOKEN }}
+          LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID }}
+        run: |
+          start=$(sed -n 1p liquidity-map/catchup_request.txt | tr -d '\r '); mode=$(sed -n 2p liquidity-map/catchup_request.txt | tr -d '\r ')
+          flag=""; [ "$mode" = "send" ] || flag="--dry-run"
+          python3 liquidity-map/catchup_v21.py "$start" $flag > liquidity-map/catchup_last.txt 2>&1 || true
+          tail -60 liquidity-map/catchup_last.txt
+          git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
+          git add liquidity-map/catchup_last.txt
+          git diff --cached --quiet || git commit -qm "LM catch-up result ($mode)"
+          git pull -q --rebase origin main || true
+          git push -q || true
