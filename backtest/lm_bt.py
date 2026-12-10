@@ -38,7 +38,7 @@ def one(sym):
             o.append(L)
         return o[:3]
     TR = {}
-    for tf in ("D1",):
+    for tf in ("D1", "H4", "H1"):
         tr, _ = eng.structure(comp[tf]); TR[tf] = (E.ends[tf], tr)
     def trend(tf, t):
         ends, tr = TR[tf]; i = bisect.bisect_right(ends, t) - 1
@@ -104,9 +104,19 @@ def one(sym):
         if M15[j]["e"] < start: continue
         T = end_of(M15[j]["e"]); risk = abs(entry - stop)
         if risk <= 0: continue
-        try: w1 = E.bias(M15[j]["e"])["w1"] == ("bull" if sg == 1 else "bear")
+        dn = "bull" if sg == 1 else "bear"; xb = None
+        try: xb = E.bias(M15[j]["e"]); w1 = xb["w1"] == dn
         except Exception: w1 = None
+        te = M15[j]["e"]
+        # live Liquidity Map score stamps (approximation, 10 Dec 2026): W1, D1, H4 not against, H1, zone, M15 CHoCH, array, room 1.5R+, London / NY AM
+        h4t, h1t = trend("H4", te), trend("H1", te)
+        zone = bool(xb) and xb.get("loc") == ("discount" if sg == 1 else "premium")
+        arr = bool(xb) and any(a[0] == dn and min(entry, stop) <= a[2] and max(entry, stop) >= a[1] for a in xb.get("arr", []))
+        d1b = [b for b in comp["D1"] if b["e"] <= te][-20:]
+        r20 = ((entry - min(b["l"] for b in d1b)) / (max(b["h"] for b in d1b) - min(b["l"] for b in d1b)) * 100) if len(d1b) >= 10 and max(b["h"] for b in d1b) > min(b["l"] for b in d1b) else 50
+        score = sum([bool(w1), bool(fl["d1"]), h4t != ("bear" if sg == 1 else "bull"), h1t == dn, zone, True, arr, bool(fl["gate"]), ses(M15[j]["t"]) in ("London", "NY AM")])
         r = dict(setup=st, sym=sym, ho=M15[j]["e"] >= split, kz=fl["kz"], d1=fl["d1"], w1=w1, gate=fl["gate"], sg=sg, t=M15[j]["e"], delay=fl.get("delay"),
+                 score=score, r20=round(r20), r20ok=(r20 <= 50) if sg == 1 else (r20 >= 50),
                  rr1=(abs(fl["T"][0] - entry) / risk) if fl["T"] else None)
         if st == "A" and fl["T"]:
             w = [0.4, 0.35, 0.25][:len(fl["T"])]; w[-1] += 1 - sum(w)

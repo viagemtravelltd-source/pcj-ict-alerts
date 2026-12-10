@@ -13,9 +13,9 @@ jobs:
     timeout-minutes: 150
     strategy:
       fail-fast: false
-      max-parallel: 7
+      max-parallel: 12
       matrix:
-        sym: [AUDCAD, AUDCHF, AUDJPY, AUDNZD, CADCHF, CADJPY, CHFJPY, EURCAD, EURCHF, EURJPY, EURNZD, GBPAUD, GBPCAD, GBPCHF, GBPNZD, NZDCAD, NZDCHF, NZDJPY, XAGUSD]
+        sym: [AUDCAD, AUDCHF, AUDJPY, AUDNZD, AUDUSD, BTCUSD, CADCHF, CADJPY, CHFJPY, EURAUD, EURCAD, EURCHF, EURGBP, EURJPY, EURNZD, EURUSD, GBPAUD, GBPCAD, GBPCHF, GBPJPY, GBPNZD, GBPUSD, NZDCAD, NZDCHF, NZDJPY, NZDUSD, USDCAD, USDCHF, USDJPY, USOIL, USTEC, XAGUSD, XAUUSD]
     steps:
       - uses: actions/checkout@v4
       - name: Fetch candles and run the backtests
