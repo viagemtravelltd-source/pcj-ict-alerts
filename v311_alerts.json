@@ -964,12 +964,59 @@
   "rp": 1.0,
   "exp": 1796860800,
   "created": 1796850067,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 2.3,
+  "reason": "targets",
   "alerted": true,
   "zone": null,
   "filled": 1796860800,
-  "filled_wat": "Thu 10 Dec, 1:00 AM"
+  "filled_wat": "Thu 10 Dec, 1:00 AM",
+  "exit_wat": "Thu 10 Dec, 3:00 AM"
+ },
+ {
+  "id": "v311|S|EURGBP|1796842800|1",
+  "sym": "EURGBP",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 0.8340200000000001,
+  "stop": 0.8331508810642634,
+  "risk": 0.0008691189357367124,
+  "T": [
+   0.83476,
+   0.83565,
+   0.83683
+  ],
+  "rp": 0.5,
+  "exp": 1796947200,
+  "created": 1796868066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "awaiting": true,
+  "tap_level": 0.8340200000000001
+ },
+ {
+  "id": "v311|S|BTCUSD|1796860800|-1",
+  "sym": "BTCUSD",
+  "sg": -1,
+  "kind": "with-trend",
+  "entry": 49856.9,
+  "stop": 51282.63310890794,
+  "risk": 1425.733108907938,
+  "T": [
+   48745.46,
+   46797.62,
+   46322.46522001
+  ],
+  "rp": 1.0,
+  "exp": 1796947200,
+  "created": 1796868066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null
  }
 ]
