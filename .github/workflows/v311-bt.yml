@@ -1,0 +1,37 @@
+name: PcJ v3.11 backtest on request
+# Runs when backtest/v311_request.txt changes. One job per symbol (in parallel): pulls ~17 months of candles (read-only), replays the live
+# v3.11 setup code at every H1 close (backtest/v311_bt.py) and commits backtest/results/v311_<SYMBOL>.json. Sends nothing.
+on:
+  push:
+    paths: ["backtest/v311_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        sym: [XAUUSD, EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, NZDUSD, USDCAD, GBPJPY, EURAUD, EURGBP, USOIL, USTEC, BTCUSD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and replay v3.11
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          rm -rf "$K"
+          MT_API_KEY= MT_ACCOUNT_ID= python3 backtest/v311_bt.py "$s" "$D" > "backtest/results/v311_$s.json" || echo "v3.11 backtest failed: $s"
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          git add backtest/results/v311_${{ matrix.sym }}.json
+          git diff --cached --quiet || git commit -qm "v3.11 backtest ${{ matrix.sym }}"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 10 + 3)); done
