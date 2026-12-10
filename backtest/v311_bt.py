@@ -4,11 +4,12 @@ beyond the last M15 swing against the trade = market entry; stop = pullback extr
 >= 0.3R, TP2 >= 1.5R). Management as live: TP 40 / 35 / 25 (one target = 100 %), stop to entry after TP1, FX closed at the Friday
 close. Usage: v311_bt.py SYMBOL DATA_DIR > rows.json"""
 import bisect, datetime as dt, importlib.util, json, os, sys
+ARGS = list(sys.argv)
 HERE = os.path.dirname(os.path.dirname(os.path.abspath(__file__))); sys.path.insert(0, HERE)
 os.environ["TG_BOT_TOKEN"] = ""; os.environ["TG_CHAT_ID"] = ""
 sp = importlib.util.spec_from_file_location("V", os.path.join(HERE, "v311_scan.py")); V = importlib.util.module_from_spec(sp); sp.loader.exec_module(V)
 eng = V.eng
-SYM = sys.argv[1]; d = os.path.join(sys.argv[2], SYM)
+SYM = ARGS[1]; d = os.path.join(ARGS[2], SYM)
 m = json.load(open(d + "/meta.json")); C = json.load(open(d + "/candles.json"))
 E = eng.Engine(C, m["pull_unix"], SYM)
 H1, H4, D1, W1, M = E.comp["H1"], E.comp["H4"], E.comp["D1"], E.comp["W1"], E.comp["M15"]

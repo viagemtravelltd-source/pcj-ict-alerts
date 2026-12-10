@@ -27,11 +27,11 @@ jobs:
           printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
           python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
           rm -rf "$K"
-          MT_API_KEY= MT_ACCOUNT_ID= python3 backtest/v311_bt.py "$s" "$D" > "backtest/results/v311_$s.json" || echo "v3.11 backtest failed: $s"
+          MT_API_KEY= MT_ACCOUNT_ID= python3 backtest/v311_bt.py "$s" "$D" > "backtest/results/v311_$s.json" 2> "backtest/results/v311_$s.log" || echo "v3.11 backtest failed: $s"
       - name: Commit
         run: |
           git config user.name "pcj-backtest"
           git config user.email "pcj-backtest@users.noreply.github.com"
-          git add backtest/results/v311_${{ matrix.sym }}.json
+          git add backtest/results/v311_${{ matrix.sym }}.json backtest/results/v311_${{ matrix.sym }}.log
           git diff --cached --quiet || git commit -qm "v3.11 backtest ${{ matrix.sym }}"
           for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 10 + 3)); done
