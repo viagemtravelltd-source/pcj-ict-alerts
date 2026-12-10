@@ -3818,8 +3818,8 @@
 "stop": 1.9762633512932377,
 "tp1": 1.98372,
 "t": 1796886859,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -4332,5 +4332,57 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|1|175.165|1796896800|FAILED ACCEPTANCE",
+"sym": "EURJPY",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 175.071,
+"stop": 175.2994660222202,
+"ext": 175.268,
+"opp": 174.738,
+"t": 1796904060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADCHF|1|0.59999|1796860800|ACCEPTED",
+"sym": "CADCHF",
+"sg": 1,
+"sess": false,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 5,
+"entry": 0.6002799999999999,
+"stop": 0.5995247679487355,
+"ext": 0.60047,
+"opp": 0.59564,
+"t": 1796904060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1796904000",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 87.249,
+"stop": 87.33844609362278,
+"tp1": 87.182,
+"t": 1796904060,
+"status": "pending",
+"R": null
 }
 ]
