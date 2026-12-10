@@ -4349,8 +4349,8 @@
 "ext": 175.268,
 "opp": 174.738,
 "t": 1796904060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -4525,9 +4525,9 @@
 "ext": 1.55072,
 "opp": 1.55742,
 "t": 1796911260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -4574,7 +4574,7 @@
 "stop": 2.4031333401699047,
 "tp1": 2.41145,
 "t": 1796911260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -4595,7 +4595,7 @@
 "t": 1796912161,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4653,6 +4653,26 @@
 "ext": 46.796,
 "opp": 44.868,
 "t": 1796912161,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.86257|1796896800|RETEST HELD",
+"sym": "GBPCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 1.86025,
+"stop": 1.8635338082560713,
+"ext": 1.85907,
+"opp": 1.86631,
+"t": 1796913960,
 "status": "open",
 "R": null,
 "reach": null
