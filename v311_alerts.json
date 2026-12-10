@@ -1058,13 +1058,14 @@
   "rp": 0.5,
   "exp": 1796947200,
   "created": 1796893274,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.32,
+  "reason": "targets",
   "alerted": true,
   "zone": null,
   "filled": 1796900400,
-  "filled_wat": "Thu 10 Dec, 12:00 PM"
+  "filled_wat": "Thu 10 Dec, 12:00 PM",
+  "exit_wat": "Thu 10 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USDCHF|1796886000|1",
@@ -1102,7 +1103,7 @@
   "rp": 1.0,
   "exp": 1796947200,
   "created": 1796904066,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1111,7 +1112,9 @@
    "lo": 0.83442,
    "hi": 0.83448,
    "t": 1796886000
-  }
+  },
+  "filled": 1796914800,
+  "filled_wat": "Thu 10 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USTEC|1796896800|1",
@@ -1129,9 +1132,9 @@
   "rp": 1.0,
   "exp": 1796947200,
   "created": 1796904066,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.41,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "fvg": {
@@ -1140,7 +1143,8 @@
    "t": 1796896800
   },
   "filled": 1796911200,
-  "filled_wat": "Thu 10 Dec, 3:00 PM"
+  "filled_wat": "Thu 10 Dec, 3:00 PM",
+  "exit_wat": "Thu 10 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USOIL|1796904000|1",
