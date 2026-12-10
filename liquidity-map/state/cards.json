@@ -3783,7 +3783,7 @@
 "t": 1796886859,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -3806,7 +3806,7 @@
 "stop": 1.6526246279708687,
 "tp1": 1.64985,
 "t": 1796886859,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -3820,5 +3820,25 @@
 "t": 1796886859,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|-1|0.46188|1796860800|RETEST HELD",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 3,
+"entry": 0.46131,
+"stop": 0.46226252594706446,
+"ext": 0.4612,
+"opp": 0.46599,
+"t": 1796887860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
