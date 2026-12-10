@@ -364,7 +364,7 @@ def card(c, quotes, head="SIGNAL"):
           "Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves" if c.get("exit_1r") else
           "Backtest 07 Dec 2026, gold, CHoCH-close entry: 76 trades, PF 1.79" if c["sym"] == "XAUUSD" and c["setup"] == "A" else
           "Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules")
-    if c.get("exit_1r"):
+    if c.get("exit_1r"):                                                      # gold 1R version (PcJ's gold pathway, lm_gold_pcj.py)
         w1ok = tr["W1"] == ("bullish" if c["sg"] == 1 else "bearish")
         L.append("Exit rule (gold, 10 Dec 2026): 100% at 1R · passed the 1.5R-to-liquidity entry rule (first level " + f(c, c["T_liq"][0]) + ")")
         L.append("W1 " + ("agrees ✓ — backtest 27 trades, 67% win, PF 1.89" if w1ok else "against ✗ (shown, not required) — backtest 34 trades, 53% win, PF 1.26"))
@@ -905,15 +905,8 @@ def main():
             good, why = validate(c, data, now)
             if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
             c["amdx"] = amdx_lines(c["sym"], data, now)
-        if not ok: continue
-        # 10 Dec 2026 10:35 WAT: the second chat (Dayo) gets every SIGNAL exactly as before; PcJ's chat gets gold only, in the
-        # gold 1R version (100% at 1R, W1 shown). Config: signals_pcj (PcJ gets anything at all), pcj_symbols, gold_1r.
-        if telegram(card(c, quotes), a.dry_run, c["sym"], only="second"): state[key] = now; sent += 1; log_alert(log, c, key, now)
-        if LMC.get("signals_pcj", True) and c["sym"] in LMC.get("pcj_symbols", ["XAUUSD"]):
-            g = dict(c)
-            if c["sym"] == "XAUUSD" and c["setup"] == "A" and LMC.get("gold_1r", True):
-                g["T_liq"] = c["T"]; g["T"] = [c["entry"] + c["sg"] * c["risk"]]; g["exit_1r"] = True
-            if telegram(card(g, quotes), a.dry_run, c["sym"], only="pcj"): state[key] = now; sent += 1; log_alert(log, g, key + "|pcj", now)
+        to = None if LMC.get("signals_pcj", True) else "second"            # signals_pcj false = PcJ's chat gets no SIGNALs; the second chat still does
+        if ok and telegram(card(c, quotes), a.dry_run, c["sym"], only=to): state[key] = now; sent += 1; log_alert(log, c, key, now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []; sbook = {}
     pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
     for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
@@ -972,9 +965,9 @@ def main():
             nyx = dt.datetime.fromtimestamp(now, NY); k = f"asia|report|{nyx.date()}"
             if nyx.weekday() < 5 and nyx.hour == 0 and k not in state:
                 txt = AS.report(data, now)
-                if txt and telegram(txt, a.dry_run, label="", only="second"): state[k] = now   # PcJ has Asian v1.5 from the ICT sender
+                if txt and telegram(txt, a.dry_run, label=""): state[k] = now
             for key, txt in AS.cards(data, now, state):
-                if telegram(txt, a.dry_run, label="", only="second"): state[key] = now; sent += 1
+                if telegram(txt, a.dry_run, label=""): state[key] = now; sent += 1
         except Exception as e: print("asian module failed:", type(e).__name__, e)
     # Confluence-zone heads-up (information only): PcJ's chat, focus list, one per zone per day (config liquidity_map.zone_alerts)
     if LMC.get("zone_alerts", True):
@@ -997,7 +990,7 @@ def main():
         except ValueError: continue
         if day < dt.datetime.fromtimestamp(now, SS.WAT).date() - dt.timedelta(days=1): continue
         txt = open(os.path.join(bdir, fn), encoding="utf-8").read().strip()
-        if txt and telegram(txt, a.dry_run, only="second"): state[f"brief|{fn}"] = now; sent += 1   # PcJ gets briefs from the ICT sender
+        if txt and telegram(txt, a.dry_run): state[f"brief|{fn}"] = now; sent += 1
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
     if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
@@ -1011,7 +1004,6 @@ def main():
         if a.digest or forced or k not in state:
             sent_any = False
             for who, keep in (("second", lambda x: True), ("pcj", lambda x: x in FOCUS)):     # PcJ's watchlist: focus instruments only
-                if who == "pcj" and not LMC.get("digest_pcj", True): continue           # PcJ gets the ICT watchlist instead
                 txt = digest([c for c in cands if keep(c["sym"])], quotes, now)
                 if who == "pcj": txt = txt.replace("28 FX pairs + gold, silver, oil, Nasdaq (+ BTC) scanned", "Focus list (13 instruments) scanned")
                 rr = sorted([r for r in allr if r["status"] != "RAID" and not r["sess_only"] and keep(r["sym"])], key=lambda r: (-r["sig"], -max(r["rs"], r["cs"])))
@@ -1021,13 +1013,13 @@ def main():
                 txt += session_digest({k: v for k, v in sbook.items() if keep(k)}, now)
                 txt += calendar_block(now, week=(slot == "pre-London" and nyn.weekday() == 0))   # Monday pre-London: whole week
                 sent_any |= telegram(txt, a.dry_run, only=who)
-            try: sent_any |= telegram(align_block(data, cands, now), a.dry_run, only=None if LMC.get("digest_pcj", True) else "second")
+            try: sent_any |= telegram(align_block(data, cands, now), a.dry_run)     # three-system alignment, both chats
             except Exception as e: print("alignment failed:", type(e).__name__, e)
             if sent_any: state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)
     if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
         k = f"weekly|{nyd.date()}"
-        if k not in state and telegram(weekly_card(log, now, rlog), a.dry_run, only="second"): state[k] = now   # PcJ: gold SIGNALs only
+        if k not in state and telegram(weekly_card(log, now, rlog), a.dry_run): state[k] = now
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)

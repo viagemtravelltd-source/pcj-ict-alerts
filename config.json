@@ -38,7 +38,13 @@
     "AUDUSD",
     "NZDUSD",
     "USDCAD",
+    "XAUUSD",
     "USTEC",
+    "BTCUSD"
+  ],
+  "s1_alerts": true,
+  "s1_symbols": [
+    "XAUUSD",
     "BTCUSD"
   ],
   "v311": {
@@ -69,12 +75,9 @@
     "watch_cards": false,
     "strict": true,
     "paused": false,
-    "signals_pcj": true,
-    "zone_alerts": false,
-    "digest_pcj": false,
-    "gold_1r": true,
-    "pcj_symbols": [
-      "XAUUSD"
-    ]
+    "signals_pcj": false,
+    "gold_pcj": {
+      "paused": false
+    }
   }
 }

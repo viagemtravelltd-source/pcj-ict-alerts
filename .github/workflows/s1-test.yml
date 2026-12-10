@@ -1,0 +1,34 @@
+name: PcJ Asian S1 card on request
+# Runs when asian/s1_request.txt changes (first line: symbol, e.g. XAUUSD). Builds the Asian Session Intelligence v1.5
+# S1 trade setup card (asian_s1.py) from the live feed and sends it, marked TEST, to PcJ's Telegram chat only.
+# The card is also committed to asian/s1_last.txt.
+on:
+  push:
+    paths: ["asian/s1_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: s1-test
+  cancel-in-progress: false
+jobs:
+  s1:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Build and send the S1 card
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          s=$(grep -v '^#' asian/s1_request.txt | tr -d '\r' | awk 'NF' | head -1)
+          python3 asian_s1.py "${s:-XAUUSD}" --send --test > asian/s1_last.txt 2>&1 || true
+          cat asian/s1_last.txt
+          git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
+          git add asian/s1_last.txt
+          git diff --cached --quiet || git commit -qm "S1 card"
+          git pull -q --rebase origin main || true
+          git push -q || true
