@@ -160,10 +160,23 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     if eq <= floor_max:
         P["killed"] = "equity %.2f reached the total-loss guard %.2f (%.1f%%) on %s" % (eq, floor_max, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
     if eq <= floor_day: return head + "not placed: daily-loss guard (equity %.2f, guard %.2f = day start %.2f - %.1f%% of %.0f)" % (eq, floor_day, P["day_start"], dl, ini)
-    room = min(eq - floor_day, eq - floor_max)                                  # never risk more than half the room left to a guard
-    if bal * C.get("risk_pct", 0.5) / 100 > room / 2: return head + "not placed: only %.2f left before a loss guard; the trade's risk would use more than half of it" % room
+    pd_, pm_ = PLANS.get(C.get("plan", ""), (5.0, 10.0))                         # the firm's own limits (a breach loses the account)
+    hard_day = P["day_start"] - ini * (pd_ or 100) / 100
+    hard_max = (P.get("hw", ini) if C.get("plan") in TRAILING else ini) - ini * pm_ / 100
     op = _api(A, "OpenedOrders")
     mine = [o for o in (op if isinstance(op, list) else []) if _find(o, ("expertId", "magic", "magicNumber")) == MAGIC]
+    open_risk = 0.0                                                             # money still at risk on this system's open trades (entry to stop)
+    for o in mine:
+        po, so, lo = _find(o, ("openPrice", "priceOpen")), _find(o, ("stopLoss", "stoploss", "sl")), _find(o, ("lots", "volume"))
+        pr = _find(o, ("profit",), 0.0)
+        if po and so and lo:
+            pp = _api(A, "SymbolParams", symbol=o.get("symbol")); si_ = pp.get("symbolInfo", {}) if isinstance(pp, dict) else {}
+            if si_.get("tickSize") and si_.get("tickValue"): open_risk += max(0.0, abs(po - so) / si_["tickSize"] * si_["tickValue"] * lo + min(pr, 0))
+            else: open_risk += bal * C.get("risk_pct", 0.5) / 100
+        else: open_risk += bal * C.get("risk_pct", 0.5) / 100
+    room = min(eq - hard_day, eq - hard_max) - open_risk - ini * C.get("buffer_pct", 0.2) / 100   # every open stop + this one must still leave a buffer
+    if bal * C.get("risk_pct", 0.5) / 100 > room:
+        return head + "not placed: a loss on this trade could take equity within %.1f%% of FTMO's limit (room left %.2f)" % (C.get("buffer_pct", 0.2), room + ini * C.get("buffer_pct", 0.2) / 100)
     if len(mine) >= C.get("max_open", 3): return head + "not placed: %d prop positions already open (max %d)" % (len(mine), C.get("max_open", 3))
     bs = _symbol(A, P, sym)
     if not bs: return head + "not placed: %s not found on the prop account (set prop.symbol_map)" % sym
