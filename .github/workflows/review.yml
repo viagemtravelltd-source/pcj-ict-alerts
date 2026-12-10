@@ -1,0 +1,33 @@
+name: PcJ alert review on request
+# Runs when backtest/review.txt changes: backtest/review_ict.py rebuilds and scores the ICT trade alerts since Monday
+# (reads prices only, sends nothing), updates ict_alerts.json and commits backtest/results/review_ict.json.
+on:
+  push:
+    paths: ["backtest/review.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: review
+  cancel-in-progress: false
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - name: Rebuild and score
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          mkdir -p backtest/results
+          python3 -I backtest/review_ict.py > backtest/results/review_ict.json 2> backtest/results/review_ict.log || echo "review failed"
+      - name: Commit
+        run: |
+          git config user.name "pcj-review"
+          git config user.email "pcj-review@users.noreply.github.com"
+          git add backtest/results/review_ict.json backtest/results/review_ict.log ict_alerts.json
+          git diff --cached --quiet || git commit -qm "alert review"
+          git pull -q --rebase origin main || true
+          git push -q || true
