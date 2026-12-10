@@ -104,7 +104,9 @@ def one(sym):
         if M15[j]["e"] < start: continue
         T = end_of(M15[j]["e"]); risk = abs(entry - stop)
         if risk <= 0: continue
-        r = dict(setup=st, sym=sym, ho=M15[j]["e"] >= split, kz=fl["kz"], d1=fl["d1"], t=M15[j]["e"],
+        try: w1 = E.bias(M15[j]["e"])["w1"] == ("bull" if sg == 1 else "bear")
+        except Exception: w1 = None
+        r = dict(setup=st, sym=sym, ho=M15[j]["e"] >= split, kz=fl["kz"], d1=fl["d1"], w1=w1, gate=fl["gate"], sg=sg, t=M15[j]["e"],
                  rr1=(abs(fl["T"][0] - entry) / risk) if fl["T"] else None)
         if st == "A" and fl["T"]:
             w = [0.4, 0.35, 0.25][:len(fl["T"])]; w[-1] += 1 - sum(w)
@@ -113,6 +115,7 @@ def one(sym):
             r["ORIG"] = walk(j, sg, entry, stop, [(entry + sg * 2 * risk, 1.0)], T) / risk
         r["F1"] = walk(j, sg, entry, stop, [(entry + sg * 1 * risk, 1.0)], T) / risk
         r["F15"] = walk(j, sg, entry, stop, [(entry + sg * 1.5 * risk, 1.0)], T) / risk
+        r["F2"] = walk(j, sg, entry, stop, [(entry + sg * 2 * risk, 1.0)], T) / risk
         rows.append(r)
     return sym, rows, spread / p
 
