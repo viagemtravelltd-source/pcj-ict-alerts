@@ -121,7 +121,7 @@ def scan(sym):
                              "Raid: %s of %s %s" % ("sell-side" if g["side"] == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"])),
                              "Entry %s · Stop %s · Target %s (%gR) → close 100%%" % (px(g["entry"]), px(g["stop"]), px(g["tgt"]), rm),
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
-                             checks(al, w1, htf, kz), "Status: " + st, ev, CFG.get("fired_evidence", ""), "Engine rule on closed bars. Not financial advice."])
+                             checks(al, w1, htf, kz), "Status: " + st, ev, (CFG.get("fired_evidence", "") if kz else CFG.get("fired_evidence_outside_kz", "")), "Engine rule on closed bars. Not financial advice."])
             out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
         S1EV = {"XAUUSD": {True: "Backtest gold ~17 months (W1 agrees, any hour, 2R): 158 trades, 48% win, PF 1.34.",
                            False: "Backtest gold ~17 months (W1 not aligned): 51 trades, 39% win, PF 0.77 (recent half 1.03). No proven edge — small size."},
