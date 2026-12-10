@@ -33,12 +33,8 @@
   "fired_symbols": [
     "EURUSD",
     "GBPUSD",
-    "USDJPY",
-    "USDCHF",
     "AUDUSD",
-    "NZDUSD",
     "USDCAD",
-    "XAUUSD",
     "USTEC",
     "BTCUSD"
   ],
@@ -109,5 +105,10 @@
       "no_trade_note": true,
       "min_room": 1.25
     }
-  }
+  },
+  "pd_symbols": [
+    "XAUUSD",
+    "NZDUSD",
+    "USDCAD"
+  ]
 }

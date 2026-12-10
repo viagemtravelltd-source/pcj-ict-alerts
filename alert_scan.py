@@ -87,6 +87,11 @@ def gb_text(sym, r, stage, spread):
     return "\n".join(L)
 
 
+PDEV = {"XAUUSD": "Backtest gold ~17 months: 78 trades, 53% win, PF 1.49, positive in both halves.",          # PD sweep entry evidence (suite 10 Dec 2026)
+        "NZDUSD": "Backtest NZDUSD ~17 months: 111 trades, PF 1.24 (older half 0.93, recent 1.60).",
+        "USDCAD": "Backtest USDCAD ~17 months: 108 trades, PF 1.21 (older half 1.44, recent 1.01)."}
+
+
 def scan(sym):
     """Returns (symbol, alerts or None, note)."""
     try:
@@ -145,7 +150,7 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
-        if CFG.get("pd_sweep_alerts", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
+        if CFG.get("pd_sweep_alerts", False) and sym in CFG.get("pd_symbols", ["XAUUSD"]):      # 10 Dec 2026: gold + NZDUSD + USDCAD
             # Gold PDL / PDH sweep and reclaim, earlier version (09 Dec 2026). HEADS-UP when an H1 bar sweeps the previous day's
             # low / high and closes back inside; ENTRY at the first M15 CHoCH after that close (within 24 h, void on a close back
             # beyond the level). Stop = sweep extreme -/+ 0.15 H1 ATR, 2R. H4 trend not against. Backtest gold ~17 months:
@@ -165,7 +170,7 @@ def scan(sym):
                     side = "BUY" if sg == 1 else "SELL"; nm = "previous day's %s %s" % ("low" if sg == 1 else "high", px(lev))
                     if x["e"] >= LB:
                         out.append(dict(key="PDW|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
-                            "\U0001F7E8 HEADS-UP — %s XAUUSD · sweep and reclaim" % side,
+                            "\U0001F7E8 HEADS-UP — %s %s · sweep and reclaim" % (side, sym),
                             "H1 swept the %s (%s %s) and closed back inside at %s · %s WAT" % (nm, "low" if sg == 1 else "high", px(ext), px(x["c"]), wat(x["e"])),
                             "No order yet. ENTRY alert follows on the first M15 change of character %s." % ("up" if sg == 1 else "down"),
                             "Void if price closes back %s %s." % ("below" if sg == 1 else "above", px(lev)), "Not financial advice."])))
@@ -179,13 +184,13 @@ def scan(sym):
                         e_ = M15[k]["c"]; st_ = xt - sg * 0.15 * E.atr_h1[j]; rk = (e_ - st_) * sg
                         if rk <= 0: break
                         out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, text="\n".join([
-                            "\U0001F7E6 GOLD SWEEP ENTRY — %s %s XAUUSD · PDL / PDH sweep and reclaim" % ("\U0001F7E2" if sg == 1 else "\U0001F534", side),
+                            "\U0001F7E6 %s SWEEP ENTRY — %s %s %s · PDL / PDH sweep and reclaim" % ("GOLD" if sym == "XAUUSD" else sym, "\U0001F7E2" if sg == 1 else "\U0001F534", side, sym),
                             "━━━━━━━━━━━━━━━━",
                             "ORDER: %s NOW at market ≈ %s" % (side, px(e_)),
                             "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(st_), px(e_ + sg * 2 * rk)),
                             "━━━━━━━━━━━━━━━━",
                             "Why: H1 swept the %s at %s WAT, closed back inside; M15 CHoCH closed %s WAT · H4 %s" % (nm, wat(x["e"]), wat(ev["e"]), h4at(ev["e"]) or "range"),
-                            "Backtest gold ~17 months: 78 trades, 53% win, PF 1.49, positive in both halves. Paper trade first. Not financial advice."])))
+                            PDEV.get(sym, "Backtest: no evidence for this instrument") + " Paper trade first. Not financial advice."])))
                         break
         if CFG.get("ref_models", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
             # ICT reference models (section 9): Money Candle C3 · PDL / PDH sweep reversal · Turtle Soup — H1 close entry, 2R,
