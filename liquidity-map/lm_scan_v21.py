@@ -958,9 +958,9 @@ def main():
             nyx = dt.datetime.fromtimestamp(now, NY); k = f"asia|report|{nyx.date()}"
             if nyx.weekday() < 5 and nyx.hour == 0 and k not in state:
                 txt = AS.report(data, now)
-                if txt and telegram(txt, a.dry_run, label=""): state[k] = now
+                if txt and telegram(txt, a.dry_run, label="", only="second"): state[k] = now   # PcJ has Asian v1.5 from the ICT sender
             for key, txt in AS.cards(data, now, state):
-                if telegram(txt, a.dry_run, label=""): state[key] = now; sent += 1
+                if telegram(txt, a.dry_run, label="", only="second"): state[key] = now; sent += 1
         except Exception as e: print("asian module failed:", type(e).__name__, e)
     # Confluence-zone heads-up (information only): PcJ's chat, focus list, one per zone per day (config liquidity_map.zone_alerts)
     if LMC.get("zone_alerts", True):
@@ -983,7 +983,7 @@ def main():
         except ValueError: continue
         if day < dt.datetime.fromtimestamp(now, SS.WAT).date() - dt.timedelta(days=1): continue
         txt = open(os.path.join(bdir, fn), encoding="utf-8").read().strip()
-        if txt and telegram(txt, a.dry_run): state[f"brief|{fn}"] = now; sent += 1
+        if txt and telegram(txt, a.dry_run, only="second"): state[f"brief|{fn}"] = now; sent += 1   # PcJ gets briefs from the ICT sender
     slot = None
     if nyn.hour == 1 and nyn.minute < 15: slot = "pre-London"                  # 07:00 WAT in winter: an hour before London opens
     if nyn.hour == 6 and 30 <= nyn.minute < 45: slot = "pre-NY"                # 12:30 WAT in winter: before the 07:00 NY killzone
@@ -997,6 +997,7 @@ def main():
         if a.digest or forced or k not in state:
             sent_any = False
             for who, keep in (("second", lambda x: True), ("pcj", lambda x: x in FOCUS)):     # PcJ's watchlist: focus instruments only
+                if who == "pcj" and not LMC.get("digest_pcj", True): continue           # PcJ gets the ICT watchlist instead
                 txt = digest([c for c in cands if keep(c["sym"])], quotes, now)
                 if who == "pcj": txt = txt.replace("28 FX pairs + gold, silver, oil, Nasdaq (+ BTC) scanned", "Focus list (13 instruments) scanned")
                 rr = sorted([r for r in allr if r["status"] != "RAID" and not r["sess_only"] and keep(r["sym"])], key=lambda r: (-r["sig"], -max(r["rs"], r["cs"])))
@@ -1006,7 +1007,7 @@ def main():
                 txt += session_digest({k: v for k, v in sbook.items() if keep(k)}, now)
                 txt += calendar_block(now, week=(slot == "pre-London" and nyn.weekday() == 0))   # Monday pre-London: whole week
                 sent_any |= telegram(txt, a.dry_run, only=who)
-            try: sent_any |= telegram(align_block(data, cands, now), a.dry_run)     # three-system alignment, both chats
+            try: sent_any |= telegram(align_block(data, cands, now), a.dry_run, only=None if LMC.get("digest_pcj", True) else "second")
             except Exception as e: print("alignment failed:", type(e).__name__, e)
             if sent_any: state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)
