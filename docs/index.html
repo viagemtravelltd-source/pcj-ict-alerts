@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PcJ Live</title>
-<meta name="robots" content="noindex"><meta name="x-claude-search" content="A live trading-desk chart page for the PcJ procedure v3.11 and ICT v2.4 scanners, the Asian Session v1.5 view and the Liquidity Map v2.1, switchable between the four. Pick an instrument to see its last three days of hourly candles with support and resistance zones, previous-day high and low, and any open or pending setup drawn on the chart, beside the trend, conviction and ICT cross-check. A table below compares every instrument at once. Dark terminal style in gold, green and red.">
+<meta name="robots" content="noindex"><meta name="x-claude-search" content="A live trading-desk chart page for the PcJ procedure v3.11 and ICT v2.4 scanners and the Liquidity Map v2.1, switchable between the three. Pick an instrument to see its last three days of hourly candles with support and resistance zones, previous-day high and low, and any open or pending setup drawn on the chart, beside the trend, conviction and ICT cross-check. A table below compares every instrument at once. Dark terminal style in gold, green and red.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a trading desk's live screen — terse, numeric, nothing decorative.
@@ -44,7 +44,7 @@ h1 b{color:var(--g2);font-weight:700}
 <div class="wrap">
 <header>
   <h1><b id="engT">v3.11</b> Live · <span id="symT">—</span></h1>
-  <div id="mode" role="group" aria-label="Engine"><button type="button" data-m="v311" aria-pressed="true">v3.11</button><button type="button" data-m="ict" aria-pressed="false">ICT v2.4</button><button type="button" data-m="asia" aria-pressed="false">Asian v1.5</button><button type="button" data-m="lm" aria-pressed="false">Liquidity Map</button></div>
+  <div id="mode" role="group" aria-label="Engine"><button type="button" data-m="v311" aria-pressed="true">v3.11</button><button type="button" data-m="ict" aria-pressed="false">ICT v2.4</button><button type="button" data-m="lm" aria-pressed="false">Liquidity Map</button></div>
   <div id="status"><span class="dot" id="dot"></span><span id="stxt">Connecting…</span></div>
 </header>
 <nav id="strip" aria-label="Instruments"></nav>
@@ -87,7 +87,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--g2) 7%
 <section class="card" style="margin-top:14px">
   <h2 style="margin-top:0">All instruments</h2>
   <div class="scroll"><table id="tbl"><thead><tr><th>Instrument</th><th class="n">Price</th><th>D1</th><th>H4</th><th>W1</th><th>Conviction</th><th>ICT</th><th>Nearest zone</th><th>Setups</th><th class="n">Updated</th></tr></thead><tbody></tbody></table></div>
-  <p class="note">Data: PcJ procedure v3.11, ICT v2.4 (with Asian v1.5) and Liquidity Map v2.1 scanners (Exness MT5 feed), refreshed on this page every hour. Analysis only — not financial advice.</p>
+  <p class="note">Data: PcJ procedure v3.11, ICT v2.4 and Liquidity Map v2.1 scanners (Exness MT5 feed), refreshed on this page every hour. Analysis only — not financial advice.</p>
 </section>
 </div>
 
@@ -332,7 +332,7 @@ function render() { $("engT").textContent = MODE === "ict" ? "ICT v2.4" : MODE =
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === MODE)); strip(); side(); table(); status(); draw(); }
 $("mode").addEventListener("click", e => { const m = e.target.closest("button")?.dataset.m; if (!m) return; MODE = m;
   if (m !== "lm" && !DATA[SEL] && Object.keys(DATA).length) SEL = ORDER.find(s => DATA[s]) || SEL; try { localStorage.setItem("pcj-live-mode", m); } catch (_) {} render(); });
-try { MODE = ["ict", "asia", "lm"].includes(localStorage.getItem("pcj-live-mode")) ? localStorage.getItem("pcj-live-mode") : "v311"; } catch (_) {}
+try { MODE = ["ict", "lm"].includes(localStorage.getItem("pcj-live-mode")) ? localStorage.getItem("pcj-live-mode") : "v311"; } catch (_) {}
 const pick = s => { if (!s) return; SEL = s; history.replaceState(null, "", "#" + s); render(); };
 $("strip").addEventListener("click", e => pick(e.target.closest("button")?.dataset.s));
 $("tbl").addEventListener("click", e => { pick(e.target.closest("tr")?.dataset.s); $("fig").scrollIntoView({behavior: "smooth", block: "center"}); });
