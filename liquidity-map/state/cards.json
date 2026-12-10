@@ -3983,7 +3983,7 @@
 "t": 1796893261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4023,7 +4023,7 @@
 "t": 1796893261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4043,7 +4043,7 @@
 "t": 1796893261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -4103,7 +4103,7 @@
 "t": 1796893261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -4126,7 +4126,7 @@
 "stop": 2.0118944832420653,
 "tp1": 2.00244,
 "t": 1796893261,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -4140,5 +4140,25 @@
 "t": 1796893261,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.11569|1796850000|RETEST HELD",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 1.117165,
+"stop": 1.11498889947879,
+"ext": 1.11746,
+"opp": 1.1133,
+"t": 1796895060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
