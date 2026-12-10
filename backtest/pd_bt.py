@@ -42,11 +42,18 @@ for j in range(41, len(H1)):
             seg = M[bisect.bisect_left(me, x["t"] + 900):k + 1]
             if any((b["c"] < lev) if sg == 1 else (b["c"] > lev) for b in seg if b["e"] > x["e"]): break
             xt = min(b["l"] for b in seg) if sg == 1 else max(b["h"] for b in seg)
-            rows.append(("V2 at the first M15 CHoCH", ev["e"], sim(ev["e"], sg, M[k]["c"], xt - sg * 0.15 * A[j], 2)))
+            w1 = E.bias(ev["e"])["w1"] == dn
+            rows.append(("V2 at the first M15 CHoCH", ev["e"], sim(ev["e"], sg, M[k]["c"], xt - sg * 0.15 * A[j], 2), w1))
             break
 
 mid = sorted(r[1] for r in rows)[len(rows) // 2] if rows else 0
 out = {}
+for v, keep in (("V2 W1 agrees", lambda r: r[3]), ("V2 W1 not aligned", lambda r: not r[3])):
+    res = []
+    for f in (lambda t: True, lambda t: t < mid, lambda t: t >= mid):
+        x = [r[2] for r in rows if r[0].startswith("V2") and len(r) > 3 and keep(r) and r[2] is not None and f(r[1])]
+        g = sum(a for a in x if a > 0); l = -sum(a for a in x if a < 0); res.append((len(x), round(g / l, 2) if l else 0, round(g - l, 1)))
+    out[v] = res
 for v in ("V0", "V2"):
     res = []
     for f in (lambda t: True, lambda t: t < mid, lambda t: t >= mid):
