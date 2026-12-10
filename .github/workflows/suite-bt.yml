@@ -1,0 +1,41 @@
+name: PcJ full system backtest on request
+# Runs when backtest/suite_request.txt changes. One job per instrument (in parallel): pulls ~17 months of candles (read-only) and runs the
+# Liquidity Map / WEIGHTY (lm_bt.py), gold-style PD sweep (pd_bt.py) and ICT FIRED (ict_bt.py) backtests; commits backtest/results/*_<SYM>.json.
+on:
+  push:
+    paths: ["backtest/suite_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 7
+      matrix:
+        sym: [XAUUSD, EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, NZDUSD, USDCAD, GBPJPY, EURAUD, EURGBP, USOIL, USTEC, BTCUSD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and run the backtests
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          rm -rf "$K"
+          export MT_API_KEY= MT_ACCOUNT_ID=
+          python3 backtest/lm_bt.py "$D" "backtest/results/lm_$s.json" "$s" 2> "backtest/results/suite_$s.log" || echo "LM failed: $s"
+          python3 backtest/pd_bt.py "$s" "$D" > "backtest/results/pd_$s.json" 2>> "backtest/results/suite_$s.log" || echo "sweep failed: $s"
+          python3 backtest/ict_bt.py "$s" "$D" > "backtest/results/ict_$s.json" 2>> "backtest/results/suite_$s.log" || echo "ICT failed: $s"
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          s=${{ matrix.sym }}
+          git add backtest/results/lm_$s.json backtest/results/pd_$s.json backtest/results/ict_$s.json backtest/results/suite_$s.log
+          git diff --cached --quiet || git commit -qm "suite backtest $s"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done
