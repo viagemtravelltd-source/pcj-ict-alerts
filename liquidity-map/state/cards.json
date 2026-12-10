@@ -3890,7 +3890,7 @@
 "stop": 0.8514599168630783,
 "tp1": 0.85384,
 "t": 1796889660,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -3902,7 +3902,7 @@
 "stop": 0.5956752089091975,
 "tp1": 0.59723,
 "t": 1796889660,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -4977,8 +4977,8 @@
 "ext": 209.084,
 "opp": 210.586,
 "t": 1796918461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5019,7 +5019,7 @@
 "t": 1796918461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -5281,6 +5281,26 @@
 "ext": 3714.443,
 "opp": 3854.346,
 "t": 1796925660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.98372|1796878800|RETEST HELD",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.984175,
+"stop": 1.982291614743486,
+"ext": 1.98566,
+"opp": 1.97676,
+"t": 1796926561,
 "status": "open",
 "R": null,
 "reach": null
