@@ -905,10 +905,15 @@ def main():
             good, why = validate(c, data, now)
             if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
             c["amdx"] = amdx_lines(c["sym"], data, now)
-            if c["sym"] == "XAUUSD" and c["setup"] == "A" and LMC.get("gold_1r", True):     # 10 Dec 2026: gold exits 100% at 1R
-                c["T_liq"] = c["T"]; c["T"] = [c["entry"] + c["sg"] * c["risk"]]; c["exit_1r"] = True
-        to = None if LMC.get("signals_pcj", True) else "second"            # signals_pcj false = PcJ's chat gets no SIGNALs; the second chat still does
-        if ok and telegram(card(c, quotes), a.dry_run, c["sym"], only=to): state[key] = now; sent += 1; log_alert(log, c, key, now)
+        if not ok: continue
+        # 10 Dec 2026 10:35 WAT: the second chat (Dayo) gets every SIGNAL exactly as before; PcJ's chat gets gold only, in the
+        # gold 1R version (100% at 1R, W1 shown). Config: signals_pcj (PcJ gets anything at all), pcj_symbols, gold_1r.
+        if telegram(card(c, quotes), a.dry_run, c["sym"], only="second"): state[key] = now; sent += 1; log_alert(log, c, key, now)
+        if LMC.get("signals_pcj", True) and c["sym"] in LMC.get("pcj_symbols", ["XAUUSD"]):
+            g = dict(c)
+            if c["sym"] == "XAUUSD" and c["setup"] == "A" and LMC.get("gold_1r", True):
+                g["T_liq"] = c["T"]; g["T"] = [c["entry"] + c["sg"] * c["risk"]]; g["exit_1r"] = True
+            if telegram(card(g, quotes), a.dry_run, c["sym"], only="pcj"): state[key] = now; sent += 1; log_alert(log, g, key + "|pcj", now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []; sbook = {}
     pend = [c for c in cands if c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"]]
     for s, (C, m) in data.items():                                            # RAID monitor: every PD / PW / PM high-low raid, every instrument
@@ -1022,7 +1027,7 @@ def main():
     nyd = dt.datetime.fromtimestamp(now, NY)
     if nyd.weekday() == 5 and nyd.hour >= 1:                                  # Saturday from about 7 AM WAT
         k = f"weekly|{nyd.date()}"
-        if k not in state and telegram(weekly_card(log, now, rlog), a.dry_run): state[k] = now
+        if k not in state and telegram(weekly_card(log, now, rlog), a.dry_run, only="second"): state[k] = now   # PcJ: gold SIGNALs only
     cut = now - 7 * 86400; state = {k: v for k, v in state.items() if v >= cut}
     if not a.dry_run and not a.from_dir:
         os.makedirs(os.path.dirname(STATE), exist_ok=True); json.dump(state, open(STATE, "w"), indent=0, sort_keys=True)
