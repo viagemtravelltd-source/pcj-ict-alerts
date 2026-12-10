@@ -361,8 +361,13 @@ def card(c, quotes, head="SIGNAL"):
     L.append(f"Bottom-up: M15 CHoCH {TICK(st['M15'])} · H1 {tr['H1']} {TICK(st['H1'])} · zone {c['pos']}% {TICK(st['zone'])} · D1/H4/W1 array {TICK(st['array'])} · session {TICK(st['session'])}")
     L.append(f"Confluences {c['score']}/9 · bias grade {c['grade']} · spread {c['spread'] / pip(c):.1f} {unit(c)}")
     ev = ("Backtest 07 Dec 2026, 28 FX pairs, 50% retrace entry: 3,065 trades, PF 1.12, profit comes from a few large runners" if c.get("limit_entry") else
+          "Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves" if c.get("exit_1r") else
           "Backtest 07 Dec 2026, gold, CHoCH-close entry: 76 trades, PF 1.79" if c["sym"] == "XAUUSD" and c["setup"] == "A" else
           "Backtested 04 Dec 2026: within noise of zero" if c["sym"] in EVIDENCE else "Untested on these rules")
+    if c.get("exit_1r"):
+        w1ok = tr["W1"] == ("bullish" if c["sg"] == 1 else "bearish")
+        L.append("Exit rule (gold, 10 Dec 2026): 100% at 1R · passed the 1.5R-to-liquidity entry rule (first level " + f(c, c["T_liq"][0]) + ")")
+        L.append("W1 " + ("agrees ✓ — backtest 27 trades, 67% win, PF 1.89" if w1ok else "against ✗ (shown, not required) — backtest 34 trades, 53% win, PF 1.26"))
     if c.get("range20") is not None: L.append(f"Validation ✓ validated instrument · entry at {c['range20']}% of the 20-day range ({'discount' if c['sg'] == 1 else 'premium'})")
     L += c.get("amdx", [])
     L.append(f"Expires {t12(c['expires'])} WAT · {ev} — paper trade only. Not advice.")
@@ -900,6 +905,8 @@ def main():
             good, why = validate(c, data, now)
             if not good: print("REJECTED", key, "-", why); state[key] = now; continue          # fewer, better-validated alerts
             c["amdx"] = amdx_lines(c["sym"], data, now)
+            if c["sym"] == "XAUUSD" and c["setup"] == "A" and LMC.get("gold_1r", True):     # 10 Dec 2026: gold exits 100% at 1R
+                c["T_liq"] = c["T"]; c["T"] = [c["entry"] + c["sg"] * c["risk"]]; c["exit_1r"] = True
         to = None if LMC.get("signals_pcj", True) else "second"            # signals_pcj false = PcJ's chat gets no SIGNALs; the second chat still does
         if ok and telegram(card(c, quotes), a.dry_run, c["sym"], only=to): state[key] = now; sent += 1; log_alert(log, c, key, now)
     allr = []; rlog = json.load(open(RLOG)) if os.path.exists(RLOG) else []; sbook = {}
