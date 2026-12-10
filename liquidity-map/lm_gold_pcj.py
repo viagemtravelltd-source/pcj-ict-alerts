@@ -23,22 +23,44 @@ def main():
     L.resolve(log, data, now)
     nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12; sent = 0
     cfg = L.LMC.get("weighty", L.LMC.get("gold_pcj", {}))
+    today = L.wat(now, "%Y-%m-%d"); day = state.setdefault("day|" + today, {})       # near misses of the day, for the NO TRADE note
+    win = cfg.get("choch_window_min", 60) * 60                                  # 10 Dec 2026: CHoCH within 1 h of the sweep H1 close (backtest PF 2.02 vs 1.50 at 10 h)
     for c in sorted(cands, key=lambda c: -c["score"]):
         if not c["fired"] or c.get("stage2") or c["setup"] != "A": continue
-        win = cfg.get("choch_window_min", 60) * 60                              # 10 Dec 2026: CHoCH within 1 h of the sweep H1 close (backtest PF 2.02 vs 1.50 at 10 h)
-        if c.get("raid_end") and c["fired"] - c["raid_end"] > win: continue
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
+        if L.wat(c["fired"], "%Y-%m-%d") == today and key not in day:
+            why = [w for w, bad in (("CHoCH %d min after the sweep (max %d)" % ((c["fired"] - c["raid_end"]) // 60, win // 60), bool(c.get("raid_end")) and c["fired"] - c["raid_end"] > win),
+                                    ("room %.1fR < 1.5" % c["rr"], c["rr"] < 1.5), ("score %d/9 < %d" % (c["score"], L.MIN_SCORE), c["score"] < L.MIN_SCORE),
+                                    ("spread too wide", not c["spread_ok"]), ("already hit " + str(c["outcome"]), c["outcome"] is not None)) if bad]
+            if why: day[key] = dict(side="BUY" if c["sg"] == 1 else "SELL", entry=round(c["entry"], 2), t=c["fired"], why=", ".join(why))
+        if c.get("raid_end") and c["fired"] - c["raid_end"] > win: continue
         ok = (now - c["fired"] <= 45 * 60 and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["spread_ok"]
               and c["rr"] >= 1.5 and c["score"] >= L.MIN_SCORE and not late_fri and key not in state)
         if not ok: continue
         if cfg.get("paused"): state[key] = now; continue
         good, why = L.validate(c, data, now)
-        if not good: print("REJECTED", key, "-", why); state[key] = now; continue
+        if not good:
+            print("REJECTED", key, "-", why); state[key] = now
+            day[key] = dict(side="BUY" if c["sg"] == 1 else "SELL", entry=round(c["entry"], 2), t=c["fired"], why=why.split(" rejected: ")[-1].split(" (")[0]); continue
         c["amdx"] = L.amdx_lines(SYM, data, now)
         c["T_liq"] = c["T"]; c["T"] = [c["entry"] + c["sg"] * c["risk"]]; c["exit_1r"] = True
         txt = L.card(c, quotes).replace("Why: Liquidity Map Setup A", "Why: WEIGHTY — Liquidity Map Setup A rules")
         txt = txt.replace("Exit rule (gold, 10 Dec 2026)", "CHoCH %d min after the sweep H1 close (window %d min; backtest 41 trades, 66%% win, PF 2.02)\nExit rule (gold, 10 Dec 2026)" % ((c["fired"] - c["raid_end"]) // 60, win // 60))
-        if L.telegram(txt, a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state[key] = now; sent += 1; L.log_alert(log, c, key, now)
+        if L.telegram(txt, a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
+    # NO TRADE note (PcJ's directive, 10 Dec 2026): once a weekday, first scan from 9:00 PM WAT, when WEIGHTY sent nothing that day.
+    wn = L.dt.datetime.fromtimestamp(now, L.WAT)
+    if cfg.get("no_trade_note", True) and wn.weekday() < 5 and wn.hour >= 21 and "sent|" + today not in state and "notrade|" + today not in state:
+        g = data[SYM][1]["quote"]; px = (g["bid"] + g["ask"]) / 2
+        near = sorted(day.values(), key=lambda x: x["t"])[-4:]
+        L_ = ["NO TRADE — XAUUSD · %s" % wn.strftime("%a %d %b %Y"), "No gold setup met every WEIGHTY rule today. Capital preserved.",
+              "Gold %.2f at %s WAT." % (px, wn.strftime("%I:%M %p").lstrip("0"))]
+        if near:
+            L_.append("Closest setups, and why they were rejected:")
+            L_ += ["· %s %.2f (%s WAT) — %s" % (x["side"], x["entry"], L.wat(x["t"], "%I:%M %p").lstrip("0"), x["why"]) for x in near]
+        else: L_.append("No sweep-and-CHoCH setup formed on gold today.")
+        L_.append("Scanning continues tomorrow. Rules: sweep, M15 CHoCH within 1 h, room 1.5R+, score 6/9+, 1R exit.")
+        if L.telegram("\n".join(L_), a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state["notrade|" + today] = now
+    for k in [k for k in state if k.startswith(("day|", "sent|", "notrade|")) and k.split("|")[1] < L.wat(now - 7 * 86400, "%Y-%m-%d")]: state.pop(k)
     if not (a.dry_run or a.from_dir):
         json.dump(state, open(STATE, "w"), indent=0); json.dump(log, open(LOGF, "w"), indent=0)
     print("WEIGHTY: candidates %d, sent %d" % (len(cands), sent))
