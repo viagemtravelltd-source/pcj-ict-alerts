@@ -26,11 +26,12 @@ jobs:
       - uses: actions/checkout@v4
       - name: Which settings are filled in (yes / no only, never the values)
         run: |
-          echo "Repository SECRETS  -> MT_API_KEY ${{ secrets.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ secrets.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ secrets.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ secrets.TG_CHAT_ID != '' }} | WA_PHONE ${{ secrets.WA_PHONE != '' }} | WA_APIKEY ${{ secrets.WA_APIKEY != '' }}"
+          echo "Repository SECRETS  -> MT_API_KEY ${{ secrets.MT_API_KEY != '' }} | MT_ACCOUNT_ID ${{ secrets.MT_ACCOUNT_ID != '' }} | TG_BOT_TOKEN ${{ secrets.TG_BOT_TOKEN != '' }} | TG_CHAT_ID ${{ secrets.TG_CHAT_ID != '' }} | WA_PHONE ${{ secrets.WA_PHONE != '' }} | WA_APIKEY ${{ secrets.WA_APIKEY != '' }} | PROP_MT_ACCOUNT_ID ${{ secrets.PROP_MT_ACCOUNT_ID != '' }}"
       - name: Scan every 15 minutes for this shift
         env:
           MT_API_KEY: ${{ secrets.MT_API_KEY }}
           MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          PROP_MT_ACCOUNT_ID: ${{ secrets.PROP_MT_ACCOUNT_ID }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           WA_PHONE: ${{ secrets.WA_PHONE }}

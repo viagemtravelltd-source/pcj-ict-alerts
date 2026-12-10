@@ -17,6 +17,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 _sp = importlib.util.spec_from_file_location("eng", os.path.join(HERE, "pcj_ict_engine.py")); eng = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(eng)
 _sp = importlib.util.spec_from_file_location("gb", os.path.join(HERE, "gate_break.py")); gb = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(gb)
 _sp = importlib.util.spec_from_file_location("NG", os.path.join(HERE, "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
+_sp = importlib.util.spec_from_file_location("PX", os.path.join(HERE, "prop_exec.py")); PX = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PX)
 CFG = json.load(open(os.environ.get("SCAN_CONFIG") or os.path.join(HERE, "config.json")))
 STATE_PATH = os.path.join(HERE, "state.json")
 BASE = "https://app.metatraderapi.net"
@@ -30,7 +31,7 @@ SES = {"NY AM": "New York AM"}
 
 
 def api(ep, **q):
-    q["id"] = UID
+    q["id"] = q.pop("_acct", None) or UID                       # _acct: another connected account (prop_exec.py)
     for att in (1, 2):
         r = subprocess.run(["curl", "-sS", "-m", "45", "-A", "curl/8.5.0", "-H", "@" + HDR, "-w", "\n%{http_code}", f"{BASE}/{ep}?{urllib.parse.urlencode(q)}"], capture_output=True, text=True)
         body, _, code = r.stdout.rpartition("\n")
@@ -128,7 +129,8 @@ def scan(sym):
                              "Entry %s · Stop %s · Target %s (%gR) → close 100%%" % (px(g["entry"]), px(g["stop"]), px(g["tgt"]), rm),
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
                              checks(al, w1, htf, kz), "Status: " + st, ev, (CFG.get("fired_evidence", "") if kz else CFG.get("fired_evidence_outside_kz", "")), "Engine rule on closed bars. Not financial advice."])
-            out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
+            out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt,
+                            exec=dict(sg=g["side"], entry=g["entry"], stop=g["stop"], tgt=g["tgt"]) if st == "open" else None))
         for k in range(max(30, len(H1) - 6), len(H1)):
             b = H1[k]
             if b["e"] < NOW - CFG["raid_lookback_minutes"] * 60 or b["e"] + 40 * 900 <= NOW or E.atr_h1[k] is None: continue
@@ -382,7 +384,13 @@ def main():
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if a["stage"] == "FIRED" or a["key"].startswith("PDE|"):                 # trade cards: held 30 min either side of high-impact news
-                if NG.gate(state, a["key"], a["text"], a["key"].split("|")[1], send, NOW): sent[a["key"]] = NOW; n += 1
+                sy_ = a["key"].split("|")[1]; held_ = NG.window(sy_, NOW)
+                if NG.gate(state, a["key"], a["text"], sy_, send, NOW):
+                    sent[a["key"]] = NOW; n += 1
+                    if a["stage"] == "FIRED" and a.get("exec") and not held_:          # prop account (prop_exec.py): live cards only, never held ones
+                        try: m_ = PX.run(sys.modules[__name__], CFG, state, sy_, a["exec"], a["key"], NOW)
+                        except Exception as e: m_ = "🤖 PROP %s — not placed: error %s" % (sy_, type(e).__name__)
+                        if m_: send(m_)
             elif send(a["text"]): sent[a["key"]] = NOW; n += 1
     if problem and state.get("problem_day") != today:
         if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today

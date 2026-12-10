@@ -1,0 +1,92 @@
+"""Automatic execution of ICT FIRED signals on PcJ's prop-firm MT5 account (10 Dec 2026).
+Connection: the prop account is added in the metatraderapi.net dashboard (same API key as the scanners); its account id is the
+GitHub secret PROP_MT_ACCOUNT_ID. Nothing here ever touches the data account (MT_ACCOUNT_ID).
+Called by alert_scan.py right after a FIRED card is sent (never for a card held for news). Places ONE market order with the
+card's stop and target, sized to risk `risk_pct` of the balance at the live price, after these guards:
+  · config prop.enabled and not prop.paused; instrument in prop.symbols (default: fired_symbols)
+  · daily loss: equity above day-start balance - daily_loss_pct (default 4%; firms usually allow 5%)
+  · total loss: equity above the first balance seen - max_loss_pct (default 8%; firms usually allow 10%) — trips the kill switch
+  · at most max_open (default 3) positions from this system, none already open on the instrument
+  · price still on the right side: reward to the card's target >= min_rr (default 1.5) x risk from the live price
+  · volume within the symbol's min / step / max, and at most max_lots
+Every decision is reported to PcJ's chat. Idempotent: the same card is never sent twice (clientOrderId)."""
+import datetime as dt, hashlib, json, os
+
+PROP_ID = os.environ.get("PROP_MT_ACCOUNT_ID", "").strip()
+MAGIC = 24120
+ALIASES = {"USTEC": ["USTEC", "US100", "NAS100", "NDX100", "US100.cash", "USTECm"], "BTCUSD": ["BTCUSD", "BTCUSD.", "BTCUSDm"],
+           "XAUUSD": ["XAUUSD", "GOLD"], "USOIL": ["USOIL", "XTIUSD", "WTI", "USOIL.cash"]}
+
+
+def _find(d, names, default=None):
+    """First numeric value for any of `names` anywhere in a nested dict."""
+    if isinstance(d, dict):
+        for k, v in d.items():
+            if k in names and isinstance(v, (int, float)): return v
+        for v in d.values():
+            r = _find(v, names, None)
+            if r is not None: return r
+    return default
+
+
+def _api(A, ep, **q): return A.api(ep, _acct=PROP_ID, **q)
+
+
+def _symbol(A, P, sym):
+    cache = P.setdefault("symbols", {})
+    if sym in cache: return cache[sym]
+    cands = ([P.get("symbol_map", {}).get(sym)] if P.get("symbol_map", {}).get(sym) else []) + [sym + P.get("suffix", "")] + ALIASES.get(sym, [sym]) + [sym + x for x in ("m", ".r", ".pro", ".raw", ".cash", "+")]
+    for c in cands:
+        p = _api(A, "SymbolParams", symbol=c)
+        if isinstance(p, dict) and p.get("symbolInfo"): cache[sym] = c; return c
+    return None
+
+
+def run(A, CFG, state, sym, x, key, now):
+    """x = dict(sg, entry, stop, tgt). Returns a message for PcJ's chat, or None when the prop link is off."""
+    C = CFG.get("prop", {})
+    if not C.get("enabled") or not PROP_ID: return None
+    P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
+    side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s — " % (side, sym)
+    if C.get("paused") or P.get("killed"): return head + "not placed: prop trading is paused" + (" (kill switch: %s)" % P["killed"] if P.get("killed") else "")
+    if sym not in C.get("symbols", CFG.get("fired_symbols", [])): return None
+    if any(o.get("key") == key for o in orders): return None
+    acc = _api(A, "AccountSummary")
+    bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))
+    if not bal or eq is None: return head + "not placed: the prop account did not answer (%s)" % (acc.get("error") if isinstance(acc, dict) else "no data")
+    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=C.get("reset_utc_offset", 1)))).strftime("%Y-%m-%d")
+    if P.get("day") != day: P["day"], P["day_start"] = day, bal
+    P.setdefault("initial", C.get("initial_balance") or bal)
+    dl, ml = C.get("daily_loss_pct", 4.0), C.get("max_loss_pct", 8.0)
+    if eq <= P["initial"] * (1 - ml / 100):
+        P["killed"] = "equity %.2f hit the %.1f%% total-loss guard on %s" % (eq, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
+    if eq <= P["day_start"] * (1 - dl / 100): return head + "not placed: daily-loss guard (equity %.2f, day start %.2f, limit %.1f%%)" % (eq, P["day_start"], dl)
+    op = _api(A, "OpenedOrders")
+    mine = [o for o in (op if isinstance(op, list) else []) if _find(o, ("expertId", "magic", "magicNumber")) == MAGIC]
+    if len(mine) >= C.get("max_open", 3): return head + "not placed: %d prop positions already open (max %d)" % (len(mine), C.get("max_open", 3))
+    bs = _symbol(A, P, sym)
+    if not bs: return head + "not placed: %s not found on the prop account (set prop.symbol_map)" % sym
+    if any(str(o.get("symbol", "")).upper() == bs.upper() for o in mine): return head + "not placed: a position on %s is already open" % bs
+    q = _api(A, "GetQuote", symbol=bs); p = _api(A, "SymbolParams", symbol=bs)
+    if not (isinstance(q, dict) and q.get("bid") and q.get("ask")): return head + "not placed: no live price for %s" % bs
+    px = q["ask"] if x["sg"] == 1 else q["bid"]; risk = (px - x["stop"]) * x["sg"]; rew = (x["tgt"] - px) * x["sg"]
+    if risk <= 0 or rew <= 0: return head + "not placed: price %.5g is already past the stop or the target" % px
+    if rew / risk < C.get("min_rr", 1.5): return head + "not placed: price moved, only %.2fR left to the target from %.5g (min %.1fR)" % (rew / risk, px, C.get("min_rr", 1.5))
+    si = p.get("symbolInfo", {}) if isinstance(p, dict) else {}
+    tick, tickv = si.get("tickSize"), si.get("tickValue")
+    if not tick or not tickv: return head + "not placed: no tick size / value for %s" % bs
+    vmin = _find(p, ("minVolume", "volumeMin", "minLot", "lotMin"), 0.01); vstep = _find(p, ("volumeStep", "lotStep", "stepVolume"), 0.01)
+    vmax = _find(p, ("maxVolume", "volumeMax", "maxLot", "lotMax"), 100.0)
+    rp = C.get("risk_pct", 0.5); amt = bal * rp / 100; vol = amt / (risk / tick * tickv)
+    vol = min(int(vol / vstep + 1e-9) * vstep, vmax, C.get("max_lots", 50.0)); vol = round(vol, 2)
+    if vol < vmin: return head + "not placed: %.2f%% risk is below the minimum volume (%.2f lots) for this stop" % (rp, vmin)
+    cid = "pcj-" + hashlib.sha1(key.encode()).hexdigest()[:16]
+    r = _api(A, "OrderSend", symbol=bs, operation="Buy" if x["sg"] == 1 else "Sell", volume=vol, stoploss=x["stop"], takeprofit=x["tgt"],
+             slippage=C.get("slippage_points", 30), comment="PcJ ICT FIRED", expertId=MAGIC, clientOrderId=cid)
+    ok = isinstance(r, dict) and (r.get("state") == 10009 or r.get("retcode") in (0, 10009)) and r.get("ticket")
+    orders.append(dict(key=key, sym=sym, bsym=bs, side=side, vol=vol, px=px, stop=x["stop"], tgt=x["tgt"], t=now, ok=bool(ok),
+                       ticket=(r or {}).get("ticket") if isinstance(r, dict) else None, resp=str(r)[:200]))
+    P["orders"] = orders[-200:]
+    if ok:
+        return head + "PLACED · %.2f lots %s at ≈ %.5g · SL %.5g · TP %.5g · risk ≈ %.2f (%.2f%% of %.2f) · ticket %s" % (vol, bs, r.get("openPrice") or px, x["stop"], x["tgt"], amt, rp, bal, r.get("ticket"))
+    return head + "REFUSED by the broker: %s" % (str(r)[:160])

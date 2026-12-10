@@ -115,5 +115,28 @@
     "enabled": true,
     "before_min": 30,
     "after_min": 30
+  },
+  "prop": {
+    "enabled": false,
+    "paused": false,
+    "risk_pct": 0.5,
+    "symbols": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "USDCAD",
+      "USTEC",
+      "BTCUSD"
+    ],
+    "daily_loss_pct": 4.0,
+    "max_loss_pct": 8.0,
+    "initial_balance": null,
+    "reset_utc_offset": 1,
+    "max_open": 3,
+    "min_rr": 1.5,
+    "max_lots": 50.0,
+    "slippage_points": 30,
+    "symbol_map": {},
+    "suffix": ""
   }
 }
