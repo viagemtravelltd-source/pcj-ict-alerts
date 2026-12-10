@@ -67,7 +67,7 @@ def main():
     if not state.get("intro2"):                                                  # one-time: pathway live + a test card
         txt = ("OPTION2 update: EURUSD and USOIL added. Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
                f"Instruments: {', '.join(SYMS)} (the shortlist: positive in both halves of 17 months on every exit tested).\n"
-               f"Alert: a swept or reclaimed raid with reversal score {MIN}/9+ → entry at the card, SL beyond the raid extreme, TP1 1R, TP2 2R, 24 h max.")
+               f"Alert: a swept or reclaimed raid with reversal score {MIN}/9+ and the M15 MSS printed → entry at the card, SL beyond the raid extreme, TP1 1R, TP2 2R, 24 h max.")
         if send(txt): state["intro2"] = now
     if not (a.dry_run or a.from_dir): json.dump(state, open(STATE, "w"), indent=0)
     print("OPTION2: cards sent", sent)
