@@ -94,6 +94,12 @@ def main():
             spx = importlib.util.spec_from_file_location("X", os.path.join(os.path.dirname(HERE), "mt4_export.py")); X = importlib.util.module_from_spec(spx); spx.loader.exec_module(X)
             print("mt4 files:", X.write())
         except Exception as e: print("mt4 export failed:", type(e).__name__, e)
+    # OPTION2 (10 Dec 2026): raid-reversal cards, score 8/9+, XAUUSD + XAGUSD, PcJ's chat only. Runs here so it joins the loop at the next
+    # slot (this caller already blanks Dayo's LM_TG_*). Own process, own state (state/option2_sent.json); a failure never stops WEIGHTY.
+    try:
+        import subprocess
+        subprocess.run([sys.executable, os.path.join(HERE, "lm_option2.py")] + (["--dry-run"] if a.dry_run else []) + (["--from-dir", a.from_dir] if a.from_dir else []), timeout=300)
+    except Exception as e: print("OPTION2 failed:", type(e).__name__, e)
 
 
 if __name__ == "__main__":

@@ -1,0 +1,75 @@
+"""OPTION2 — raid-reversal pathway for PcJ's chat (10 Dec 2026, at PcJ's request). Separate from Dayo's Liquidity Map and from WEIGHTY.
+
+Rule (backtest/raid_bt.py, 17 months, replay of the live raid_scan every 15 min, spread in):
+  a Liquidity Map raid (previous day / week / month or Asia / London / NY session high-low) that is SWEPT or FAILED ACCEPTANCE,
+  reversal score 8/9 or more the first time the stage is seen, on the shortlisted instruments only (XAUUSD, XAGUSD: the only
+  instruments positive in both halves of the data on every exit tested). SELL after a high is raided, BUY after a low.
+  Entry at the price at the card, SL 0.15 x H1 ATR beyond the raid extreme, TP1 1R, TP2 2R, close after 24 h.
+  Gold + silver, score 8+: 195 trades · TP1 only 55% win PF 1.31 (+21R) · hold to 2R 49% win PF 1.51 (+39R).
+
+Own state (state/option2_sent.json). Sends to PcJ's chat (TG_*) only; Dayo's chat (LM_TG_*) is blanked by the caller.
+News hold as the other cards. No prop-firm orders. Config: config.json liquidity_map.option2 {enabled, symbols, min_score}."""
+import argparse, importlib.util, json, os, sys
+HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
+sp = importlib.util.spec_from_file_location("L2", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+_sp = importlib.util.spec_from_file_location("NG", os.path.join(os.path.dirname(HERE), "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
+STATE = os.path.join(HERE, "state", "option2_sent.json")
+LABEL = "🅾️ [OPTION2 · RAID REVERSAL]"
+CFG = L.LMC.get("option2", {})
+SYMS = CFG.get("symbols", ["XAUUSD", "XAGUSD"]); MIN = int(CFG.get("min_score", 8))
+L.watchlist = lambda now: list(SYMS)
+EVID = {"XAUUSD": "gold score 8+: 92 trades · TP1 PF 1.27 · 2R PF 1.66", "XAGUSD": "silver score 8+: 103 trades · TP1 PF 1.34 · 2R PF 1.38"}
+
+
+def card(r, test=False):
+    sg = -r["side"]; fx = r["fx"]; e = r["px"]; st = r["ext"] - sg * 0.15 * r["a1"]; risk = (e - st) * sg
+    arr = "; ".join(f"{x['tf']} {x['dir']} {x['kind']}" for x in r["inside"]) or "none"
+    L_ = ([f"🧪 TEST CARD (score {r['rs']}/9 — a live OPTION2 card needs {MIN}+). Not a trade."] if test else []) + [
+        f"{r['sym']} {'BUY ⬆️' if sg == 1 else 'SELL ⬇️'} — raid of {r['name']} {fx(r['L'])} · {r['status']} · reversal score {r['rs']}/9",
+        f"Session: {r['win']} · raided {L.wat(r['hit'], '%H:%M')} WAT · extreme {fx(r['ext'])}",
+        f"Entry now ≈ {fx(e)}",
+        f"SL {fx(st)} (just beyond the raid extreme) · risk {fx(risk)}",
+        f"TP1 {fx(e + sg * risk)} (1R) · TP2 {fx(e + sg * 2 * risk)} (2R) · close after 24 h if neither",
+        f"Why: HTF array {arr} · W1 {r['tr']['W1']} / D1 {r['tr']['D1']} · {'premium' if r['pos'] >= 50 else 'discount'} ({r['pos']}%) · "
+        f"MSS {'✓' if r['mss'] else '✗'} · displacement {'✓' if r['disp'] else '✗'}",
+        f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). Gold + silver together: 195 trades, TP1 only 55% win PF 1.31, holding to 2R 49% win PF 1.51.",
+        "Reversal invalid beyond the SL. Not advice."]
+    return "\n".join(L_)
+
+
+def main():
+    ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--from-dir")
+    a = ap.parse_args()
+    if not CFG.get("enabled", True): print("OPTION2 disabled"); return
+    data, now = L.load_all(a)
+    data = {s: v for s, v in data.items() if s in SYMS}
+    if not data: print("OPTION2: no data"); return
+    state = json.load(open(STATE)) if os.path.exists(STATE) else {}
+    send = lambda t_: L.telegram(t_, a.dry_run, None, only="pcj", label=LABEL + "\n")
+    try: NG.flush(state, send, now)
+    except Exception as e: print("news flush failed:", type(e).__name__)
+    nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12
+    newest, sent = None, 0
+    for s, (C, m) in data.items():
+        try: rs, _ = L.raid_scan(s, C, m, now)
+        except Exception as e: print(s, "raid scan failed:", type(e).__name__, e); continue
+        for r in rs:
+            if r["status"] not in ("SWEPT", "FAILED ACCEPTANCE"): continue
+            key = f"o2|{s}|{r['side']}|{round(r['L'], 6)}|{r['ds']}"
+            if newest is None or r["t_status"] > newest["t_status"]: newest = r
+            if key in state: continue
+            state[key] = now                                                    # first sight decides, as in the backtest
+            if r["rs"] < MIN or now - r["t_status"] > 2 * 3600 or late_fri or CFG.get("paused"): continue
+            if (r["px"] - r["ext"]) * r["side"] >= 0: continue                  # price already beyond the raid extreme
+            if NG.gate(state, key + "|card", card(r), s, send, now): sent += 1
+    if not state.get("intro"):                                                  # one-time: pathway live + a test card
+        txt = ("OPTION2 is live (10 Dec 2026). Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
+               f"Instruments: {', '.join(SYMS)} (the shortlist: positive in both halves of 17 months on every exit tested).\n"
+               f"Alert: a swept or reclaimed raid with reversal score {MIN}/9+ → entry at the card, SL beyond the raid extreme, TP1 1R, TP2 2R, 24 h max.")
+        if send(txt) and (not newest or send(card(newest, test=True))): state["intro"] = now
+    if not (a.dry_run or a.from_dir): json.dump(state, open(STATE, "w"), indent=0)
+    print("OPTION2: cards sent", sent)
+
+
+if __name__ == "__main__":
+    main()

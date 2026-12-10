@@ -92,7 +92,7 @@
       ]
     }
   },
-  "fired_evidence_outside_kz": "⚠️ OUTSIDE THE KILLZONE — backtest ~17 months (bias, outside London / NY AM, 2R): 2,138 trades, PF 0.83, −217R. No edge: paper or minimum size only.",
+  "fired_evidence_outside_kz": "\u26a0\ufe0f OUTSIDE THE KILLZONE \u2014 backtest ~17 months (bias, outside London / NY AM, 2R): 2,138 trades, PF 0.83, \u2212217R. No edge: paper or minimum size only.",
   "liquidity_map": {
     "context_cards": false,
     "watch_cards": false,
@@ -104,6 +104,15 @@
       "choch_window_min": 60,
       "no_trade_note": true,
       "min_room": 1.25
+    },
+    "option2": {
+      "enabled": true,
+      "paused": false,
+      "symbols": [
+        "XAUUSD",
+        "XAGUSD"
+      ],
+      "min_score": 8
     }
   },
   "pd_symbols": [
