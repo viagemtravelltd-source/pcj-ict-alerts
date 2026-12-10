@@ -67,6 +67,47 @@ def _symbol(A, P, sym):
     return None
 
 
+def progress(A, CFG, state, now):
+    """Every ICT scan: track the account towards the FTMO 1-Step target (+10% of the initial capital, all positions closed,
+    best day <= 50% of the total profit). Notifies once when it is passed and pauses new prop trades (prop.target_pause), and
+    once when the target is reached but the best-day rule still needs more trading days. Returns a list of messages."""
+    C = CFG.get("prop", {}); out = []
+    if not C.get("enabled") or not PROP_ID: return out
+    P = state.setdefault("prop", {}); ini = C.get("initial_balance") or P.get("initial")
+    acc = _api(A, "AccountSummary"); bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))
+    if not bal or not ini: return out
+    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=server_offset(now, C.get("firm", "FTMO"))))).strftime("%Y-%m-%d")
+    D = P.setdefault("daily", {}); last = P.get("track_day")
+    if last != day:                                                              # close the previous day's result (balance based)
+        if last and P.get("track_start") is not None: D[last] = round(bal - P["track_start"], 2)
+        P["track_day"], P["track_start"] = day, bal
+    today = bal - P["track_start"]; days = dict(D, **{day: round(today, 2)})
+    profit = bal - ini; target = ini * C.get("target_pct", 10.0) / 100
+    best = max([v for v in days.values() if v > 0] or [0]); pos_total = sum(v for v in days.values() if v > 0)
+    best_ok = pos_total <= 0 or best <= 0.5 * pos_total
+    if profit >= target:
+        op = _api(A, "OpenedOrders"); open_n = len(op) if isinstance(op, list) else -1
+        if open_n == 0 and best_ok and not P.get("passed"):
+            P["passed"] = day
+            if C.get("target_pause", True): P["killed"] = "target reached on %s — paused so the result is kept" % day
+            out.append("🏆 FTMO %s PASSED — balance %s (+%s, %.2f%%), target +%s reached with all positions closed; best day %s = %.0f%% of profit (max 50%%). "
+                       "New prop trades are PAUSED so the pass is kept: check the FTMO dashboard, then tell me when the next account is ready." %
+                       ({"ftmo_1step": "1-STEP", "ftmo_2step": "2-STEP"}.get(C.get("plan"), C.get("plan", "")), format(round(bal, 2), ","), format(round(profit, 2), ","), profit / ini * 100,
+                        format(round(target), ","), format(round(best, 2), ","), (best / pos_total * 100) if pos_total else 0))
+        elif not best_ok and P.get("bestday_note") != day:
+            P["bestday_note"] = day
+            out.append("🎯 FTMO profit target reached (+%s, %.2f%%) but the best-day rule is not met yet: best day %s is %.0f%% of profit (max 50%%). "
+                       "Trading continues normally until it evens out." % (format(round(profit, 2), ","), profit / ini * 100, format(round(best, 2), ","), best / pos_total * 100))
+        elif open_n > 0 and P.get("target_open_note") != day:
+            P["target_open_note"] = day
+            out.append("🎯 FTMO profit target reached on the balance (+%s). %d position(s) still open; FTMO counts the pass once they close." % (format(round(profit, 2), ","), open_n))
+    for m in (5.0, 7.5):                                                         # progress milestones, once each
+        k = "ms%g" % m
+        if profit >= ini * m / 100 and not P.get(k):
+            P[k] = day; out.append("📈 FTMO progress: +%.1f%% (balance %s) of the +%.0f%% target." % (profit / ini * 100, format(round(bal, 2), ","), C.get("target_pct", 10.0)))
+    return out
+
+
 def housekeep(A, CFG, state, now):
     """Every scan: close this system's prop positions before the weekend (FundedNext accounts may not hold over the weekend).
     Returns a list of messages."""
@@ -110,6 +151,8 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     if P.get("day") != day: P["day"], P["day_start"] = day, bal; P["hw"] = max(P.get("hw", 0), bal)
     P.setdefault("initial", C.get("initial_balance") or bal)
     dl, ml = limits(C); ini = P["initial"]
+    if C.get("target_pause", True) and bal - ini >= ini * C.get("target_pct", 10.0) / 100:      # both ICT and WEIGHTY stop once the target is banked
+        return head + "not placed: the FTMO profit target is reached (balance %.2f); new trades are paused to keep the pass" % bal
     floor_day = P["day_start"] - ini * dl / 100                                  # balance at the daily reset minus X% of the initial capital
     floor_max = (P.get("hw", ini) if C.get("plan") in TRAILING else ini) - ini * ml / 100
     u = dt.datetime.fromtimestamp(now, dt.timezone.utc)

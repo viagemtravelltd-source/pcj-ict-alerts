@@ -380,7 +380,7 @@ def main():
                   PC_.get("risk_pct", 0.5), *PX.limits(PC_), PC_.get("max_open", 3))) if PC_.get("enabled") else "🤖 PROP LINK OFF — no more automatic orders on the prop account."):
             state["prop_on_notice"] = bool(PC_.get("enabled"))
     try:                                                                     # prop account housekeeping (weekend close); messages only if prop.report_telegram
-        for m_ in PX.housekeep(sys.modules[__name__], CFG, state, NOW):
+        for m_ in PX.progress(sys.modules[__name__], CFG, state, NOW) + PX.housekeep(sys.modules[__name__], CFG, state, NOW):
             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_])
             if CFG.get("prop", {}).get("report_telegram", False): send(m_)
     except Exception as e: print("prop housekeeping failed:", type(e).__name__)
