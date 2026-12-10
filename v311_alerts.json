@@ -1087,5 +1087,57 @@
   "zone": null,
   "awaiting": true,
   "tap_level": 0.8527500000000001
+ },
+ {
+  "id": "v311|S|EURGBP|1796886000|-1",
+  "sym": "EURGBP",
+  "sg": -1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 0.83442,
+  "stop": 0.8350597863487982,
+  "risk": 0.0006397863487981326,
+  "T": [
+   0.83348
+  ],
+  "rp": 1.0,
+  "exp": 1796947200,
+  "created": 1796904066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 0.83442,
+   "hi": 0.83448,
+   "t": 1796886000
+  }
+ },
+ {
+  "id": "v311|S|USTEC|1796896800|1",
+  "sym": "USTEC",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 26632.15,
+  "stop": 26452.2031332463,
+  "risk": 179.9468667537003,
+  "T": [
+   26815.35,
+   27061.9,
+   27322.73
+  ],
+  "rp": 1.0,
+  "exp": 1796947200,
+  "created": 1796904066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 26621.24,
+   "hi": 26631.25,
+   "t": 1796896800
+  }
  }
 ]
