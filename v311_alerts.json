@@ -1129,7 +1129,7 @@
   "rp": 1.0,
   "exp": 1796947200,
   "created": 1796904066,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1138,6 +1138,35 @@
    "lo": 26621.24,
    "hi": 26631.25,
    "t": 1796896800
+  },
+  "filled": 1796911200,
+  "filled_wat": "Thu 10 Dec, 3:00 PM"
+ },
+ {
+  "id": "v311|S|USOIL|1796904000|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 81.74499999999999,
+  "stop": 80.8087462480215,
+  "risk": 0.9362537519784837,
+  "T": [
+   82.614,
+   83.404,
+   84.626
+  ],
+  "rp": 0.5,
+  "exp": 1796947200,
+  "created": 1796911267,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 81.672,
+   "hi": 81.731,
+   "t": 1796904000
   }
  }
 ]
