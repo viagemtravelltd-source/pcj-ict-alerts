@@ -574,6 +574,8 @@ def main():
             for x in R["setups"]:
                 key = "v311|S|%s|%d|%d" % (s, x["fvg"]["t"], x["sg"])
                 alert = x["kind"] in CFG.get("alert_kinds", ["counter-trend (sweep)"])
+                ks = CFG.get("kind_symbols", {}).get(x["kind"])                    # 10 Dec 2026: each kind only on its backtest-positive instruments
+                if ks is not None and s not in ks: alert = False
                 conf = alert and x["kind"] in CFG.get("confirm_kinds", [])          # hybrid: these wait for M15 confirmation, no limit order
                 if conf:
                     ok = key not in sent

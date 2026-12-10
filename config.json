@@ -60,7 +60,41 @@
     "confirm_kinds": [
       "with-trend pullback",
       "counter-trend (divergence)"
-    ]
+    ],
+    "kind_symbols": {
+      "with-trend pullback": [
+        "NZDUSD",
+        "USDCHF",
+        "USOIL",
+        "USTEC",
+        "XAUUSD"
+      ],
+      "counter-trend (divergence)": [
+        "EURAUD",
+        "XAUUSD"
+      ],
+      "with-trend pullback (W1 not aligned)": [
+        "EURAUD",
+        "GBPJPY",
+        "GBPUSD",
+        "USDCAD",
+        "USOIL",
+        "USTEC"
+      ],
+      "range edge": [
+        "EURGBP",
+        "GBPJPY",
+        "NZDUSD",
+        "USOIL",
+        "USTEC"
+      ],
+      "range edge (divergence)": [
+        "EURUSD",
+        "GBPJPY",
+        "GBPUSD",
+        "USTEC"
+      ]
+    }
   },
   "fired_evidence_outside_kz": "⚠️ OUTSIDE THE KILLZONE — backtest ~17 months (bias, outside London / NY AM, 2R): 2,138 trades, PF 0.83, −217R. No edge: paper or minimum size only.",
   "liquidity_map": {
