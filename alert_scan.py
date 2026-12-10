@@ -325,6 +325,8 @@ WL = {}
 def asia_info(E, sym, px_):
     """Asian Session v1.5 view for the Live page: Asian range metrics and the S1 state (asian_s1.build)."""
     try:
+        here = os.path.dirname(os.path.abspath(__file__))
+        if here not in sys.path: sys.path.insert(0, here)                         # python3 -I leaves the script folder off sys.path
         import asian_s1 as AS1
         _, info = AS1.build(E, sym, NOW, dict(bid=px_, ask=px_))
         r6 = lambda v: float("%.6g" % v) if isinstance(v, float) else v
