@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>PcJ Live</title>
-<meta name="robots" content="noindex"><meta name="x-claude-search" content="A live trading-desk chart page for the PcJ procedure v3.11 and ICT v2.4 scanners and the Asian Session v1.5 view, switchable between the three. Pick an instrument to see its last three days of hourly candles with support and resistance zones, previous-day high and low, and any open or pending setup drawn on the chart, beside the trend, conviction and ICT cross-check. A table below compares every instrument at once. Dark terminal style in gold, green and red.">
+<meta name="robots" content="noindex"><meta name="x-claude-search" content="A live trading-desk chart page for the PcJ procedure v3.11 and ICT v2.4 scanners, the Asian Session v1.5 view and the Liquidity Map v2.1, switchable between the four. Pick an instrument to see its last three days of hourly candles with support and resistance zones, previous-day high and low, and any open or pending setup drawn on the chart, beside the trend, conviction and ICT cross-check. A table below compares every instrument at once. Dark terminal style in gold, green and red.">
 <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
 /* VOICE: a trading desk's live screen — terse, numeric, nothing decorative.
@@ -44,7 +44,7 @@ h1 b{color:var(--g2);font-weight:700}
 <div class="wrap">
 <header>
   <h1><b id="engT">v3.11</b> Live · <span id="symT">—</span></h1>
-  <div id="mode" role="group" aria-label="Engine"><button type="button" data-m="v311" aria-pressed="true">v3.11</button><button type="button" data-m="ict" aria-pressed="false">ICT v2.4</button><button type="button" data-m="asia" aria-pressed="false">Asian v1.5</button></div>
+  <div id="mode" role="group" aria-label="Engine"><button type="button" data-m="v311" aria-pressed="true">v3.11</button><button type="button" data-m="ict" aria-pressed="false">ICT v2.4</button><button type="button" data-m="asia" aria-pressed="false">Asian v1.5</button><button type="button" data-m="lm" aria-pressed="false">Liquidity Map</button></div>
   <div id="status"><span class="dot" id="dot"></span><span id="stxt">Connecting…</span></div>
 </header>
 <nav id="strip" aria-label="Instruments"></nav>
@@ -87,7 +87,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--g2) 7%
 <section class="card" style="margin-top:14px">
   <h2 style="margin-top:0">All instruments</h2>
   <div class="scroll"><table id="tbl"><thead><tr><th>Instrument</th><th class="n">Price</th><th>D1</th><th>H4</th><th>W1</th><th>Conviction</th><th>ICT</th><th>Nearest zone</th><th>Setups</th><th class="n">Updated</th></tr></thead><tbody></tbody></table></div>
-  <p class="note">Data: PcJ procedure v3.11 and ICT v2.4 scanners (Asian v1.5 is computed by the ICT scanner), read live from GitHub every minute (GitHub caches up to 5 min) (Exness MT5 feed), refreshed on this page every hour. Analysis only — not financial advice.</p>
+  <p class="note">Data: PcJ procedure v3.11, ICT v2.4 (with Asian v1.5) and Liquidity Map v2.1 scanners (Exness MT5 feed), refreshed on this page every hour. Analysis only — not financial advice.</p>
 </section>
 </div>
 
@@ -96,7 +96,7 @@ tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--g2) 7%
 const $ = id => document.getElementById(id);
 const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
 const ORDER = ["XAUUSD","EURUSD","GBPUSD","USDJPY","USDCHF","AUDUSD","NZDUSD","USDCAD","GBPJPY","EURAUD","EURGBP","USOIL","USTEC","BTCUSD"];
-let DATA = {}, META = null, ICT = {}, ICTT = null, MODE = "v311", SEL = (location.hash.slice(1) || "XAUUSD").toUpperCase();
+let DATA = {}, META = null, ICT = {}, ICTT = null, LMD = {}, LMT = null, MODE = "v311", SEL = (location.hash.slice(1) || "XAUUSD").toUpperCase();
 const dig = v => { const a = Math.abs(v); return a >= 1000 ? 2 : a >= 100 ? 3 : a >= 10 ? 3 : 5; };
 const fx = (v, ref) => v == null ? "—" : Number(v).toFixed(dig(ref ?? v));
 const tcls = t => t === "bullish" ? "up" : t === "bearish" ? "dn" : "mu";
@@ -106,6 +106,9 @@ const KIND = {"with-trend pullback": "⭐ W1-aligned pullback", "with-trend": "s
   "counter-trend (divergence)": "counter-trend divergence", "W1 not aligned": "pullback, W1 not aligned", "range edge": "range edge", "range edge (div)": "range edge (div)"};
 
 function strip() {
+  if (MODE === "lm") { const ls = ORDER.filter(s => LMD[s]).concat(Object.keys(LMD).filter(s => !ORDER.includes(s)).sort());
+    $("strip").innerHTML = ls.map(s => { const d = LMD[s], n = (d.setups || []).filter(c => !c.outcome && (c.limit || c.stage2 || c.fired)).length;
+      return `<button type="button" data-s="${esc(s)}" aria-pressed="${s === SEL}">${esc(s)}<small class="${dcls(d.dir)}">${esc((d.dir || "none") + " " + (d.grade || ""))}${n ? " · " + n + " live" : ""}</small></button>`; }).join(""); return; }
   const syms = ORDER.filter(s => DATA[s]).concat(Object.keys(DATA).filter(s => !ORDER.includes(s)));
   $("strip").innerHTML = syms.map(s => { const d = DATA[s], open = (d.setups || []).filter(x => x.status === "open" || x.status === "pending").length;
     const ic = ICT[s];
@@ -116,15 +119,16 @@ function strip() {
 }
 
 function draw() {
-  const svg = $("chart"), d = DATA[SEL];
+  const svg = $("chart"), d = MODE === "lm" ? LMD[SEL] : DATA[SEL], lm = MODE === "lm" ? d : null;
   const W = svg.clientWidth, H = svg.clientHeight;
   if (!d || !d.h1 || !d.h1.length || !W) { svg.innerHTML = ""; return; }
   const bars = d.h1, padR = W < 520 ? 62 : 78, padB = 22, top = 10, cw = (W - padR - 6) / bars.length;
-  const live = (d.setups || []).filter(x => x.status === "open" || x.status === "pending");
+  const live = lm ? [] : (d.setups || []).filter(x => x.status === "open" || x.status === "pending");
+  const lmS = lm ? (d.setups || []).filter(c => !c.outcome && (c.limit || c.stage2 || c.fired)).slice(0, 2) : [];
   let lo = Math.min(...bars.map(b => b[3])), hi = Math.max(...bars.map(b => b[2]));
   const near = v => v != null && v > lo - (hi - lo) * .6 && v < hi + (hi - lo) * .6;
   const ic = MODE === "ict" ? ICT[SEL] : null, as = MODE === "asia" ? ICT[SEL]?.asia : null, ar = as?.ar;
-  (ar ? [ar.hi, ar.lo, ar.hi + ar.size, ar.lo - ar.size] : ic ? [ic.sweep?.level, ic.mss?.level, ...(ic.levels || []).slice(0, 4).map(l => l.level)] : [d.lv?.PDH, d.lv?.PDL, ...live.flatMap(x => [x.entry, x.stop, x.T?.[0]])]).forEach(v => { if (near(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  (lm ? [...(lm.levels || []).flatMap(S => [S.h, S.l]), ...(lm.raids || []).map(r => r.L), ...lmS.flatMap(c => [c.entry, c.stop, c.T?.[0]])] : ar ? [ar.hi, ar.lo, ar.hi + ar.size, ar.lo - ar.size] : ic ? [ic.sweep?.level, ic.mss?.level, ...(ic.levels || []).slice(0, 4).map(l => l.level)] : [d.lv?.PDH, d.lv?.PDL, ...live.flatMap(x => [x.entry, x.stop, x.T?.[0]])]).forEach(v => { if (near(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
   const pad = (hi - lo) * .06; lo -= pad; hi += pad;
   const y = v => top + (hi - v) / (hi - lo) * (H - top - padB), x = i => 6 + i * cw + cw / 2;
   let g = "";
@@ -143,7 +147,7 @@ function draw() {
     g += `<rect x="${xb}" width="${Math.max(0, W - padR - xb)}" y="${y(ar.hi)}" height="${Math.max(2, y(ar.lo) - y(ar.hi))}" fill="#7aa7ff" opacity=".06"/>`;
     if (W > 420) g += `<text x="${xa + 4}" y="${y(ar.hi) - 4}" font-size="10.5" fill="#7aa7ff">Asian range · ${esc(ar.cls)} ${esc(ar.pct)}% ADR</text>`; }
   // zones
-  if (!ic && !ar) (d.zones || []).forEach(z => { if (z.hi < lo || z.lo > hi) return;
+  if (!ic && !ar && !lm) (d.zones || []).forEach(z => { if (z.hi < lo || z.lo > hi) return;
     const c = z.role === "support" ? "var(--up)" : z.role === "resistance" ? "var(--dn)" : "var(--am)", y1 = y(Math.min(z.hi, hi)), y2 = y(Math.max(z.lo, lo));
     g += `<rect x="0" width="${W - padR}" y="${y1}" height="${Math.max(2, y2 - y1)}" fill="${c}" opacity="${z.rank === "Strong" ? .2 : z.rank === "Medium" ? .13 : .07}"/>`;
     if (W > 420) g += `<text x="8" y="${y1 + 12}" font-size="10.5" fill="${c}">${esc(z.rank)} ${esc(z.role)} · ${esc(z.score)}${z.worn ? " · worn" : ""}</text>`; });
@@ -160,7 +164,13 @@ function draw() {
     used.push(ly);
     g += `<line x1="0" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.4" ${dash ? `stroke-dasharray="${dash}"` : ""}/><rect x="${W - padR}" y="${ly - 8}" width="${padR}" height="16" fill="${c}"/><text x="${W - padR + 4}" y="${ly + 4}" font-size="10.5" fill="#0b0a0d" font-family="IBM Plex Mono" font-weight="600">${esc(txt)}</text>`; };
   hl(d.price, fx(d.price), "var(--tx)", "1 3");
-  if (ar) {
+  if (lm) {
+    const SN = {ASIA: "Asia", LON: "London", NYAM: "NY AM", NYPM: "NY PM"};
+    (lm.levels || []).forEach(S => { hl(S.h, (SN[S.key] || S.key) + " H " + fx(S.h, d.price), "#7aa7ff", "5 3"); hl(S.l, (SN[S.key] || S.key) + " L " + fx(S.l, d.price), "#7aa7ff", "5 3"); });
+    (lm.raids || []).slice(-3).forEach(r => hl(r.L, r.status.split(" ")[0] + " " + fx(r.L, d.price), "var(--am)"));
+    lmS.forEach(c => { hl(c.entry, (c.sg > 0 ? "BUY " : "SELL ") + fx(c.entry, d.price), "var(--am)"); hl(c.stop, "SL " + fx(c.stop, d.price), "var(--dn)", "3 3");
+      (c.T || []).slice(0, 2).forEach((t, k) => hl(t, "TP" + (k + 1) + " " + fx(t, d.price), "var(--up)", "3 3")); });
+  } else if (ar) {
     hl(ar.hi, "AR H " + fx(ar.hi, d.price), "#7aa7ff"); hl(ar.lo, "AR L " + fx(ar.lo, d.price), "#7aa7ff"); hl(ar.mid, "MID " + fx(ar.mid, d.price), "var(--g2)", "2 3");
     hl(ar.hi + ar.size, "+1× " + fx(ar.hi + ar.size, d.price), "var(--mu)", "1 4"); hl(ar.lo - ar.size, "−1× " + fx(ar.lo - ar.size, d.price), "var(--mu)", "1 4");
   } else if (ic) {
@@ -168,10 +178,10 @@ function draw() {
     (ic.levels || []).slice(0, 6).forEach(l => hl(l.level, (ab[l.kind] || l.kind) + (l.side === "BSL" ? " H " : " L ") + fx(l.level, d.price), "var(--g2)", "6 4"));
     if (ic.sweep) hl(ic.sweep.level, "RAID " + fx(ic.sweep.level, d.price), "var(--am)");
     if (ic.mss) hl(ic.mss.level, "MSS " + fx(ic.mss.level, d.price), "#7aa7ff", "4 2");
-  } else {
+  } else if (!lm) {
   hl(d.lv?.PDH, "PDH " + fx(d.lv.PDH, d.price), "var(--g2)", "6 4"); hl(d.lv?.PDL, "PDL " + fx(d.lv.PDL, d.price), "var(--g2)", "6 4");
   }
-  if (!ic && !ar) live.forEach(s => { hl(s.entry, (s.sg > 0 ? "BUY " : "SELL ") + fx(s.entry, d.price), "var(--am)"); hl(s.stop, "SL " + fx(s.stop, d.price), "var(--dn)", "3 3");
+  if (!ic && !ar && !lm) live.forEach(s => { hl(s.entry, (s.sg > 0 ? "BUY " : "SELL ") + fx(s.entry, d.price), "var(--am)"); hl(s.stop, "SL " + fx(s.stop, d.price), "var(--dn)", "3 3");
     (s.T || []).slice(0, 2).forEach((t, k) => hl(t, "TP" + (k + 1) + " " + fx(t, d.price), "var(--up)", "3 3")); });
   svg.innerHTML = g;
 }
@@ -179,6 +189,7 @@ function draw() {
 function side() {
   if (MODE === "ict") return sideICT();
   if (MODE === "asia") return sideAsia();
+  if (MODE === "lm") return sideLM();
   const d = DATA[SEL]; $("symT").textContent = SEL;
   if (!d) { $("side").innerHTML = `<div class="empty">No data for ${esc(SEL)} yet.</div>`; return; }
   const ict = d.ict?.dir ? (d.ict.dir === "bull" ? "bullish" : "bearish") : "none";
@@ -207,6 +218,7 @@ function side() {
 function table() {
   if (MODE === "ict") return tableICT();
   if (MODE === "asia") return tableAsia();
+  if (MODE === "lm") return tableLM();
   document.querySelector("#tbl thead").innerHTML = THEAD;
   const syms = ORDER.filter(s => DATA[s]).concat(Object.keys(DATA).filter(s => !ORDER.includes(s)));
   document.querySelector("#tbl tbody").innerHTML = syms.map(s => { const d = DATA[s];
@@ -263,6 +275,33 @@ function sideAsia() {
   ${(a.lines || []).map(l => `<br><span style="font-size:13px">${esc(l)}</span>`).join("")}</div>
   <p class="note">Tested: the side Asia drifted toward is raided first on 69–74% of days; after the first raid price returns to the AR midpoint 62–75% of the time. Snapshot ${esc(wat(a.t))} WAT (${esc(ago(a.t))}).</p>`;
 }
+function sideLM() {
+  const d = LMD[SEL]; $("symT").textContent = SEL;
+  if (!d) { $("side").innerHTML = `<div class="empty">No Liquidity Map data for ${esc(SEL)} yet.</div>`; return; }
+  const p = d.price, tr = d.tr || {};
+  const ST = c => c.outcome ? c.outcome : c.stage2 ? "Money Candle stage 2" : c.fired ? "fired" : c.limit ? "armed (limit " + fx(c.limit, p) + ")" : "watch";
+  $("side").innerHTML = `<dl class="kv">
+    <dt>Price</dt><dd>${esc(fx(p))}</dd>
+    <dt>Bias</dt><dd class="${dcls(d.dir)}">${esc((d.dir || "none") + " " + (d.grade || ""))}</dd>
+    <dt>Structure</dt><dd>${["W1", "D1", "H4", "H1", "M15"].map(tf => `<span class="${dcls(tr[tf])}">${tf}</span>`).join(" ")}</dd>
+  </dl>
+  ${(d.amdx || []).length ? `<h2>AMDX</h2>${d.amdx.map(l => `<p style="font-size:13px;margin:4px 0">${esc(l)}</p>`).join("")}` : ""}
+  <h2>Setups</h2>
+  ${(d.setups || []).length ? d.setups.map(c => `<div class="setup"><b class="${c.sg > 0 ? "up" : "dn"}">${c.sg > 0 ? "BUY" : "SELL"} ${esc(fx(c.entry, p))}</b> · Setup ${esc(c.setup)} · ${esc(c.score)}/9<br>
+     <span class="mu">SL ${esc(fx(c.stop, p))} · TP ${esc((c.T || []).map(t => fx(t, p)).join(" / "))} · RR ${esc(c.rr != null ? Number(c.rr).toFixed(1) : "–")}</span><br>
+     <span class="${c.outcome ? "mu" : "am"}">${esc(ST(c))}${c.blocked ? " · blocked" : ""}${c.evidence ? " · " + esc(c.evidence) : ""}</span></div>`).join("")
+    : `<p class="mu" style="margin:0">No Liquidity Map setup on ${esc(SEL)} right now.</p>`}
+  <h2>Session raids</h2>
+  ${(d.raids || []).length ? d.raids.slice().reverse().map(r => `<div class="setup"><b>${esc(r.name)} ${esc(fx(r.L, p))}</b> · ${esc(r.status)}${r.mss ? " · MSS ✓" : ""}<br><span class="mu">${esc(r.verdict)} · reversal ${esc(r.rs)}/9 · continuation ${esc(r.cs)}/6 · ${esc(wat(r.hit))} WAT</span></div>`).join("")
+    : `<p class="mu" style="margin:0">No raid of a session high / low recorded.</p>`}
+  <p class="note">Liquidity Map v2.1 snapshot ${esc(wat(d.t))} WAT (${esc(ago(d.t))}). Its SIGNALs go to the second chat.</p>`;
+}
+function tableLM() {
+  const syms = ORDER.filter(s => LMD[s]).concat(Object.keys(LMD).filter(s => !ORDER.includes(s)).sort());
+  document.querySelector("#tbl thead").innerHTML = "<tr><th>Instrument</th><th class=n>Price</th><th>Bias</th><th>W1</th><th>D1</th><th>H4</th><th>Top setup</th><th>Last raid</th></tr>";
+  document.querySelector("#tbl tbody").innerHTML = syms.map(s => { const d = LMD[s], tr = d.tr || {}, c = (d.setups || []).find(c => !c.outcome), r = (d.raids || []).slice(-1)[0];
+    return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td class="n">${esc(fx(d.price))}</td><td class="${dcls(d.dir)}">${esc((d.dir || "none") + " " + (d.grade || ""))}</td><td class="${dcls(tr.W1)}">${esc(tr.W1 || "—")}</td><td class="${dcls(tr.D1)}">${esc(tr.D1 || "—")}</td><td class="${dcls(tr.H4)}">${esc(tr.H4 || "—")}</td><td>${c ? esc((c.sg > 0 ? "BUY " : "SELL ") + "Setup " + c.setup + " " + c.score + "/9") : "—"}</td><td>${r ? esc(r.name + " " + r.status) : "—"}</td></tr>`; }).join("");
+}
 function tableAsia() {
   const syms = ORDER.filter(s => ICT[s] || DATA[s]);
   document.querySelector("#tbl thead").innerHTML = "<tr><th>Instrument</th><th class=n>Price</th><th>AR class</th><th class=n>% ADR</th><th>Drift</th><th>AR high</th><th>AR low</th><th>S1 state</th><th>S1 status</th></tr>";
@@ -272,7 +311,7 @@ function tableAsia() {
 }
 
 function status() {
-  const t = (MODE === "v311" ? META?.updated : ICTT) || Math.max(0, ...Object.values(DATA).map(d => d.t || 0));
+  const t = (MODE === "v311" ? META?.updated : MODE === "lm" ? LMT : ICTT) || Math.max(0, ...Object.values(DATA).map(d => d.t || 0));
   if (!t) { $("dot").className = "dot"; $("stxt").textContent = "Loading…"; return; }
   const m = (Date.now() / 1000 - t) / 60;
   $("dot").className = "dot " + (m < 130 ? "live" : "stale");
@@ -285,12 +324,14 @@ function unpack(v) {                              // h1 packed by live_sync.py: 
   return Object.assign({}, v, {h1: bars});
 }
 const LEG = {v311: $("legend").innerHTML,
+  lm: '<span><i style="background:#7aa7ff;height:2px"></i>session high / low (Asia, London, NY)</span><span><i style="background:var(--am);height:2px"></i>raided level · setup entry</span><span><i style="background:var(--dn);height:2px"></i>stop</span><span><i style="background:var(--up);height:2px"></i>targets</span>',
   asia: '<span><i style="background:#7aa7ff;opacity:.5"></i>Asian range 2:00–6:00 AM WAT</span><span><i style="background:var(--g2);height:2px"></i>AR midpoint</span><span><i style="background:var(--mu);height:2px"></i>±1× AR projections</span>',
   ict: '<span><i style="background:color-mix(in srgb,var(--up) 30%,transparent)"></i>bullish D1 / H4 array</span><span><i style="background:color-mix(in srgb,var(--dn) 30%,transparent)"></i>bearish array</span><span><i style="background:var(--g2);height:2px"></i>liquidity (PM, PW, PD, Asia, swing)</span><span><i style="background:var(--am);height:2px"></i>raid</span><span><i style="background:#7aa7ff;height:2px"></i>15m MSS</span>'};
-function render() { $("engT").textContent = MODE === "ict" ? "ICT v2.4" : MODE === "asia" ? "Asian v1.5" : "v3.11"; $("legend").innerHTML = LEG[MODE];
+function render() { $("engT").textContent = MODE === "ict" ? "ICT v2.4" : MODE === "asia" ? "Asian v1.5" : MODE === "lm" ? "Liquidity Map" : "v3.11"; $("legend").innerHTML = LEG[MODE];
   document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === MODE)); strip(); side(); table(); status(); draw(); }
-$("mode").addEventListener("click", e => { const m = e.target.closest("button")?.dataset.m; if (!m) return; MODE = m; try { localStorage.setItem("pcj-live-mode", m); } catch (_) {} render(); });
-try { MODE = ["ict", "asia"].includes(localStorage.getItem("pcj-live-mode")) ? localStorage.getItem("pcj-live-mode") : "v311"; } catch (_) {}
+$("mode").addEventListener("click", e => { const m = e.target.closest("button")?.dataset.m; if (!m) return; MODE = m;
+  if (m !== "lm" && !DATA[SEL] && Object.keys(DATA).length) SEL = ORDER.find(s => DATA[s]) || SEL; try { localStorage.setItem("pcj-live-mode", m); } catch (_) {} render(); });
+try { MODE = ["ict", "asia", "lm"].includes(localStorage.getItem("pcj-live-mode")) ? localStorage.getItem("pcj-live-mode") : "v311"; } catch (_) {}
 const pick = s => { if (!s) return; SEL = s; history.replaceState(null, "", "#" + s); render(); };
 $("strip").addEventListener("click", e => pick(e.target.closest("button")?.dataset.s));
 $("tbl").addEventListener("click", e => { pick(e.target.closest("tr")?.dataset.s); $("fig").scrollIntoView({behavior: "smooth", block: "center"}); });
@@ -301,12 +342,14 @@ render();
 
 async function load() {                         // GitHub Pages version: reads the scanners' state straight from the repository
   const RAW = "https://raw.githubusercontent.com/viagemtravelltd-source/pcj-ict-alerts/main/", q = "?t=" + Math.floor(Date.now() / 60000);
+  const get = f => fetch(RAW + f + q, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); });
   try {
-    const [a, b] = await Promise.all(["v311_state.json", "state.json"].map(f => fetch(RAW + f + q, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+    const [a, b, c] = await Promise.all([get("v311_state.json"), get("state.json"), get("liquidity-map/state/live.json").catch(() => ({}))]);
     const lv = a.live || {}, li = b.live || {}, next = {};
     Object.values(lv.syms || {}).forEach(v => { if (v && v.sym) next[v.sym] = unpack(v); });
     DATA = next; META = {updated: lv.updated}; ICT = li.syms || {}; ICTT = li.updated || null;
-    if (!DATA[SEL] && Object.keys(DATA).length) SEL = ORDER.find(s => DATA[s]) || Object.keys(DATA)[0];
+    LMD = {}; Object.values(c.syms || {}).forEach(v => { if (v && v.sym) LMD[v.sym] = unpack(v); }); LMT = c.updated || null;
+    if (!DATA[SEL] && !LMD[SEL] && Object.keys(DATA).length) SEL = ORDER.find(s => DATA[s]) || Object.keys(DATA)[0];
     render();
   } catch (e) { $("stxt").textContent = "Could not load the live data — retrying"; }
 }

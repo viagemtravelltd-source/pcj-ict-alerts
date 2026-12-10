@@ -24,7 +24,9 @@ ops.append(dict(op="set", path="meta/status", data=dict(updated=L.get("updated")
 if "--page" in sys.argv:          # live.json for the page (published beside index.html): v3.11 + ICT v2.4 snapshots
     try: I = json.load(open(os.path.join(HERE, "state.json"))).get("live") or {}
     except Exception: I = {}
+    try: LMJ = json.load(open(os.path.join(HERE, "liquidity-map", "state", "live.json")))
+    except Exception: LMJ = {}
     json.dump(dict(updated=L.get("updated"), syms={o["data"]["sym"]: o["data"] for o in ops if o["path"].startswith("live/")},
-                   ict_updated=I.get("updated"), ict=I.get("syms") or {}), sys.stdout, separators=(",", ":"))
+                   ict_updated=I.get("updated"), ict=I.get("syms") or {}, lm=LMJ), sys.stdout, separators=(",", ":"))
 else:
     json.dump(ops, sys.stdout, separators=(",", ":"))
