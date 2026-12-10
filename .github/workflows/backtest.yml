@@ -30,6 +30,7 @@ jobs:
             python3 backtest/lm_bt.py "$D" "backtest/results/lm_$s.json" "$s" || echo "backtest failed: $s"
             python3 backtest/pd_bt.py "$s" "$D" > "backtest/results/pd_$s.json" || echo "sweep backtest failed: $s"
             python3 backtest/ict_bt.py "$s" "$D" > "backtest/results/ict_$s.json" || echo "ICT backtest failed: $s"
+            python3 backtest/cont_bt.py "$s" "$D" > "backtest/results/cont_$s.json" || echo "continuation backtest failed: $s"
           done
           rm -rf "$K"
       - name: Commit the results
