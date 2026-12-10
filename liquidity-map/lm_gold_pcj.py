@@ -25,6 +25,8 @@ def main():
     cfg = L.LMC.get("weighty", L.LMC.get("gold_pcj", {}))
     for c in sorted(cands, key=lambda c: -c["score"]):
         if not c["fired"] or c.get("stage2") or c["setup"] != "A": continue
+        win = cfg.get("choch_window_min", 60) * 60                              # 10 Dec 2026: CHoCH within 1 h of the sweep H1 close (backtest PF 2.02 vs 1.50 at 10 h)
+        if c.get("raid_end") and c["fired"] - c["raid_end"] > win: continue
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
         ok = (now - c["fired"] <= 45 * 60 and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["spread_ok"]
               and c["rr"] >= 1.5 and c["score"] >= L.MIN_SCORE and not late_fri and key not in state)
@@ -35,6 +37,7 @@ def main():
         c["amdx"] = L.amdx_lines(SYM, data, now)
         c["T_liq"] = c["T"]; c["T"] = [c["entry"] + c["sg"] * c["risk"]]; c["exit_1r"] = True
         txt = L.card(c, quotes).replace("Why: Liquidity Map Setup A", "Why: WEIGHTY — Liquidity Map Setup A rules")
+        txt = txt.replace("Exit rule (gold, 10 Dec 2026)", "CHoCH %d min after the sweep H1 close (window %d min; backtest 41 trades, 66%% win, PF 2.02)\nExit rule (gold, 10 Dec 2026)" % ((c["fired"] - c["raid_end"]) // 60, win // 60))
         if L.telegram(txt, a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state[key] = now; sent += 1; L.log_alert(log, c, key, now)
     if not (a.dry_run or a.from_dir):
         json.dump(state, open(STATE, "w"), indent=0); json.dump(log, open(LOGF, "w"), indent=0)
