@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>PcJ Live</title>
+<meta name="robots" content="noindex"><meta name="x-claude-search" content="A live trading-desk chart page for the PcJ procedure v3.11 and ICT v2.4 scanners and the Asian Session v1.5 view, switchable between the three. Pick an instrument to see its last three days of hourly candles with support and resistance zones, previous-day high and low, and any open or pending setup drawn on the chart, beside the trend, conviction and ICT cross-check. A table below compares every instrument at once. Dark terminal style in gold, green and red.">
+<link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500;600&family=IBM+Plex+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: a trading desk's live screen — terse, numeric, nothing decorative.
+   IDEA: the chart window a trader keeps open beside the alert feed.
+   PICTURE: the selected instrument's H1 candles with v3.11's zones, levels and setup lines drawn on.
+   COLOUR and TYPE: PcJ house style — void black, gold, green up / red down; IBM Plex Sans + Mono.
+   LAYOUT: status line, instrument strip, chart + side panel, then the all-instrument table. */
+:root{color-scheme:dark;--bg:#060508;--p1:#0e0c12;--p2:#15121b;--ln:rgba(230,198,90,.16);--tx:#ece8f2;--mu:#968fa5;--g2:#e6c65a;--up:#2bd47d;--dn:#f0566a;--am:#f5b041}
+:root[data-theme=light]{color-scheme:light;--bg:#f6f3ea;--p1:#fffdf7;--p2:#f1ecdf;--ln:rgba(120,95,20,.22);--tx:#17141c;--mu:#6b6475;--g2:#8a6b00;--up:#0f9a55;--dn:#c8253c;--am:#b46e00}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--tx);font:15px/1.5 "IBM Plex Sans",system-ui,sans-serif;overflow-x:clip}
+.wrap{max-width:1240px;margin:0 auto;padding:0 max(3vw,14px) 40px}
+.mono,td.n{font-family:"IBM Plex Mono",monospace;font-variant-numeric:tabular-nums}
+.mu{color:var(--mu)}.up{color:var(--up)}.dn{color:var(--dn)}.am{color:var(--am)}
+.scroll{overflow-x:auto}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+header{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:baseline;padding:18px 0 10px;border-bottom:1px solid var(--ln)}
+h1{font-size:clamp(24px,3.4vw,34px);line-height:1.05;margin:0;font-weight:700}
+h1 b{color:var(--g2);font-weight:700}
+#status{font:500 13px "IBM Plex Mono",monospace;display:flex;align-items:center;gap:8px}
+.dot{width:9px;height:9px;border-radius:50%;background:var(--mu)}.dot.live{background:var(--up);animation:pulse 2s ease-in-out infinite}.dot.stale{background:var(--am)}
+@keyframes pulse{50%{opacity:.35}}
+#mode{display:flex;border:1px solid var(--ln);border-radius:10px;overflow:hidden;margin-left:auto}
+#mode button{min-height:40px;padding:6px 14px;border:0;background:var(--p1);color:var(--mu);font:600 13px "IBM Plex Mono",monospace;cursor:pointer}
+#mode button[aria-pressed=true]{background:var(--g2);color:#0b0a0d}
+#mode button:focus-visible{outline:2px solid var(--g2);outline-offset:-2px}
+#strip{display:flex;gap:6px;overflow-x:auto;padding:12px 0;scrollbar-width:thin}
+#strip button{flex:none;min-height:44px;padding:6px 12px;border-radius:10px;border:1px solid var(--ln);background:var(--p1);color:var(--tx);font:600 13px "IBM Plex Mono",monospace;cursor:pointer;display:flex;flex-direction:column;align-items:flex-start;gap:1px}
+#strip button small{font-weight:500;font-size:11px}
+#strip button[aria-pressed=true]{border-color:var(--g2);box-shadow:inset 0 0 0 1px var(--g2)}
+#strip button:focus-visible{outline:2px solid var(--g2);outline-offset:2px}
+</style>
+<div class="wrap">
+<header>
+  <h1><b id="engT">v3.11</b> Live · <span id="symT">—</span></h1>
+  <div id="mode" role="group" aria-label="Engine"><button type="button" data-m="v311" aria-pressed="true">v3.11</button><button type="button" data-m="ict" aria-pressed="false">ICT v2.4</button><button type="button" data-m="asia" aria-pressed="false">Asian v1.5</button></div>
+  <div id="status"><span class="dot" id="dot"></span><span id="stxt">Connecting…</span></div>
+</header>
+<nav id="strip" aria-label="Instruments"></nav>
+
+<style>
+.main{display:grid;grid-template-columns:minmax(0,1fr) 300px;gap:14px}
+@media(max-width:900px){.main{grid-template-columns:minmax(0,1fr)}}
+.card{background:linear-gradient(180deg,var(--p1),var(--p2));border:1px solid var(--ln);border-radius:14px;padding:14px}
+.fig{position:relative;height:clamp(320px,52vh,520px)}.fig>svg{position:absolute;inset:0;width:100%;height:100%}
+.legend{display:flex;flex-wrap:wrap;gap:4px 14px;font-size:12.5px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:8px;border-radius:2px;margin-right:5px;vertical-align:middle}
+.kv{display:grid;grid-template-columns:auto 1fr;gap:6px 12px;font-size:14px;margin:0}
+.kv dt{color:var(--mu)}.kv dd{margin:0;text-align:right;font-family:"IBM Plex Mono",monospace}
+h2{font-size:15px;margin:14px 0 8px;color:var(--g2)}
+.setup{border:1px solid var(--ln);border-radius:10px;padding:9px 10px;margin-top:8px;font-size:13.5px}
+.setup b{font-family:"IBM Plex Mono",monospace}
+.empty{padding:40px 10px;text-align:center;color:var(--mu)}
+</style>
+<section class="main">
+  <div class="card">
+    <div class="fig" id="fig"><svg id="chart" role="img" aria-label="Hourly candles with v3.11 zones and levels"></svg></div>
+    <div class="legend mu" id="legend">
+      <span><i style="background:color-mix(in srgb,var(--up) 30%,transparent)"></i>support zone</span>
+      <span><i style="background:color-mix(in srgb,var(--dn) 30%,transparent)"></i>resistance zone</span>
+      <span><i style="background:var(--g2);height:2px"></i>PDH / PDL</span>
+      <span><i style="background:var(--am);height:2px"></i>setup entry · stop · targets</span>
+    </div>
+  </div>
+  <aside class="card" id="side"><div class="empty">Waiting for data…</div></aside>
+</section>
+
+<style>
+table{border-collapse:collapse;width:100%;font-size:13.5px}
+th,td{padding:8px;border-bottom:1px solid var(--ln);text-align:left;white-space:nowrap}
+th{color:var(--mu);font-weight:500;font-size:12.5px}
+td.n,th.n{text-align:right}
+tbody tr{cursor:pointer}tbody tr:hover{background:color-mix(in srgb,var(--g2) 7%,transparent)}
+.note{font-size:12.5px;color:var(--mu);margin-top:10px}
+</style>
+<section class="card" style="margin-top:14px">
+  <h2 style="margin-top:0">All instruments</h2>
+  <div class="scroll"><table id="tbl"><thead><tr><th>Instrument</th><th class="n">Price</th><th>D1</th><th>H4</th><th>W1</th><th>Conviction</th><th>ICT</th><th>Nearest zone</th><th>Setups</th><th class="n">Updated</th></tr></thead><tbody></tbody></table></div>
+  <p class="note">Data: PcJ procedure v3.11 and ICT v2.4 scanners (Asian v1.5 is computed by the ICT scanner), read live from GitHub every minute (GitHub caches up to 5 min) (Exness MT5 feed), refreshed on this page every hour. Analysis only — not financial advice.</p>
+</section>
+</div>
+
+<script>
+{
+const $ = id => document.getElementById(id);
+const esc = v => String(v ?? "").replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;","\"":"&quot;","'":"&#39;"}[c]));
+const ORDER = ["XAUUSD","EURUSD","GBPUSD","USDJPY","USDCHF","AUDUSD","NZDUSD","USDCAD","GBPJPY","EURAUD","EURGBP","USOIL","USTEC","BTCUSD"];
+let DATA = {}, META = null, ICT = {}, ICTT = null, MODE = "v311", SEL = (location.hash.slice(1) || "XAUUSD").toUpperCase();
+const dig = v => { const a = Math.abs(v); return a >= 1000 ? 2 : a >= 100 ? 3 : a >= 10 ? 3 : 5; };
+const fx = (v, ref) => v == null ? "—" : Number(v).toFixed(dig(ref ?? v));
+const tcls = t => t === "bullish" ? "up" : t === "bearish" ? "dn" : "mu";
+const wat = t => new Date(t * 1000).toLocaleString("en-GB", {timeZone: "Africa/Lagos", weekday: "short", hour: "2-digit", minute: "2-digit"});
+const ago = t => { const m = Math.round((Date.now() / 1000 - t) / 60); return m < 60 ? m + " min ago" : Math.round(m / 60) + " h ago"; };
+const KIND = {"with-trend pullback": "⭐ W1-aligned pullback", "with-trend": "shallow pullback", "counter-trend (sweep)": "counter-trend sweep",
+  "counter-trend (divergence)": "counter-trend divergence", "W1 not aligned": "pullback, W1 not aligned", "range edge": "range edge", "range edge (div)": "range edge (div)"};
+
+function strip() {
+  const syms = ORDER.filter(s => DATA[s]).concat(Object.keys(DATA).filter(s => !ORDER.includes(s)));
+  $("strip").innerHTML = syms.map(s => { const d = DATA[s], open = (d.setups || []).filter(x => x.status === "open" || x.status === "pending").length;
+    const ic = ICT[s];
+    const as_ = ic?.asia;
+    const sub = MODE === "asia" ? `<small class="${SCLS(as_?.state)}">${esc(as_ ? (as_.ar ? as_.ar.cls + " · " : "") + as_.state.split(" —")[0] : "—")}</small>` : MODE === "ict" ? `<small class="${dcls(ic?.direction)}">${esc(ic ? (ic.direction || "none") + " " + ic.grade : "—")}</small>`
+                               : `<small class="${tcls(d.tD)}">${esc(d.tD || "—")}${open ? " · " + open + " setup" + (open > 1 ? "s" : "") : ""}</small>`;
+    return `<button type="button" data-s="${esc(s)}" aria-pressed="${s === SEL}">${esc(s)}${sub}</button>`; }).join("");
+}
+
+function draw() {
+  const svg = $("chart"), d = DATA[SEL];
+  const W = svg.clientWidth, H = svg.clientHeight;
+  if (!d || !d.h1 || !d.h1.length || !W) { svg.innerHTML = ""; return; }
+  const bars = d.h1, padR = W < 520 ? 62 : 78, padB = 22, top = 10, cw = (W - padR - 6) / bars.length;
+  const live = (d.setups || []).filter(x => x.status === "open" || x.status === "pending");
+  let lo = Math.min(...bars.map(b => b[3])), hi = Math.max(...bars.map(b => b[2]));
+  const near = v => v != null && v > lo - (hi - lo) * .6 && v < hi + (hi - lo) * .6;
+  const ic = MODE === "ict" ? ICT[SEL] : null, as = MODE === "asia" ? ICT[SEL]?.asia : null, ar = as?.ar;
+  (ar ? [ar.hi, ar.lo, ar.hi + ar.size, ar.lo - ar.size] : ic ? [ic.sweep?.level, ic.mss?.level, ...(ic.levels || []).slice(0, 4).map(l => l.level)] : [d.lv?.PDH, d.lv?.PDL, ...live.flatMap(x => [x.entry, x.stop, x.T?.[0]])]).forEach(v => { if (near(v)) { lo = Math.min(lo, v); hi = Math.max(hi, v); } });
+  const pad = (hi - lo) * .06; lo -= pad; hi += pad;
+  const y = v => top + (hi - v) / (hi - lo) * (H - top - padB), x = i => 6 + i * cw + cw / 2;
+  let g = "";
+  // grid + price axis
+  for (let k = 0; k <= 5; k++) { const v = lo + (hi - lo) * k / 5, yy = y(v);
+    g += `<line x1="0" x2="${W - padR}" y1="${yy}" y2="${yy}" stroke="var(--ln)"/><text x="${W - padR + 6}" y="${yy + 4}" font-size="11" fill="var(--mu)" font-family="IBM Plex Mono">${esc(fx(v, d.price))}</text>`; }
+  // ICT: D1 / H4 PD arrays and the POI
+  if (ic) (ic.arrays || []).forEach(a => { if (a.hi < lo || a.lo > hi) return;
+    const c = a.dir === "bullish" ? "var(--up)" : "var(--dn)", y1 = y(Math.min(a.hi, hi)), y2 = y(Math.max(a.lo, lo));
+    g += `<rect x="0" width="${W - padR}" y="${y1}" height="${Math.max(2, y2 - y1)}" fill="${c}" opacity="${a.tf === "D1" ? .2 : .11}" stroke="${c}" stroke-opacity=".35"/>`;
+    if (W > 420) g += `<text x="8" y="${y1 + 12}" font-size="10.5" fill="${c}">${esc(a.tf + " " + a.kind + " · " + a.dir)}</text>`; });
+  // Asian range box (2:00–6:00 AM WAT) and its projections
+  if (ar) { const i0 = bars.findIndex(b => b[0] >= ar.t0), i1 = bars.findIndex(b => b[0] >= ar.t1);
+    const xa = i0 < 0 ? W - padR : x(i0) - cw / 2, xb = i1 < 0 ? W - padR : x(i1) - cw / 2;
+    g += `<rect x="${xa}" width="${Math.max(3, xb - xa)}" y="${y(ar.hi)}" height="${Math.max(2, y(ar.lo) - y(ar.hi))}" fill="#7aa7ff" opacity=".18" stroke="#7aa7ff" stroke-opacity=".6"/>`;
+    g += `<rect x="${xb}" width="${Math.max(0, W - padR - xb)}" y="${y(ar.hi)}" height="${Math.max(2, y(ar.lo) - y(ar.hi))}" fill="#7aa7ff" opacity=".06"/>`;
+    if (W > 420) g += `<text x="${xa + 4}" y="${y(ar.hi) - 4}" font-size="10.5" fill="#7aa7ff">Asian range · ${esc(ar.cls)} ${esc(ar.pct)}% ADR</text>`; }
+  // zones
+  if (!ic && !ar) (d.zones || []).forEach(z => { if (z.hi < lo || z.lo > hi) return;
+    const c = z.role === "support" ? "var(--up)" : z.role === "resistance" ? "var(--dn)" : "var(--am)", y1 = y(Math.min(z.hi, hi)), y2 = y(Math.max(z.lo, lo));
+    g += `<rect x="0" width="${W - padR}" y="${y1}" height="${Math.max(2, y2 - y1)}" fill="${c}" opacity="${z.rank === "Strong" ? .2 : z.rank === "Medium" ? .13 : .07}"/>`;
+    if (W > 420) g += `<text x="8" y="${y1 + 12}" font-size="10.5" fill="${c}">${esc(z.rank)} ${esc(z.role)} · ${esc(z.score)}${z.worn ? " · worn" : ""}</text>`; });
+  // day boundaries (00:00 WAT)
+  bars.forEach((b, i) => { if (new Date((b[0] + 3600) * 1000).getUTCHours() === 0 && i) g += `<line x1="${x(i) - cw / 2}" x2="${x(i) - cw / 2}" y1="${top}" y2="${H - padB}" stroke="var(--ln)" stroke-dasharray="2 4"/><text x="${x(i) - cw / 2 + 3}" y="${H - 6}" font-size="10.5" fill="var(--mu)">${esc(new Date(b[0] * 1000).toLocaleDateString("en-GB", {timeZone: "Africa/Lagos", weekday: "short", day: "numeric"}))}</text>`; });
+  // candles
+  const bw = Math.max(1.5, cw * .62);
+  bars.forEach((b, i) => { const up = b[4] >= b[1], c = up ? "var(--up)" : "var(--dn)", yo = y(b[1]), yc = y(b[4]);
+    g += `<line x1="${x(i)}" x2="${x(i)}" y1="${y(b[2])}" y2="${y(b[3])}" stroke="${c}" stroke-width="1"/><rect x="${x(i) - bw / 2}" y="${Math.min(yo, yc)}" width="${bw}" height="${Math.max(1, Math.abs(yc - yo))}" fill="${c}"/>`; });
+  // levels
+  const used = [];                                   // label slots on the price axis, so tags never sit on each other
+  const hl = (v, txt, c, dash) => { if (v == null || v < lo || v > hi) return;
+    let ly = y(v); for (let k = 0; k < 8 && used.some(u => Math.abs(u - ly) < 17); k++) ly += (k % 2 ? -1 : 1) * 17 * (k + 1);
+    used.push(ly);
+    g += `<line x1="0" x2="${W - padR}" y1="${y(v)}" y2="${y(v)}" stroke="${c}" stroke-width="1.4" ${dash ? `stroke-dasharray="${dash}"` : ""}/><rect x="${W - padR}" y="${ly - 8}" width="${padR}" height="16" fill="${c}"/><text x="${W - padR + 4}" y="${ly + 4}" font-size="10.5" fill="#0b0a0d" font-family="IBM Plex Mono" font-weight="600">${esc(txt)}</text>`; };
+  hl(d.price, fx(d.price), "var(--tx)", "1 3");
+  if (ar) {
+    hl(ar.hi, "AR H " + fx(ar.hi, d.price), "#7aa7ff"); hl(ar.lo, "AR L " + fx(ar.lo, d.price), "#7aa7ff"); hl(ar.mid, "MID " + fx(ar.mid, d.price), "var(--g2)", "2 3");
+    hl(ar.hi + ar.size, "+1× " + fx(ar.hi + ar.size, d.price), "var(--mu)", "1 4"); hl(ar.lo - ar.size, "−1× " + fx(ar.lo - ar.size, d.price), "var(--mu)", "1 4");
+  } else if (ic) {
+    const ab = {"PMH / PML": "PM", "PWH / PWL": "PW", "PDH / PDL": "PD", "Asia high / low": "Asia", "H1 swing": "Swing"};
+    (ic.levels || []).slice(0, 6).forEach(l => hl(l.level, (ab[l.kind] || l.kind) + (l.side === "BSL" ? " H " : " L ") + fx(l.level, d.price), "var(--g2)", "6 4"));
+    if (ic.sweep) hl(ic.sweep.level, "RAID " + fx(ic.sweep.level, d.price), "var(--am)");
+    if (ic.mss) hl(ic.mss.level, "MSS " + fx(ic.mss.level, d.price), "#7aa7ff", "4 2");
+  } else {
+  hl(d.lv?.PDH, "PDH " + fx(d.lv.PDH, d.price), "var(--g2)", "6 4"); hl(d.lv?.PDL, "PDL " + fx(d.lv.PDL, d.price), "var(--g2)", "6 4");
+  }
+  if (!ic && !ar) live.forEach(s => { hl(s.entry, (s.sg > 0 ? "BUY " : "SELL ") + fx(s.entry, d.price), "var(--am)"); hl(s.stop, "SL " + fx(s.stop, d.price), "var(--dn)", "3 3");
+    (s.T || []).slice(0, 2).forEach((t, k) => hl(t, "TP" + (k + 1) + " " + fx(t, d.price), "var(--up)", "3 3")); });
+  svg.innerHTML = g;
+}
+
+function side() {
+  if (MODE === "ict") return sideICT();
+  if (MODE === "asia") return sideAsia();
+  const d = DATA[SEL]; $("symT").textContent = SEL;
+  if (!d) { $("side").innerHTML = `<div class="empty">No data for ${esc(SEL)} yet.</div>`; return; }
+  const ict = d.ict?.dir ? (d.ict.dir === "bull" ? "bullish" : "bearish") : "none";
+  const agree = d.ict?.dir && d.tD !== "range" ? ((d.ict.dir === "bull") === (d.tD === "bullish") ? " ✅" : " ⚠️ conflict") : "";
+  const st = d.setups || [];
+  $("side").innerHTML = `<dl class="kv">
+    <dt>Price</dt><dd>${esc(fx(d.price))}</dd>
+    <dt>D1 trend</dt><dd class="${tcls(d.tD)}">${esc(d.tD)}</dd>
+    <dt>H4 trend</dt><dd class="${tcls(d.tH4)}">${esc(d.tH4)}</dd>
+    <dt>W1 trend</dt><dd class="${tcls(d.tW)}">${esc(d.tW)}</dd>
+    <dt>Conviction</dt><dd>${esc(d.conv)}</dd>
+    <dt>ICT v2.4 bias</dt><dd>${esc(ict)} ${esc(d.ict?.grade || "")}${agree}</dd>
+    ${d.band ? `<dt>D1 range</dt><dd>${esc(d.band.name)} (${esc(d.band.pos)}%)</dd>` : ""}
+    <dt>PDH</dt><dd>${esc(fx(d.lv?.PDH, d.price))} <span class="mu">${esc(d.lv?.PDH_st || "")}</span></dd>
+    <dt>PDL</dt><dd>${esc(fx(d.lv?.PDL, d.price))} <span class="mu">${esc(d.lv?.PDL_st || "")}</span></dd>
+    <dt>EMA 50 / 200</dt><dd>${esc(fx(d.e50, d.price))} / ${esc(fx(d.e200, d.price))}</dd>
+  </dl>
+  <h2>Setups (last 24 h)</h2>
+  ${st.length ? st.slice().reverse().map(s => `<div class="setup"><b class="${s.sg > 0 ? "up" : "dn"}">${s.sg > 0 ? "BUY" : "SELL"} ${esc(fx(s.entry, d.price))}</b> · ${esc(KIND[s.kind] || s.kind)}<br>
+     <span class="mu">SL ${esc(fx(s.stop, d.price))} · TP ${esc((s.T || []).map(t => fx(t, d.price)).join(" / "))}</span><br>
+     <span class="${s.status === "open" ? "am" : "mu"}">${esc(s.awaiting ? "waiting for M15 confirmation" : s.status)}${s.result != null ? " · " + esc(s.result) + "R" : ""}${s.alerted === false ? " · logged, not alerted" : ""}</span></div>`).join("")
+    : `<p class="mu" style="margin:0">No v3.11 setup on ${esc(SEL)} in the last 24 hours.</p>`}
+  <p class="note">Updated ${esc(wat(d.t))} WAT (${esc(ago(d.t))}).</p>`;
+}
+
+function table() {
+  if (MODE === "ict") return tableICT();
+  if (MODE === "asia") return tableAsia();
+  document.querySelector("#tbl thead").innerHTML = THEAD;
+  const syms = ORDER.filter(s => DATA[s]).concat(Object.keys(DATA).filter(s => !ORDER.includes(s)));
+  document.querySelector("#tbl tbody").innerHTML = syms.map(s => { const d = DATA[s];
+    const z = (d.zones || [])[0], ict = d.ict?.dir || "—", n = (d.setups || []).filter(x => x.status === "open" || x.status === "pending").length;
+    return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td class="n">${esc(fx(d.price))}</td><td class="${tcls(d.tD)}">${esc(d.tD)}</td><td class="${tcls(d.tH4)}">${esc(d.tH4)}</td><td class="${tcls(d.tW)}">${esc(d.tW)}</td><td>${esc(d.conv)}</td><td class="${ict === "bull" ? "up" : ict === "bear" ? "dn" : "mu"}">${esc(ict)} ${esc(d.ict?.grade || "")}</td><td>${z ? esc(z.rank + " " + z.role + " " + fx(z.lo, d.price) + "–" + fx(z.hi, d.price)) : "—"}</td><td>${n ? esc(n + " live") : "—"}</td><td class="n mu">${esc(wat(d.t))}</td></tr>`; }).join("");
+}
+const dcls = v => v === "bullish" ? "up" : v === "bearish" ? "dn" : "mu";
+function sideICT() {
+  const d = ICT[SEL], c = DATA[SEL]; $("symT").textContent = SEL;
+  if (!d) { $("side").innerHTML = `<div class="empty">No ICT data for ${esc(SEL)} yet — it appears after the next ICT scan and refresh.</div>`; return; }
+  const p = d.price, st = d.st || {}, sw = d.sweep, al = d.alerts || [];
+  $("side").innerHTML = `<dl class="kv">
+    <dt>Price</dt><dd>${esc(fx(p))}</dd>
+    <dt>Bias</dt><dd class="${dcls(d.direction)}">${esc(d.direction || "none")} · ${esc(d.grade)} (${esc(d.conf)})</dd>
+    <dt>Verdict</dt><dd>${esc(d.verdict || "—")}</dd>
+    <dt>Structure</dt><dd>${["W1", "D1", "H4", "H1", "M15"].map(tf => `<span class="${dcls(st[tf])}">${tf}</span>`).join(" ")}</dd>
+    <dt>Zone</dt><dd>${esc(d.loc || "—")}${d.rng && d.rng.pos != null ? " (" + esc(d.rng.pos) + "%)" : ""}</dd>
+    <dt>Raid</dt><dd>${sw ? esc((sw.side === "SSL" ? "sell-side " : "buy-side ") + fx(sw.level, p) + " · " + sw.state) : "none"}</dd>
+    <dt>15m MSS</dt><dd>${d.mss ? esc(fx(d.mss.level, p) + " · " + d.mss.t) : "not yet"}</dd>
+    <dt>HTF POI</dt><dd>${d.htf_poi ? esc(d.htf_poi.tf + " " + d.htf_poi.kind + " " + fx(d.htf_poi.lo, p) + "–" + fx(d.htf_poi.hi, p)) : "—"}</dd>
+  </dl>
+  <p class="mu" style="font-size:13px;margin:10px 0 0">${esc(d.caption || "")}</p>
+  ${c ? `<p style="font-size:13px;margin:6px 0 0">v3.11 D1: <span class="${tcls(c.tD)}">${esc(c.tD)}</span>${d.direction && c.tD !== "range" ? (d.direction === c.tD ? " ✅ agrees" : " ⚠️ conflict") : ""}</p>` : ""}
+  <h2>ICT alerts (last 24 h)</h2>
+  ${al.length ? al.map(a => `<div class="setup"><b>${esc(a.head)}</b><br><span class="mu">${esc(a.line2)}</span><br><span class="mu">${esc(a.stage)} · ${esc(wat(a.t))} WAT</span></div>`).join("")
+    : `<p class="mu" style="margin:0">No ICT alert built on ${esc(SEL)} in the last 24 hours.</p>`}
+  <p class="note">ICT snapshot ${esc(wat(d.t))} WAT (${esc(ago(d.t))}).</p>`;
+}
+function tableICT() {
+  const syms = ORDER.filter(s => ICT[s] || DATA[s]);
+  document.querySelector("#tbl thead").innerHTML = "<tr><th>Instrument</th><th class=n>Price</th><th>Bias</th><th>Verdict</th><th>W1</th><th>D1</th><th>H4</th><th>Zone</th><th>Raid</th><th>Last alert</th></tr>";
+  document.querySelector("#tbl tbody").innerHTML = syms.map(s => { const d = ICT[s]; if (!d) return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td colspan="9" class="mu">no ICT snapshot yet</td></tr>`;
+    const st = d.st || {}, a = (d.alerts || [])[0];
+    return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td class="n">${esc(fx(d.price))}</td><td class="${dcls(d.direction)}">${esc((d.direction || "none") + " " + d.grade)}</td><td>${esc(d.verdict || "—")}</td><td class="${dcls(st.W1)}">${esc(st.W1 || "—")}</td><td class="${dcls(st.D1)}">${esc(st.D1 || "—")}</td><td class="${dcls(st.H4)}">${esc(st.H4 || "—")}</td><td>${esc(d.loc || "—")}</td><td>${d.sweep ? esc((d.sweep.side === "SSL" ? "SSL " : "BSL ") + d.sweep.state) : "—"}</td><td>${a ? esc(a.stage + " " + wat(a.t)) : "—"}</td></tr>`; }).join("");
+}
+const THEAD = document.querySelector("#tbl thead").innerHTML;
+const SCLS = st => st === "TRIGGERED" ? "up" : st && st.startsWith("RAID SEEN") ? "am" : st === "FILTER FAIL" || st === "NO DIRECTION" ? "dn" : "mu";
+function sideAsia() {
+  const i = ICT[SEL], a = i?.asia; $("symT").textContent = SEL;
+  if (!a) { $("side").innerHTML = `<div class="empty">No Asian-session data for ${esc(SEL)} yet — it appears after the next scan and refresh.</div>`; return; }
+  const r = a.ar, p = i.price;
+  $("side").innerHTML = `<dl class="kv">
+    ${r ? `<dt>Asian range</dt><dd>${esc(fx(r.lo, p))} – ${esc(fx(r.hi, p))} <span class="mu">(${esc(new Date(r.t0 * 1000).toLocaleDateString("en-GB", {timeZone: "Africa/Lagos", weekday: "short", day: "numeric"}))})</span></dd>
+    <dt>Size</dt><dd>${esc(r.cls)} · ${esc(r.pct)}% of ADR ${esc(fx(r.adr, p))}</dd>
+    <dt>Drift</dt><dd>${esc(r.drift)}${r.drift_vs_bias ? " · " + esc(r.drift_vs_bias) + " bias" : ""}</dd>
+    <dt>Closed in</dt><dd>${esc(r.third)} third</dd>
+    <dt>AR mid</dt><dd>${esc(fx(r.mid, p))}</dd>
+    <dt>AR high</dt><dd>${r.hi_t ? "taken " + esc(wat(r.hi_t)) : "intact"}</dd>
+    <dt>AR low</dt><dd>${r.lo_t ? "taken " + esc(wat(r.lo_t)) : "intact"}</dd>` : `<dt>Asian range</dt><dd>not built yet</dd>`}
+    <dt>Direction</dt><dd>${esc(a.dir)} <span class="mu">(D1 ${esc(a.d1 || "–")} · H4 ${esc(a.h4 || "–")} · W1 ${esc(a.w1 || "–")})</span></dd>
+  </dl>
+  <h2>S1 setup</h2>
+  <div class="setup"><b class="${SCLS(a.state)}">${esc(a.state)}</b><br><span class="mu">${esc(a.status)} — ${esc(a.status_txt)}</span>
+  ${(a.lines || []).map(l => `<br><span style="font-size:13px">${esc(l)}</span>`).join("")}</div>
+  <p class="note">Tested: the side Asia drifted toward is raided first on 69–74% of days; after the first raid price returns to the AR midpoint 62–75% of the time. Snapshot ${esc(wat(a.t))} WAT (${esc(ago(a.t))}).</p>`;
+}
+function tableAsia() {
+  const syms = ORDER.filter(s => ICT[s] || DATA[s]);
+  document.querySelector("#tbl thead").innerHTML = "<tr><th>Instrument</th><th class=n>Price</th><th>AR class</th><th class=n>% ADR</th><th>Drift</th><th>AR high</th><th>AR low</th><th>S1 state</th><th>S1 status</th></tr>";
+  document.querySelector("#tbl tbody").innerHTML = syms.map(s => { const i = ICT[s], a = i?.asia, r = a?.ar;
+    if (!a) return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td colspan="8" class="mu">no data yet</td></tr>`;
+    return `<tr data-s="${esc(s)}"><td class="mono">${esc(s)}</td><td class="n">${esc(fx(i.price))}</td><td>${esc(r?.cls || "—")}</td><td class="n">${esc(r?.pct ?? "—")}</td><td>${esc(r ? r.drift + (r.drift_vs_bias ? " (" + r.drift_vs_bias + ")" : "") : "—")}</td><td>${r?.hi_t ? "taken " + esc(wat(r.hi_t)) : "intact"}</td><td>${r?.lo_t ? "taken " + esc(wat(r.lo_t)) : "intact"}</td><td class="${SCLS(a.state)}">${esc(a.state)}</td><td>${esc(a.status)}</td></tr>`; }).join("");
+}
+
+function status() {
+  const t = (MODE === "v311" ? META?.updated : ICTT) || Math.max(0, ...Object.values(DATA).map(d => d.t || 0));
+  if (!t) { $("dot").className = "dot"; $("stxt").textContent = "Loading…"; return; }
+  const m = (Date.now() / 1000 - t) / 60;
+  $("dot").className = "dot " + (m < 130 ? "live" : "stale");
+  $("stxt").textContent = (m < 130 ? "Live · " : "Stale · ") + "scanner snapshot " + wat(t) + " WAT (" + ago(t) + ")";
+}
+
+function unpack(v) {                              // h1 packed by live_sync.py: base-36 units of sc relative to b
+  const h = v.h1; if (!h || Array.isArray(h) || typeof h.s !== "string") return v;
+  const bars = h.s.split(";").map(r => { const f = r.split(",").map(x => parseInt(x, 36)); return [h.t0 + (f[4] || 0) * 3600, ...f.slice(0, 4).map(x => (x + h.b) * h.sc)]; });
+  return Object.assign({}, v, {h1: bars});
+}
+const LEG = {v311: $("legend").innerHTML,
+  asia: '<span><i style="background:#7aa7ff;opacity:.5"></i>Asian range 2:00–6:00 AM WAT</span><span><i style="background:var(--g2);height:2px"></i>AR midpoint</span><span><i style="background:var(--mu);height:2px"></i>±1× AR projections</span>',
+  ict: '<span><i style="background:color-mix(in srgb,var(--up) 30%,transparent)"></i>bullish D1 / H4 array</span><span><i style="background:color-mix(in srgb,var(--dn) 30%,transparent)"></i>bearish array</span><span><i style="background:var(--g2);height:2px"></i>liquidity (PM, PW, PD, Asia, swing)</span><span><i style="background:var(--am);height:2px"></i>raid</span><span><i style="background:#7aa7ff;height:2px"></i>15m MSS</span>'};
+function render() { $("engT").textContent = MODE === "ict" ? "ICT v2.4" : MODE === "asia" ? "Asian v1.5" : "v3.11"; $("legend").innerHTML = LEG[MODE];
+  document.querySelectorAll("#mode button").forEach(b => b.setAttribute("aria-pressed", b.dataset.m === MODE)); strip(); side(); table(); status(); draw(); }
+$("mode").addEventListener("click", e => { const m = e.target.closest("button")?.dataset.m; if (!m) return; MODE = m; try { localStorage.setItem("pcj-live-mode", m); } catch (_) {} render(); });
+try { MODE = ["ict", "asia"].includes(localStorage.getItem("pcj-live-mode")) ? localStorage.getItem("pcj-live-mode") : "v311"; } catch (_) {}
+const pick = s => { if (!s) return; SEL = s; history.replaceState(null, "", "#" + s); render(); };
+$("strip").addEventListener("click", e => pick(e.target.closest("button")?.dataset.s));
+$("tbl").addEventListener("click", e => { pick(e.target.closest("tr")?.dataset.s); $("fig").scrollIntoView({behavior: "smooth", block: "center"}); });
+window.addEventListener("hashchange", () => pick(location.hash.slice(1).toUpperCase()));
+const ro = new ResizeObserver(draw); ro.observe($("chart"));
+setInterval(status, 60000);
+render();
+
+async function load() {                         // GitHub Pages version: reads the scanners' state straight from the repository
+  const RAW = "https://raw.githubusercontent.com/viagemtravelltd-source/pcj-ict-alerts/main/", q = "?t=" + Math.floor(Date.now() / 60000);
+  try {
+    const [a, b] = await Promise.all(["v311_state.json", "state.json"].map(f => fetch(RAW + f + q, {cache: "no-store"}).then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })));
+    const lv = a.live || {}, li = b.live || {}, next = {};
+    Object.values(lv.syms || {}).forEach(v => { if (v && v.sym) next[v.sym] = unpack(v); });
+    DATA = next; META = {updated: lv.updated}; ICT = li.syms || {}; ICTT = li.updated || null;
+    if (!DATA[SEL] && Object.keys(DATA).length) SEL = ORDER.find(s => DATA[s]) || Object.keys(DATA)[0];
+    render();
+  } catch (e) { $("stxt").textContent = "Could not load the live data — retrying"; }
+}
+load(); setInterval(load, 60000);
+}
+</script>
+</body>
+</html>
