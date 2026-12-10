@@ -1,0 +1,490 @@
+[
+ {
+  "id": "USOIL|C|-1|1796644800",
+  "sym": "USOIL",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796644800,
+  "alerted": 1796644860,
+  "fired_wat": "Mon 07 Dec 2026, 1:00 PM",
+  "entry": 82.509,
+  "stop": 84.2478821753617,
+  "risk": 1.7388821753616952,
+  "targets": [
+   79.03123564927661
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 82.392,
+  "spread": 0.013999999999995794,
+  "score": 8,
+  "missing": [
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796659200,
+  "status": "open",
+  "result_r": null,
+  "exit": null,
+  "exit_wat": null,
+  "reason": null,
+  "fill_by": null
+ },
+ {
+  "id": "GBPCHF|C|-1|1796644800",
+  "sym": "GBPCHF",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796644800,
+  "alerted": 1796644860,
+  "fired_wat": "Mon 07 Dec 2026, 1:00 PM",
+  "entry": 1.1064,
+  "stop": 1.1094199564653917,
+  "risk": 0.00301995646539166,
+  "targets": [
+   1.1003600870692167
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 1.106465,
+  "spread": 0.0001500000000000945,
+  "score": 6,
+  "missing": [
+   "W1",
+   "H4",
+   "H1"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796659200,
+  "status": "closed",
+  "result_r": -1.05,
+  "exit": 1796715900,
+  "exit_wat": "Tue 08 Dec 2026, 8:45 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "GBPNZD|A|1|1796687100",
+  "sym": "GBPNZD",
+  "setup": "A",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1796689800,
+  "alerted": 1796688060,
+  "fired_wat": "Tue 08 Dec 2026, 12:45 AM",
+  "entry": 2.40669,
+  "stop": 2.40511579857704,
+  "risk": 0.0015742014229602752,
+  "targets": [
+   2.41323,
+   2.41373,
+   2.41548
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 2.4072500000000003,
+  "spread": 0.00024000000000024002,
+  "score": 6,
+  "missing": [
+   "H1",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796701500,
+  "status": "closed",
+  "result_r": -1.15,
+  "exit": 1796690700,
+  "exit_wat": "Tue 08 Dec 2026, 1:45 AM",
+  "reason": "stop",
+  "fill_by": 1796701500
+ },
+ {
+  "id": "NZDUSD|A|-1|1796696100",
+  "sym": "NZDUSD",
+  "setup": "A",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796697900,
+  "alerted": 1796696160,
+  "fired_wat": "Tue 08 Dec 2026, 3:15 AM",
+  "entry": 0.539865,
+  "stop": 0.5406015175439383,
+  "risk": 0.0007365175439382199,
+  "targets": [
+   0.53831,
+   0.53812,
+   0.5369
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 0.53945,
+  "spread": 0.000140000000000029,
+  "score": 6,
+  "missing": [
+   "H4",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796710500,
+  "status": "closed",
+  "result_r": -1.19,
+  "exit": 1796702400,
+  "exit_wat": "Tue 08 Dec 2026, 5:00 AM",
+  "reason": "stop",
+  "fill_by": 1796710500
+ },
+ {
+  "id": "USDJPY|A|-1|1796714100",
+  "sym": "USDJPY",
+  "setup": "A",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796715900,
+  "alerted": 1796714161,
+  "fired_wat": "Tue 08 Dec 2026, 8:15 AM",
+  "entry": 160.5025,
+  "stop": 160.64269858161867,
+  "risk": 0.1401985816186766,
+  "targets": [
+   160.245,
+   160.21,
+   160.188
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 160.414,
+  "spread": 0.010000000000019327,
+  "score": 6,
+  "missing": [
+   "W1",
+   "D1",
+   "H1"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796728500,
+  "status": "closed",
+  "result_r": -1.07,
+  "exit": 1796730300,
+  "exit_wat": "Tue 08 Dec 2026, 12:45 PM",
+  "reason": "stop",
+  "fill_by": 1796728500
+ },
+ {
+  "id": "GBPNZD|C|1|1796731200",
+  "sym": "GBPNZD",
+  "setup": "C",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1796731200,
+  "alerted": 1796731260,
+  "fired_wat": "Tue 08 Dec 2026, 1:00 PM",
+  "entry": 2.40806,
+  "stop": 2.4008499131208403,
+  "risk": 0.007210086879159583,
+  "targets": [
+   2.422480173758319
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 2.40789,
+  "spread": 0.00023999999999979593,
+  "score": 6,
+  "missing": [
+   "H4",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796745600,
+  "status": "closed",
+  "result_r": -1.03,
+  "exit": 1796778000,
+  "exit_wat": "Wed 09 Dec 2026, 2:00 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "NZDCAD|C|-1|1796731200",
+  "sym": "NZDCAD",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796731200,
+  "alerted": 1796731260,
+  "fired_wat": "Tue 08 Dec 2026, 1:00 PM",
+  "entry": 0.76936,
+  "stop": 0.7714167051112283,
+  "risk": 0.002056705111228241,
+  "targets": [
+   0.7652465897775436
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 0.76946,
+  "spread": 0.00017999999999995797,
+  "score": 6,
+  "missing": [
+   "H1",
+   "zone",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796745600,
+  "status": "closed",
+  "result_r": -1.09,
+  "exit": 1796739300,
+  "exit_wat": "Tue 08 Dec 2026, 3:15 PM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "EURAUD|C|1|1796745600",
+  "sym": "EURAUD",
+  "setup": "C",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 1.65675,
+  "stop": 1.6476015581670547,
+  "risk": 0.009148441832945275,
+  "targets": [
+   1.6750468836658905
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 1.656415,
+  "spread": 0.00016999999999978144,
+  "score": 8,
+  "missing": [
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.02,
+  "exit": 1796780700,
+  "exit_wat": "Wed 09 Dec 2026, 2:45 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "GBPAUD|C|1|1796745600",
+  "sym": "GBPAUD",
+  "setup": "C",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 1.98213,
+  "stop": 1.973617093171449,
+  "risk": 0.008512906828550992,
+  "targets": [
+   1.999155813657102
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 1.982035,
+  "spread": 0.00021000000000004349,
+  "score": 8,
+  "missing": [
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.02,
+  "exit": 1796780700,
+  "exit_wat": "Wed 09 Dec 2026, 2:45 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "AUDCHF|C|-1|1796745600",
+  "sym": "AUDCHF",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 0.56062,
+  "stop": 0.5632135124006775,
+  "risk": 0.002593512400677511,
+  "targets": [
+   0.555432975198645
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 0.5607150000000001,
+  "spread": 9.00000000000345e-05,
+  "score": 8,
+  "missing": [
+   "H1"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.03,
+  "exit": 1796762700,
+  "exit_wat": "Tue 08 Dec 2026, 9:45 PM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "USTEC|C|-1|1796745600",
+  "sym": "USTEC",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 26513.1,
+  "stop": 26856.452025884708,
+  "risk": 343.3520258847093,
+  "targets": [
+   25826.39594823058
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 26517.8,
+  "spread": 0.9000000000014552,
+  "score": 8,
+  "missing": [
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.0,
+  "exit": 1796826600,
+  "exit_wat": "Wed 09 Dec 2026, 3:30 PM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "BTCUSD|C|-1|1796745600",
+  "sym": "BTCUSD",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 46343.79,
+  "stop": 48399.68788331068,
+  "risk": 2055.897883310681,
+  "targets": [
+   42231.99423337864
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 46354.479999999996,
+  "spread": 6.400000000001455,
+  "score": 8,
+  "missing": [
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.0,
+  "exit": 1796799600,
+  "exit_wat": "Wed 09 Dec 2026, 8:00 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "AUDNZD|C|-1|1796745600",
+  "sym": "AUDNZD",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 1.21412,
+  "stop": 1.2192857164866588,
+  "risk": 0.005165716486658756,
+  "targets": [
+   1.2037885670266826
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 1.21421,
+  "spread": 0.00017999999999984695,
+  "score": 7,
+  "missing": [
+   "H1",
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.03,
+  "exit": 1796778000,
+  "exit_wat": "Wed 09 Dec 2026, 2:00 AM",
+  "reason": "stop",
+  "fill_by": null
+ },
+ {
+  "id": "AUDJPY|C|-1|1796745600",
+  "sym": "AUDJPY",
+  "setup": "C",
+  "side": "SELL",
+  "sg": -1,
+  "fired": 1796745600,
+  "alerted": 1796745660,
+  "fired_wat": "Tue 08 Dec 2026, 5:00 PM",
+  "entry": 105.426,
+  "stop": 105.745939032811,
+  "risk": 0.3199390328109928,
+  "targets": [
+   104.78612193437802
+  ],
+  "weights": [
+   1.0
+  ],
+  "px_at_alert": 105.4175,
+  "spread": 0.01099999999999568,
+  "score": 7,
+  "missing": [
+   "H1",
+   "zone"
+  ],
+  "evidence": "PAPER",
+  "expires": 1796760000,
+  "status": "closed",
+  "result_r": -1.03,
+  "exit": 1796755500,
+  "exit_wat": "Tue 08 Dec 2026, 7:45 PM",
+  "reason": "stop",
+  "fill_by": null
+ }
+]

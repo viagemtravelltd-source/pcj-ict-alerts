@@ -346,14 +346,44 @@ def setup_text(R, s, eq):
     return "\n".join(L)
 
 
+def lm21_check(sym, sg):
+    """Secondary engine (09 Dec 2026): what Liquidity Map v2.1 (second chat, lm_scan_v21.py) holds on this instrument in the last
+    12 hours — its newest SIGNAL / armed / watch card and today's session-raid read, from liquidity-map/state/*.json. Context only."""
+    import json as _j
+    base = os.path.join(os.path.dirname(os.path.abspath(__file__)), "liquidity-map", "state"); out = []
+    try:
+        items = []
+        for f in ("alerts.json", "cards.json"):
+            try: items += [dict(x, _f=f) for x in _j.load(open(os.path.join(base, f))) if x.get("sym") == sym]
+            except Exception: pass
+        items = [x for x in items if (x.get("alerted") or x.get("t") or 0) >= NOW - 12 * 3600]
+        if items:
+            x = max(items, key=lambda x: x.get("alerted") or x.get("t") or 0)
+            kind = "SIGNAL" if x["_f"] == "alerts.json" else x.get("kind", "card")
+            same = x.get("sg") == sg
+            out.append("LM v2.1: %s %s%s %s" % (kind, "BUY" if x.get("sg") == 1 else "SELL", (" setup %s" % x["setup"]) if x.get("setup") else "",
+                                                "✅ agrees" if same else "⚠️ CONFLICT"))
+        else:
+            out.append("LM v2.1: no card on %s in the last 12 h" % sym)
+        ss = _j.load(open(os.path.join(base, "sessions.json"))).get(sym, {})
+        today = dt.datetime.fromtimestamp(NOW, dt.timezone.utc).strftime("%Y-%m-%d"); last = None
+        for key, v in ss.items():
+            for side, r in (v.get("raids") or {}).items():
+                if r and r.get("stage"): last = (key.split("|")[0], side, r) if key.endswith(today) or last is None else last
+        if last: out.append("session raid %s %s %s (%s)" % (last[0], last[1], last[2]["stage"], last[2].get("read", "")))
+    except Exception:
+        return "LM v2.1: unavailable this run"
+    return " · ".join(out)
+
+
 def xcheck(R, sg):
     """Cross-check line (09 Dec 2026): the ICT v2.4 engine bias and the Liquidity Map structure read (H1 / D1) for the same
-    instrument, so a v3.11 card that disagrees says so. Context only, never a filter. (Liquidity Map deleted 09 Dec 2026.)"""
+    instrument, so a v3.11 card that disagrees says so. Context only, never a filter. (Liquidity Map v2.1 reinstated 10 Dec 2026.)"""
     try:
         b = R["ict"]["bias"]; dn = "bull" if sg == 1 else "bear"; lm = R.get("lm", {})
         ict = "ICT v2.4 bias %s %s" % (b["dir"] or "none", b["grade"]) + (" ✅" if b["dir"] == dn else " ⚠️ CONFLICT" if b["dir"] else "")
-        lmv = "structure H1 %s · D1 %s" % (lm.get("st") or "none", lm.get("lt") or "none")
-        return "Cross-check: " + ict + " · " + lmv
+        lmv = "LM structure H1 %s · D1 %s" % (lm.get("st") or "none", lm.get("lt") or "none")
+        return "Cross-check: " + ict + " · " + lmv + "\n" + lm21_check(R["sym"], sg)
     except Exception:
         return "Cross-check: unavailable this run"
 
