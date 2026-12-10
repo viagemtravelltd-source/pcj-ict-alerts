@@ -13,6 +13,10 @@ Every decision is reported to PcJ's chat. Idempotent: the same card is never sen
 import datetime as dt, hashlib, json, os
 
 PROP_ID = os.environ.get("PROP_MT_ACCOUNT_ID", "").strip()
+if not PROP_ID:                                   # fallback (10 Dec 2026): the account UUID in config.json prop.account_id. A UUID alone cannot
+    try:                                          # trade: every call also needs MT_API_KEY, which stays a GitHub secret.
+        PROP_ID = (json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))).get("prop", {}).get("account_id") or "").strip()
+    except Exception: PROP_ID = ""
 # FundedNext Stellar limits (daily %, max %) from fundednext.com/general-rules, 10 Dec 2026; the guards stop at 80% of each.
 PLANS = {"stellar_2step": (5.0, 10.0), "stellar_1step": (3.0, 6.0), "stellar_lite": (4.0, 8.0), "stellar_instant": (None, 6.0),
          # FTMO (ftmo.com FAQ, 10 Dec 2026): daily floor = balance at midnight CE(S)T - X% of the initial capital; 2-Step max loss static
