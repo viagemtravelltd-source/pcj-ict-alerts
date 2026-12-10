@@ -68,6 +68,11 @@ def main():
     if not (a.dry_run or a.from_dir):
         json.dump(state, open(STATE, "w"), indent=0); json.dump(log, open(LOGF, "w"), indent=0)
     print("WEIGHTY: candidates %d, sent %d" % (len(cands), sent))
+    if not (a.dry_run or a.from_dir):                                          # MT4 levels files (mt4_export.py), committed with liquidity-map/state
+        try:
+            spx = importlib.util.spec_from_file_location("X", os.path.join(os.path.dirname(HERE), "mt4_export.py")); X = importlib.util.module_from_spec(spx); spx.loader.exec_module(X)
+            print("mt4 files:", X.write())
+        except Exception as e: print("mt4 export failed:", type(e).__name__, e)
 
 
 if __name__ == "__main__":

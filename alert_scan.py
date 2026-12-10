@@ -235,7 +235,8 @@ def scan(sym):
                              arrays=[dict(tf=a["tf"], kind=a["kind"], dir=a["dir"], lo=r6(a["lo"]), hi=r6(a["hi"])) for a in arrs],
                              levels=[dict(kind=eng.LVN.get(k_, k_), side=s_, level=r6(L_)) for k_, s_, L_ in lvs],
                              alerts=[dict(t=NOW, stage=a["stage"], plan=a["plan"], kz=a["kz"], head=a["text"].split("\n")[0][:120],
-                                          line2=(a["text"].split("\n") + [""])[1][:160]) for a in out])
+                                          line2=(a["text"].split("\n") + [""])[1][:160], key=a["key"],
+                                          body=" | ".join(x for x in a["text"].split("\n") if any(w in x for w in ("Entry ", "ORDER:", "STOP LOSS:", "Status:")))[:400]) for a in out])
         except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
         return sym, out, "ok"
     except Exception as e:
