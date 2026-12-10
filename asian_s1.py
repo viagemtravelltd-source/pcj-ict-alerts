@@ -11,7 +11,8 @@ WAT = dt.timezone(dt.timedelta(hours=1))
 SYM = sys.argv[1] if len(sys.argv) > 1 and not sys.argv[1].startswith("-") else "XAUUSD"
 SEND, TEST = "--send" in sys.argv, "--test" in sys.argv
 STATUS = {"XAUUSD": ("PROVISIONAL", "in-sample grade A, 109 tr, +0.29R · max 0.5%", 0.5),
-          "GBPJPY": ("DO NOT TRADE", "grade C, 117 tr, −0.21R · no risk", 0.0)}
+          "GBPJPY": ("DO NOT TRADE", "grade C, 117 tr, −0.21R · no risk", 0.0),
+          "BTCUSD": ("PROVISIONAL", "12 months: 111 tr, PF 1.41, both halves positive · max 0.5%", 0.5)}
 w = lambda t, f="%I:%M %p": dt.datetime.fromtimestamp(t, WAT).strftime(f).lstrip("0")
 wd = lambda t: dt.datetime.fromtimestamp(t, WAT).strftime("%I:%M %p WAT, %a %d %b %Y").lstrip("0")
 
@@ -25,8 +26,13 @@ def main():
     finally:
         os.remove(A.HDR)
     if not all(C.values()) or "bid" not in q: return "Live feed unavailable (MetaTrader API) — S1 not computed. NO TRADE."
-    si, sgp = p.get("symbolInfo", {}), p.get("symbolGroup", {})
-    E = eng.Engine(C, NOW, SYM); M15, H1, D1 = E.comp["M15"], E.comp["H1"], E.comp["D1"]
+    return build(eng.Engine(C, NOW, SYM), SYM, NOW, q, p)[0]
+
+
+def build(E, SYM, NOW, q, p=None):
+    """The S1 card (text) and a summary dict for the Live page, from an engine already built on SYM's candles."""
+    p = p or {}; si, sgp = p.get("symbolInfo", {}), p.get("symbolGroup", {}); info = {}
+    M15, H1, D1 = E.comp["M15"], E.comp["H1"], E.comp["D1"]
     bid, ask = q["bid"], q["ask"]; price = (bid + ask) / 2
     x = E.bias(NOW); d = x["dir"]; sg = 1 if d == "bull" else -1 if d == "bear" else 0
     st_name, st_txt, risk = STATUS.get(SYM, ("WATCH PLAN", "not tested on this instrument · card only, no risk", 0.0))
@@ -42,6 +48,9 @@ def main():
         drift = "up" if ar_c > ar_o else "down"; third = (ar_c - a["l"]) / size if size else 0.5
         after = [b for b in M15 if b["t"] >= a["end"] and b["e"] <= NOW]
         hi_t = next((b["e"] for b in after if b["h"] > a["h"]), None); lo_t = next((b["e"] for b in after if b["l"] < a["l"]), None)
+        info["ar"] = dict(hi=a["h"], lo=a["l"], mid=mid, size=size, pct=round(pc), cls=cls, drift=drift, adr=adr, t0=a["start"], t1=a["end"],
+                          third="upper" if third > 2 / 3 else "lower" if third < 1 / 3 else "middle", hi_t=hi_t, lo_t=lo_t,
+                          drift_vs_bias=("with" if (drift == "up") == (d == "bull") else "against") if d else None)
         raided = ", ".join(s for s in (hi_t and "AR high taken %s WAT" % w(hi_t), lo_t and "AR low taken %s WAT" % w(lo_t)) if s) or "neither side taken yet"
         ctx = ["Asian range %s – %s (%s, %.0f%% of ADR20 %.2f) · drift %s, closed in the %s third · AR mid %s" % (
                    px(a["l"]), px(a["h"]), cls, pc, adr, drift, "upper" if third > 2 / 3 else "lower" if third < 1 / 3 else "middle", px(mid)),
@@ -123,7 +132,9 @@ def main():
              "Not to do  : No entry before the CHoCH closes. No add-ons. No scale-out.",
              "━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━",
              "Asian Session Intelligence v1.5 · S1 from ICT v2.4 engine · analysis only, not financial advice."]
-    return "\n".join(card)
+    info.update(state=state, status=st_name, status_txt=st_txt, dir={1: "LONG", -1: "SHORT", 0: "NONE"}[sg], w1=x["w1"], d1=x["dir"], h4=x["h4"],
+                lines=L[:8], sym=SYM, t=NOW, price=(bid + ask) / 2)
+    return "\n".join(card), info
 
 
 if __name__ == "__main__":

@@ -277,6 +277,7 @@ def scan(sym):
                              sweep=xd.get("sweep"), mss=xd.get("mss"), poi=xd.get("poi"), htf_poi=xd.get("htf_poi"),
                              arrays=[dict(tf=a["tf"], kind=a["kind"], dir=a["dir"], lo=r6(a["lo"]), hi=r6(a["hi"])) for a in arrs],
                              levels=[dict(kind=eng.LVN.get(k_, k_), side=s_, level=r6(L_)) for k_, s_, L_ in lvs],
+                             asia=asia_info(E, sym, px_),
                              alerts=[dict(t=NOW, stage=a["stage"], plan=a["plan"], kz=a["kz"], head=a["text"].split("\n")[0][:120],
                                           line2=(a["text"].split("\n") + [""])[1][:160]) for a in out])
         except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
@@ -319,6 +320,19 @@ def send(text):
 
 
 WL = {}
+
+
+def asia_info(E, sym, px_):
+    """Asian Session v1.5 view for the Live page: Asian range metrics and the S1 state (asian_s1.build)."""
+    try:
+        import asian_s1 as AS1
+        _, info = AS1.build(E, sym, NOW, dict(bid=px_, ask=px_))
+        r6 = lambda v: float("%.6g" % v) if isinstance(v, float) else v
+        if info.get("ar"): info["ar"] = {k: r6(v) for k, v in info["ar"].items()}
+        info.pop("price", None)
+        return info
+    except Exception as e:
+        print(sym, "asia info failed:", type(e).__name__, e); return None
 LIVE = {}                 # ICT live snapshot per symbol for the "Live" page (09 Dec 2026)
 NAMES = {"PM": ("PMH", "PML"), "PW": ("PWH", "PWL"), "PD": ("PDH", "PDL"), "ASIA": ("Asia high", "Asia low")}
 
