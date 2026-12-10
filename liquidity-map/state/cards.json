@@ -4138,7 +4138,7 @@
 "stop": 0.5956664082728261,
 "tp1": 0.59999,
 "t": 1796893261,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -4773,8 +4773,8 @@
 "ext": 174.52,
 "opp": 175.574,
 "t": 1796914861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -4877,8 +4877,8 @@
 "ext": 86.787,
 "opp": 87.249,
 "t": 1796916660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5121,9 +5121,9 @@
 "ext": 1.07807,
 "opp": 1.08974,
 "t": 1796922060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -5281,8 +5281,8 @@
 "ext": 3714.443,
 "opp": 3854.346,
 "t": 1796925660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -5396,5 +5396,25 @@
 "t": 1796929261,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.4384|1796860800|RETEST HELD",
+"sym": "USDCAD",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.4407100000000002,
+"stop": 1.4373896472389138,
+"ext": 1.44082,
+"opp": 1.42141,
+"t": 1796930160,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
