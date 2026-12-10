@@ -373,6 +373,11 @@ def main():
     n = 0
     try: NG.flush(state, send, NOW)                                          # release trade cards held for news (news_guard.py)
     except Exception as e: print("news flush failed:", type(e).__name__)
+    try:                                                                     # prop account housekeeping (weekend close); messages only if prop.report_telegram
+        for m_ in PX.housekeep(sys.modules[__name__], CFG, state, NOW):
+            state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_])
+            if CFG.get("prop", {}).get("report_telegram", False): send(m_)
+    except Exception as e: print("prop housekeeping failed:", type(e).__name__)
     for s, alerts, note in res:
         for a in alerts or []:
             if a["key"] in sent: continue
@@ -390,7 +395,10 @@ def main():
                     if a["stage"] == "FIRED" and a.get("exec") and not held_:          # prop account (prop_exec.py): live cards only, never held ones
                         try: m_ = PX.run(sys.modules[__name__], CFG, state, sy_, a["exec"], a["key"], NOW)
                         except Exception as e: m_ = "🤖 PROP %s — not placed: error %s" % (sy_, type(e).__name__)
-                        if m_: send(m_)
+                        if m_:
+                            state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_]); state["prop"]["log"] = state["prop"]["log"][-300:]
+                            if CFG.get("prop", {}).get("report_telegram", False): send(m_)
+                            else: print(m_)
             elif send(a["text"]): sent[a["key"]] = NOW; n += 1
     if problem and state.get("problem_day") != today:
         if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today

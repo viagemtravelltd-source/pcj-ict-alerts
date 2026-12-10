@@ -13,6 +13,21 @@ Every decision is reported to PcJ's chat. Idempotent: the same card is never sen
 import datetime as dt, hashlib, json, os
 
 PROP_ID = os.environ.get("PROP_MT_ACCOUNT_ID", "").strip()
+# FundedNext Stellar limits (daily %, max %) from fundednext.com/general-rules, 10 Dec 2026; the guards stop at 80% of each.
+PLANS = {"stellar_2step": (5.0, 10.0), "stellar_1step": (3.0, 6.0), "stellar_lite": (4.0, 8.0), "stellar_instant": (None, 6.0)}
+
+
+def server_offset(now):
+    """FundedNext server time: GMT+2, GMT+3 during European summer time (last Sunday of March to last Sunday of October)."""
+    y = dt.datetime.fromtimestamp(now, dt.timezone.utc).year
+    last_sun = lambda m: max(d for d in (dt.datetime(y, m, k, 1, tzinfo=dt.timezone.utc) for k in range(25, 32)) if d.weekday() == 6)
+    return 3 if last_sun(3).timestamp() <= now < last_sun(10).timestamp() else 2
+
+
+def limits(C):
+    d, m = PLANS.get(C.get("plan", ""), (None, None))
+    dl = C.get("daily_loss_pct") or (round(0.8 * d, 2) if d else 4.0); ml = C.get("max_loss_pct") or (round(0.8 * m, 2) if m else 8.0)
+    return dl, ml
 MAGIC = 24120
 ALIASES = {"USTEC": ["USTEC", "US100", "NAS100", "NDX100", "US100.cash", "USTECm"], "BTCUSD": ["BTCUSD", "BTCUSD.", "BTCUSDm"],
            "XAUUSD": ["XAUUSD", "GOLD"], "USOIL": ["USOIL", "XTIUSD", "WTI", "USOIL.cash"]}
@@ -42,6 +57,28 @@ def _symbol(A, P, sym):
     return None
 
 
+def housekeep(A, CFG, state, now):
+    """Every scan: close this system's prop positions before the weekend (FundedNext accounts may not hold over the weekend).
+    Returns a list of messages."""
+    C = CFG.get("prop", {}); out = []
+    if not C.get("enabled") or not PROP_ID or not C.get("weekend_flat", True): return out
+    u = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    if not (u.weekday() == 4 and (u.hour, u.minute) >= (20, 30)): return out
+    P = state.setdefault("prop", {}); wk = u.strftime("%G-%V")
+    if P.get("flat_week") == wk: return out
+    op = _api(A, "OpenedOrders")
+    if not isinstance(op, list): return out
+    left = 0
+    for o in op:
+        if _find(o, ("expertId", "magic", "magicNumber")) != MAGIC: continue
+        t = o.get("ticket"); r = _api(A, "OrderClose", ticket=t)
+        ok = isinstance(r, dict) and (r.get("state") == 10009 or r.get("retcode") in (0, 10009))
+        left += 0 if ok else 1
+        out.append("🤖 PROP weekend close — %s %s ticket %s: %s" % (o.get("symbol"), o.get("type") or "", t, "closed" if ok else "FAILED, close it by hand (%s)" % str(r)[:100]))
+    if left == 0: P["flat_week"] = wk
+    return out
+
+
 def run(A, CFG, state, sym, x, key, now):
     """x = dict(sg, entry, stop, tgt). Returns a message for PcJ's chat, or None when the prop link is off."""
     C = CFG.get("prop", {})
@@ -54,10 +91,12 @@ def run(A, CFG, state, sym, x, key, now):
     acc = _api(A, "AccountSummary")
     bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))
     if not bal or eq is None: return head + "not placed: the prop account did not answer (%s)" % (acc.get("error") if isinstance(acc, dict) else "no data")
-    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=C.get("reset_utc_offset", 1)))).strftime("%Y-%m-%d")
+    day = dt.datetime.fromtimestamp(now, dt.timezone(dt.timedelta(hours=server_offset(now)))).strftime("%Y-%m-%d")
     if P.get("day") != day: P["day"], P["day_start"] = day, bal
     P.setdefault("initial", C.get("initial_balance") or bal)
-    dl, ml = C.get("daily_loss_pct", 4.0), C.get("max_loss_pct", 8.0)
+    dl, ml = limits(C)
+    u = dt.datetime.fromtimestamp(now, dt.timezone.utc)
+    if C.get("weekend_flat", True) and u.weekday() == 4 and u.hour >= 19: return head + "not placed: no new prop trades after 8 PM WAT on Friday (positions are closed before the weekend)"
     if eq <= P["initial"] * (1 - ml / 100):
         P["killed"] = "equity %.2f hit the %.1f%% total-loss guard on %s" % (eq, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
     if eq <= P["day_start"] * (1 - dl / 100): return head + "not placed: daily-loss guard (equity %.2f, day start %.2f, limit %.1f%%)" % (eq, P["day_start"], dl)
