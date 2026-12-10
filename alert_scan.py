@@ -373,6 +373,12 @@ def main():
     n = 0
     try: NG.flush(state, send, NOW)                                          # release trade cards held for news (news_guard.py)
     except Exception as e: print("news flush failed:", type(e).__name__)
+    PC_ = CFG.get("prop", {})                                                # one Telegram notice each time the prop link is switched on / off
+    if bool(PC_.get("enabled")) != bool(state.get("prop_on_notice")):
+        if send(("🤖 PROP LINK ON — %s %s $%s (%s). ICT FIRED on %s will be placed automatically at %.2f%% risk. Guards: daily %.1f%%, total %.1f%%, max %d open, Friday close. You get a message for every order placed or skipped." %
+                 (PC_.get("firm"), PC_.get("plan"), format(PC_.get("initial_balance") or 0, ","), PC_.get("account_type", ""), ", ".join(PC_.get("symbols", [])),
+                  PC_.get("risk_pct", 0.5), *PX.limits(PC_), PC_.get("max_open", 3))) if PC_.get("enabled") else "🤖 PROP LINK OFF — no more automatic orders on the prop account."):
+            state["prop_on_notice"] = bool(PC_.get("enabled"))
     try:                                                                     # prop account housekeeping (weekend close); messages only if prop.report_telegram
         for m_ in PX.housekeep(sys.modules[__name__], CFG, state, NOW):
             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_])
