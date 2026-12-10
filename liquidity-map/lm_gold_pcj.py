@@ -24,18 +24,19 @@ def main():
     nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12; sent = 0
     cfg = L.LMC.get("weighty", L.LMC.get("gold_pcj", {}))
     today = L.wat(now, "%Y-%m-%d"); day = state.setdefault("day|" + today, {})       # near misses of the day, for the NO TRADE note
+    room = cfg.get("min_room", 1.25)                                            # 10 Dec 2026 12:30: room to the first liquidity level 1.25R+ (was 1.5R)
     win = cfg.get("choch_window_min", 60) * 60                                  # 10 Dec 2026: CHoCH within 1 h of the sweep H1 close (backtest PF 2.02 vs 1.50 at 10 h)
     for c in sorted(cands, key=lambda c: -c["score"]):
         if not c["fired"] or c.get("stage2") or c["setup"] != "A": continue
         key = f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}"
         if L.wat(c["fired"], "%Y-%m-%d") == today and key not in day:
             why = [w for w, bad in (("CHoCH %d min after the sweep (max %d)" % ((c["fired"] - c["raid_end"]) // 60, win // 60), bool(c.get("raid_end")) and c["fired"] - c["raid_end"] > win),
-                                    ("room %.1fR < 1.5" % c["rr"], c["rr"] < 1.5), ("score %d/9 < %d" % (c["score"], L.MIN_SCORE), c["score"] < L.MIN_SCORE),
+                                    ("room %.1fR < %g" % (c["rr"], room), c["rr"] < room), ("score %d/9 < %d" % (c["score"], L.MIN_SCORE), c["score"] < L.MIN_SCORE),
                                     ("spread too wide", not c["spread_ok"]), ("already hit " + str(c["outcome"]), c["outcome"] is not None)) if bad]
             if why: day[key] = dict(side="BUY" if c["sg"] == 1 else "SELL", entry=round(c["entry"], 2), t=c["fired"], why=", ".join(why))
         if c.get("raid_end") and c["fired"] - c["raid_end"] > win: continue
         ok = (now - c["fired"] <= 45 * 60 and now < c["expires"] and c["outcome"] is None and not c["blocked"] and c["spread_ok"]
-              and c["rr"] >= 1.5 and c["score"] >= L.MIN_SCORE and not late_fri and key not in state)
+              and c["rr"] >= room and c["score"] >= L.MIN_SCORE and not late_fri and key not in state)
         if not ok: continue
         if cfg.get("paused"): state[key] = now; continue
         good, why = L.validate(c, data, now)
@@ -45,7 +46,10 @@ def main():
         c["amdx"] = L.amdx_lines(SYM, data, now)
         c["T_liq"] = c["T"]; c["T"] = [c["entry"] + c["sg"] * c["risk"]]; c["exit_1r"] = True
         txt = L.card(c, quotes).replace("Why: Liquidity Map Setup A", "Why: WEIGHTY — Liquidity Map Setup A rules")
-        txt = txt.replace("Exit rule (gold, 10 Dec 2026)", "CHoCH %d min after the sweep H1 close (window %d min; backtest 41 trades, 66%% win, PF 2.02)\nExit rule (gold, 10 Dec 2026)" % ((c["fired"] - c["raid_end"]) // 60, win // 60))
+        txt = txt.replace("Exit rule (gold, 10 Dec 2026)", "CHoCH %d min after the sweep H1 close (window %d min)\nExit rule (gold, 10 Dec 2026)" % ((c["fired"] - c["raid_end"]) // 60, win // 60))
+        txt = txt.replace("passed the 1.5R-to-liquidity entry rule", "room %.2fR to the first liquidity level (rule %gR+)" % (c["rr"], room))
+        txt = txt.replace("Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves",
+                          "Backtest 10 Dec 2026, gold ~17 months, WEIGHTY rules (1 h CHoCH, room 1.25R+, 1R exit): 63 trades, 59% win, PF 1.43, positive in both halves")
         if L.telegram(txt, a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
     # NO TRADE note (PcJ's directive, 10 Dec 2026): once a weekday, first scan from 9:00 PM WAT, when WEIGHTY sent nothing that day.
     wn = L.dt.datetime.fromtimestamp(now, L.WAT)
@@ -58,7 +62,7 @@ def main():
             L_.append("Closest setups, and why they were rejected:")
             L_ += ["· %s %.2f (%s WAT) — %s" % (x["side"], x["entry"], L.wat(x["t"], "%I:%M %p").lstrip("0"), x["why"]) for x in near]
         else: L_.append("No sweep-and-CHoCH setup formed on gold today.")
-        L_.append("Scanning continues tomorrow. Rules: sweep, M15 CHoCH within 1 h, room 1.5R+, score 6/9+, 1R exit.")
+        L_.append("Scanning continues tomorrow. Rules: sweep, M15 CHoCH within %d min, room %gR+, score 6/9+, 1R exit." % (win // 60, room))
         if L.telegram("\n".join(L_), a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state["notrade|" + today] = now
     for k in [k for k in state if k.startswith(("day|", "sent|", "notrade|")) and k.split("|")[1] < L.wat(now - 7 * 86400, "%Y-%m-%d")]: state.pop(k)
     if not (a.dry_run or a.from_dir):
