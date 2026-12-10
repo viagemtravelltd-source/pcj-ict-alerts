@@ -1,0 +1,5 @@
+Traceback (most recent call last):
+  File "/home/runner/work/pcj-ict-alerts/pcj-ict-alerts/backtest/v311_bt.py", line 13, in <module>
+    m = json.load(open(d + "/meta.json")); C = json.load(open(d + "/candles.json"))
+                  ~~~~^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/runner/work/_temp/data/AUDNZD/meta.json'
