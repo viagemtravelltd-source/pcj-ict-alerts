@@ -4899,7 +4899,7 @@
 "t": 1796918461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4919,7 +4919,7 @@
 "t": 1796918461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4939,7 +4939,7 @@
 "t": 1796918461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -4979,7 +4979,7 @@
 "t": 1796918461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -5042,7 +5042,67 @@
 "stop": 1.6527753481511573,
 "tp1": 1.64993,
 "t": 1796918461,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.07894|1796860800|RETEST HELD",
+"sym": "EURUSD",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.07924,
+"stop": 1.0798728092828687,
+"ext": 1.07807,
+"opp": 1.08974,
+"t": 1796920261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|-1|209.207|1796860800|RETEST HELD",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 4,
+"entry": 209.156,
+"stop": 209.34876393191036,
+"ext": 209.084,
+"opp": 210.586,
+"t": 1796920261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|-1|105.673|1796878800|RETEST HELD",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 105.4075,
+"stop": 105.77582133360903,
+"ext": 105.443,
+"opp": 106.214,
+"t": 1796920261,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
