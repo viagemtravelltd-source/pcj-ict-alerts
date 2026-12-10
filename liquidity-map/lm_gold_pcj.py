@@ -7,6 +7,17 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("L", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
 SYM = "XAUUSD"; STATE = os.path.join(HERE, "state", "gold_pcj_sent.json"); LOGF = os.path.join(HERE, "state", "gold_pcj_alerts.json")
 L.watchlist = lambda now: [SYM]
+_sp = importlib.util.spec_from_file_location("PX", os.path.join(os.path.dirname(HERE), "prop_exec.py")); PX = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PX)
+
+
+class PXA:                                         # adapter: prop_exec calls api(ep, _acct=<prop account>, ...) through this scanner's feed call
+    @staticmethod
+    def api(ep, _acct=None, **q):
+        old = os.environ.get("MT5API_ACCOUNT", "")
+        if _acct: os.environ["MT5API_ACCOUNT"] = _acct
+        try: return L.api(ep, **q)
+        except SystemExit as e: return {"error": str(e)[:120]}          # the feed call exits on 401 / 403: never let that stop WEIGHTY
+        finally: os.environ["MT5API_ACCOUNT"] = old
 _sp = importlib.util.spec_from_file_location("NG", os.path.join(os.path.dirname(HERE), "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
 LABEL = "⚖️ [WEIGHTY · GOLD]"
 
@@ -53,8 +64,14 @@ def main():
         txt = txt.replace("passed the 1.5R-to-liquidity entry rule", "room %.2fR to the first liquidity level (rule %gR+)" % (c["rr"], room))
         txt = txt.replace("Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves",
                           "Backtest 10 Dec 2026, gold ~17 months, WEIGHTY rules (1 h CHoCH, room 1.25R+, 1R exit): 63 trades, 59% win, PF 1.43, positive in both halves")
+        held_ = NG.window(SYM, now)
         if NG.gate(state, key, txt, SYM, lambda t_: L.telegram(t_, a.dry_run, SYM, only="pcj", label=LABEL + "\n"), now):   # sent, or held around high-impact news
             state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
+            if not held_ and not a.dry_run:                                        # FTMO prop account (prop_exec.py, system WEIGHTY): live cards only
+                try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, SYM,
+                                 dict(sg=c["sg"], entry=c["entry"], stop=c["stop"], tgt=c["T"][0]), key, now, system="WEIGHTY")
+                except Exception as e: m_ = "🤖 PROP %s (WEIGHTY) — not placed: error %s" % (SYM, type(e).__name__)
+                if m_: L.telegram(m_, False, SYM, only="pcj", label=LABEL + "\n")
     # NO TRADE note (PcJ's directive, 10 Dec 2026): once a weekday, first scan from 9:00 PM WAT, when WEIGHTY sent nothing that day.
     wn = L.dt.datetime.fromtimestamp(now, L.WAT)
     if cfg.get("no_trade_note", True) and wn.weekday() < 5 and wn.hour >= 21 and "sent|" + today not in state and "notrade|" + today not in state:

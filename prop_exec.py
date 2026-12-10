@@ -89,14 +89,19 @@ def housekeep(A, CFG, state, now):
     return out
 
 
-def run(A, CFG, state, sym, x, key, now):
+def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
+    """system: "ICT FIRED" (prop.symbols, min_rr) or "WEIGHTY" (prop.weighty: gold, 1R target, its own min_rr)."""
     """x = dict(sg, entry, stop, tgt). Returns a message for PcJ's chat, or None when the prop link is off."""
     C = CFG.get("prop", {})
     if not C.get("enabled") or not PROP_ID: return None
     P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
-    side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s — " % (side, sym)
+    side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, " (WEIGHTY)" if system == "WEIGHTY" else "")
     if C.get("paused") or P.get("killed"): return head + "not placed: prop trading is paused" + (" (kill switch: %s)" % P["killed"] if P.get("killed") else "")
-    if sym not in C.get("symbols", CFG.get("fired_symbols", [])): return None
+    S = C.get("weighty", {}) if system == "WEIGHTY" else {}
+    if system == "WEIGHTY":
+        if not S.get("enabled") or sym not in S.get("symbols", ["XAUUSD"]): return None
+    elif sym not in C.get("symbols", CFG.get("fired_symbols", [])): return None
+    min_rr = S.get("min_rr", 0.8) if system == "WEIGHTY" else C.get("min_rr", 1.5)
     if any(o.get("key") == key for o in orders): return None
     acc = _api(A, "AccountSummary")
     bal, eq = _find(acc, ("balance",)), _find(acc, ("equity",))
@@ -124,7 +129,7 @@ def run(A, CFG, state, sym, x, key, now):
     if not (isinstance(q, dict) and q.get("bid") and q.get("ask")): return head + "not placed: no live price for %s" % bs
     px = q["ask"] if x["sg"] == 1 else q["bid"]; risk = (px - x["stop"]) * x["sg"]; rew = (x["tgt"] - px) * x["sg"]
     if risk <= 0 or rew <= 0: return head + "not placed: price %.5g is already past the stop or the target" % px
-    if rew / risk < C.get("min_rr", 1.5): return head + "not placed: price moved, only %.2fR left to the target from %.5g (min %.1fR)" % (rew / risk, px, C.get("min_rr", 1.5))
+    if rew / risk < min_rr: return head + "not placed: price moved, only %.2fR left to the target from %.5g (min %.1fR)" % (rew / risk, px, min_rr)
     si = p.get("symbolInfo", {}) if isinstance(p, dict) else {}
     tick, tickv = si.get("tickSize"), si.get("tickValue")
     if not tick or not tickv: return head + "not placed: no tick size / value for %s" % bs
@@ -135,7 +140,7 @@ def run(A, CFG, state, sym, x, key, now):
     if vol < vmin: return head + "not placed: %.2f%% risk is below the minimum volume (%.2f lots) for this stop" % (rp, vmin)
     cid = "pcj-" + hashlib.sha1(key.encode()).hexdigest()[:16]
     r = _api(A, "OrderSend", symbol=bs, operation="Buy" if x["sg"] == 1 else "Sell", volume=vol, stoploss=x["stop"], takeprofit=x["tgt"],
-             slippage=C.get("slippage_points", 30), comment="PcJ ICT FIRED", expertId=MAGIC, clientOrderId=cid)
+             slippage=C.get("slippage_points", 30), comment="PcJ " + system, expertId=MAGIC, clientOrderId=cid)
     ok = isinstance(r, dict) and (r.get("state") == 10009 or r.get("retcode") in (0, 10009)) and r.get("ticket")
     orders.append(dict(key=key, sym=sym, bsym=bs, side=side, vol=vol, px=px, stop=x["stop"], tgt=x["tgt"], t=now, ok=bool(ok),
                        ticket=(r or {}).get("ticket") if isinstance(r, dict) else None, resp=str(r)[:200]))
