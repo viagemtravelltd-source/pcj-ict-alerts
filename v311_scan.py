@@ -24,6 +24,7 @@ HERE = os.path.dirname(os.path.abspath(__file__))
 sys.argv = sys.argv[:1]
 sys.path.insert(0, HERE)
 import alert_scan as A                                   # shares the feed calls, Telegram / WhatsApp send and config
+NG = A.NG                                                 # news hold (news_guard.py)
 eng = A.eng
 CFG = A.CFG.get("v311", {})
 A.LABEL = "🟪 [PROCEDURE v3.11]"
@@ -557,17 +558,20 @@ def main():
     finally:
         os.remove(A.HDR)
     n = 0; nyd = dt.datetime.fromtimestamp(NOW, eng.NY); late_fri = nyd.weekday() == 4 and nyd.hour >= 12
-    def push(key, text):
+    def push(key, text, sym=None):
         nonlocal n
         if key in sent: return False
-        if A.send(text): sent[key] = NOW; n += 1; return True
+        ok = NG.gate(st, key, text, sym, A.send, NOW) if sym else A.send(text)  # trade cards (fill / confirmation) held around high-impact news
+        if ok: sent[key] = NOW; n += 1; return True
         return False
+    try: NG.flush(st, A.send, NOW)
+    except Exception as e: print("news flush failed:", type(e).__name__)
     for R in out:
         s = R["sym"]; lv = R["lv"]
         resolve(log, R)
         for r in log:
             if r.pop("_new_fill", False) and r["sym"] == s and r.get("alerted", True):
-                if r.get("fvg"): push("v311|F|%s|%d" % (r["id"], r["filled"]), filled_text(R, r, eq)); continue
+                if r.get("fvg"): push("v311|F|%s|%d" % (r["id"], r["filled"]), filled_text(R, r, eq), s); continue
                 push("v311|F|%s|%d" % (r["id"], r["filled"]), "\U0001F7E3 v3.11 FILLED — %s %s at %s (%s)\nStop %s · targets %s\nPaper trade logged. %s" % (
                     "BUY" if r["sg"] == 1 else "SELL", s, px(r["entry"]), r["filled_wat"], px(r["stop"]), " / ".join(px(t) for t in r["T"]), EVID))
         if CFG.get("setup_alerts", True) and not (late_fri and s not in eng.CRYPTO):
@@ -601,7 +605,7 @@ def main():
                 if stt == "dead": r.update(status="expired", reason=info, awaiting=False)
                 elif stt == "confirmed":
                     r.update(info, awaiting=False, status="open", filled_wat=wat(info["filled"]))
-                    if not (late_fri and s not in eng.CRYPTO) and push("v311|C|%s" % r["id"], confirm_text(R, r, eq)): r["alerted"] = True
+                    if not (late_fri and s not in eng.CRYPTO) and push("v311|C|%s" % r["id"], confirm_text(R, r, eq), s): r["alerted"] = True
                     else: r.update(status="expired", reason="confirmed but not sent (Friday cut-off or duplicate)")
         if CFG.get("level_alerts", True) and lv:
             for nm in ("PDH", "PDL"):

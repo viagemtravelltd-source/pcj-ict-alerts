@@ -16,6 +16,7 @@ from concurrent.futures import ThreadPoolExecutor
 HERE = os.path.dirname(os.path.abspath(__file__))
 _sp = importlib.util.spec_from_file_location("eng", os.path.join(HERE, "pcj_ict_engine.py")); eng = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(eng)
 _sp = importlib.util.spec_from_file_location("gb", os.path.join(HERE, "gate_break.py")); gb = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(gb)
+_sp = importlib.util.spec_from_file_location("NG", os.path.join(HERE, "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
 CFG = json.load(open(os.environ.get("SCAN_CONFIG") or os.path.join(HERE, "config.json")))
 STATE_PATH = os.path.join(HERE, "state.json")
 BASE = "https://app.metatraderapi.net"
@@ -368,6 +369,8 @@ def main():
             parts.append(txt[:cut]); txt = txt[cut:].lstrip("\n")
         if parts and all(send(("📰 [MACRO BRIEF]\n" if i == 0 else "") + p_) for i, p_ in enumerate(parts)): sent[k] = NOW
     n = 0
+    try: NG.flush(state, send, NOW)                                          # release trade cards held for news (news_guard.py)
+    except Exception as e: print("news flush failed:", type(e).__name__)
     for s, alerts, note in res:
         for a in alerts or []:
             if a["key"] in sent: continue
@@ -378,7 +381,9 @@ def main():
             if a["stage"] in ("FIRED", "GET READY") and a["key"].split("|")[1] not in CFG.get("fired_symbols", syms): continue
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
-            if send(a["text"]): sent[a["key"]] = NOW; n += 1
+            if a["stage"] == "FIRED" or a["key"].startswith("PDE|"):                 # trade cards: held 30 min either side of high-impact news
+                if NG.gate(state, a["key"], a["text"], a["key"].split("|")[1], send, NOW): sent[a["key"]] = NOW; n += 1
+            elif send(a["text"]): sent[a["key"]] = NOW; n += 1
     if problem and state.get("problem_day") != today:
         if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today
     live = sum(1 for s, a, nn in res if a is not None and nn == "ok")

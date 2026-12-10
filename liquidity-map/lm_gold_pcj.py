@@ -7,6 +7,7 @@ HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("L", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
 SYM = "XAUUSD"; STATE = os.path.join(HERE, "state", "gold_pcj_sent.json"); LOGF = os.path.join(HERE, "state", "gold_pcj_alerts.json")
 L.watchlist = lambda now: [SYM]
+_sp = importlib.util.spec_from_file_location("NG", os.path.join(os.path.dirname(HERE), "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
 LABEL = "⚖️ [WEIGHTY · GOLD]"
 
 
@@ -23,6 +24,8 @@ def main():
     L.resolve(log, data, now)
     nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12; sent = 0
     cfg = L.LMC.get("weighty", L.LMC.get("gold_pcj", {}))
+    try: NG.flush(state, lambda t_: L.telegram(t_, a.dry_run, SYM, only="pcj", label=LABEL + "\n"), now)
+    except Exception as e: print("news flush failed:", type(e).__name__)
     today = L.wat(now, "%Y-%m-%d"); day = state.setdefault("day|" + today, {})       # near misses of the day, for the NO TRADE note
     room = cfg.get("min_room", 1.25)                                            # 10 Dec 2026 12:30: room to the first liquidity level 1.25R+ (was 1.5R)
     win = cfg.get("choch_window_min", 60) * 60                                  # 10 Dec 2026: CHoCH within 1 h of the sweep H1 close (backtest PF 2.02 vs 1.50 at 10 h)
@@ -50,7 +53,8 @@ def main():
         txt = txt.replace("passed the 1.5R-to-liquidity entry rule", "room %.2fR to the first liquidity level (rule %gR+)" % (c["rr"], room))
         txt = txt.replace("Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves",
                           "Backtest 10 Dec 2026, gold ~17 months, WEIGHTY rules (1 h CHoCH, room 1.25R+, 1R exit): 63 trades, 59% win, PF 1.43, positive in both halves")
-        if L.telegram(txt, a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
+        if NG.gate(state, key, txt, SYM, lambda t_: L.telegram(t_, a.dry_run, SYM, only="pcj", label=LABEL + "\n"), now):   # sent, or held around high-impact news
+            state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
     # NO TRADE note (PcJ's directive, 10 Dec 2026): once a weekday, first scan from 9:00 PM WAT, when WEIGHTY sent nothing that day.
     wn = L.dt.datetime.fromtimestamp(now, L.WAT)
     if cfg.get("no_trade_note", True) and wn.weekday() < 5 and wn.hour >= 21 and "sent|" + today not in state and "notrade|" + today not in state:
