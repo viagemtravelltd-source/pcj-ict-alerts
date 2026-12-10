@@ -123,39 +123,6 @@ def scan(sym):
                              "15m CHoCH closed %s WAT · %s" % (wat(b["e"]), SES.get(ses, ses)),
                              checks(al, w1, htf, kz), "Status: " + st, ev, (CFG.get("fired_evidence", "") if kz else CFG.get("fired_evidence_outside_kz", "")), "Engine rule on closed bars. Not financial advice."])
             out.append(dict(key="F|%s|%d" % (sym, b["t"]), stage="FIRED", plan=plan, kz=kz, text=txt))
-        S1EV = {"XAUUSD": {True: "Backtest gold ~17 months (W1 agrees, any hour, 2R): 158 trades, 48% win, PF 1.34.",
-                           False: "Backtest gold ~17 months (W1 not aligned): 51 trades, 39% win, PF 0.77 (recent half 1.03). No proven edge — small size."},
-                "BTCUSD": {True: "Backtest BTC 12 months (W1 agrees, any hour, 2R): 111 trades, PF 1.41, positive in both halves.",
-                           False: "Backtest BTC 12 months (W1 not aligned, 2R): 121 trades, PF 1.11 (halves 0.98 / 1.24). Thin edge — small size."}}
-        S1ON = CFG.get("s1_alerts", False) and sym in CFG.get("s1_symbols", ["XAUUSD"]); s1t = set()
-        if S1ON:
-            # S1 (Asian Session Intelligence v1.5, 10A / ICT v2.4 plan setup) at any hour: with the bias + raid in a D1 / H4 array, 2R.
-            # W1 agrees -> full card (0.5%); W1 not aligned -> reduced card (0.25%). Gold backtest ~17 months: W1 agrees 158 trades
-            # PF 1.34; W1 not aligned 51 trades PF 0.77 (recent half 1.03).
-            for j, g in sorted(sig.items()):
-                b = M15[j]; dn = "bull" if g["side"] == 1 else "bear"
-                if b["e"] < NOW - CFG["fired_lookback_minutes"] * 60: continue
-                x = E.bias(b["e"]); al = x["dir"] == dn; w1 = x["w1"] == dn
-                htf = any(a[0] == dn and g["rl"] <= a[2] and g["rh"] >= a[1] for a in x["arr"])
-                if not (al and htf): continue
-                sg = g["side"]; tgt = g["entry"] + 2 * (g["entry"] - g["stop"]); st = "open"
-                for y in M15[j + 1:]:
-                    if (sg == 1 and y["l"] <= g["stop"]) or (sg == -1 and y["h"] >= g["stop"]): st = "already stopped out"; break
-                    if (sg == 1 and y["h"] >= tgt) or (sg == -1 and y["l"] <= tgt): st = "target already hit"; break
-                side = "BUY" if sg == 1 else "SELL"; s1t.add(b["t"])
-                head = ("\U0001F7E2 " if sg == 1 else "\U0001F534 ") + "S1 %s %s · Asian Session v1.5" % (side, sym)
-                txt = "\n".join([head + ("" if w1 else " · ⚠️ W1 NOT ALIGNED"),
-                    "━━━━━━━━━━━━━━━━",
-                    "ORDER: %s NOW at market ≈ %s" % (side, px(g["entry"])),
-                    "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(g["stop"]), px(tgt)),
-                    "RISK: %s" % ("0.5% (PROVISIONAL)" if w1 else "0.25%% — reduced size, W1 is %s" % (x["w1"] or "no trend")),
-                    "━━━━━━━━━━━━━━━━",
-                    "Raid: %s of %s %s · 15m CHoCH closed %s WAT" % ("sell-side" if sg == 1 else "buy-side", eng.LVN[g["kind"]], px(g["level"]), wat(b["e"])),
-                    "Checks: with bias ✓ · raid in D1/H4 array ✓ · W1 %s" % ("agrees ✓" if w1 else "not aligned ✗"),
-                    "Status: " + st,
-                    S1EV.get(sym, {}).get(w1, "Backtest: not tested on this symbol."),
-                    "Engine rule on closed bars. Not financial advice."])
-                out.append(dict(key="S1|%s|%d" % (sym, b["t"]), stage="S1", plan=True, kz=True, text=txt))
         for k in range(max(30, len(H1) - 6), len(H1)):
             b = H1[k]
             if b["e"] < NOW - CFG["raid_lookback_minutes"] * 60 or b["e"] + 40 * 900 <= NOW or E.atr_h1[k] is None: continue
@@ -178,16 +145,6 @@ def scan(sym):
                                  "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
                                  checks(al, w1, htf, kz), ev, "No entry yet. Not financial advice."])
                 out.append(dict(key="R|%s|%d|%s" % (sym, b["t"], side), stage="GET READY", plan=plan, kz=kz, text=txt))
-                if S1ON and al and htf:
-                    s1t.add(b["t"])
-                    out.append(dict(key="S1R|%s|%d|%s" % (sym, b["t"], side), stage="S1", plan=True, kz=True, text="\n".join([
-                        "\U0001F7E1 S1 RAID SEEN — possible %s %s%s" % ("BUY" if sg == 1 else "SELL", sym, "" if w1 else " · ⚠️ W1 NOT ALIGNED"),
-                        "H1 raid of %s %s closed back at %s WAT · inside a D1/H4 array ✓" % (eng.LVN[kind], px(L), wat(b["e"])),
-                        "Waiting for: a %s 15m CHoCH close before %s WAT" % ("bullish" if sg == 1 else "bearish", wat(b["e"] + 40 * 900)),
-                        "Stop would sit near %s · target 2R · risk %s" % (px(ext - sg * 0.15 * E.atr_h1[k]), "0.5%" if w1 else "0.25% (W1 not aligned)"),
-                        "Void if an H1 bar closes %s %s" % ("below" if sg == 1 else "above", px(L)),
-                        "No entry yet. Not financial advice."])))
-        if s1t: out = [a for a in out if not (a["stage"] in ("FIRED", "GET READY") and int(a["key"].split("|")[2]) in s1t)]   # S1 card replaces it
         if CFG.get("pd_sweep_alerts", False) and sym in CFG.get("ref_symbols", ["XAUUSD"]):
             # Gold PDL / PDH sweep and reclaim, earlier version (09 Dec 2026). HEADS-UP when an H1 bar sweeps the previous day's
             # low / high and closes back inside; ENTRY at the first M15 CHoCH after that close (within 24 h, void on a close back
@@ -277,7 +234,6 @@ def scan(sym):
                              sweep=xd.get("sweep"), mss=xd.get("mss"), poi=xd.get("poi"), htf_poi=xd.get("htf_poi"),
                              arrays=[dict(tf=a["tf"], kind=a["kind"], dir=a["dir"], lo=r6(a["lo"]), hi=r6(a["hi"])) for a in arrs],
                              levels=[dict(kind=eng.LVN.get(k_, k_), side=s_, level=r6(L_)) for k_, s_, L_ in lvs],
-                             asia=asia_info(E, sym, px_),
                              alerts=[dict(t=NOW, stage=a["stage"], plan=a["plan"], kz=a["kz"], head=a["text"].split("\n")[0][:120],
                                           line2=(a["text"].split("\n") + [""])[1][:160]) for a in out])
         except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
@@ -322,19 +278,6 @@ def send(text):
 WL = {}
 
 
-def asia_info(E, sym, px_):
-    """Asian Session v1.5 view for the Live page: Asian range metrics and the S1 state (asian_s1.build)."""
-    try:
-        here = os.path.dirname(os.path.abspath(__file__))
-        if here not in sys.path: sys.path.insert(0, here)                         # python3 -I leaves the script folder off sys.path
-        import asian_s1 as AS1
-        _, info = AS1.build(E, sym, NOW, dict(bid=px_, ask=px_))
-        r6 = lambda v: float("%.6g" % v) if isinstance(v, float) else v
-        if info.get("ar"): info["ar"] = {k: r6(v) for k, v in info["ar"].items()}
-        info.pop("price", None)
-        return info
-    except Exception as e:
-        print(sym, "asia info failed:", type(e).__name__, e); return None
 LIVE = {}                 # ICT live snapshot per symbol for the "Live" page (09 Dec 2026)
 NAMES = {"PM": ("PMH", "PML"), "PW": ("PWH", "PWL"), "PD": ("PDH", "PDL"), "ASIA": ("Asia high", "Asia low")}
 
@@ -426,7 +369,6 @@ def main():
             if a["stage"] == "GET READY" and not CFG["get_ready_alerts"]: continue
             if a["stage"] == "GATE BREAK" and not CFG.get("gate_break_alerts", True): continue
             if a["stage"] == "REFERENCE" and not CFG.get("ref_models", False): continue
-            if a["stage"] == "S1" and not CFG.get("s1_alerts", False): continue
             if a["stage"] in ("FIRED", "GET READY") and a["key"].split("|")[1] not in CFG.get("fired_symbols", syms): continue
             if CFG["plan_only"] and not a["plan"]: continue
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
