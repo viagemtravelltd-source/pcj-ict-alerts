@@ -103,8 +103,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
-"stage": "ACCEPTED",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
 },
@@ -1570,8 +1570,8 @@
 "high": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 10 Dec 13:30",
-"read": "watch the H1 close: back below 112.712 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 },
 "low": {
@@ -1840,7 +1840,7 @@
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -2298,8 +2298,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 10 Dec 13:30",
-"read": "watch the H1 close: back above 1.55396 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -2457,7 +2457,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 09:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
+"read": "REVERSAL candidate",
 "stage": "ACCEPTED",
 "window": "London"
 },
@@ -2504,8 +2504,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "ACCEPTED",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
 },
@@ -2621,7 +2621,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 10:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
+"read": "REVERSAL candidate",
 "stage": "ACCEPTED",
 "window": "London"
 },
@@ -3362,9 +3362,9 @@
 "raids": {
 "low": {
 "quarter": "Q2 Manipulation",
-"raided_at": "Thu 10 Dec 08:15",
-"read": "UNCLEAR: reversal 3/9 vs continuation 3/6",
-"stage": "FAILED ACCEPTANCE",
+"raided_at": "Thu 10 Dec 08:00",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "London"
 }
 },
@@ -3845,8 +3845,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 10 Dec 13:00",
-"read": "watch the H1 close: back above 1.86257 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -3958,6 +3958,13 @@
 "read": "REVERSAL candidate",
 "stage": "SWEPT",
 "window": "London lunch raid"
+},
+"low": {
+"quarter": "Q3 Distribution",
+"raided_at": "Thu 10 Dec 13:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "Off-hours"
 }
 },
 "session": "NY PM"
@@ -4517,8 +4524,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 10 Dec 13:00",
-"read": "watch the H1 close: back above 2.40489 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 4/9 vs continuation 1/6",
+"stage": "SWEPT",
 "window": "Off-hours"
 }
 },
@@ -5180,8 +5187,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
 },
@@ -5409,7 +5416,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
+"read": "REVERSAL candidate",
 "stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
@@ -5817,8 +5824,8 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 08:45",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "London"
 }
 },
@@ -6485,7 +6492,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 }
@@ -6588,7 +6595,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Thu 10 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "SWEPT",
 "window": "London lunch raid"
 },
@@ -6823,7 +6830,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 10 Dec 02:45",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "Asia"
 }

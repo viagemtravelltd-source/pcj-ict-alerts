@@ -4444,5 +4444,49 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.9327|1796896800|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 0.93266,
+"stop": 0.934224791559722,
+"ext": 0.93405,
+"opp": 0.92639,
+"t": 1796907660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1796907600",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.40489,
+"stop": 2.4034560971060506,
+"tp1": 2.41145,
+"t": 1796907660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1796907600",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 87.249,
+"stop": 87.32892137264973,
+"tp1": 87.182,
+"t": 1796907660,
+"status": "pending",
+"R": null
 }
 ]
