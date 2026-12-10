@@ -15,7 +15,7 @@ jobs:
       fail-fast: false
       max-parallel: 7
       matrix:
-        sym: [XAUUSD, EURUSD, GBPUSD, USDJPY, USDCHF, AUDUSD, NZDUSD, USDCAD, GBPJPY, EURAUD, EURGBP, USOIL, USTEC, BTCUSD]
+        sym: [AUDCAD, AUDCHF, AUDJPY, AUDNZD, CADCHF, CADJPY, CHFJPY, EURCAD, EURCHF, EURJPY, EURNZD, GBPAUD, GBPCAD, GBPCHF, GBPNZD, NZDCAD, NZDCHF, NZDJPY, XAGUSD]
     steps:
       - uses: actions/checkout@v4
       - name: Fetch candles and replay v3.11
