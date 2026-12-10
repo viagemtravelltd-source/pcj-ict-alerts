@@ -50,19 +50,16 @@
     "equity": 10000,
     "symbols_file": "symbols.txt",
     "alert_kinds": [
-      "counter-trend (sweep)",
       "counter-trend (divergence)",
       "with-trend pullback",
       "with-trend pullback (W1 not aligned)",
       "range edge",
-      "range edge (divergence)",
-      "with-trend"
+      "range edge (divergence)"
     ],
     "paused": false,
     "confirm_kinds": [
       "with-trend pullback",
-      "counter-trend (divergence)",
-      "with-trend"
+      "counter-trend (divergence)"
     ]
   },
   "fired_evidence_outside_kz": "⚠️ OUTSIDE THE KILLZONE — backtest ~17 months (bias, outside London / NY AM, 2R): 2,138 trades, PF 0.83, −217R. No edge: paper or minimum size only.",
