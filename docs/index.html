@@ -279,7 +279,8 @@ function sideLM() {
   const d = LMD[SEL]; $("symT").textContent = SEL;
   if (!d) { $("side").innerHTML = `<div class="empty">No Liquidity Map data for ${esc(SEL)} yet.</div>`; return; }
   const p = d.price, tr = d.tr || {};
-  const ST = c => c.outcome ? c.outcome : c.stage2 ? "Money Candle stage 2" : c.fired ? "fired" : c.limit ? "armed (limit " + fx(c.limit, p) + ")" : "watch";
+  const ST = c => (c.sent ? "✅ SIGNAL sent" : c.fired ? "spotted, not sent" + (c.why ? " (" + c.why + ")" : "") : c.limit ? "armed (limit " + fx(c.limit, p) + ")" : "watching")
+    + (c.stage2 ? " · Money Candle stage 2" : "") + (c.outcome ? " · then " + c.outcome : "");
   $("side").innerHTML = `<dl class="kv">
     <dt>Price</dt><dd>${esc(fx(p))}</dd>
     <dt>Bias</dt><dd class="${dcls(d.dir)}">${esc((d.dir || "none") + " " + (d.grade || ""))}</dd>
@@ -289,12 +290,12 @@ function sideLM() {
   <h2>Setups</h2>
   ${(d.setups || []).length ? d.setups.map(c => `<div class="setup"><b class="${c.sg > 0 ? "up" : "dn"}">${c.sg > 0 ? "BUY" : "SELL"} ${esc(fx(c.entry, p))}</b> · Setup ${esc(c.setup)} · ${esc(c.score)}/9<br>
      <span class="mu">SL ${esc(fx(c.stop, p))} · TP ${esc((c.T || []).map(t => fx(t, p)).join(" / "))} · RR ${esc(c.rr != null ? Number(c.rr).toFixed(1) : "–")}</span><br>
-     <span class="${c.outcome ? "mu" : "am"}">${esc(ST(c))}${c.blocked ? " · blocked" : ""}${c.evidence ? " · " + esc(c.evidence) : ""}</span></div>`).join("")
+     <span class="${c.sent ? "up" : "mu"}">${esc(ST(c))}${c.evidence ? " · evidence " + esc(c.evidence) : ""}</span></div>`).join("")
     : `<p class="mu" style="margin:0">No Liquidity Map setup on ${esc(SEL)} right now.</p>`}
   <h2>Session raids</h2>
-  ${(d.raids || []).length ? d.raids.slice().reverse().map(r => `<div class="setup"><b>${esc(r.name)} ${esc(fx(r.L, p))}</b> · ${esc(r.status)}${r.mss ? " · MSS ✓" : ""}<br><span class="mu">${esc(r.verdict)} · reversal ${esc(r.rs)}/9 · continuation ${esc(r.cs)}/6 · ${esc(wat(r.hit))} WAT</span></div>`).join("")
+  ${(d.raids || []).length ? d.raids.slice().reverse().map(r => `<div class="setup"><b>${esc(r.name)} ${esc(fx(r.L, p))}</b> · ${esc(r.status)}${r.mss ? " · MSS ✓" : ""}<br><span class="mu">${esc(r.verdict)} · ${esc(wat(r.hit))} WAT</span></div>`).join("")
     : `<p class="mu" style="margin:0">No raid of a session high / low recorded.</p>`}
-  <p class="note">Liquidity Map v2.1 snapshot ${esc(wat(d.t))} WAT (${esc(ago(d.t))}). Its SIGNALs go to the second chat.</p>`;
+  <p class="note">Liquidity Map v2.1 snapshot ${esc(wat(d.t))} WAT (${esc(ago(d.t))}). Only setups marked ✅ were sent as SIGNALs (to your chat for the focus list, and to the second chat). The rest are setups the scanner spotted that failed its alert rules (RR at least 1.5, score at least 6/9).</p>`;
 }
 function tableLM() {
   const syms = ORDER.filter(s => LMD[s]).concat(Object.keys(LMD).filter(s => !ORDER.includes(s)).sort());

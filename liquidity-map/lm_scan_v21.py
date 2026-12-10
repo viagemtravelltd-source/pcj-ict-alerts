@@ -115,7 +115,7 @@ def load_all(args):
 TRS = {}
 
 
-def live_snapshot(cands, sbook, now, data=None):
+def live_snapshot(cands, sbook, now, data=None, state=None):
     """Liquidity Map v2.1 view for the PcJ Live page (10 Dec 2026): liquidity-map/state/live.json, one entry per instrument."""
     r6 = lambda v: None if v is None else float("%.6g" % v)
     out = {}
@@ -126,7 +126,9 @@ def live_snapshot(cands, sbook, now, data=None):
                       setups=[dict(setup=c["setup"], sg=c["sg"], level=r6(c["level"]), kind=c["kind"], fired=c["fired"], entry=r6(c["entry"]), stop=r6(c["stop"]),
                                    T=[r6(x) for x in (c["T"] or [])], rr=c.get("rr"), score=c.get("score"), outcome=c.get("outcome"),
                                    blocked=bool(c.get("blocked")), evidence=c.get("evidence"), stage2=bool(c.get("stage2")), limit=r6(c.get("limit")),
-                                   expires=c.get("expires")) for c in sorted(cs, key=lambda c: -(c.get("score") or 0))[:6]],
+                                   expires=c.get("expires"), sent=f"{c['sym']}|{c['setup']}|{c['sg']}|{c['fired']}" in (state or ()),
+                                   why=", ".join(w for w, bad in (("RR %.1f < 1.5" % (c.get("rr") or 0), (c.get("rr") or 0) < 1.5), (f"score {c.get('score')}/9 < {MIN_SCORE}", (c.get("score") or 0) < MIN_SCORE),
+                                                                  ("blocked", bool(c.get("blocked"))), ("spread too wide", not c.get("spread_ok", True))) if bad)) for c in sorted(cs, key=lambda c: -(c.get("score") or 0))[:6]],
                       levels=[dict(key=S["key"], h=r6(S["h"]), l=r6(S["l"]), end=S["end"]) for S in (rb.get("levels") or [])][-6:],
                       raids=[dict(side=r["side"], L=r6(r["L"]), name=r["name"], status=r["status"], hit=r["hit"], verdict=r["verdict"].split(" (")[0],
                                   rs=r["rs"], cs=r["cs"], sess=r["sess_only"], mss=bool(r["mss"]), win=r["win"]) for r in (rb.get("raids") or [])][-6:],
@@ -948,7 +950,7 @@ def main():
     resolve_cards(rlog, data, now)
     save_sessions(sbook, now, a)
     if not (a.dry_run or a.from_dir):
-        try: json.dump(live_snapshot(cands, sbook, now, data), open(os.path.join(HERE, "state", "live.json"), "w"), separators=(",", ":"))
+        try: json.dump(live_snapshot(cands, sbook, now, data, {x["id"] for x in log}), open(os.path.join(HERE, "state", "live.json"), "w"), separators=(",", ":"))
         except Exception as e: print("live snapshot failed:", type(e).__name__, e)
     # Asian Session Intelligence v1.4 (config.json liquidity_map.asian): the Asia report when the PcJ Asian window closes
     # (00:00 New York = 6:00 AM WAT in winter) and REFERENCE B1 / B2 cards in the London window. Both chats, all 13 Asia instruments.
