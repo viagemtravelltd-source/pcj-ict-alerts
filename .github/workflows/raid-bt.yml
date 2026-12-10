@@ -1,0 +1,39 @@
+name: PcJ raid-card backtest on request
+# Runs when backtest/raid_request.txt changes. One job per instrument: pulls ~17 months of candles (read-only), replays the live
+# Liquidity Map raid_scan() every 15 minutes (backtest/raid_bt.py) and commits backtest/results/raid_<SYM>.json. Sends nothing.
+on:
+  push:
+    paths: ["backtest/raid_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 120
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        sym: [EURUSD, GBPUSD, AUDUSD, NZDUSD, USDCAD, USDCHF, USDJPY, EURGBP, EURAUD, EURNZD, EURCAD, EURCHF, EURJPY, GBPAUD, GBPNZD, GBPCAD, GBPCHF, GBPJPY, AUDNZD, AUDCAD, AUDCHF, AUDJPY, NZDCAD, NZDCHF, NZDJPY, CADCHF, CADJPY, CHFJPY, XAUUSD, XAGUSD, USOIL, USTEC, BTCUSD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and replay the raid scan
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          rm -rf "$K"
+          export MT_API_KEY= MT_ACCOUNT_ID=
+          python3 backtest/raid_bt.py "$D" "backtest/results/raid_$s.json" "$s" 2> "backtest/results/raid_$s.log" || echo "raid failed: $s"
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          s=${{ matrix.sym }}
+          git add backtest/results/raid_$s.json backtest/results/raid_$s.log
+          git diff --cached --quiet || git commit -qm "raid backtest $s"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done
