@@ -1,0 +1,25 @@
+{
+  "live": false,
+  "account_login": 0,
+  "account_size": 100000,
+  "risk_multiplier": 1.0,
+  "signals_url": "https://raw.githubusercontent.com/viagemtravelltd-source/pcj-ict-alerts/main/ftmo/ftmo_trades.json",
+  "poll_seconds": 30,
+  "max_signal_age_min": 40,
+  "max_distance_R": 1.5,
+  "daily_stop_pct": 2.4,
+  "max_stop_pct": 8.0,
+  "trailing_max_loss": true,
+  "max_open_risk_pct": 2.0,
+  "max_lots_per_order": 20.0,
+  "friday_close_utc": [
+    20,
+    45
+  ],
+  "symbol_suffix": "",
+  "symbol_map": {
+    "USTEC": "US100.cash"
+  },
+  "terminal_path": "",
+  "magic": 31125
+}

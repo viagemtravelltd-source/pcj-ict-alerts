@@ -392,6 +392,11 @@ def main():
                 sy_ = a["key"].split("|")[1]; held_ = NG.window(sy_, NOW)
                 if NG.gate(state, a["key"], a["text"], sy_, send, NOW):
                     sent[a["key"]] = NOW; n += 1
+                    if a["stage"] == "FIRED" and a.get("exec") and not held_:          # FTMO executor feed (ftmo/ftmo_trades.json): live cards only
+                        x_ = a["exec"]; FT = state.setdefault("ftmo_signals", [])
+                        if not any(f_["id"] == a["key"] for f_ in FT):
+                            FT.append(dict(id=a["key"], sym=sy_, sg=x_["sg"], kind="ICT FIRED", entry=x_["entry"], stop=x_["stop"], risk=abs(x_["entry"] - x_["stop"]),
+                                           rp=CFG.get("ftmo_risk_pct", 0.5), T=[x_["tgt"]], created=NOW, exp=NOW + CFG.get("ftmo_expiry_min", 120) * 60, status="pending"))
                     if a["stage"] == "FIRED" and a.get("exec") and not held_:          # prop account (prop_exec.py): live cards only, never held ones
                         try: m_ = PX.run(sys.modules[__name__], CFG, state, sy_, a["exec"], a["key"], NOW)
                         except Exception as e: m_ = "🤖 PROP %s — not placed: error %s" % (sy_, type(e).__name__)
@@ -400,6 +405,15 @@ def main():
                             if CFG.get("prop", {}).get("report_telegram", False): send(m_)
                             else: print(m_)
             elif send(a["text"]): sent[a["key"]] = NOW; n += 1
+    try:                                                                     # FTMO executor feed: cancel signals whose card is no longer live, publish the file
+        live_ = {a["key"]: a.get("exec") for s_, al_, nn_ in res for a in (al_ or []) if a.get("stage") == "FIRED"}
+        FT = [f_ for f_ in state.get("ftmo_signals", []) if f_["created"] >= NOW - 2 * 86400]
+        for f_ in FT:
+            if f_["status"] == "pending" and (NOW >= f_["exp"] or (f_["id"] in live_ and live_[f_["id"]] is None)): f_["status"] = "expired" if NOW >= f_["exp"] else "cancelled"
+        state["ftmo_signals"] = FT
+        os.makedirs(os.path.join(HERE, "ftmo"), exist_ok=True)
+        json.dump(dict(updated=NOW, source="ICT v2.4 FIRED (bias + killzone), news-held cards excluded", signals=FT), open(os.path.join(HERE, "ftmo", "ftmo_trades.json"), "w"), indent=0)
+    except Exception as e: print("ftmo feed failed:", type(e).__name__, e)
     if problem and state.get("problem_day") != today:
         if send("⚠️ PcJ ICT scanner: " + problem + " Check the key / account in the metatraderapi.net dashboard."): state["problem_day"] = today
     live = sum(1 for s, a, nn in res if a is not None and nn == "ok")

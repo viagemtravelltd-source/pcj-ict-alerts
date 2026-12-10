@@ -46,7 +46,7 @@ jobs:
             python3 -I alert_scan.py || echo "scan failed, will retry next slot"
             python3 -I v311_scan.py || echo "v3.11 scan failed, will retry next slot"
             if [ -f state.json ]; then
-              git add state.json; for f in v311_state.json v311_alerts.json; do [ -f $f ] && git add $f; done
+              git add state.json; for f in v311_state.json v311_alerts.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done
               git diff --cached --quiet || git commit -qm "scanner state"
               git pull -q --rebase origin main || true
               git push -q || true
