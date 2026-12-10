@@ -5221,9 +5221,9 @@
 "ext": 0.60105,
 "opp": 0.59564,
 "t": 1796922060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -5241,8 +5241,8 @@
 "ext": 1.21402,
 "opp": 1.2172399999999999,
 "t": 1796923861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5435,7 +5435,7 @@
 "t": 1796932861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -5455,7 +5455,7 @@
 "t": 1796932861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -5475,7 +5475,7 @@
 "t": 1796932861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -5495,7 +5495,7 @@
 "t": 1796932861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -5513,6 +5513,46 @@
 "ext": 3695.432,
 "opp": 3795.801,
 "t": 1796932861,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|-1|105.198|1796860800|RETEST HELD",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": false,
+"win": "NY PM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 105.2425,
+"stop": 105.30493754188899,
+"ext": 105.145,
+"opp": 106.559,
+"t": 1796934660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|-1|112.179|1796922000|SWEPT",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 112.3335,
+"stop": 112.07112486225073,
+"ext": 112.094,
+"opp": 112.682,
+"t": 1796934660,
 "status": "open",
 "R": null,
 "reach": null
