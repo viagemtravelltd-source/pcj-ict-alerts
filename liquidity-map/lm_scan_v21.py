@@ -112,6 +112,28 @@ def load_all(args):
 
 
 # ------------------------------------------------------------------ analysis (rules = prompt v1.5)
+TRS = {}
+
+
+def live_snapshot(cands, sbook, now, data=None):
+    """Liquidity Map v2.1 view for the PcJ Live page (10 Dec 2026): liquidity-map/state/live.json, one entry per instrument."""
+    r6 = lambda v: None if v is None else float("%.6g" % v)
+    out = {}
+    for s, t in TRS.items():
+        cs = [c for c in cands if c["sym"] == s and (c.get("stage2") or c.get("limit") or (c["fired"] and now - c["fired"] <= 24 * 3600))]
+        rb = (sbook.get(s) or {})
+        out[s] = dict(sym=s, t=now, price=r6(t["price"]), tr=t["tr"], dir=t["dir"], grade=t["grade"], h1=[[b[0]] + [r6(v) for v in b[1:]] for b in t["h1"]],
+                      setups=[dict(setup=c["setup"], sg=c["sg"], level=r6(c["level"]), kind=c["kind"], fired=c["fired"], entry=r6(c["entry"]), stop=r6(c["stop"]),
+                                   T=[r6(x) for x in (c["T"] or [])], rr=c.get("rr"), score=c.get("score"), outcome=c.get("outcome"),
+                                   blocked=bool(c.get("blocked")), evidence=c.get("evidence"), stage2=bool(c.get("stage2")), limit=r6(c.get("limit")),
+                                   expires=c.get("expires")) for c in sorted(cs, key=lambda c: -(c.get("score") or 0))[:6]],
+                      levels=[dict(key=S["key"], h=r6(S["h"]), l=r6(S["l"]), end=S["end"]) for S in (rb.get("levels") or [])][-6:],
+                      raids=[dict(side=r["side"], L=r6(r["L"]), name=r["name"], status=r["status"], hit=r["hit"], verdict=r["verdict"].split(" (")[0],
+                                  rs=r["rs"], cs=r["cs"], sess=r["sess_only"], mss=bool(r["mss"]), win=r["win"]) for r in (rb.get("raids") or [])][-6:],
+                      amdx=(amdx_lines(s, data, now) if data and s in data else _AMDX.get(s)) or [])
+    return dict(updated=now, syms=out)
+
+
 def analyse(sym, C, meta, now):
     E = eng.Engine(C, now, sym); H1, M15, H4 = E.comp["H1"], E.comp["M15"], E.comp["H4"]
     q = meta["quote"]; px = (q["bid"] + q["ask"]) / 2; spread = q["ask"] - q["bid"]; dg = meta["spec"]["digits"]
@@ -138,6 +160,8 @@ def analyse(sym, C, meta, now):
     B = E.bias(now, detail=True)
     B["arr"] = list(B["arr"]) + [(x["dir"], x["lo"], x["hi"]) for x in htf_arrays(E, now) if x["tf"] == "W1"]   # weekly FVG / OB count too
     tr = {tf: B["st"][tf]["trend"] for tf in ("W1", "D1", "H4", "H1", "M15")}
+    TRS[sym] = dict(tr=tr, dir=B.get("direction"), grade=B.get("grade"), price=px,
+                    h1=[[b["t"], b["o"], b["h"], b["l"], b["c"]] for b in H1[-72:]])   # for the Live page snapshot
     sess = session(now)
     m15t = [b["t"] for b in M15]; out = []
 
@@ -923,6 +947,9 @@ def main():
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"], only="second" if quiet else None): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
     save_sessions(sbook, now, a)
+    if not (a.dry_run or a.from_dir):
+        try: json.dump(live_snapshot(cands, sbook, now, data), open(os.path.join(HERE, "state", "live.json"), "w"), separators=(",", ":"))
+        except Exception as e: print("live snapshot failed:", type(e).__name__, e)
     # Asian Session Intelligence v1.4 (config.json liquidity_map.asian): the Asia report when the PcJ Asian window closes
     # (00:00 New York = 6:00 AM WAT in winter) and REFERENCE B1 / B2 cards in the London window. Both chats, all 13 Asia instruments.
     if LMC.get("asian", True):
