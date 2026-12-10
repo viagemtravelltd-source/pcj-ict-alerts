@@ -72,7 +72,7 @@ def one(sym):
             if risk <= 0: break
             r["used"] = True; T = targets(e["e"], entry, sg, risk)
             sigs.append(("A", e["j"], sg, entry, stop, dict(gate=bool(T) and abs(T[0] - entry) / risk >= 1.5, kz=ses(M15[e["j"]]["t"]) != "other",
-                                                          d1=trend("D1", e["e"]) == ("bull" if sg == 1 else "bear"), T=T)))
+                                                          d1=trend("D1", e["e"]) == ("bull" if sg == 1 else "bear"), T=T, delay=e["e"] - r["close_t"])))
             break
     # --- Setup C: H4 Money Candle at a mapped level, entry at C3 close
     A4 = eng.atr14(H4)
@@ -106,7 +106,7 @@ def one(sym):
         if risk <= 0: continue
         try: w1 = E.bias(M15[j]["e"])["w1"] == ("bull" if sg == 1 else "bear")
         except Exception: w1 = None
-        r = dict(setup=st, sym=sym, ho=M15[j]["e"] >= split, kz=fl["kz"], d1=fl["d1"], w1=w1, gate=fl["gate"], sg=sg, t=M15[j]["e"],
+        r = dict(setup=st, sym=sym, ho=M15[j]["e"] >= split, kz=fl["kz"], d1=fl["d1"], w1=w1, gate=fl["gate"], sg=sg, t=M15[j]["e"], delay=fl.get("delay"),
                  rr1=(abs(fl["T"][0] - entry) / risk) if fl["T"] else None)
         if st == "A" and fl["T"]:
             w = [0.4, 0.35, 0.25][:len(fl["T"])]; w[-1] += 1 - sum(w)
