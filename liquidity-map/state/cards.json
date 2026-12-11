@@ -4793,8 +4793,8 @@
 "ext": 0.56625,
 "opp": 0.56057,
 "t": 1796914861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -5161,8 +5161,8 @@
 "ext": 1.98566,
 "opp": 1.97315,
 "t": 1796922060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -5301,8 +5301,8 @@
 "ext": 1.98566,
 "opp": 1.97676,
 "t": 1796926561,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5341,8 +5341,8 @@
 "ext": 0.65139,
 "opp": 0.65695,
 "t": 1796927461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5394,7 +5394,7 @@
 "stop": 2.012869260288876,
 "tp1": 2.00752,
 "t": 1796929261,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -5633,8 +5633,8 @@
 "ext": 0.93622,
 "opp": 0.93851,
 "t": 1796941860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5653,8 +5653,8 @@
 "ext": 0.56248,
 "opp": 0.56357,
 "t": 1796941860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -5713,9 +5713,9 @@
 "ext": 1.21352,
 "opp": 1.21792,
 "t": 1796945460,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -5735,7 +5735,7 @@
 "t": 1796945460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -5755,7 +5755,7 @@
 "t": 1796945460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -5773,6 +5773,46 @@
 "ext": 46642.26,
 "opp": 48674.08,
 "t": 1796945460,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|1|1.65328|1796896800|RETEST HELD",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.6576650000000002,
+"stop": 1.6520881716827467,
+"ext": 1.65747,
+"opp": 1.64993,
+"t": 1796947260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|1|2.40446|1796878800|RETEST HELD",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 6,
+"entry": 2.41277,
+"stop": 2.4029845034108073,
+"ext": 2.41401,
+"opp": 2.39946,
+"t": 1796947260,
 "status": "open",
 "R": null,
 "reach": null
