@@ -44,6 +44,8 @@ def run(CFG, state, sym, x, key, now, system="ICT FIRED"):
     c, q = _http("GET", B + "/symbols/%s/current-price" % name)
     if c != 200 or not isinstance(q, dict) or not q.get("bid"): return head + "not placed: no price for %s (HTTP %s)" % (name, c)
     px = q["ask"] if x["sg"] == 1 else q["bid"]
+    if C.get("tp_r"):                                                           # 11 Dec 2026 09:04: TP capped at TP1 (1R from the card's entry and stop)
+        x = dict(x, tgt=x["entry"] + x["sg"] * C["tp_r"] * abs(x["entry"] - x["stop"]))
     risk = (px - x["stop"]) * x["sg"]; rew = (x["tgt"] - px) * x["sg"]
     if risk <= 0: return head + "not placed: price %.5g is already beyond the stop %.5g" % (px, x["stop"])
     mr = C.get("min_rr", {}).get(system, 1.0) if isinstance(C.get("min_rr"), dict) else C.get("min_rr", 1.0)
