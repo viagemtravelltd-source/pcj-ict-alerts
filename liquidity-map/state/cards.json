@@ -5453,8 +5453,8 @@
 "ext": 0.53521,
 "opp": 0.54471,
 "t": 1796932861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -5493,8 +5493,8 @@
 "ext": 0.77117,
 "opp": 0.77707,
 "t": 1796932861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -5573,8 +5573,8 @@
 "ext": 1.4414,
 "opp": 1.43341,
 "t": 1796936461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -6146,8 +6146,8 @@
 "stop": 86.59545922044522,
 "tp1": 86.387,
 "t": 1796968861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -6204,5 +6204,25 @@
 "t": 1796972460,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46299|1796965200|RETEST HELD",
+"sym": "NZDCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 0.46341,
+"stop": 0.4626346685330258,
+"ext": 0.46331,
+"opp": 0.46177,
+"t": 1796974260,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
