@@ -33,6 +33,7 @@ def one(sym):
         out.append(row)
     return out
 if __name__ == "__main__":
+    if len(sys.argv) > 3: eng.CHOCH_BARS = int(sys.argv[3])                    # CHoCH window in M15 bars (4 = 1 h)
     rows = one(sys.argv[1]); rows.sort(key=lambda r: r["t"]); mid = rows[len(rows) // 2]["t"] if rows else 0
     def st(x, v):
         x = [r[v] - r["spr"] for r in x]; g = sum(a for a in x if a > 0); l = -sum(a for a in x if a < 0)

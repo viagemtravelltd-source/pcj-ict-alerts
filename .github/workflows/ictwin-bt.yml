@@ -1,0 +1,33 @@
+name: PcJ ICT CHoCH-window backtest on request
+# Runs when backtest/ictwin_request.txt changes: ICT v2.4 FIRED with the M15 CHoCH allowed 1 h, 2 h, 4 h or 10 h after the raid.
+on:
+  push:
+    paths: ["backtest/ictwin_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      matrix:
+        sym: [EURUSD, GBPUSD, AUDUSD, USDCAD, USTEC, BTCUSD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch and test
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          rm -rf "$K"; export MT_API_KEY= MT_ACCOUNT_ID=
+          for w in 4 8 16 40; do python3 backtest/ict_bt.py "$s" "$D" $w > "backtest/results/ictwin_${s}_$w.json" || echo "failed $s $w"; done
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
+          git add backtest/results/ictwin_${{ matrix.sym }}_*.json; git diff --cached --quiet || git commit -qm "ICT window backtest ${{ matrix.sym }}"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done

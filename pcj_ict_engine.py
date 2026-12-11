@@ -23,6 +23,7 @@ PRI = {"PM": 0, "PW": 1, "PD": 2, "ASIA": 3, "SWING": 4}
 LVN = {"PM": "PMH / PML", "PW": "PWH / PWL", "PD": "PDH / PDL", "ASIA": "Asia high / low", "SWING": "H1 swing"}
 CRYPTO = ("BTCUSD", "ETHUSD")
 KZ = ("London", "NY AM")
+CHOCH_BARS = 40                    # M15 bars allowed from the raid's H1 close to the CHoCH (live: 40 = 10 h; backtests may change it)
 SES = ["NY AM", "London close", "Asia", "London", "Off-hours"]
 utc = lambda t: dt.datetime.fromtimestamp(t, UTC)
 wat = lambda t, f="%a %d %b %H:%M": dt.datetime.fromtimestamp(t, WAT).strftime(f)
@@ -411,7 +412,7 @@ class Engine:
             if e["type"] != "CHoCH": continue
             side = "SSL" if e["dir"] == "bull" else "BSL"; sg = 1 if e["dir"] == "bull" else -1
             i = bisect.bisect_left(rt, e["e"]) - 1                       # raid bar closed BEFORE the CHoCH bar closed
-            while i >= 0 and raids[i]["close_t"] >= e["e"] - 40 * 900:
+            while i >= 0 and raids[i]["close_t"] >= e["e"] - CHOCH_BARS * 900:
                 r = raids[i]; i -= 1
                 if r["side"] != side or r["used"]: continue
                 later = H1[r["k"] + 1:bisect.bisect_right(s.ends["H1"], e["e"])]
