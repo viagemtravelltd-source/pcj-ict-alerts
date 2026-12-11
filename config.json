@@ -184,5 +184,11 @@
       ],
       "min_rr": 1.5
     }
+  },
+  "exness": {
+    "enabled": false,
+    "account_id": "ef8257d5-d780-4e70-b40d-cef110f81302",
+    "platform": "mt4",
+    "note": "MetaApi (metaapi.cloud). Token in secret EXNESS_METAAPI_TOKEN only, never in the repo."
   }
 }

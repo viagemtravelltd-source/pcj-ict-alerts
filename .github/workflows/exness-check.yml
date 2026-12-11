@@ -1,0 +1,24 @@
+name: Exness account check (read-only)
+# Runs when exness_check_request.txt changes. Reads the Exness account through MetaApi (metaapi.cloud); places no orders.
+on:
+  push:
+    paths: ["exness_check_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          EXNESS_METAAPI_TOKEN: ${{ secrets.EXNESS_METAAPI_TOKEN }}
+          EXNESS_METAAPI_ACCOUNT: ${{ secrets.EXNESS_METAAPI_ACCOUNT }}
+        run: python3 -I exness_check.py || echo "check failed"
+      - name: Commit
+        run: |
+          git config user.name "pcj-exness-check"; git config user.email "pcj-exness-check@users.noreply.github.com"
+          git add exness_check.txt; git diff --cached --quiet || git commit -qm "exness account check"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
