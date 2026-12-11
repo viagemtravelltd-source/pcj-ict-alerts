@@ -42,6 +42,7 @@ if __name__ == "__main__":
     for nm, f in (("bias+KZ", lambda r: r["al"] and r["kz"]), ("all four", lambda r: r["al"] and r["w1"] and r["htf"] and r["kz"]), ("none", lambda r: True),
                   ("S1 W1 agrees", lambda r: r["al"] and r["w1"] and r["htf"]), ("S1 W1 not aligned", lambda r: r["al"] and r["htf"] and not r["w1"]),
                   ("S1 W1 optional", lambda r: r["al"] and r["htf"]),
+                  ("KZ against bias", lambda r: r["kz"] and not r["al"]), ("KZ any bias", lambda r: r["kz"]),
                   ("bias+KZ W1 agrees", lambda r: r["al"] and r["kz"] and r["w1"]), ("bias+KZ W1 not aligned", lambda r: r["al"] and r["kz"] and not r["w1"])):
         x = [r for r in rows if f(r)]
         out[nm] = {v: [st(x, v), st([r for r in x if r["t"] < mid], v), st([r for r in x if r["t"] >= mid], v)] for v in ("tp1", "tp2")}
