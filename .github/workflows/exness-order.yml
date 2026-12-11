@@ -1,0 +1,23 @@
+name: Exness manual order (on request)
+# Places ONE market order on the Exness account when exness_order_request.json changes (PcJ's explicit request).
+on:
+  push:
+    paths: ["exness_order_request.json"]
+permissions:
+  contents: write
+jobs:
+  order:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+      - name: Place the order
+        env:
+          EXNESS_METAAPI_TOKEN: ${{ secrets.EXNESS_METAAPI_TOKEN }}
+          EXNESS_METAAPI_ACCOUNT: ${{ secrets.EXNESS_METAAPI_ACCOUNT }}
+        run: python3 -I exness_manual.py || echo "order script failed"
+      - name: Commit the result
+        run: |
+          git config user.name "pcj-exness"; git config user.email "pcj-exness@users.noreply.github.com"
+          git add exness_order_result.txt; git diff --cached --quiet || git commit -qm "exness manual order result"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
