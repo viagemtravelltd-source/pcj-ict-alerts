@@ -945,13 +945,14 @@
   "rp": 1.0,
   "exp": 1796860800,
   "created": 1796850067,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.94,
+  "reason": "targets",
   "alerted": true,
   "zone": "Trigger inside a Strong support zone 1.64675 \u2013 1.65036 (score 13, worn)",
   "filled": 1796857200,
-  "filled_wat": "Thu 10 Dec, 12:00 AM"
+  "filled_wat": "Thu 10 Dec, 12:00 AM",
+  "exit_wat": "Fri 11 Dec, 2:00 AM"
  },
  {
   "id": "v311|S|BTCUSD|1796842800|-1",
@@ -1287,6 +1288,33 @@
    "lo": 161.616,
    "hi": 161.624,
    "t": 1796936400
+  }
+ },
+ {
+  "id": "v311|S|EURGBP|1796943600|1",
+  "sym": "EURGBP",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 0.83382,
+  "stop": 0.8330706721471197,
+  "risk": 0.0007493278528802882,
+  "T": [
+   0.83476,
+   0.83498,
+   0.83565
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1796950865,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 0.83359,
+   "hi": 0.83369,
+   "t": 1796943600
   }
  }
 ]
