@@ -1013,7 +1013,10 @@ def main():
                 txt += session_digest({k: v for k, v in sbook.items() if keep(k)}, now)
                 txt += calendar_block(now, week=(slot == "pre-London" and nyn.weekday() == 0))   # Monday pre-London: whole week
                 sent_any |= telegram(txt, a.dry_run, only=who)
-            try: sent_any |= telegram(align_block(data, cands, now), a.dry_run)     # three-system alignment, both chats
+            try:
+                al_ = align_block(data, cands, now); sent_any |= telegram(al_, a.dry_run)     # three-system alignment, both chats
+                if not (a.dry_run or a.from_dir):                                   # 11 Dec 2026: copy for PcJ's chat, sent by lm_gold_pcj.py (Dayo's send unchanged)
+                    json.dump(dict(t=now, text=al_), open(os.path.join(HERE, "state", "alignment_last.json"), "w"))
             except Exception as e: print("alignment failed:", type(e).__name__, e)
             if sent_any: state[k] = now
     nyd = dt.datetime.fromtimestamp(now, NY)

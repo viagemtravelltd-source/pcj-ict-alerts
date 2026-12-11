@@ -85,6 +85,12 @@ def main():
         else: L_.append("No sweep-and-CHoCH setup formed on gold today.")
         L_.append("Scanning continues tomorrow. Rules: sweep, M15 CHoCH within %d min, room %gR+, score 6/9+, 1R exit." % (win // 60, room))
         if L.telegram("\n".join(L_), a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state["notrade|" + today] = now
+    try:                                                                       # 11 Dec 2026: the three-system ALIGNMENT card (07:01 / 12:31 WAT digests) to PcJ's chat too
+        ap_ = os.path.join(HERE, "state", "alignment_last.json")
+        if os.path.exists(ap_):
+            al_ = json.load(open(ap_))
+            if al_["t"] > state.get("align_sent", 0) and now - al_["t"] <= 3600 and L.telegram(al_["text"], a.dry_run, None, only="pcj"): state["align_sent"] = al_["t"]
+    except Exception as e: print("alignment copy failed:", type(e).__name__, e)
     for k in [k for k in state if k.startswith(("day|", "sent|", "notrade|")) and k.split("|")[1] < L.wat(now - 7 * 86400, "%Y-%m-%d")]: state.pop(k)
     if not (a.dry_run or a.from_dir):
         json.dump(state, open(STATE, "w"), indent=0); json.dump(log, open(LOGF, "w"), indent=0)
