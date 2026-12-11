@@ -29,13 +29,12 @@ jobs:
           [ -n "$WANT_M5" ] && python3 -I backtest/fetch_m5.py "$s" "$K" "$D/$s" || echo "M5 fetch failed: $s"
           rm -rf "$K"
           export MT_API_KEY= MT_ACCOUNT_ID=
-          RAID_STAGE_KEYS=1 python3 backtest/raid_bt.py "$D" "backtest/results/raidstage_$s.json" "$s" 2> "backtest/results/raidstage_$s.log" || echo "stage run failed: $s"
           python3 backtest/raid_bt.py "$D" "backtest/results/raid_$s.json" "$s" 2> "backtest/results/raid_$s.log" || echo "raid failed: $s"
       - name: Commit
         run: |
           git config user.name "pcj-backtest"
           git config user.email "pcj-backtest@users.noreply.github.com"
           s=${{ matrix.sym }}
-          git add backtest/results/raid_$s.json backtest/results/raid_$s.log backtest/results/raidstage_$s.json
+          git add backtest/results/raid_$s.json backtest/results/raid_$s.log
           git diff --cached --quiet || git commit -qm "raid backtest $s"
           for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done

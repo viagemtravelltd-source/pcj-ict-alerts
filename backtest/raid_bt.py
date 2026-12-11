@@ -48,12 +48,35 @@ def scan(now):
     meta = dict(M, quote=dict(bid=px, ask=px, time=now), pull_unix=now)
     rs, _ = LM.raid_scan(M["symbol"], sl, meta, now)
     out = []
+    for r in late_reclaims(rs, sl, now): r["px"] = px; out.append(r)
     for r in rs:
         if r["status"] not in ("SWEPT", "FAILED ACCEPTANCE"): continue
         sig = ((r["rs"] >= 8) if r["sess_only"] else (bool(r["inside"]) or any(k in ("PW", "PM") for k in r["kinds"])))
         out.append(dict(key=f"{r['side']}|{round(r['L'], 6)}|{r['ds']}" + (f"|{r['status']}" if os.environ.get("RAID_STAGE_KEYS") else ""), now=now, ts=r["t_status"], side=r["side"], L=r["L"], ext=r["ext"], a1=r["a1"],
                         px=px, rs=r["rs"], cs=r["cs"], verdict=r["verdict"].split(" (")[0].split(":")[0], status=r["status"], sess=r["sess_only"],
                         inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), mse=r["mss"]["e"] if r["mss"] else None, m5=m5_mss(r["hit"], now, "bear" if r["side"] == 1 else "bull"), disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
+    return out
+
+
+def late_reclaims(rs, sl, now):
+    """OPTION2 (11 Dec 2026): a SWEPT raid that later closed an H1 bar beyond the level (accepted) and then closed back inside
+    (reclaimed). The live raid model keeps such a raid as SWEPT. Stage RECLAIM at the reclaim bar's close; M15 MSS counted only
+    after the acceptance."""
+    out = []; H1 = [b for b in sl["H1"] if b["t"] + 3600 <= now]; M15 = sl["M15"]
+    for r in rs:
+        if r["status"] != "SWEPT": continue
+        L_, side = r["L"], r["side"]; after = [b for b in H1 if b["t"] + 3600 > r["t_status"]]
+        acc = next((b for b in after if (b["c"] > L_ if side == 1 else b["c"] < L_)), None)
+        if not acc: continue
+        back = next((b for b in after if b["t"] > acc["t"] and (b["c"] < L_ if side == 1 else b["c"] > L_)), None)
+        if not back: continue
+        m = [dict(b, e=b["t"] + 900) for b in M15 if b["t"] + 900 <= now]
+        ev = [e for e in LM.eng.structure(m)[1] if e["type"] == "CHoCH" and e["dir"] == ("bear" if side == 1 else "bull") and e["e"] > acc["t"] + 3600]
+        rs2 = r["rs"] - int(bool(r["mss"])) + int(bool(ev))
+        ext = max(b["h"] for b in M15 if b["t"] >= r["hit"]) if side == 1 else min(b["l"] for b in M15 if b["t"] >= r["hit"])
+        out.append(dict(key=f"{side}|{round(L_, 6)}|{r['ds']}|RECLAIM", now=now, ts=back["t"] + 3600, side=side, L=L_, ext=ext, a1=r["a1"], px=None,
+                        rs=rs2, cs=r["cs"], verdict="RECLAIM", status="RECLAIM", sess=r["sess_only"], inside=bool(r["inside"]), kinds=r["kinds"],
+                        mss=bool(ev), mse=ev[0]["e"] if ev else None, m5=None, disp=bool(r["disp"]), opp=r["opp_lvl"], sig=True, win=r["win"]))
     return out
 
 
