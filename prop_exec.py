@@ -189,8 +189,10 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     si = p.get("symbolInfo", {}) if isinstance(p, dict) else {}
     tick, tickv = si.get("tickSize"), si.get("tickValue")
     if not tick or not tickv: return head + "not placed: no tick size / value for %s" % bs
-    vmin = _find(p, ("minVolume", "volumeMin", "minLot", "lotMin"), 0.01); vstep = _find(p, ("volumeStep", "lotStep", "stepVolume"), 0.01)
-    vmax = _find(p, ("maxVolume", "volumeMax", "maxLot", "lotMax"), 100.0)
+    # 11 Dec 2026: the feed's symbolGroup has minVolume/volumeStep in 1/10000 lot units (100 = 0.01 lot); lot fields first, unit fields scaled
+    lf = lambda lots, units, d: _find(p, lots) if _find(p, lots) is not None else (_find(p, units) / 10000.0 if _find(p, units) is not None else d)
+    vmin = lf(("minLots", "minLot", "lotMin"), ("minVolume", "volumeMin"), 0.01); vstep = lf(("lotsStep", "lotStep"), ("volumeStep", "stepVolume"), 0.01)
+    vmax = lf(("maxLots", "maxLot", "lotMax"), ("maxVolume", "volumeMax"), 100.0)
     rp = C.get("risk_pct", 0.5); amt = bal * rp / 100; vol = amt / (risk / tick * tickv)
     vol = min(int(vol / vstep + 1e-9) * vstep, vmax, C.get("max_lots", 50.0)); vol = round(vol, 2)
     if vol < vmin: return head + "not placed: %.2f%% risk is below the minimum volume (%.2f lots) for this stop" % (rp, vmin)
