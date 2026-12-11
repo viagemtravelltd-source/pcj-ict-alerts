@@ -1052,7 +1052,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Fri 11 Dec 00:45",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
@@ -2969,7 +2969,15 @@
 "high_at": "Fri 11 Dec 03:30",
 "low": 2.01127,
 "low_at": "Fri 11 Dec 02:30",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Fri 11 Dec 07:30",
+"read": "watch the H1 close: back above 2.01127 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+}
+},
 "session": "Asia"
 },
 "LON|2026-12-08": {
@@ -4971,7 +4979,15 @@
 "high_at": "Fri 11 Dec 05:30",
 "low": 0.46177,
 "low_at": "Fri 11 Dec 03:00",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Fri 11 Dec 07:30",
+"read": "watch the H1 close: back below 0.46299 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+}
+},
 "session": "Asia"
 },
 "LON|2026-12-08": {
@@ -5185,7 +5201,15 @@
 "high_at": "Fri 11 Dec 02:30",
 "low": 86.347,
 "low_at": "Fri 11 Dec 04:00",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Fri 11 Dec 07:30",
+"read": "watch the H1 close: back below 86.562 = sweep",
+"stage": "RAID",
+"window": "Off-hours"
+}
+},
 "session": "Asia"
 },
 "LON|2026-12-08": {
@@ -6861,7 +6885,7 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Thu 10 Dec 19:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "REVERSAL candidate",
 "stage": "ACCEPTED",
 "window": "NY lunch raid"
 }
@@ -6939,7 +6963,7 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Thu 10 Dec 22:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "REVERSAL candidate",
 "stage": "ACCEPTED",
 "window": "Off-hours"
 }
