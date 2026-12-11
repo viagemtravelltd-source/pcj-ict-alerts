@@ -1538,7 +1538,7 @@
 "high": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Fri 11 Dec 11:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
@@ -2180,7 +2180,7 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Fri 11 Dec 13:45",
-"read": "UNCLEAR: reversal 3/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "Off-hours"
 }
@@ -2267,7 +2267,7 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Fri 11 Dec 18:30",
-"read": "UNCLEAR: reversal 3/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "NY lunch raid"
 }
@@ -3379,7 +3379,7 @@
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Fri 11 Dec 18:15",
 "read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"stage": "FAILED ACCEPTANCE",
 "window": "NY lunch raid"
 }
 },
@@ -3520,7 +3520,7 @@
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Fri 11 Dec 11:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
+"read": "REVERSAL candidate",
 "stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
@@ -4735,7 +4735,7 @@
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Fri 11 Dec 18:15",
 "read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"stage": "FAILED ACCEPTANCE",
 "window": "NY lunch raid"
 }
 },
@@ -5164,7 +5164,15 @@
 "high_at": "Fri 11 Dec 17:30",
 "low": 0.46269,
 "low_at": "Fri 11 Dec 16:00",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Fri 11 Dec 20:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -6507,8 +6515,8 @@
 "high": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Fri 11 Dec 19:45",
-"read": "UNCLEAR: reversal 2/9 vs continuation 3/6",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 4/9 vs continuation 1/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "NY PM"
 }
 },
