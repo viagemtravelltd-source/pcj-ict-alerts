@@ -6638,7 +6638,7 @@
 "stop": 1.2122748284755132,
 "tp1": 1.20937,
 "t": 1796997661,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -6793,8 +6793,64 @@
 "ext": 173.859,
 "opp": 174.721,
 "t": 1797003060,
+"status": "closed",
+"R": 2.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.85669|1796947200|SWEPT",
+"sym": "GBPCAD",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 3,
+"entry": 1.85754,
+"stop": 1.8560443695387616,
+"ext": 1.8563100000000001,
+"opp": 1.86704,
+"t": 1797004861,
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|-1|1797004800",
+"sym": "USDCAD",
+"sg": -1,
+"entry": 1.4384000000000001,
+"stop": 1.439106704076141,
+"tp1": 1.43385,
+"t": 1797004861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCHF|A|-1|1797004800",
+"sym": "AUDCHF",
+"sg": -1,
+"entry": 0.56165,
+"stop": 0.5620083910958051,
+"tp1": 0.55983,
+"t": 1797004861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CADJPY|A|1|1797004800",
+"sym": "CADJPY",
+"sg": 1,
+"entry": 112.081,
+"stop": 112.01380991430602,
+"tp1": 112.281,
+"t": 1797004861,
+"status": "pending",
+"R": null
 }
 ]
