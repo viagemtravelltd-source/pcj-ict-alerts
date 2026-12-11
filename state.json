@@ -1383,6 +1383,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
+"key": "R|BTCUSD|1797022800|SSL",
+"kz": false,
+"line2": "H1 raid of PDH / PDL 46642.26 closed back at 23:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1797027360
+},
+{
 "body": "Entry 46906.24 \u00b7 Stop 46267.51 \u00b7 Target 48183.71 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
 "key": "F|BTCUSD|1796983200",
@@ -1391,16 +1401,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1796988660
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1796976000|SSL",
-"kz": false,
-"line2": "H1 raid of Asia high / low 46339.12 closed back at 10:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1796985961
 }
 ],
 "arrays": [
@@ -1480,14 +1480,14 @@
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 47035.3,
-"side": "BSL"
-},
-{
 "kind": "Asia high / low",
 "level": 46339.1,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 47035.3,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
@@ -1532,7 +1532,7 @@
 "hi": 47759.97,
 "lo": 47713.61
 },
-"price": 46700.6,
+"price": 46579.5,
 "rng": {
 "hi": 60685.2,
 "lo": 40759.0,
@@ -1555,7 +1555,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797026461,
+"t": 1797027360,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3728,7 +3728,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797026461
+"updated": 1797027360
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
