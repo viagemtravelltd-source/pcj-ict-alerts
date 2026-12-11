@@ -1362,7 +1362,7 @@
   "rp": 1.0,
   "exp": 1797033600,
   "created": 1796961666,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1371,6 +1371,35 @@
    "lo": 46812.73,
    "hi": 46967.03,
    "t": 1796954400
+  },
+  "filled": 1796972400,
+  "filled_wat": "Fri 11 Dec, 8:00 AM"
+ },
+ {
+  "id": "v311|S|USDJPY|1796965200|-1",
+  "sym": "USDJPY",
+  "sg": -1,
+  "kind": "counter-trend (divergence)",
+  "entry": 161.582,
+  "stop": 161.79155674837057,
+  "risk": 0.2095567483705736,
+  "T": [
+   161.286,
+   160.905,
+   160.746
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1796972467,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 161.582,
+   "hi": 161.588,
+   "t": 1796965200
   }
  }
 ]
