@@ -6401,9 +6401,9 @@
 "ext": 1.85793,
 "opp": 1.86704,
 "t": 1796983261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -6424,5 +6424,109 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|-1|0.55973|1796947200|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 2,
+"entry": 0.5600149999999999,
+"stop": 0.5583738472777288,
+"ext": 0.55855,
+"opp": 0.56625,
+"t": 1796986860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURUSD|A|-1|1796986800",
+"sym": "EURUSD",
+"sg": -1,
+"entry": 1.08383,
+"stop": 1.0852011122354863,
+"tp1": 1.07894,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1796986800",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.29701,
+"stop": 1.297563295401981,
+"tp1": 1.29184,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDUSD|A|-1|1796986800",
+"sym": "NZDUSD",
+"sg": -1,
+"entry": 0.53996,
+"stop": 0.5405305188051602,
+"tp1": 0.53604,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCHF|A|1|1796986800",
+"sym": "USDCHF",
+"sg": 1,
+"entry": 0.85592,
+"stop": 0.8548987081323652,
+"tp1": 0.86308,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1796986800",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 2.00625,
+"stop": 2.005744003594496,
+"tp1": 2.01127,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1796986800",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 174.721,
+"stop": 174.85890699353573,
+"tp1": 174.21,
+"t": 1796986860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1796986800",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3733.509,
+"stop": 3737.5416072965177,
+"tp1": 3679.609,
+"t": 1796986860,
+"status": "pending",
+"R": null
 }
 ]
