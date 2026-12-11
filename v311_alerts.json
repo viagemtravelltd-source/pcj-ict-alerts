@@ -545,13 +545,14 @@
   "rp": 0.5,
   "exp": 1796774400,
   "created": 1796731280,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": true,
   "zone": null,
   "filled": 1796738400,
-  "filled_wat": "Tue 08 Dec, 3:00 PM"
+  "filled_wat": "Tue 08 Dec, 3:00 PM",
+  "exit_wat": "Fri 11 Dec, 3:00 AM"
  },
  {
   "id": "v311|S|XAUUSD|1796731200|-1",
@@ -1315,6 +1316,33 @@
    "lo": 0.83359,
    "hi": 0.83369,
    "t": 1796943600
+  }
+ },
+ {
+  "id": "v311|S|EURUSD|1796947200|1",
+  "sym": "EURUSD",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 1.0768499999999999,
+  "stop": 1.0747812994643957,
+  "risk": 0.002068700535604151,
+  "T": [
+   1.07863737,
+   1.08104737,
+   1.08321737
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1796954465,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 1.07659,
+   "hi": 1.07679,
+   "t": 1796947200
   }
  }
 ]
