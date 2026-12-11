@@ -189,7 +189,7 @@
     "enabled": true,
     "account_id": "ef8257d5-d780-4e70-b40d-cef110f81302",
     "platform": "mt4",
-    "note": "MetaApi (metaapi.cloud), Exness-Real20 Standard USD. Forex only, fixed 0.01 lot, no % risk cap (PcJ 11 Dec 2026 09:00). Token in secret EXNESS_METAAPI_TOKEN only.",
+    "note": "MetaApi (metaapi.cloud), Exness-Real20 Standard USD. Forex only, fixed 0.05 lot (PcJ 11 Dec 09:04), 1 position at a time (margin), no % risk cap (PcJ 11 Dec 2026 09:00). Token in secret EXNESS_METAAPI_TOKEN only.",
     "systems": [
       "ICT FIRED",
       "PD SWEEP",
@@ -202,9 +202,9 @@
       "NZDUSD",
       "USDCAD"
     ],
-    "lot": 0.01,
+    "lot": 0.05,
     "suffix": "m",
-    "max_open": 3,
+    "max_open": 1,
     "min_rr": {
       "ICT FIRED": 1.5,
       "PD SWEEP": 1.5,
