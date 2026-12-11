@@ -5513,8 +5513,8 @@
 "ext": 3695.432,
 "opp": 3795.801,
 "t": 1796932861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -6526,8 +6526,8 @@
 "stop": 3737.5416072965177,
 "tp1": 3679.609,
 "t": 1796986860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -6548,5 +6548,49 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|44.119|1796922000|FAILED ACCEPTANCE",
+"sym": "XAGUSD",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 44.3995,
+"stop": 42.35230952450335,
+"ext": 42.423,
+"opp": 45.618,
+"t": 1796990460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1796990400",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.43385,
+"stop": 1.4334221348591076,
+"tp1": 1.4384000000000001,
+"t": 1796990460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1796990400",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 2.00625,
+"stop": 2.0056758961948895,
+"tp1": 2.01127,
+"t": 1796990460,
+"status": "pending",
+"R": null
 }
 ]
