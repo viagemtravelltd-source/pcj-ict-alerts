@@ -4997,9 +4997,9 @@
 "ext": 0.56625,
 "opp": 0.55996,
 "t": 1796918461,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": true
 },
 {
 "kind": "raid",
@@ -5030,7 +5030,7 @@
 "stop": 1.8646776917274634,
 "tp1": 1.85669,
 "t": 1796918461,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -5183,7 +5183,7 @@
 "t": 1796922060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -5913,9 +5913,9 @@
 "ext": 0.93437,
 "opp": 0.94319,
 "t": 1796950860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -5933,9 +5933,9 @@
 "ext": 0.93437,
 "opp": 0.94319,
 "t": 1796950860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -5993,9 +5993,9 @@
 "ext": 3654.351,
 "opp": 3831.755,
 "t": 1796950860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -6013,8 +6013,8 @@
 "ext": 42.695,
 "opp": 46.907,
 "t": 1796950860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -6053,6 +6053,26 @@
 "ext": 1.66026,
 "opp": 1.65303,
 "t": 1796954460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.98566|1796922000|RETEST HELD",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 5,
+"entry": 1.989585,
+"stop": 1.9843629023103848,
+"ext": 1.99097,
+"opp": 1.97546,
+"t": 1796955360,
 "status": "open",
 "R": null,
 "reach": null
