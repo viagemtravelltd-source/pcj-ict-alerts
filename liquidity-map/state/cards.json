@@ -6307,7 +6307,7 @@
 "t": 1796979661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -6421,8 +6421,8 @@
 "ext": 1.10894,
 "opp": 1.11997,
 "t": 1796983261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -6528,5 +6528,25 @@
 "t": 1796986860,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USOIL|-1|77.048|1796983200|RETEST HELD",
+"sym": "USOIL",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 76.756,
+"stop": 77.3419243248238,
+"ext": 76.426,
+"opp": 78.577,
+"t": 1796989560,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
