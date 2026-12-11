@@ -18,6 +18,7 @@ _sp = importlib.util.spec_from_file_location("eng", os.path.join(HERE, "pcj_ict_
 _sp = importlib.util.spec_from_file_location("gb", os.path.join(HERE, "gate_break.py")); gb = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(gb)
 _sp = importlib.util.spec_from_file_location("NG", os.path.join(HERE, "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
 _sp = importlib.util.spec_from_file_location("PX", os.path.join(HERE, "prop_exec.py")); PX = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(PX)
+_sx = importlib.util.spec_from_file_location("EX", os.path.join(HERE, "exness_exec.py")); EX = importlib.util.module_from_spec(_sx); _sx.loader.exec_module(EX)   # Exness live account, forex (11 Dec 2026)
 CFG = json.load(open(os.environ.get("SCAN_CONFIG") or os.path.join(HERE, "config.json")))
 STATE_PATH = os.path.join(HERE, "state.json")
 BASE = "https://app.metatraderapi.net"
@@ -410,6 +411,10 @@ def main():
                             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_]); state["prop"]["log"] = state["prop"]["log"][-300:]
                             if CFG.get("prop", {}).get("report_telegram", False): send(m_)
                             else: print(m_)
+                    if (a["stage"] == "FIRED" or a["key"].startswith("PDE|")) and a.get("exec") and not held_:   # Exness live account (exness_exec.py), forex only
+                        try: m_ = EX.run(CFG, state, sy_, a["exec"], a["key"], NOW, system="PD SWEEP" if a["key"].startswith("PDE|") else "ICT FIRED")
+                        except Exception as e: m_ = "💱 EXNESS %s — not placed: error %s" % (sy_, type(e).__name__)
+                        if m_: send(m_)
             elif send(a["text"]): sent[a["key"]] = NOW; n += 1
     try:                                                                     # FTMO executor feed: cancel signals whose card is no longer live, publish the file
         live_ = {a["key"]: a.get("exec") for s_, al_, nn_ in res for a in (al_ or []) if a.get("stage") == "FIRED"}

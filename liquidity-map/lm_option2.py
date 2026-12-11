@@ -13,6 +13,7 @@ News hold as the other cards. FTMO prop orders from 11 Dec 2026 (prop_exec.py, s
 import argparse, importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("L2", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+_ex = importlib.util.spec_from_file_location("EX", os.path.join(os.path.dirname(HERE), "exness_exec.py")); EX = importlib.util.module_from_spec(_ex); _ex.loader.exec_module(EX)
 _px = importlib.util.spec_from_file_location("PX", os.path.join(os.path.dirname(HERE), "prop_exec.py")); PX = importlib.util.module_from_spec(_px); _px.loader.exec_module(PX)
 
 
@@ -87,6 +88,11 @@ def main():
                     try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
                                      dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
                     except Exception as ex: m_ = "🤖 PROP %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
+                    if m_: send(m_)
+                    try:                                                                # Exness live account (exness_exec.py): forex only (EURUSD here)
+                        m_ = EX.run(json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
+                                    dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
+                    except Exception as ex: m_ = "💱 EXNESS %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
                     if m_: send(m_)
     if not state.get("intro5"):                                                  # one-time: pathway live + a test card
         txt = ("OPTION2 update: now also trades on the FTMO account (1% risk, 2R target, same guards as the other systems). Cards to your chat only; Dayo's feed and WEIGHTY unchanged.\n"

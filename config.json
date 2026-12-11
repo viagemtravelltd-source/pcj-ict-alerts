@@ -186,9 +186,30 @@
     }
   },
   "exness": {
-    "enabled": false,
+    "enabled": true,
     "account_id": "ef8257d5-d780-4e70-b40d-cef110f81302",
     "platform": "mt4",
-    "note": "MetaApi (metaapi.cloud). Token in secret EXNESS_METAAPI_TOKEN only, never in the repo."
+    "note": "MetaApi (metaapi.cloud), Exness-Real20 Standard USD. Forex only, fixed 0.01 lot, no % risk cap (PcJ 11 Dec 2026 09:00). Token in secret EXNESS_METAAPI_TOKEN only.",
+    "systems": [
+      "ICT FIRED",
+      "PD SWEEP",
+      "OPTION2"
+    ],
+    "symbols": [
+      "EURUSD",
+      "GBPUSD",
+      "AUDUSD",
+      "NZDUSD",
+      "USDCAD"
+    ],
+    "lot": 0.01,
+    "suffix": "m",
+    "max_open": 3,
+    "min_rr": {
+      "ICT FIRED": 1.5,
+      "PD SWEEP": 1.5,
+      "OPTION2": 1.5
+    },
+    "paused": false
   }
 }

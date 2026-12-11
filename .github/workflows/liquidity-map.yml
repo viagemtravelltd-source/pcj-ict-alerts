@@ -46,6 +46,8 @@ jobs:
           LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID }}
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          EXNESS_METAAPI_TOKEN: ${{ secrets.EXNESS_METAAPI_TOKEN }}
+          EXNESS_METAAPI_ACCOUNT: ${{ secrets.EXNESS_METAAPI_ACCOUNT }}
           LM_BALANCE: ${{ vars.LM_BALANCE }}
           LM_MIN_SCORE: ${{ vars.LM_MIN_SCORE }}
           SHIFT_MINUTES: ${{ github.event.inputs.shift_minutes || '330' }}
