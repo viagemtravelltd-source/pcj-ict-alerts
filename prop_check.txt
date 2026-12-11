@@ -1,14 +1,46 @@
 CheckConnect: True
 Account: balance 100000.0 · equity 100000.0 · currency USD · leverage 100
-EURUSD  -> EURUSD bid 1.07739 ask 1.07739
-GBPUSD  -> GBPUSD bid 1.29025 ask 1.29029
-AUDUSD  -> AUDUSD bid 0.65228 ask 0.65233
-USDCAD  -> USDCAD bid 1.43814 ask 1.43818
-USTEC   -> US100.cash bid 26433.73 ask 26435.18
-BTCUSD  -> BTCUSD bid 46962.37 ask 46963.37
-XAUUSD  -> XAUUSD bid 3720.09 ask 3720.56
-NZDUSD  -> NZDUSD bid 0.5379 ask 0.53795
-USDCAD  -> USDCAD bid 1.43814 ask 1.43818
-XAGUSD  -> XAGUSD bid 43.542 ask 43.593
-USOIL   -> USOIL.cash bid 77.431 ask 77.511
+EURUSD  -> EURUSD bid 1.07791 ask 1.07791
+GBPUSD  -> GBPUSD bid 1.29065 ask 1.2906900000000001
+AUDUSD  -> AUDUSD bid 0.65233 ask 0.65236
+USDCAD  -> USDCAD bid 1.43774 ask 1.4377900000000001
+USTEC   -> US100.cash bid 26435.93 ask 26437.38
+BTCUSD  -> BTCUSD bid 46888.77 ask 46889.77
+XAUUSD  -> XAUUSD bid 3721.19 ask 3721.61
+NZDUSD  -> NZDUSD bid 0.53795 ask 0.53801
+USDCAD  -> USDCAD bid 1.43778 ask 1.43783
+XAGUSD  -> XAGUSD bid 43.577 ask 43.619
+USOIL   -> USOIL.cash bid 77.398 ask 77.475
+  XAUUSD.symbolInfo.digits = 2
+  XAUUSD.symbolInfo.points = 0.01
+  XAUUSD.symbolInfo.limitPoints = 0.0
+  XAUUSD.symbolInfo.stopsLevel = 0
+  XAUUSD.symbolInfo.tickValue = 1.0
+  XAUUSD.symbolInfo.tickSize = 0.01
+  XAUUSD.symbolInfo.contractSize = 100.0
+  XAUUSD.symbolInfo.bid_tickvalue = 1.0
+  XAUUSD.symbolInfo.ask_tickvalue = 1.0
+  XAUUSD.symbolGroup.requestLots = 0
+  XAUUSD.symbolGroup.minVolume = 100
+  XAUUSD.symbolGroup.maxVolume = 1000000
+  XAUUSD.symbolGroup.volumeStep = 100
+  XAUUSD.symbolGroup.minLots = 0.01
+  XAUUSD.symbolGroup.maxLots = 100.0
+  XAUUSD.symbolGroup.lotsStep = 0.01
+  EURUSD.symbolInfo.digits = 5
+  EURUSD.symbolInfo.points = 1e-05
+  EURUSD.symbolInfo.limitPoints = 0.0
+  EURUSD.symbolInfo.stopsLevel = 0
+  EURUSD.symbolInfo.tickValue = 1.0
+  EURUSD.symbolInfo.tickSize = 1e-05
+  EURUSD.symbolInfo.contractSize = 100000.0
+  EURUSD.symbolInfo.bid_tickvalue = 1.0
+  EURUSD.symbolInfo.ask_tickvalue = 1.0
+  EURUSD.symbolGroup.requestLots = 0
+  EURUSD.symbolGroup.minVolume = 100
+  EURUSD.symbolGroup.maxVolume = 500000
+  EURUSD.symbolGroup.volumeStep = 100
+  EURUSD.symbolGroup.minLots = 0.01
+  EURUSD.symbolGroup.maxLots = 50.0
+  EURUSD.symbolGroup.lotsStep = 0.01
 Open orders / positions: 0
