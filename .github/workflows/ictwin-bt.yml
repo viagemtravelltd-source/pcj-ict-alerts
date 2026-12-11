@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        sym: [EURUSD, GBPUSD, AUDUSD, USDCAD, USTEC, BTCUSD]
+        sym: [XAUUSD]
     steps:
       - uses: actions/checkout@v4
       - name: Fetch and test
@@ -25,7 +25,7 @@ jobs:
           printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
           python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
           rm -rf "$K"; export MT_API_KEY= MT_ACCOUNT_ID=
-          for w in 40; do python3 backtest/ict_bt.py "$s" "$D" $w > "backtest/results/ictwin_${s}_$w.json" || echo "failed $s $w"; done
+          for w in 4 40; do python3 backtest/ict_bt.py "$s" "$D" $w > "backtest/results/ictwin_${s}_$w.json" || echo "failed $s $w"; done
       - name: Commit
         run: |
           git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
