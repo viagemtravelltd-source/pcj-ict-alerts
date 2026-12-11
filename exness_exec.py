@@ -53,7 +53,7 @@ def run(CFG, state, sym, x, key, now, system="ICT FIRED"):
     lot = C.get("lot_map", {}).get(sym, C.get("lot", 0.01))                   # 11 Dec 2026: BTCUSD its own lot (weekend crypto)
     c, r = _http("POST", B + "/trade", dict(actionType="ORDER_TYPE_BUY" if x["sg"] == 1 else "ORDER_TYPE_SELL", symbol=name, volume=lot,
                                           stopLoss=round(x["stop"], 6), takeProfit=round(x["tgt"], 6), comment=TAG + " " + {"ICT FIRED": "ICT", "PD SWEEP": "PD", "OPTION2": "O2"}.get(system, "")))   # MT4: comment + clientId share 26 characters
-    ok = c == 200 and isinstance(r, dict) and r.get("stringCode") in ("TRADE_RETCODE_DONE", "TRADE_RETCODE_PLACED", "TRADE_RETCODE_DONE_PARTIAL")
+    ok = c == 200 and isinstance(r, dict) and (r.get("stringCode") in ("TRADE_RETCODE_DONE", "TRADE_RETCODE_PLACED", "TRADE_RETCODE_DONE_PARTIAL", "ERR_NO_ERROR") or bool(r.get("positionId") or r.get("orderId")))   # MT4 success = ERR_NO_ERROR
     done.append(dict(key=key, t=now, sym=sym, side=side, lot=lot, entry=px, stop=x["stop"], tgt=x["tgt"], ok=ok,
                      ticket=(r or {}).get("positionId") or (r or {}).get("orderId") if isinstance(r, dict) else None))
     E["orders"] = done[-200:]
