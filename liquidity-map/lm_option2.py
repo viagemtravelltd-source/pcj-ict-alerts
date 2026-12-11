@@ -4,7 +4,7 @@ Rule (backtest/raid_bt.py, 17 months, replay of the live raid_scan every 15 min,
   a Liquidity Map raid (previous day / week / month or Asia / London / NY session high-low) that is SWEPT or FAILED ACCEPTANCE,
   reversal score 8/9 or more the first time the stage is seen, M15 MSS already printed (10 Dec 2026 22:19; without it PF 0.79), on the shortlisted instruments only (XAUUSD, XAGUSD; EURUSD and USOIL
   added 10 Dec 2026 23:15: the only instruments of 33 positive in both halves of the data at TP1 and at 2R;
-  EURCAD and GBPJPY added 11 Dec 2026 06:38 at PcJ's request, the two near-misses). SELL after a high is raided, BUY after a low.
+  EURCAD and GBPJPY added 11 Dec 2026 06:38 and removed 07:41 at PcJ's request). SELL after a high is raided, BUY after a low.
   Entry at the price at the card, SL 0.15 x H1 ATR beyond the raid extreme, TP1 1R, TP2 2R, close after 24 h.
   Gold + silver, score 8+: 195 trades · TP1 only 55% win PF 1.31 (+21R) · hold to 2R 49% win PF 1.51 (+39R).
 
@@ -36,7 +36,7 @@ def card(r, test=False):
         f"TP1 {fx(e + sg * risk)} (1R) · TP2 {fx(e + sg * 2 * risk)} (2R) · close after 24 h if neither",
         f"Why: HTF array {arr} · W1 {r['tr']['W1']} / D1 {r['tr']['D1']} · {'premium' if r['pos'] >= 50 else 'discount'} ({r['pos']}%) · "
         f"M15 MSS {'✓ ' + L.wat(r['mss']['e'], '%H:%M') + ' WAT' if r['mss'] else '✗'} · displacement {'✓' if r['disp'] else '✗'}",
-        f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). Pathway total (6 instruments): 556 trades.",
+        f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). All four (gold, silver, EURUSD, oil): 362 trades, positive in both halves of the data at TP1 and 2R.",
         "Reversal invalid beyond the SL. Not advice."]
     return "\n".join(L_)
 
@@ -67,11 +67,11 @@ def main():
             if CFG.get("require_mss", True) and not r["mss"]: print("OPTION2 skip (no M15 MSS yet)", key); continue   # 10 Dec 2026 22:19: MSS before BUY / SELL
             if (r["px"] - r["ext"]) * r["side"] >= 0: continue                  # price already beyond the raid extreme
             if NG.gate(state, key + "|card", card(r), s, send, now): sent += 1
-    if not state.get("intro3"):                                                  # one-time: pathway live + a test card
-        txt = ("OPTION2 update: EURCAD and GBPJPY added (weaker backtests than the other four: see each card). Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
+    if not state.get("intro4"):                                                  # one-time: pathway live + a test card
+        txt = ("OPTION2 update: EURCAD and GBPJPY removed (weaker backtests); back to the four strongest. Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
                f"Instruments: {', '.join(SYMS)} .\n"
                f"Alert: a swept or reclaimed raid with reversal score {MIN}/9+ and the M15 MSS printed → entry at the card, SL beyond the raid extreme, TP1 1R, TP2 2R, 24 h max.")
-        if send(txt): state["intro3"] = now
+        if send(txt): state["intro4"] = now
     if not (a.dry_run or a.from_dir): json.dump(state, open(STATE, "w"), indent=0)
     print("OPTION2: cards sent", sent)
 
