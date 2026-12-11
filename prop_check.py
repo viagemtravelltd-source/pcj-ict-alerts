@@ -17,6 +17,13 @@ else:
         b = PX._symbol(A, dict(symbol_map=A.CFG.get("prop", {}).get("symbol_map", {}), suffix=A.CFG.get("prop", {}).get("suffix", ""), symbols=P), sym)
         q = PX._api(A, "GetQuote", symbol=b) if b else {}
         out.append("%-7s -> %s %s" % (sym, b or "NOT FOUND", ("bid %s ask %s" % (q.get("bid"), q.get("ask"))) if isinstance(q, dict) and q.get("bid") else ""))
+    for b_ in ("XAUUSD", "EURUSD"):                                             # 11 Dec 2026: volume fields as the account reports them
+        p_ = PX._api(A, "SymbolParams", symbol=b_)
+        def walk(d, path=""):
+            if isinstance(d, dict):
+                for k, v in d.items(): walk(v, path + "." + k)
+            elif isinstance(d, (int, float)) and any(w in path.lower() for w in ("vol", "lot", "contract", "tick", "point", "digit", "stop")): out.append("  %s%s = %s" % (b_, path, d))
+        walk(p_)
     o = PX._api(A, "OpenedOrders"); out.append("Open orders / positions: %s" % (len(o) if isinstance(o, list) else o))
 os.remove(A.HDR)
 open(os.path.join(HERE, "prop_check.txt"), "w").write("\n".join(out) + "\n"); print("\n".join(out))
