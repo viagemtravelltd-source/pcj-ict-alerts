@@ -83,13 +83,14 @@
   "rp": 1.0,
   "exp": 1796601600,
   "created": 1796565664,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.75,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "filled": 1796598000,
-  "filled_wat": "Mon 07 Dec, 12:00 AM"
+  "filled_wat": "Mon 07 Dec, 12:00 AM",
+  "exit_wat": "Fri 11 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|GBPUSD|1796418000|-1",
@@ -1446,7 +1447,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796979665,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1455,7 +1456,9 @@
    "lo": 1.29146,
    "hi": 1.29372,
    "t": 1796972400
-  }
+  },
+  "filled": 1797001200,
+  "filled_wat": "Fri 11 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|AUDUSD|1796972400|1",
@@ -1473,7 +1476,7 @@
   "rp": 1.0,
   "exp": 1797033600,
   "created": 1796979665,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1482,7 +1485,9 @@
    "lo": 0.64984,
    "hi": 0.65106,
    "t": 1796972400
-  }
+  },
+  "filled": 1797001200,
+  "filled_wat": "Fri 11 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USTEC|1796979600|1",
@@ -1562,6 +1567,58 @@
   "fvg": {
    "lo": 1.6578,
    "hi": 1.658,
+   "t": 1796983200
+  }
+ },
+ {
+  "id": "v311|S|USDCAD|1796972400|-1",
+  "sym": "USDCAD",
+  "sg": -1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 1.43844,
+  "stop": 1.441815622700766,
+  "risk": 0.003375622700765968,
+  "T": [
+   1.43587554
+  ],
+  "rp": 1.0,
+  "exp": 1797033600,
+  "created": 1797001266,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 1.43844,
+   "hi": 1.4399,
+   "t": 1796972400
+  }
+ },
+ {
+  "id": "v311|S|USTEC|1796983200|1",
+  "sym": "USTEC",
+  "sg": 1,
+  "kind": "range edge (divergence)",
+  "entry": 25970.210000000003,
+  "stop": 25599.06119497569,
+  "risk": 371.14880502431333,
+  "T": [
+   26176.29,
+   26596.46407975,
+   26815.35
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1797001266,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 25907.05,
+   "hi": 25969.31,
    "t": 1796983200
   }
  }
