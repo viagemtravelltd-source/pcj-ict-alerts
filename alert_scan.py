@@ -414,7 +414,7 @@ def main():
                     if (a["stage"] == "FIRED" or a["key"].startswith("PDE|")) and a.get("exec") and not held_:   # Exness live account (exness_exec.py), forex only
                         try: m_ = EX.run(CFG, state, sy_, a["exec"], a["key"], NOW, system="PD SWEEP" if a["key"].startswith("PDE|") else "ICT FIRED")
                         except Exception as e: m_ = "💱 EXNESS %s — not placed: error %s" % (sy_, type(e).__name__)
-                        if m_: send(m_)
+                        if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); send(m_)
             elif send(a["text"]): sent[a["key"]] = NOW; n += 1
     try:                                                                     # FTMO executor feed: cancel signals whose card is no longer live, publish the file
         live_ = {a["key"]: a.get("exec") for s_, al_, nn_ in res for a in (al_ or []) if a.get("stage") == "FIRED"}
