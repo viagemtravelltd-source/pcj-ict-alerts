@@ -51,7 +51,7 @@ def scan(now):
     for r in rs:
         if r["status"] not in ("SWEPT", "FAILED ACCEPTANCE"): continue
         sig = ((r["rs"] >= 8) if r["sess_only"] else (bool(r["inside"]) or any(k in ("PW", "PM") for k in r["kinds"])))
-        out.append(dict(key=f"{r['side']}|{round(r['L'], 6)}|{r['ds']}", now=now, ts=r["t_status"], side=r["side"], L=r["L"], ext=r["ext"], a1=r["a1"],
+        out.append(dict(key=f"{r['side']}|{round(r['L'], 6)}|{r['ds']}" + (f"|{r['status']}" if os.environ.get("RAID_STAGE_KEYS") else ""), now=now, ts=r["t_status"], side=r["side"], L=r["L"], ext=r["ext"], a1=r["a1"],
                         px=px, rs=r["rs"], cs=r["cs"], verdict=r["verdict"].split(" (")[0].split(":")[0], status=r["status"], sess=r["sess_only"],
                         inside=bool(r["inside"]), kinds=r["kinds"], mss=bool(r["mss"]), mse=r["mss"]["e"] if r["mss"] else None, m5=m5_mss(r["hit"], now, "bear" if r["side"] == 1 else "bull"), disp=bool(r["disp"]), opp=r["opp_lvl"], sig=sig, win=r["win"]))
     return out
