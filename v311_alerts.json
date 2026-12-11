@@ -1252,9 +1252,9 @@
   "rp": 1.0,
   "exp": 1796947200,
   "created": 1796925666,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.37,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1263,7 +1263,8 @@
    "t": 1796918400
   },
   "filled": 1796932800,
-  "filled_wat": "Thu 10 Dec, 9:00 PM"
+  "filled_wat": "Thu 10 Dec, 9:00 PM",
+  "exit_wat": "Fri 11 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|USDJPY|1796936400|-1",
@@ -1559,7 +1560,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796995872,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1568,7 +1569,9 @@
    "lo": 1.6578,
    "hi": 1.658,
    "t": 1796983200
-  }
+  },
+  "filled": 1797004800,
+  "filled_wat": "Fri 11 Dec, 5:00 PM"
  },
  {
   "id": "v311|S|USDCAD|1796972400|-1",
@@ -1620,6 +1623,33 @@
    "lo": 25907.05,
    "hi": 25969.31,
    "t": 1796983200
+  }
+ },
+ {
+  "id": "v311|S|EURUSD|1796972400|1",
+  "sym": "EURUSD",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 1.07842,
+  "stop": 1.076006799026415,
+  "risk": 0.0024132009735848836,
+  "T": [
+   1.08102038,
+   1.08319038,
+   1.08582038
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1797004866,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 1.07793,
+   "hi": 1.07836,
+   "t": 1796972400
   }
  }
 ]
