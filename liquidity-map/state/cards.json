@@ -4505,8 +4505,8 @@
 "ext": 1.08376,
 "opp": 1.08902,
 "t": 1796911260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.5,
 "reach": false
 },
 {
@@ -6627,6 +6627,54 @@
 "tp1": 3679.609,
 "t": 1796994960,
 "status": "open",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1796997600",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.21189,
+"stop": 1.2122748284755132,
+"tp1": 1.20937,
+"t": 1796997661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|-1|1796997600",
+"sym": "AUDCAD",
+"sg": -1,
+"entry": 0.93725,
+"stop": 0.9381596298386168,
+"tp1": 0.93608,
+"t": 1796997661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1796997600",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.327,
+"stop": 105.38160046228931,
+"tp1": 105.084,
+"t": 1796997661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1796997600",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3733.509,
+"stop": 3737.2688109622627,
+"tp1": 3679.609,
+"t": 1796997661,
+"status": "pending",
 "R": null
 }
 ]
