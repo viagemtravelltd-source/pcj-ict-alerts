@@ -4157,8 +4157,8 @@
 "ext": 1.11746,
 "opp": 1.1133,
 "t": 1796895060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -6015,7 +6015,7 @@
 "t": 1796950860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -6036,5 +6036,25 @@
 "status": "closed",
 "R": -1.0,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|1|1.65605|1796936400|RETEST HELD",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.659955,
+"stop": 1.6547592653795111,
+"ext": 1.66026,
+"opp": 1.65303,
+"t": 1796954460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
