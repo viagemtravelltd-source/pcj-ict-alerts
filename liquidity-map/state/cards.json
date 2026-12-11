@@ -6093,8 +6093,8 @@
 "ext": 2.01547,
 "opp": 2.00213,
 "t": 1796957160,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -6116,5 +6116,37 @@
 "status": "closed",
 "R": 2.0,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USOIL|-1|78.818|1796947200|ACCEPTED",
+"sym": "USOIL",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 78.63499999999999,
+"stop": 79.0542812093792,
+"ext": 78.613,
+"opp": 82.414,
+"t": 1796968861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1796968800",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.562,
+"stop": 86.59545922044522,
+"tp1": 86.387,
+"t": 1796968861,
+"status": "pending",
+"R": null
 }
 ]
