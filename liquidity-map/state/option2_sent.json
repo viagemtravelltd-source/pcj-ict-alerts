@@ -35,7 +35,8 @@
 "initial": 100000,
 "symbols": {
 "XAUUSD": "XAUUSD",
-"XAGUSD": "XAGUSD"
+"XAGUSD": "XAGUSD",
+"EURUSD": "EURUSD"
 }
 },
 "o2|EURUSD|-1|1.07807|1796922000": 1796976083,
@@ -49,5 +50,24 @@
 "o2|XAUUSD|1|3727.409|1796936400": 1796994081,
 "o2|XAGUSD|1|44.0|1796983200": 1796994081,
 "o2|XAGUSD|1|44.246|1796936400": 1796994081,
-"o2|USOIL|-1|77.048|1796983200": 1796994081
+"o2|USOIL|-1|77.048|1796983200": 1796994081,
+"o2|XAGUSD|1|43.31|1796965200": 1797001290,
+"o2|EURUSD|1|1.07896|1796936400": 1797001290,
+"exness": {
+"orders": [
+{
+"key": "o2|EURUSD|1|1.07896|1796936400",
+"t": 1797001290,
+"sym": "EURUSD",
+"side": "SELL",
+"lot": 0.05,
+"entry": 1.0789,
+"stop": 1.0852134913983165,
+"tgt": 1.0726665086016836,
+"ok": false,
+"ticket": null
+}
+],
+"base": "https://mt-client-api-v1.london.agiliumtrade.ai/users/current/accounts/ef8257d5-d780-4e70-b40d-cef110f81302"
+}
 }
