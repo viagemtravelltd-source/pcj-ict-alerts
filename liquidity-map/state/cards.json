@@ -4401,8 +4401,8 @@
 "ext": 1.86704,
 "opp": 1.86304,
 "t": 1796906761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.28,
 "reach": true
 },
 {
@@ -4421,8 +4421,8 @@
 "ext": 1.86704,
 "opp": 1.8625699999999998,
 "t": 1796906761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.28,
 "reach": true
 },
 {
@@ -6578,7 +6578,7 @@
 "stop": 1.4334221348591076,
 "tp1": 1.4384000000000001,
 "t": 1796990460,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -6590,6 +6590,30 @@
 "stop": 2.0056758961948895,
 "tp1": 2.01127,
 "t": 1796990460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1796994000",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.43385,
+"stop": 1.4333207323691712,
+"tp1": 1.4384000000000001,
+"t": 1796994061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|-1|1796994000",
+"sym": "AUDCAD",
+"sg": -1,
+"entry": 0.93725,
+"stop": 0.9381521782877411,
+"tp1": 0.93608,
+"t": 1796994061,
 "status": "pending",
 "R": null
 }
