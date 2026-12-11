@@ -1334,9 +1334,9 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796954465,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.83,
+  "reason": "targets",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1345,7 +1345,8 @@
    "t": 1796947200
   },
   "filled": 1796961600,
-  "filled_wat": "Fri 11 Dec, 5:00 AM"
+  "filled_wat": "Fri 11 Dec, 5:00 AM",
+  "exit_wat": "Fri 11 Dec, 10:00 AM"
  },
  {
   "id": "v311|S|BTCUSD|1796954400|-1",
@@ -1427,6 +1428,60 @@
    "lo": 161.474,
    "hi": 161.533,
    "t": 1796968800
+  }
+ },
+ {
+  "id": "v311|S|GBPUSD|1796972400|1",
+  "sym": "GBPUSD",
+  "sg": 1,
+  "kind": "counter-trend (sweep)",
+  "entry": 1.2938,
+  "stop": 1.2891127426155002,
+  "risk": 0.004687257384499821,
+  "T": [
+   1.29707,
+   1.30095,
+   1.30352
+  ],
+  "rp": 0.5,
+  "exp": 1797033600,
+  "created": 1796979665,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 1.29146,
+   "hi": 1.29372,
+   "t": 1796972400
+  }
+ },
+ {
+  "id": "v311|S|AUDUSD|1796972400|1",
+  "sym": "AUDUSD",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 0.6511499999999999,
+  "stop": 0.6478870324190948,
+  "risk": 0.003262967580905052,
+  "T": [
+   0.65375,
+   0.65683,
+   0.65898
+  ],
+  "rp": 1.0,
+  "exp": 1797033600,
+  "created": 1796979665,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 0.64984,
+   "hi": 0.65106,
+   "t": 1796972400
   }
  }
 ]
