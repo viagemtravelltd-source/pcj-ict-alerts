@@ -6318,8 +6318,8 @@
 "stop": 112.04616814702389,
 "tp1": 112.817,
 "t": 1796979661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -6750,6 +6750,30 @@
 "stop": 105.23345042926864,
 "tp1": 104.886,
 "t": 1797001260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURGBP|A|1|1797001200",
+"sym": "EURGBP",
+"sg": 1,
+"entry": 0.83457,
+"stop": 0.8343275615778246,
+"tp1": 0.83611,
+"t": 1797002160,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1797001200",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 2.00625,
+"stop": 2.0044130703134733,
+"tp1": 2.01127,
+"t": 1797002160,
 "status": "pending",
 "R": null
 }
