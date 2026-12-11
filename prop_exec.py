@@ -156,7 +156,7 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     floor_day = P["day_start"] - ini * dl / 100                                  # balance at the daily reset minus X% of the initial capital
     floor_max = (P.get("hw", ini) if C.get("plan") in TRAILING else ini) - ini * ml / 100
     u = dt.datetime.fromtimestamp(now, dt.timezone.utc)
-    if C.get("weekend_flat", True) and u.weekday() == 4 and u.hour >= 19: return head + "not placed: no new prop trades after 8 PM WAT on Friday (positions are closed before the weekend)"
+    if C.get("weekend_flat", True) and (u.weekday() == 5 or (u.weekday() == 6 and u.hour < 22) or (u.weekday() == 4 and u.hour >= 19)): return head + "not placed: no new prop trades from 8 PM WAT Friday to 11 PM WAT Sunday (no weekend positions)"
     if eq <= floor_max:
         P["killed"] = "equity %.2f reached the total-loss guard %.2f (%.1f%%) on %s" % (eq, floor_max, ml, day); return head + "not placed. KILL SWITCH ON: " + P["killed"]
     if eq <= floor_day: return head + "not placed: daily-loss guard (equity %.2f, guard %.2f = day start %.2f - %.1f%% of %.0f)" % (eq, floor_day, P["day_start"], dl, ini)

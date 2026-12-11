@@ -189,7 +189,7 @@
     "enabled": true,
     "account_id": "ef8257d5-d780-4e70-b40d-cef110f81302",
     "platform": "mt4",
-    "note": "MetaApi (metaapi.cloud), Exness-Real20 Standard USD. Forex only, fixed 0.05 lot (PcJ 11 Dec 09:04), 1 position at a time (margin), no % risk cap (PcJ 11 Dec 2026 09:00). Token in secret EXNESS_METAAPI_TOKEN only. TP capped at TP1 = 1R (PcJ 11 Dec 09:04).",
+    "note": "MetaApi (metaapi.cloud), Exness-Real20 Standard USD. Forex only, fixed 0.05 lot (PcJ 11 Dec 09:04), 1 position at a time (margin), no % risk cap (PcJ 11 Dec 2026 09:00). Token in secret EXNESS_METAAPI_TOKEN only. TP capped at TP1 = 1R (PcJ 11 Dec 09:04). BTCUSD added 11 Dec 20:04 for weekend trading, 0.01 lot.",
     "systems": [
       "ICT FIRED",
       "PD SWEEP",
@@ -200,7 +200,8 @@
       "GBPUSD",
       "AUDUSD",
       "NZDUSD",
-      "USDCAD"
+      "USDCAD",
+      "BTCUSD"
     ],
     "lot": 0.05,
     "suffix": "m",
@@ -211,6 +212,9 @@
       "OPTION2": 0.8
     },
     "paused": false,
-    "tp_r": 1.0
+    "tp_r": 1.0,
+    "lot_map": {
+      "BTCUSD": 0.01
+    }
   }
 }

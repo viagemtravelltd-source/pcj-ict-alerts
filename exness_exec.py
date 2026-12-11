@@ -50,7 +50,7 @@ def run(CFG, state, sym, x, key, now, system="ICT FIRED"):
     if risk <= 0: return head + "not placed: price %.5g is already beyond the stop %.5g" % (px, x["stop"])
     mr = C.get("min_rr", {}).get(system, 1.0) if isinstance(C.get("min_rr"), dict) else C.get("min_rr", 1.0)
     if rew / risk < mr: return head + "not placed: price moved, only %.2fR left to the target (min %.1fR)" % (rew / risk, mr)
-    lot = C.get("lot", 0.01)
+    lot = C.get("lot_map", {}).get(sym, C.get("lot", 0.01))                   # 11 Dec 2026: BTCUSD its own lot (weekend crypto)
     c, r = _http("POST", B + "/trade", dict(actionType="ORDER_TYPE_BUY" if x["sg"] == 1 else "ORDER_TYPE_SELL", symbol=name, volume=lot,
                                           stopLoss=round(x["stop"], 6), takeProfit=round(x["tgt"], 6), comment=TAG + " " + {"ICT FIRED": "ICT", "PD SWEEP": "PD", "OPTION2": "O2"}.get(system, "")))   # MT4: comment + clientId share 26 characters
     ok = c == 200 and isinstance(r, dict) and r.get("stringCode") in ("TRADE_RETCODE_DONE", "TRADE_RETCODE_PLACED", "TRADE_RETCODE_DONE_PARTIAL")
@@ -58,6 +58,8 @@ def run(CFG, state, sym, x, key, now, system="ICT FIRED"):
                      ticket=(r or {}).get("positionId") or (r or {}).get("orderId") if isinstance(r, dict) else None))
     E["orders"] = done[-200:]
     if not ok: return head + "not placed: broker said %s" % ((" ".join(str(r.get(k, "")) for k in ("stringCode", "message", "details") if r.get(k)))[:300] if isinstance(r, dict) else "HTTP %s" % c)
-    pip = 0.01 if "JPY" in sym else 0.0001
-    return head + "PLACED · %.2f lot %s at ≈ %.5g · SL %.5g · TP %.5g · risk ≈ %.0f pips ≈ $%.2f · ticket %s" % (
-        lot, name, px, x["stop"], x["tgt"], risk / pip, risk / pip * lot * 10, done[-1]["ticket"])
+    c2, sp = _http("GET", B + "/symbols/%s/specification" % name)
+    usd = risk * (sp.get("contractSize") or 0) * lot if isinstance(sp, dict) and "JPY" not in sym and not sym.startswith("USD") else None
+    if usd is None and sym.startswith("USD") and isinstance(sp, dict): usd = risk * (sp.get("contractSize") or 0) * lot / px
+    return head + "PLACED · %.2f lot %s at ≈ %.6g · SL %.6g · TP %.6g · risk ≈ %s · ticket %s" % (
+        lot, name, px, x["stop"], x["tgt"], ("$%.2f" % usd) if usd else "n/a", done[-1]["ticket"])
