@@ -9,7 +9,7 @@ Rule (backtest/raid_bt.py, 17 months, replay of the live raid_scan every 15 min,
   Gold + silver, score 8+: 195 trades · TP1 only 55% win PF 1.31 (+21R) · hold to 2R 49% win PF 1.51 (+39R).
 
 Own state (state/option2_sent.json). Sends to PcJ's chat (TG_*) only; Dayo's chat (LM_TG_*) is blanked by the caller.
-News hold as the other cards. No prop-firm orders. Config: config.json liquidity_map.option2 {enabled, symbols, min_score}."""
+News hold as the other cards. FTMO prop orders from 11 Dec 2026 (prop_exec.py, system OPTION2, 2R target). Config: config.json liquidity_map.option2 {enabled, symbols, min_score}."""
 import argparse, importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("L2", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
@@ -88,11 +88,11 @@ def main():
                                      dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
                     except Exception as ex: m_ = "🤖 PROP %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
                     if m_: send(m_)
-    if not state.get("intro4"):                                                  # one-time: pathway live + a test card
-        txt = ("OPTION2 update: EURCAD and GBPJPY removed (weaker backtests); back to the four strongest. Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
+    if not state.get("intro5"):                                                  # one-time: pathway live + a test card
+        txt = ("OPTION2 update: now also trades on the FTMO account (1% risk, 2R target, same guards as the other systems). Cards to your chat only; Dayo's feed and WEIGHTY unchanged.\n"
                f"Instruments: {', '.join(SYMS)} .\n"
                f"Alert: a swept or reclaimed raid with reversal score {MIN}/9+ and the M15 MSS printed → entry at the card, SL beyond the raid extreme, TP1 1R, TP2 2R, 24 h max.")
-        if send(txt): state["intro4"] = now
+        if send(txt): state["intro5"] = now
     if not (a.dry_run or a.from_dir): json.dump(state, open(STATE, "w"), indent=0)
     print("OPTION2: cards sent", sent)
 
