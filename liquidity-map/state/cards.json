@@ -4217,8 +4217,8 @@
 "ext": 0.9327,
 "opp": 0.92822,
 "t": 1796896861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -6202,8 +6202,8 @@
 "stop": 46356.954500033644,
 "tp1": 47453.72,
 "t": 1796972460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -6223,6 +6223,50 @@
 "t": 1796974260,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3692.071|1796936400|FAILED ACCEPTANCE",
+"sym": "XAUUSD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 3707.482,
+"stop": 3637.6710940047137,
+"ext": 3641.277,
+"opp": 3727.409,
+"t": 1796976061,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1796976000",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.084,
+"stop": 105.14303132584573,
+"tp1": 104.886,
+"t": 1796976061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1796976000",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.98589,
+"stop": 1.984760626159217,
+"tp1": 1.98795,
+"t": 1796976061,
+"status": "pending",
+"R": null
 }
 ]
