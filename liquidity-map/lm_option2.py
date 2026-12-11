@@ -13,6 +13,19 @@ News hold as the other cards. No prop-firm orders. Config: config.json liquidity
 import argparse, importlib.util, json, os, sys
 HERE = os.path.dirname(os.path.abspath(__file__)); sys.path.insert(0, HERE)
 sp = importlib.util.spec_from_file_location("L2", os.path.join(HERE, "lm_scan_v21.py")); L = importlib.util.module_from_spec(sp); sp.loader.exec_module(L)
+_px = importlib.util.spec_from_file_location("PX", os.path.join(os.path.dirname(HERE), "prop_exec.py")); PX = importlib.util.module_from_spec(_px); _px.loader.exec_module(PX)
+
+
+class PXA:                                         # adapter: prop_exec calls api(ep, _acct=<prop account>, ...) through this scanner's feed call
+    @staticmethod
+    def api(ep, _acct=None, **q):
+        old = os.environ.get("MT5API_ACCOUNT", "")
+        if _acct: os.environ["MT5API_ACCOUNT"] = _acct
+        try: return L.api(ep, **q)
+        except SystemExit as e: return {"error": str(e)[:120]}          # the feed call exits on 401 / 403: never let that stop OPTION2
+        finally: os.environ["MT5API_ACCOUNT"] = old
+
+
 _sp = importlib.util.spec_from_file_location("NG", os.path.join(os.path.dirname(HERE), "news_guard.py")); NG = importlib.util.module_from_spec(_sp); _sp.loader.exec_module(NG)
 STATE = os.path.join(HERE, "state", "option2_sent.json")
 LABEL = "🅾️ [OPTION2 · RAID REVERSAL]"
@@ -66,7 +79,15 @@ def main():
             if r["rs"] < MIN or now - r["t_status"] > 2 * 3600 or late_fri or CFG.get("paused"): continue
             if CFG.get("require_mss", True) and not r["mss"]: print("OPTION2 skip (no M15 MSS yet)", key); continue   # 10 Dec 2026 22:19: MSS before BUY / SELL
             if (r["px"] - r["ext"]) * r["side"] >= 0: continue                  # price already beyond the raid extreme
-            if NG.gate(state, key + "|card", card(r), s, send, now): sent += 1
+            held_ = NG.window(s, now)
+            if NG.gate(state, key + "|card", card(r), s, send, now):
+                sent += 1
+                if not held_ and not a.dry_run:                                     # FTMO prop account (prop_exec.py, system OPTION2, 2R target), 11 Dec 2026
+                    sg = -r["side"]; e = r["px"]; st = r["ext"] - sg * 0.15 * r["a1"]
+                    try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
+                                     dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
+                    except Exception as ex: m_ = "🤖 PROP %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
+                    if m_: send(m_)
     if not state.get("intro4"):                                                  # one-time: pathway live + a test card
         txt = ("OPTION2 update: EURCAD and GBPJPY removed (weaker backtests); back to the four strongest. Your chat only; Dayo's feed, WEIGHTY and FTMO unchanged.\n"
                f"Instruments: {', '.join(SYMS)} .\n"

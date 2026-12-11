@@ -40,7 +40,7 @@ def limits(C):
     return dl, ml
 MAGIC = 24120
 ALIASES = {"USTEC": ["USTEC", "US100", "NAS100", "NDX100", "US100.cash", "USTECm"], "BTCUSD": ["BTCUSD", "BTCUSD.", "BTCUSDm"],
-           "XAUUSD": ["XAUUSD", "GOLD"], "USOIL": ["USOIL", "XTIUSD", "WTI", "USOIL.cash"]}
+           "XAUUSD": ["XAUUSD", "GOLD"], "XAGUSD": ["XAGUSD", "SILVER"], "USOIL": ["USOIL", "XTIUSD", "WTI", "USOIL.cash"]}
 
 
 def _find(d, names, default=None):
@@ -138,8 +138,8 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
     side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, (" (%s)" % system) if system != "ICT FIRED" else "")
     if C.get("paused") or P.get("killed"): return head + "not placed: prop trading is paused" + (" (kill switch: %s)" % P["killed"] if P.get("killed") else "")
-    S = {"WEIGHTY": C.get("weighty", {}), "PD SWEEP": C.get("pd_sweep", {})}.get(system, {})
-    if system in ("WEIGHTY", "PD SWEEP"):
+    S = {"WEIGHTY": C.get("weighty", {}), "PD SWEEP": C.get("pd_sweep", {}), "OPTION2": C.get("option2", {})}.get(system, {})
+    if system in ("WEIGHTY", "PD SWEEP", "OPTION2"):
         if not S.get("enabled") or sym not in S.get("symbols", []): return None
     elif sym not in C.get("symbols", CFG.get("fired_symbols", [])): return None
     min_rr = S.get("min_rr", 0.8 if system == "WEIGHTY" else 1.5) if S else C.get("min_rr", 1.5)
