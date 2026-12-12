@@ -13,6 +13,18 @@
 "t": 1797063360,
 "tgt": 46966.89079637328,
 "ticket": null
+},
+{
+"entry": 47467.76,
+"key": "F|BTCUSD|1797063300",
+"lot": 0.01,
+"ok": true,
+"side": "SELL",
+"stop": 47820.94920362672,
+"sym": "BTCUSD",
+"t": 1797065160,
+"tgt": 46966.89079637328,
+"ticket": "112820037"
 }
 ]
 },
@@ -25,6 +37,22 @@
 "entry": 47393.92,
 "exp": 1797070560,
 "id": "F|BTCUSD|1797062400",
+"kind": "ICT FIRED",
+"risk": 427.0292036267201,
+"rp": 0.5,
+"sg": -1,
+"status": "pending",
+"stop": 47820.94920362672,
+"sym": "BTCUSD"
+},
+{
+"T": [
+46539.86159274656
+],
+"created": 1797065160,
+"entry": 47393.92,
+"exp": 1797072360,
+"id": "F|BTCUSD|1797063300",
 "kind": "ICT FIRED",
 "risk": 427.0292036267201,
 "rp": 0.5,
@@ -1419,12 +1447,12 @@
 {
 "body": "Entry 47393.92 \u00b7 Stop 47820.95 \u00b7 Target 46539.86 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
-"key": "F|BTCUSD|1797062400",
+"key": "F|BTCUSD|1797063300",
 "kz": true,
 "line2": "MEETS THE PLAN (with bias + killzone)",
 "plan": true,
 "stage": "FIRED",
-"t": 1797064260
+"t": 1797065160
 },
 {
 "body": "",
@@ -1535,7 +1563,7 @@
 },
 {
 "kind": "Asia high / low",
-"level": 47719.2,
+"level": 47615.3,
 "side": "BSL"
 },
 {
@@ -1582,7 +1610,7 @@
 "loc": "discount",
 "mss": {
 "level": 47417.54,
-"t": "Sat 12 Dec 09:15"
+"t": "Sat 12 Dec 09:30"
 },
 "poi": null,
 "price": 47485.2,
@@ -1601,14 +1629,14 @@
 },
 "sweep": {
 "kind": "ASIA",
-"level": 47719.22,
+"level": 47615.33,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 12 Dec 09:00",
+"t": "Sat 12 Dec 09:15",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797064260,
+"t": 1797065160,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3781,7 +3809,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797064260
+"updated": 1797065160
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
@@ -3789,6 +3817,10 @@
 "log": [
 [
 1797063360,
+"\ud83e\udd16 PROP SELL BTCUSD \u2014 not placed: the prop account did not answer (http )"
+],
+[
+1797065160,
 "\ud83e\udd16 PROP SELL BTCUSD \u2014 not placed: the prop account did not answer (http )"
 ]
 ],
@@ -3800,6 +3832,7 @@
 "F|AUDUSD|1796911200": 1796912160,
 "F|BTCUSD|1796780700": 1796786161,
 "F|BTCUSD|1797062400": 1797063360,
+"F|BTCUSD|1797063300": 1797065160,
 "F|EURUSD|1796780700": 1796786161,
 "F|GBPUSD|1796906700": 1796907660,
 "F|USDCAD|1796782500": 1796786161,
