@@ -19,10 +19,10 @@
 "analysed": 1,
 "day": "2026-12-12",
 "errors": [],
-"last_run": 1797061564,
-"runs_today": 38,
-"sent_last": 0,
-"sent_today": 1,
+"last_run": 1797062465,
+"runs_today": 39,
+"sent_last": 1,
+"sent_today": 2,
 "symbols": 1
 },
 "live": {
@@ -647,19 +647,12 @@
 ]
 },
 "BTCUSD": {
-"atr": 404.454,
+"atr": 399.195,
 "band": null,
 "conv": "Low",
 "e200": 71380.3,
 "e50": 62409.7,
 "h1": [
-[
-1796799600,
-47575.8,
-48552.2,
-47563.6,
-48235.6
-],
 [
 1796803200,
 48233.8,
@@ -1156,6 +1149,13 @@
 47605.0,
 47417.5,
 47556.8
+],
+[
+1797058800,
+47556.3,
+47761.1,
+47430.2,
+47465.4
 ]
 ],
 "ict": {
@@ -1164,11 +1164,11 @@
 },
 "lv": {
 "PDH": 47453.7,
-"PDH_st": "Probing",
+"PDH_st": "Accepted",
 "PDL": 45620.9,
 "PDL_st": "Untouched"
 },
-"price": 47534.2,
+"price": 47438.0,
 "setups": [
 {
 "T": [
@@ -1239,14 +1239,22 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797061564,
+"t": 1797062465,
 "tD": "bearish",
 "tH4": "range",
 "tW": "bullish",
 "zones": [
 {
-"hi": 48739.1,
-"lo": 48149.5,
+"hi": 48262.2,
+"lo": 48036.8,
+"rank": "Weak",
+"role": "resistance",
+"score": 2,
+"worn": true
+},
+{
+"hi": 48851.8,
+"lo": 48626.3,
 "rank": "Weak",
 "role": "resistance",
 "score": 3,
@@ -1269,35 +1277,35 @@
 "worn": false
 },
 {
-"hi": 41824.8,
-"lo": 41587.4,
+"hi": 41818.8,
+"lo": 41593.4,
 "rank": "Weak",
 "role": "support",
 "score": 1,
 "worn": false
 },
 {
-"hi": 40877.7,
-"lo": 40640.3,
-"rank": "Weak",
+"hi": 40871.7,
+"lo": 40646.3,
+"rank": "Medium",
 "role": "support",
 "score": 4,
 "worn": false
 },
 {
-"hi": 55179.2,
-"lo": 54941.7,
+"hi": 55173.2,
+"lo": 54947.7,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
 "worn": false
 },
 {
-"hi": 58183.6,
+"hi": 58001.2,
 "lo": 57196.5,
 "rank": "Strong",
 "role": "resistance",
-"score": 10,
+"score": 9,
 "worn": true
 }
 ]
@@ -8742,7 +8750,7 @@
 ]
 }
 },
-"updated": 1797061564
+"updated": 1797062465
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
@@ -8875,6 +8883,7 @@
 "v311|L|BTCUSD|1796601600|PDH|Swept": 1796612467,
 "v311|L|BTCUSD|1796947200|PDL|Accepted": 1796961666,
 "v311|L|BTCUSD|1796947200|PDL|Failed acceptance": 1796990474,
+"v311|L|BTCUSD|1797033600|PDH|Accepted": 1797062465,
 "v311|L|BTCUSD|1797033600|PDH|Swept": 1797040864,
 "v311|L|EURAUD|1796601600|PDH|Accepted": 1796652076,
 "v311|L|EURAUD|1796601600|PDH|Swept": 1796608872,
