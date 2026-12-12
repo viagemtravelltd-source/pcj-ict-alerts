@@ -1383,6 +1383,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1797037200|BSL",
+"kz": false,
+"line2": "H1 raid of PDH / PDL 47453.72 closed back at 03:00 WAT",
+"plan": true,
+"stage": "GET READY",
+"t": 1797040860
+},
+{
 "body": "Entry 46849.41 \u00b7 Stop 46456.15 \u00b7 Target 47635.93 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
 "key": "F|BTCUSD|1797030000",
@@ -1461,10 +1471,10 @@
 "tf": "H4"
 }
 ],
-"caption": "structure not aligned",
-"conf": 36,
+"caption": "no setup: wait for a raid and a 15m MSS",
+"conf": 56,
 "direction": "bearish",
-"grade": "D",
+"grade": "C",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1532,7 +1542,7 @@
 "hi": 47759.97,
 "lo": 47713.61
 },
-"price": 47380.0,
+"price": 47440.6,
 "rng": {
 "hi": 60685.2,
 "lo": 40759.0,
@@ -1548,15 +1558,15 @@
 },
 "sweep": {
 "kind": "PD",
-"level": 46642.26,
-"side": "SSL",
-"state": "opposite",
-"t": "Sat 12 Dec 00:00",
+"level": 47453.72,
+"side": "BSL",
+"state": "correct",
+"t": "Sat 12 Dec 03:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797039961,
-"verdict": "STAND ASIDE"
+"t": 1797040860,
+"verdict": "SHORT BIAS"
 },
 "EURAUD": {
 "alerts": [
@@ -3728,7 +3738,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797039961
+"updated": 1797040860
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
