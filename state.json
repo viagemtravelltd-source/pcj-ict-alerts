@@ -1445,6 +1445,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1797066900|BSL",
+"kz": false,
+"line2": "H1 raid of H1 swing 47719.22 closed back at 11:15 WAT",
+"plan": true,
+"stage": "GET READY",
+"t": 1797075961
+},
+{
 "body": "Entry 47393.92 \u00b7 Stop 47820.95 \u00b7 Target 46539.86 (2R) \u2192 close 100% | Status: already stopped out",
 "head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
 "key": "F|BTCUSD|1797062400",
@@ -1453,16 +1463,6 @@
 "plan": true,
 "stage": "FIRED",
 "t": 1797067860
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1797058800|BSL",
-"kz": true,
-"line2": "H1 raid of Asia high / low 47719.22 closed back at 09:00 WAT",
-"plan": true,
-"stage": "GET READY",
-"t": 1797062461
 },
 {
 "body": "Entry 46849.41 \u00b7 Stop 46456.15 \u00b7 Target 47635.93 (2R) \u2192 close 100% | Status: open",
@@ -1557,13 +1557,13 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 47719.2,
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 47719.2,
+"kind": "Asia high / low",
+"level": 47615.3,
 "side": "BSL"
 },
 {
@@ -1625,15 +1625,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "ASIA",
+"kind": "SWING",
 "level": 47719.22,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 12 Dec 12:00",
+"t": "Sat 12 Dec 12:15",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797075060,
+"t": 1797075961,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3806,7 +3806,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797075060
+"updated": 1797075961
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
