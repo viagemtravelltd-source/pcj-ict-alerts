@@ -19,8 +19,8 @@
 "analysed": 1,
 "day": "2026-12-12",
 "errors": [],
-"last_run": 1797090363,
-"runs_today": 71,
+"last_run": 1797091263,
+"runs_today": 72,
 "sent_last": 0,
 "sent_today": 2,
 "symbols": 1
@@ -647,19 +647,12 @@
 ]
 },
 "BTCUSD": {
-"atr": 342.57,
+"atr": 341.158,
 "band": null,
 "conv": "Low",
 "e200": 71380.3,
 "e50": 62409.7,
 "h1": [
-[
-1796828400,
-50570.6,
-50893.8,
-50332.2,
-50563.8
-],
 [
 1796832000,
 50556.3,
@@ -1156,6 +1149,13 @@
 48201.6,
 47828.1,
 48003.9
+],
+[
+1797087600,
+48007.2,
+48276.1,
+47953.2,
+48083.4
 ]
 ],
 "ict": {
@@ -1168,7 +1168,7 @@
 "PDL": 45620.9,
 "PDL_st": "Untouched"
 },
-"price": 48089.3,
+"price": 48072.1,
 "setups": [
 {
 "T": [
@@ -1256,33 +1256,41 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797090363,
+"t": 1797091263,
 "tD": "bearish",
 "tH4": "range",
 "tW": "bullish",
 "zones": [
 {
-"hi": 48257.6,
-"lo": 48041.4,
+"hi": 48255.2,
+"lo": 48043.9,
 "rank": "Weak",
 "role": "in zone",
 "score": 2,
 "worn": true
 },
 {
-"hi": 48847.1,
-"lo": 48631.0,
+"hi": 48844.7,
+"lo": 48633.4,
 "rank": "Weak",
 "role": "resistance",
 "score": 3,
 "worn": true
 },
 {
-"hi": 46156.7,
-"lo": 45620.9,
-"rank": "Strong",
+"hi": 46262.3,
+"lo": 46051.0,
+"rank": "Medium",
 "role": "support",
-"score": 7,
+"score": 5,
+"worn": false
+},
+{
+"hi": 45726.6,
+"lo": 45515.3,
+"rank": "Medium",
+"role": "support",
+"score": 5,
 "worn": false
 },
 {
@@ -1294,36 +1302,28 @@
 "worn": false
 },
 {
-"hi": 41814.2,
-"lo": 41598.0,
+"hi": 41811.8,
+"lo": 41600.4,
 "rank": "Weak",
 "role": "support",
 "score": 1,
 "worn": false
 },
 {
-"hi": 55168.5,
-"lo": 54952.3,
+"hi": 55166.1,
+"lo": 54954.8,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
 "worn": false
 },
 {
-"hi": 40867.1,
-"lo": 40650.9,
-"rank": "Medium",
+"hi": 40864.7,
+"lo": 40653.3,
+"rank": "Weak",
 "role": "support",
 "score": 4,
 "worn": false
-},
-{
-"hi": 58001.2,
-"lo": 57196.5,
-"rank": "Strong",
-"role": "resistance",
-"score": 9,
-"worn": true
 }
 ]
 },
@@ -8767,7 +8767,7 @@
 ]
 }
 },
-"updated": 1797090363
+"updated": 1797091263
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
