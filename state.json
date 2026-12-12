@@ -1,5 +1,39 @@
 {
-"ftmo_signals": [],
+"exness": {
+"base": "https://mt-client-api-v1.london.agiliumtrade.ai/users/current/accounts/ef8257d5-d780-4e70-b40d-cef110f81302",
+"orders": [
+{
+"entry": 47373.9,
+"key": "F|BTCUSD|1797062400",
+"lot": 0.01,
+"ok": false,
+"side": "SELL",
+"stop": 47820.94920362672,
+"sym": "BTCUSD",
+"t": 1797063360,
+"tgt": 46966.89079637328,
+"ticket": null
+}
+]
+},
+"ftmo_signals": [
+{
+"T": [
+46539.86159274656
+],
+"created": 1797063360,
+"entry": 47393.92,
+"exp": 1797070560,
+"id": "F|BTCUSD|1797062400",
+"kind": "ICT FIRED",
+"risk": 427.0292036267201,
+"rp": 0.5,
+"sg": -1,
+"status": "pending",
+"stop": 47820.94920362672,
+"sym": "BTCUSD"
+}
+],
 "heartbeat": "2026-12-12",
 "ict_log": [
 {
@@ -1383,6 +1417,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 47393.92 \u00b7 Stop 47820.95 \u00b7 Target 46539.86 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
+"key": "F|BTCUSD|1797062400",
+"kz": true,
+"line2": "MEETS THE PLAN (with bias + killzone)",
+"plan": true,
+"stage": "FIRED",
+"t": 1797063360
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
 "key": "R|BTCUSD|1797058800|BSL",
@@ -1472,7 +1516,7 @@
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 46,
+"conf": 59,
 "direction": "bearish",
 "grade": "C",
 "htf_poi": {
@@ -1491,8 +1535,8 @@
 },
 {
 "kind": "Asia high / low",
-"level": 47719.2,
-"side": "BSL"
+"level": 47111.3,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -1501,8 +1545,8 @@
 },
 {
 "kind": "Asia high / low",
-"level": 47111.3,
-"side": "SSL"
+"level": 47719.2,
+"side": "BSL"
 },
 {
 "kind": "H1 swing",
@@ -1536,9 +1580,12 @@
 }
 ],
 "loc": "discount",
-"mss": null,
+"mss": {
+"level": 47417.54,
+"t": "Sat 12 Dec 09:15"
+},
 "poi": null,
-"price": 47465.4,
+"price": 47393.9,
 "rng": {
 "hi": 60685.2,
 "lo": 40759.0,
@@ -1548,7 +1595,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1561,7 +1608,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797062461,
+"t": 1797063360,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3734,16 +3781,25 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797062461
+"updated": 1797063360
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
-"prop": {},
+"prop": {
+"log": [
+[
+1797063360,
+"\ud83e\udd16 PROP SELL BTCUSD \u2014 not placed: the prop account did not answer (http )"
+]
+],
+"orders": []
+},
 "prop_on_notice": true,
 "scorecard_day": "2026-12-05",
 "sent": {
 "F|AUDUSD|1796911200": 1796912160,
 "F|BTCUSD|1796780700": 1796786161,
+"F|BTCUSD|1797062400": 1797063360,
 "F|EURUSD|1796780700": 1796786161,
 "F|GBPUSD|1796906700": 1796907660,
 "F|USDCAD|1796782500": 1796786161,
