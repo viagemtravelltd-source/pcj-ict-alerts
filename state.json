@@ -1461,10 +1461,10 @@
 "tf": "H4"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 49,
+"caption": "structure not aligned",
+"conf": 36,
 "direction": "bearish",
-"grade": "C",
+"grade": "D",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1486,7 +1486,12 @@
 },
 {
 "kind": "PDH / PDL",
-"level": 46642.3,
+"level": 47453.7,
+"side": "BSL"
+},
+{
+"kind": "H1 swing",
+"level": 46359.1,
 "side": "SSL"
 },
 {
@@ -1495,14 +1500,9 @@
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
+"kind": "PDH / PDL",
 "level": 45620.9,
 "side": "SSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 50428.9,
-"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1532,7 +1532,7 @@
 "hi": 47759.97,
 "lo": 47713.61
 },
-"price": 47185.8,
+"price": 47152.1,
 "rng": {
 "hi": 60685.2,
 "lo": 40759.0,
@@ -1540,7 +1540,7 @@
 },
 "st": {
 "D1": "bearish",
-"H1": "bearish",
+"H1": "bullish",
 "H4": "bullish",
 "M15": "bullish",
 "MN": "bullish",
@@ -1555,8 +1555,8 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797036360,
-"verdict": "SHORT BIAS"
+"t": 1797037260,
+"verdict": "STAND ASIDE"
 },
 "EURAUD": {
 "alerts": [
@@ -3728,7 +3728,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797036360
+"updated": 1797037260
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
@@ -3792,11 +3792,9 @@
 "R|EURUSD|1796713200|BSL": 1796716861,
 "R|EURUSD|1796778000|SSL": 1796786161,
 "R|EURUSD|1796781600|SSL": 1796786161,
-"R|GBPJPY|1796688000|SSL": 1796691660,
 "R|GBPJPY|1796695200|SSL": 1796698860,
 "R|GBPJPY|1796706000|BSL": 1796709660,
 "R|GBPJPY|1796709600|BSL": 1796713260,
-"R|GBPUSD|1796688000|BSL": 1796691660,
 "R|GBPUSD|1796706000|SSL": 1796709660,
 "R|GBPUSD|1796713200|BSL": 1796716861,
 "R|GBPUSD|1796799600|BSL": 1796803260,
@@ -3818,11 +3816,9 @@
 "R|USDCHF|1796810400|SSL": 1796817660,
 "R|USDCHF|1796882400|SSL": 1796886060,
 "R|USDCHF|1796886000|SSL": 1796889661,
-"R|USDJPY|1796688000|SSL": 1796691660,
 "R|USDJPY|1796695200|BSL": 1796698860,
 "R|USDJPY|1796709600|BSL": 1796713260,
 "R|USDJPY|1796781600|BSL": 1796786161,
-"R|USOIL|1796688000|SSL": 1796691660,
 "R|USOIL|1796691600|SSL": 1796695261,
 "R|USOIL|1796695200|SSL": 1796698860,
 "R|USOIL|1796709600|BSL": 1796713260,
