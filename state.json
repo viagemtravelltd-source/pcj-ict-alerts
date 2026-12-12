@@ -1,6 +1,6 @@
 {
 "ftmo_signals": [],
-"heartbeat": "2026-12-11",
+"heartbeat": "2026-12-12",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1390,7 +1390,7 @@
 "line2": "H1 raid of H1 swing 47615.33 closed back at 06:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1797054361
+"t": 1797055260
 },
 {
 "body": "Entry 46849.41 \u00b7 Stop 46456.15 \u00b7 Target 47635.93 (2R) \u2192 close 100% | Status: open",
@@ -1485,28 +1485,28 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
-"level": 47615.3,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 47453.7,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 47453.7,
+"kind": "H1 swing",
+"level": 47615.3,
 "side": "BSL"
+},
+{
+"kind": "Asia high / low",
+"level": 47719.2,
+"side": "BSL"
+},
+{
+"kind": "Asia high / low",
+"level": 47111.3,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
 "level": 46359.1,
-"side": "SSL"
-},
-{
-"kind": "Asia high / low",
-"level": 46339.1,
 "side": "SSL"
 },
 {
@@ -1542,7 +1542,7 @@
 "hi": 47759.97,
 "lo": 47713.61
 },
-"price": 47537.2,
+"price": 47447.8,
 "rng": {
 "hi": 60685.2,
 "lo": 40759.0,
@@ -1557,15 +1557,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "SWING",
-"level": 47615.33,
+"kind": "PD",
+"level": 47453.72,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 12 Dec 06:00",
+"t": "Sat 12 Dec 07:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797054361,
+"t": 1797055260,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3738,7 +3738,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797054361
+"updated": 1797055260
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
@@ -3746,7 +3746,6 @@
 "prop_on_notice": true,
 "scorecard_day": "2026-12-05",
 "sent": {
-"F|AUDUSD|1796708700": 1796709660,
 "F|AUDUSD|1796911200": 1796912160,
 "F|BTCUSD|1796780700": 1796786161,
 "F|EURGBP|1796714100": 1796715060,
@@ -3777,9 +3776,7 @@
 "R|AUDUSD|1796796000|BSL": 1796799660,
 "R|AUDUSD|1796814000|BSL": 1796818560,
 "R|AUDUSD|1796907600|BSL": 1796911260,
-"R|BTCUSD|1796706000|SSL": 1796709660,
 "R|BTCUSD|1796781600|BSL": 1796786161,
-"R|EURAUD|1796706000|SSL": 1796709660,
 "R|EURAUD|1796713200|BSL": 1796716861,
 "R|EURGBP|1796709600|BSL": 1796713260,
 "R|EURGBP|1796713200|BSL": 1796716861,
@@ -3787,9 +3784,7 @@
 "R|EURUSD|1796713200|BSL": 1796716861,
 "R|EURUSD|1796778000|SSL": 1796786161,
 "R|EURUSD|1796781600|SSL": 1796786161,
-"R|GBPJPY|1796706000|BSL": 1796709660,
 "R|GBPJPY|1796709600|BSL": 1796713260,
-"R|GBPUSD|1796706000|SSL": 1796709660,
 "R|GBPUSD|1796713200|BSL": 1796716861,
 "R|GBPUSD|1796799600|BSL": 1796803260,
 "R|GBPUSD|1796896800|BSL": 1796904060,
@@ -3801,7 +3796,6 @@
 "R|USDCAD|1796792400|SSL": 1796799660,
 "R|USDCAD|1796821200|SSL": 1796824861,
 "R|USDCAD|1796907600|SSL": 1796911260,
-"R|USDCHF|1796706000|BSL": 1796709660,
 "R|USDCHF|1796709600|BSL": 1796713260,
 "R|USDCHF|1796810400|SSL": 1796817660,
 "R|USDCHF|1796882400|SSL": 1796886060,
