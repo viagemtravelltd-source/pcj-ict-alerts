@@ -1445,6 +1445,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 47862.69 \u00b7 Stop 47526.24 \u00b7 Target 48535.59 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
+"key": "F|BTCUSD|1797126300",
+"kz": false,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1797127260
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
 "key": "R|BTCUSD|1797116400|BSL",
@@ -1533,10 +1543,10 @@
 "tf": "D1"
 }
 ],
-"caption": "raid seen or partly aligned \u2014 setup not complete",
-"conf": 69,
+"caption": "structure not aligned",
+"conf": 39,
 "direction": "bearish",
-"grade": "B",
+"grade": "D",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1558,7 +1568,7 @@
 },
 {
 "kind": "H1 swing",
-"level": 48276.1,
+"level": 48145.2,
 "side": "BSL"
 },
 {
@@ -1599,12 +1609,8 @@
 ],
 "loc": "discount",
 "mss": null,
-"poi": {
-"dir": "bearish",
-"hi": 47947.46,
-"lo": 47818.92
-},
-"price": 47797.8,
+"poi": null,
+"price": 47862.7,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1614,21 +1620,21 @@
 "D1": "bearish",
 "H1": "bearish",
 "H4": "bullish",
-"M15": "bearish",
+"M15": "bullish",
 "MN": "bullish",
 "W1": "bearish"
 },
 "sweep": {
-"kind": "ASIA",
-"level": 47719.22,
-"side": "BSL",
-"state": "correct",
+"kind": "SWING",
+"level": 47621.82,
+"side": "SSL",
+"state": "opposite",
 "t": "Sun 13 Dec 02:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797126361,
-"verdict": "SHORT BIAS"
+"t": 1797127260,
+"verdict": "STAND ASIDE"
 },
 "EURAUD": {
 "alerts": [
@@ -3800,7 +3806,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797126361
+"updated": 1797127260
 },
 "news_hold": [],
 "problem_day": "2026-12-06",
