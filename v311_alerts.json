@@ -1309,7 +1309,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796950865,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1394,7 +1394,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796972467,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1421,7 +1421,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796976067,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1448,9 +1448,9 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796979665,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -0.54,
+  "reason": "Friday close",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1459,7 +1459,8 @@
    "t": 1796972400
   },
   "filled": 1797001200,
-  "filled_wat": "Fri 11 Dec, 4:00 PM"
+  "filled_wat": "Fri 11 Dec, 4:00 PM",
+  "exit_wat": "Fri 11 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|AUDUSD|1796972400|1",
@@ -1477,9 +1478,9 @@
   "rp": 1.0,
   "exp": 1797033600,
   "created": 1796979665,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.33,
+  "reason": "Friday close",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1488,7 +1489,8 @@
    "t": 1796972400
   },
   "filled": 1797001200,
-  "filled_wat": "Fri 11 Dec, 4:00 PM"
+  "filled_wat": "Fri 11 Dec, 4:00 PM",
+  "exit_wat": "Fri 11 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|USTEC|1796979600|1",
@@ -1560,9 +1562,9 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1796995872,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.0,
+  "reason": "Friday close",
   "alerted": false,
   "zone": "Trigger inside a Medium resistance zone 1.65639 \u2013 1.65900 (score 9, worn)",
   "fvg": {
@@ -1571,7 +1573,8 @@
    "t": 1796983200
   },
   "filled": 1797004800,
-  "filled_wat": "Fri 11 Dec, 5:00 PM"
+  "filled_wat": "Fri 11 Dec, 5:00 PM",
+  "exit_wat": "Fri 11 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|USDCAD|1796972400|-1",
@@ -1587,7 +1590,7 @@
   "rp": 1.0,
   "exp": 1797033600,
   "created": 1797001266,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1641,9 +1644,9 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1797004866,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -0.08,
+  "reason": "Friday close",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1652,7 +1655,8 @@
    "t": 1796972400
   },
   "filled": 1797012000,
-  "filled_wat": "Fri 11 Dec, 7:00 PM"
+  "filled_wat": "Fri 11 Dec, 7:00 PM",
+  "exit_wat": "Fri 11 Dec, 10:00 PM"
  },
  {
   "id": "v311|S|BTCUSD|1797015600|-1",
@@ -1796,5 +1800,30 @@
   },
   "filled": 1797170400,
   "filled_wat": "Sun 13 Dec, 3:00 PM"
+ },
+ {
+  "id": "v311|S|USDCAD|1797022800|-1",
+  "sym": "USDCAD",
+  "sg": -1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 1.43739,
+  "stop": 1.4397290973884174,
+  "risk": 0.0023390973884174215,
+  "T": [
+   1.43621959
+  ],
+  "rp": 0.5,
+  "exp": 1797206400,
+  "created": 1797202875,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 1.43739,
+   "hi": 1.43744,
+   "t": 1797022800
+  }
  }
 ]
