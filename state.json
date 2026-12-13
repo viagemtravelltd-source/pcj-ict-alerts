@@ -1447,12 +1447,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1797152400|BSL",
-"kz": false,
-"line2": "H1 raid of PDH / PDL 48276.05 closed back at 11:00 WAT",
+"key": "R|BTCUSD|1797156000|BSL",
+"kz": true,
+"line2": "H1 raid of Asia high / low 48117.82 closed back at 12:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1797162361
+"t": 1797163261
 },
 {
 "body": "Entry 47862.69 \u00b7 Stop 47526.24 \u00b7 Target 48535.59 (2R) \u2192 close 100% | Status: open",
@@ -1597,14 +1597,18 @@
 "side": "BSL"
 }
 ],
-"loc": "equilibrium",
+"loc": "discount",
 "mss": null,
-"poi": null,
-"price": 47650.1,
+"poi": {
+"dir": "bearish",
+"hi": 48113.39,
+"lo": 47870.77
+},
+"price": 47657.9,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
-"pos": 55
+"pos": 37
 },
 "st": {
 "D1": "bearish",
@@ -1623,7 +1627,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797162361,
+"t": 1797163261,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3796,7 +3800,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797162361
+"updated": 1797163261
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -3833,11 +3837,11 @@
 "R|BTCUSD|1797058800|BSL": 1797062461,
 "R|BTCUSD|1797080400|BSL": 1797084060,
 "R|BTCUSD|1797148800|BSL": 1797152461,
+"R|BTCUSD|1797156000|BSL": 1797163261,
 "R|GBPUSD|1796896800|BSL": 1796904060,
 "R|NZDUSD|1796907600|BSL": 1796911260,
 "R|USDCAD|1796821200|SSL": 1796824861,
 "R|USDCAD|1796907600|SSL": 1796911260,
-"R|USDCHF|1796810400|SSL": 1796817660,
 "R|USDCHF|1796882400|SSL": 1796886060,
 "R|USDCHF|1796886000|SSL": 1796889661,
 "R|USTEC|1796900400|BSL": 1796904060,
