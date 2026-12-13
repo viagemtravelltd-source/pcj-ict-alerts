@@ -1452,7 +1452,17 @@
 "line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1797180361
+"t": 1797181260
+},
+{
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
+"key": "R|BTCUSD|1797177600|SSL",
+"kz": false,
+"line2": "H1 raid of H1 swing 47478.40 closed back at 18:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1797181260
 },
 {
 "body": "Entry 47955.14 \u00b7 Stop 47427.53 \u00b7 Target 49010.35 (2R) \u2192 close 100% | Status: open",
@@ -1463,16 +1473,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1797174061
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1797163200|SSL",
-"kz": true,
-"line2": "H1 raid of Asia high / low 47678.15 closed back at 14:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1797168660
 },
 {
 "body": "",
@@ -1567,14 +1567,14 @@
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 48117.8,
+"kind": "H1 swing",
+"level": 48071.3,
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 46903.4,
-"side": "SSL"
+"kind": "Asia high / low",
+"level": 48117.8,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1582,9 +1582,9 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 48722.9,
-"side": "BSL"
+"kind": "PDH / PDL",
+"level": 46903.4,
+"side": "SSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1614,7 +1614,7 @@
 "hi": 48113.39,
 "lo": 47870.77
 },
-"price": 47583.7,
+"price": 47627.7,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1629,15 +1629,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "ASIA",
-"level": 47678.15,
+"kind": "SWING",
+"level": 47478.4,
 "side": "SSL",
 "state": "opposite",
-"t": "Sun 13 Dec 15:00",
+"t": "Sun 13 Dec 18:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797180361,
+"t": 1797181260,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3810,7 +3810,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797180361
+"updated": 1797181260
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
