@@ -1533,10 +1533,10 @@
 "tf": "D1"
 }
 ],
-"caption": "structure not aligned",
-"conf": 26,
+"caption": "no setup: wait for a raid and a 15m MSS",
+"conf": 46,
 "direction": "bearish",
-"grade": "D",
+"grade": "C",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1548,23 +1548,23 @@
 "levels": [
 {
 "kind": "Asia high / low",
+"level": 47678.2,
+"side": "SSL"
+},
+{
+"kind": "Asia high / low",
 "level": 48117.8,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 47678.2,
+"kind": "H1 swing",
+"level": 47478.4,
 "side": "SSL"
 },
 {
 "kind": "PDH / PDL",
 "level": 48276.1,
 "side": "BSL"
-},
-{
-"kind": "H1 swing",
-"level": 47380.2,
-"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -1597,14 +1597,18 @@
 "side": "BSL"
 }
 ],
-"loc": "discount",
+"loc": "equilibrium",
 "mss": null,
-"poi": null,
-"price": 47901.4,
+"poi": {
+"dir": "bearish",
+"hi": 48113.39,
+"lo": 47870.77
+},
+"price": 47824.4,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
-"pos": 37
+"pos": 40
 },
 "st": {
 "D1": "bearish",
@@ -1623,8 +1627,8 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797176781,
-"verdict": "STAND ASIDE"
+"t": 1797177661,
+"verdict": "SHORT BIAS"
 },
 "EURAUD": {
 "alerts": [
@@ -3796,7 +3800,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797176781
+"updated": 1797177661
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
