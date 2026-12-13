@@ -1445,6 +1445,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 48056.13 \u00b7 Stop 47491.85 \u00b7 Target 49184.69 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
+"key": "F|BTCUSD|1797186600",
+"kz": false,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1797187561
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1797177600|SSL",
@@ -1452,7 +1462,7 @@
 "line2": "H1 raid of H1 swing 47478.40 closed back at 18:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1797186661
+"t": 1797187561
 },
 {
 "body": "Entry 47720.29 \u00b7 Stop 48243.35 \u00b7 Target 46674.18 (2R) \u2192 close 100% | Status: open",
@@ -1463,16 +1473,6 @@
 "plan": true,
 "stage": "FIRED",
 "t": 1797183961
-},
-{
-"body": "Entry 47955.14 \u00b7 Stop 47427.53 \u00b7 Target 49010.35 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
-"key": "F|BTCUSD|1797168600",
-"kz": true,
-"line2": "NOT the plan setup (see checks)",
-"plan": false,
-"stage": "FIRED",
-"t": 1797174061
 },
 {
 "body": "",
@@ -1610,7 +1610,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 48025.4,
+"price": 48056.1,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1620,7 +1620,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bearish",
+"M15": "bullish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1633,7 +1633,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797186661,
+"t": 1797187561,
 "verdict": "STAND ASIDE"
 },
 "EURAUD": {
@@ -3806,7 +3806,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797186661
+"updated": 1797187561
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
