@@ -1445,6 +1445,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1797148800|BSL",
+"kz": true,
+"line2": "H1 raid of PDH / PDL 48276.05 closed back at 10:00 WAT",
+"plan": true,
+"stage": "GET READY",
+"t": 1797152461
+},
+{
 "body": "Entry 47862.69 \u00b7 Stop 47526.24 \u00b7 Target 48535.59 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
 "key": "F|BTCUSD|1797126300",
@@ -1453,16 +1463,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1797131760
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1797116400|BSL",
-"kz": false,
-"line2": "H1 raid of Asia high / low 47719.22 closed back at 01:00 WAT",
-"plan": true,
-"stage": "GET READY",
-"t": 1797126361
 },
 {
 "body": "",
@@ -1543,10 +1543,10 @@
 "tf": "D1"
 }
 ],
-"caption": "structure not aligned",
-"conf": 36,
+"caption": "no setup: wait for a raid and a 15m MSS",
+"conf": 56,
 "direction": "bearish",
-"grade": "D",
+"grade": "C",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1562,13 +1562,13 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 48145.2,
+"kind": "Asia high / low",
+"level": 48117.8,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 48117.8,
+"kind": "H1 swing",
+"level": 48722.9,
 "side": "BSL"
 },
 {
@@ -1610,7 +1610,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 48416.4,
+"price": 48224.9,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1625,16 +1625,16 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "SWING",
-"level": 47621.82,
-"side": "SSL",
-"state": "opposite",
-"t": "Sun 13 Dec 02:00",
+"kind": "PD",
+"level": 48276.05,
+"side": "BSL",
+"state": "correct",
+"t": "Sun 13 Dec 10:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797151561,
-"verdict": "STAND ASIDE"
+"t": 1797152461,
+"verdict": "SHORT BIAS"
 },
 "EURAUD": {
 "alerts": [
@@ -3806,7 +3806,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797151561
+"updated": 1797152461
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -3843,6 +3843,7 @@
 "R|AUDUSD|1796907600|BSL": 1796911260,
 "R|BTCUSD|1797058800|BSL": 1797062461,
 "R|BTCUSD|1797080400|BSL": 1797084060,
+"R|BTCUSD|1797148800|BSL": 1797152461,
 "R|GBPUSD|1796896800|BSL": 1796904060,
 "R|NZDUSD|1796907600|BSL": 1796911260,
 "R|USDCAD|1796821200|SSL": 1796824861,

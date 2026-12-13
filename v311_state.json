@@ -19,8 +19,8 @@
 "analysed": 1,
 "day": "2026-12-13",
 "errors": [],
-"last_run": 1797151564,
-"runs_today": 42,
+"last_run": 1797152465,
+"runs_today": 43,
 "sent_last": 0,
 "sent_today": 3,
 "symbols": 1
@@ -647,19 +647,12 @@
 ]
 },
 "BTCUSD": {
-"atr": 323.525,
+"atr": 332.517,
 "band": null,
 "conv": "Medium",
 "e200": 71143.8,
 "e50": 61829.3,
 "h1": [
-[
-1796889600,
-48449.0,
-48498.9,
-47489.1,
-47598.2
-],
 [
 1796893200,
 47597.1,
@@ -1156,11 +1149,18 @@
 48670.8,
 48228.4,
 48619.7
+],
+[
+1797148800,
+48621.4,
+48622.6,
+48173.2,
+48224.9
 ]
 ],
 "ict": {
 "dir": "bear",
-"grade": "D"
+"grade": "C"
 },
 "lv": {
 "PDH": 48276.1,
@@ -1168,7 +1168,7 @@
 "PDL": 46903.4,
 "PDL_st": "Untouched"
 },
-"price": 48415.7,
+"price": 48209.7,
 "setups": [
 {
 "T": [
@@ -1205,23 +1205,6 @@
 },
 {
 "T": [
-48036.8,
-48626.3,
-50720.8
-],
-"alerted": false,
-"awaiting": false,
-"created": 1797065168,
-"entry": 47117.7,
-"exp": 1797120000,
-"kind": "counter-trend (divergence)",
-"result": null,
-"sg": 1,
-"status": "expired",
-"stop": 46252.9
-},
-{
-"T": [
 46909.8,
 46263.8,
 45728.1
@@ -1239,7 +1222,7 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797151564,
+"t": 1797152465,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "bullish",
@@ -1248,7 +1231,7 @@
 "hi": 48309.3,
 "lo": 48116.3,
 "rank": "Medium",
-"role": "support",
+"role": "in zone",
 "score": 4,
 "worn": true
 },
@@ -1269,14 +1252,6 @@
 "worn": false
 },
 {
-"hi": 51088.0,
-"lo": 50720.8,
-"rank": "Strong",
-"role": "resistance",
-"score": 6,
-"worn": false
-},
-{
 "hi": 45717.4,
 "lo": 45524.4,
 "rank": "Medium",
@@ -1285,11 +1260,11 @@
 "worn": false
 },
 {
-"hi": 55156.9,
-"lo": 54963.9,
-"rank": "Medium",
+"hi": 51088.0,
+"lo": 50720.8,
+"rank": "Strong",
 "role": "resistance",
-"score": 5,
+"score": 6,
 "worn": false
 },
 {
@@ -1298,6 +1273,14 @@
 "rank": "Weak",
 "role": "support",
 "score": 1,
+"worn": false
+},
+{
+"hi": 55156.9,
+"lo": 54963.9,
+"rank": "Medium",
+"role": "resistance",
+"score": 5,
 "worn": false
 },
 {
@@ -8750,7 +8733,7 @@
 ]
 }
 },
-"updated": 1797151564
+"updated": 1797152465
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
