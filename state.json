@@ -1452,7 +1452,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797187561
+"t": 1797188461
 },
 {
 "body": "",
@@ -1543,10 +1543,10 @@
 "tf": "D1"
 }
 ],
-"caption": "structure not aligned",
-"conf": 36,
+"caption": "no setup: wait for a raid and a 15m MSS",
+"conf": 56,
 "direction": "bearish",
-"grade": "D",
+"grade": "C",
 "htf_poi": {
 "dir": "bearish",
 "hi": 49204.37,
@@ -1567,14 +1567,14 @@
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 48276.1,
-"side": "BSL"
-},
-{
 "kind": "Asia high / low",
 "level": 47678.2,
 "side": "SSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 48276.1,
+"side": "BSL"
 },
 {
 "kind": "H1 swing",
@@ -1610,7 +1610,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 48056.1,
+"price": 47952.2,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1626,15 +1626,15 @@
 },
 "sweep": {
 "kind": "ASIA",
-"level": 47678.15,
-"side": "SSL",
-"state": "opposite",
-"t": "Sun 13 Dec 19:00",
+"level": 48117.82,
+"side": "BSL",
+"state": "correct",
+"t": "Sun 13 Dec 20:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797187561,
-"verdict": "STAND ASIDE"
+"t": 1797188461,
+"verdict": "SHORT BIAS"
 },
 "EURAUD": {
 "alerts": [
@@ -3806,7 +3806,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797187561
+"updated": 1797188461
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
