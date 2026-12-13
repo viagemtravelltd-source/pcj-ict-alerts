@@ -1,0 +1,36 @@
+name: TTA Cake swing (paper only)
+# Paper-only log of the H4 swing rule from the "TTA Cake Setup" prompt, on XAUUSD, XAGUSD and EURUSD.
+# Runs a few minutes after each H4 close (server time = UTC) on weekdays, plus Saturday morning for the weekly scorecard.
+# It reads candles and sends Telegram messages marked PAPER. It places no orders and uses no execution secrets.
+on:
+  schedule:
+    - cron: "7 0,4,8,12,16,20 * * 1-5"
+    - cron: "7 6 * * 6"
+  workflow_dispatch:
+permissions:
+  contents: write
+concurrency:
+  group: cake-swing
+  cancel-in-progress: false
+jobs:
+  scan:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - name: Scan and update the paper log
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: |
+          git config user.name "pcj-scanner"
+          git config user.email "pcj-scanner@users.noreply.github.com"
+          python3 -I cake_swing_scan.py
+          if [ -f cake_swing.json ]; then
+            git add cake_swing.json
+            git diff --cached --quiet || git commit -qm "cake swing paper log"
+            git pull -q --rebase origin main || true
+            git push -q || true
+          fi
