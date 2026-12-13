@@ -19,8 +19,8 @@
 "analysed": 1,
 "day": "2026-12-13",
 "errors": [],
-"last_run": 1797137178,
-"runs_today": 26,
+"last_run": 1797138063,
+"runs_today": 27,
 "sent_last": 0,
 "sent_today": 1,
 "symbols": 1
@@ -647,19 +647,12 @@
 ]
 },
 "BTCUSD": {
-"atr": 292.7,
+"atr": 288.656,
 "band": null,
 "conv": "Medium",
 "e200": 71143.8,
 "e50": 61829.3,
 "h1": [
-[
-1796875200,
-48871.1,
-49025.2,
-48621.7,
-48791.3
-],
 [
 1796878800,
 48791.2,
@@ -1156,6 +1149,13 @@
 48117.8,
 47916.6,
 47940.8
+],
+[
+1797134400,
+47940.7,
+48114.0,
+47877.9,
+48075.6
 ]
 ],
 "ict": {
@@ -1168,7 +1168,7 @@
 "PDL": 46903.4,
 "PDL_st": "Untouched"
 },
-"price": 47980.0,
+"price": 48660.8,
 "setups": [
 {
 "T": [
@@ -1239,26 +1239,34 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797137178,
+"t": 1797138063,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "bullish",
 "zones": [
 {
+"hi": 48836.5,
+"lo": 48641.6,
+"rank": "Weak",
+"role": "in zone",
+"score": 3,
+"worn": true
+},
+{
 "hi": 48310.2,
 "lo": 48115.4,
 "rank": "Medium",
-"role": "resistance",
+"role": "support",
 "score": 4,
 "worn": true
 },
 {
-"hi": 48836.5,
-"lo": 48641.6,
-"rank": "Weak",
+"hi": 51088.0,
+"lo": 50720.8,
+"rank": "Strong",
 "role": "resistance",
-"score": 3,
-"worn": true
+"score": 6,
+"worn": false
 },
 {
 "hi": 46254.1,
@@ -1277,11 +1285,11 @@
 "worn": false
 },
 {
-"hi": 51088.0,
-"lo": 50720.8,
-"rank": "Strong",
+"hi": 55157.8,
+"lo": 54963.0,
+"rank": "Medium",
 "role": "resistance",
-"score": 6,
+"score": 5,
 "worn": false
 },
 {
@@ -1290,14 +1298,6 @@
 "rank": "Weak",
 "role": "support",
 "score": 1,
-"worn": false
-},
-{
-"hi": 55157.8,
-"lo": 54963.0,
-"rank": "Medium",
-"role": "resistance",
-"score": 5,
 "worn": false
 },
 {
@@ -8750,7 +8750,7 @@
 ]
 }
 },
-"updated": 1797137178
+"updated": 1797138063
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
