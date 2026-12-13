@@ -1452,7 +1452,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797173160
+"t": 1797174061
 },
 {
 "body": "",
@@ -1534,7 +1534,7 @@
 }
 ],
 "caption": "structure not aligned",
-"conf": 36,
+"conf": 26,
 "direction": "bearish",
 "grade": "D",
 "htf_poi": {
@@ -1548,13 +1548,13 @@
 "levels": [
 {
 "kind": "Asia high / low",
-"level": 47678.2,
-"side": "SSL"
+"level": 48117.8,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
-"level": 48117.8,
-"side": "BSL"
+"level": 47678.2,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1577,13 +1577,13 @@
 "side": "SSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 40759.0,
+"kind": "PMH / PML",
+"level": 55060.4,
 "side": "SSL"
 },
 {
-"kind": "PMH / PML",
-"level": 55060.4,
+"kind": "PWH / PWL",
+"level": 40759.0,
 "side": "SSL"
 },
 {
@@ -1599,12 +1599,8 @@
 ],
 "loc": "discount",
 "mss": null,
-"poi": {
-"dir": "bearish",
-"hi": 48113.39,
-"lo": 47870.77
-},
-"price": 47891.2,
+"poi": null,
+"price": 47943.2,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1627,7 +1623,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797173160,
+"t": 1797174061,
 "verdict": "STAND ASIDE"
 },
 "EURAUD": {
@@ -3800,7 +3796,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797173160
+"updated": 1797174061
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
