@@ -1445,6 +1445,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 47955.14 \u00b7 Stop 47427.53 \u00b7 Target 49010.35 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
+"key": "F|BTCUSD|1797168600",
+"kz": true,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1797169561
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1797163200|SSL",
@@ -1463,16 +1473,6 @@
 "plan": true,
 "stage": "GET READY",
 "t": 1797165961
-},
-{
-"body": "Entry 47862.69 \u00b7 Stop 47526.24 \u00b7 Target 48535.59 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
-"key": "F|BTCUSD|1797126300",
-"kz": false,
-"line2": "NOT the plan setup (see checks)",
-"plan": false,
-"stage": "FIRED",
-"t": 1797131760
 }
 ],
 "arrays": [
@@ -1548,18 +1548,13 @@
 "levels": [
 {
 "kind": "Asia high / low",
-"level": 47678.2,
-"side": "SSL"
-},
-{
-"kind": "H1 swing",
-"level": 47380.2,
-"side": "SSL"
+"level": 48117.8,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
-"level": 48117.8,
-"side": "BSL"
+"level": 47678.2,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1567,8 +1562,8 @@
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 46903.4,
+"kind": "H1 swing",
+"level": 47380.2,
 "side": "SSL"
 },
 {
@@ -1577,13 +1572,18 @@
 "side": "BSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 40759.0,
+"kind": "PDH / PDL",
+"level": 46903.4,
 "side": "SSL"
 },
 {
 "kind": "PMH / PML",
 "level": 55060.4,
+"side": "SSL"
+},
+{
+"kind": "PWH / PWL",
+"level": 40759.0,
 "side": "SSL"
 },
 {
@@ -1604,7 +1604,7 @@
 "hi": 48113.39,
 "lo": 47870.77
 },
-"price": 47743.2,
+"price": 47955.1,
 "rng": {
 "hi": 51088.0,
 "lo": 45620.9,
@@ -1614,7 +1614,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bearish",
+"M15": "bullish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1627,7 +1627,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797168660,
+"t": 1797169561,
 "verdict": "STAND ASIDE"
 },
 "EURAUD": {
@@ -3800,7 +3800,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797168660
+"updated": 1797169561
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
