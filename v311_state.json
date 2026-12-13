@@ -1,7 +1,7 @@
 {
 "bias": {
 "AUDUSD": "range|Low",
-"BTCUSD": "bearish|Low",
+"BTCUSD": "bearish|Medium",
 "EURAUD": "range|Low",
 "EURGBP": "bearish|High",
 "EURUSD": "bearish|Medium",
@@ -19,10 +19,10 @@
 "analysed": 1,
 "day": "2026-12-13",
 "errors": [],
-"last_run": 1797133563,
-"runs_today": 21,
-"sent_last": 0,
-"sent_today": 0,
+"last_run": 1797134463,
+"runs_today": 22,
+"sent_last": 1,
+"sent_today": 1,
 "symbols": 1
 },
 "live": {
@@ -647,19 +647,12 @@
 ]
 },
 "BTCUSD": {
-"atr": 299.734,
+"atr": 292.7,
 "band": null,
-"conv": "Low",
+"conv": "Medium",
 "e200": 71143.8,
 "e50": 61829.3,
 "h1": [
-[
-1796871600,
-48913.5,
-49172.8,
-48794.4,
-48869.2
-],
 [
 1796875200,
 48871.1,
@@ -1156,11 +1149,18 @@
 47941.9,
 47808.9,
 47923.2
+],
+[
+1797130800,
+47923.3,
+48117.8,
+47916.6,
+47940.8
 ]
 ],
 "ict": {
 "dir": "bear",
-"grade": "D"
+"grade": "C"
 },
 "lv": {
 "PDH": 48276.1,
@@ -1168,7 +1168,7 @@
 "PDL": 46903.4,
 "PDL_st": "Untouched"
 },
-"price": 47997.0,
+"price": 47921.5,
 "setups": [
 {
 "T": [
@@ -1239,39 +1239,39 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797133563,
+"t": 1797134463,
 "tD": "bearish",
-"tH4": "range",
+"tH4": "bearish",
 "tW": "bullish",
 "zones": [
 {
-"hi": 48250.2,
-"lo": 48048.8,
+"hi": 48310.2,
+"lo": 48115.4,
 "rank": "Medium",
 "role": "resistance",
-"score": 5,
+"score": 4,
 "worn": true
 },
 {
-"hi": 48839.8,
-"lo": 48638.3,
+"hi": 48836.5,
+"lo": 48641.6,
 "rank": "Weak",
 "role": "resistance",
 "score": 3,
 "worn": true
 },
 {
-"hi": 46257.4,
-"lo": 46055.9,
+"hi": 46254.1,
+"lo": 46059.3,
 "rank": "Medium",
 "role": "support",
 "score": 5,
 "worn": false
 },
 {
-"hi": 45721.7,
-"lo": 45520.2,
-"rank": "Weak",
+"hi": 45718.4,
+"lo": 45523.5,
+"rank": "Medium",
 "role": "support",
 "score": 4,
 "worn": false
@@ -1285,25 +1285,25 @@
 "worn": false
 },
 {
-"hi": 41806.8,
-"lo": 41605.4,
+"hi": 41803.5,
+"lo": 41608.7,
 "rank": "Weak",
 "role": "support",
 "score": 1,
 "worn": false
 },
 {
-"hi": 55161.2,
-"lo": 54959.7,
+"hi": 55157.8,
+"lo": 54963.0,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
 "worn": false
 },
 {
-"hi": 40859.7,
-"lo": 40658.3,
-"rank": "Weak",
+"hi": 40856.4,
+"lo": 40661.6,
+"rank": "Medium",
 "role": "support",
 "score": 4,
 "worn": false
@@ -8750,13 +8750,14 @@
 ]
 }
 },
-"updated": 1797133563
+"updated": 1797134463
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
 "sent": {
 "v311|BIAS|BTCUSD|499080": 1796688074,
 "v311|BIAS|BTCUSD|499116": 1796820379,
+"v311|BIAS|BTCUSD|499204": 1797134463,
 "v311|BIAS|EURAUD|499056": 1796601667,
 "v311|BIAS|EURAUD|499136": 1796889667,
 "v311|BIAS|EURAUD|499152": 1796947265,
