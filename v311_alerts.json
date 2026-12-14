@@ -1871,7 +1871,7 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797210074,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1880,7 +1880,9 @@
    "lo": 3732.339,
    "hi": 3732.709,
    "t": 1797202800
-  }
+  },
+  "filled": 1797217200,
+  "filled_wat": "Mon 14 Dec, 4:00 AM"
  },
  {
   "id": "v311|S|USOIL|1797202800|1",
@@ -1959,6 +1961,33 @@
    "lo": 76.677,
    "hi": 76.833,
    "t": 1797206400
+  }
+ },
+ {
+  "id": "v311|S|XAUUSD|1797210000|-1",
+  "sym": "XAUUSD",
+  "sg": -1,
+  "kind": "counter-trend (sweep)",
+  "entry": 3722.885,
+  "stop": 3745.4618310065202,
+  "risk": 22.576831006520024,
+  "T": [
+   3689.935,
+   3641.477,
+   3587.428
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797217265,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 3722.885,
+   "hi": 3732.709,
+   "t": 1797210000
   }
  }
 ]
