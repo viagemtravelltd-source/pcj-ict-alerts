@@ -337,6 +337,34 @@ def load(sym, need):
     return D, "ok"
 
 
+def indicators(D):
+    """14 Dec 2026, PcJ Live page (Cake view): the prompt's tools as they stand now, for drawing. Read-only, no effect on alerts."""
+    h1, h4, a1 = D["h1"], D["h4"], D["a1"]; out = dict(d1=D.get("trD"))
+    try:
+        wk = [w for w in D["wk"] if w["ready"] <= NOW]; w = wk[-1] if wk else None
+        if w: out["wpsr"] = dict(ZH=w["ZH"], ZL=w["ZL"], FH=w["FH"], FL=w["FL"], ready=w["ready"], live=NOW < w["end"] + 3 * 86400)
+        out["levels"] = [[nm, L] for nm, L in levels_at(h1, D["wk"], h1[-1]["t"] + 3600)]
+        out["bms"] = {str(k): v for k, v in (D.get("bms") or {}).items() if v is not None}
+        fr = []
+        for i in range(max(1, len(h4) - 40), len(h4) - 1):
+            if h4[i]["l"] < h4[i-1]["l"] and h4[i]["l"] < h4[i+1]["l"]: fr.append([h4[i]["t"], h4[i]["l"], 1])
+            if h4[i]["h"] > h4[i-1]["h"] and h4[i]["h"] > h4[i+1]["h"]: fr.append([h4[i]["t"], h4[i]["h"], -1])
+        out["fractals"] = fr[-10:]
+        tl = []; j = len(h1) - 1
+        for sd in (1, -1):
+            piv = [i for i in range(2, j - 1) if (is_sl(h1, i) if sd == 1 else is_sh(h1, i))]
+            if len(piv) < 2: continue
+            i1, i2 = piv[-2], piv[-1]; v = (lambda k: h1[k]["l"]) if sd == 1 else (lambda k: h1[k]["h"]); a = a1[i2] or a1[-1]
+            slope = (v(i2) - v(i1)) / (i2 - i1); line = lambda k: v(i1) + slope * (k - i1)
+            broken = any((h1[k]["c"] - line(k)) * sd < 0 for k in range(i1, j + 1))
+            tl.append(dict(sg=sd, t1=h1[i1]["t"], v1=v(i1), t2=h1[j]["t"], v2=line(j), gentle=bool(a and 0 < slope * sd <= 0.1 * a), broken=broken))
+        out["trendlines"] = tl
+        out["patterns"] = [[x["t"] - 3600, x["side"], x["pat"], bool(x["at"])] for x in sig_candle(h1[-300:], D["wk"], D["tg"]) if x["t"] > NOW - 72 * 3600][-12:]
+        out["atr_h1"] = a1[-1]; out["atr_h4"] = D["a4"][-1]
+    except Exception as e: out["error"] = type(e).__name__
+    return out
+
+
 def bms_points(h4):
     """The level whose close flips the H4 trend now, as structure() tracks it: {1: swing low under an uptrend, -1: swing high}."""
     sh = sl = None
@@ -466,7 +494,8 @@ def main():
                         if (x["setup"], x["stage"], x["t"], x["sg"]) in seen: continue
                         old.append({k: (list(v) if isinstance(v, tuple) else v) for k, v in x.items() if isinstance(v, (int, float, str, bool, tuple)) or v is None})
                     h4_ = D.get("h4") or []; tr_ = D.get("tr4") or []
-                    lv_[sym] = dict(updated=NOW, price=h4_[-1]["c"] if h4_ else None, h4=tr_[-1] if tr_ else None, setups=need, items=sorted(old, key=lambda i: i["t"])[-12:])
+                    lv_[sym] = dict(updated=NOW, price=h4_[-1]["c"] if h4_ else None, h4=tr_[-1] if tr_ else None, setups=need, items=sorted(old, key=lambda i: i["t"])[-12:],
+                                    ind=indicators(D))
                 except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
                 for x in found:
                     key = "cake|%s|%s|%s|%d|%d" % (x["setup"], x["stage"], sym, x["t"], x["sg"])
