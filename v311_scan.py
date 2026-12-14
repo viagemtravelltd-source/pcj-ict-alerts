@@ -610,11 +610,16 @@ def main():
         if CFG.get("level_alerts", True) and lv:
             for nm in ("PDH", "PDL"):
                 stt = lv[nm + "_st"]
+                # 14 Dec 2026 (PcJ): only acceptances and failed acceptances pointing WITH the H4 trend (backtest 16 months, 14 instruments:
+                # with-H4 accepted +0.22 ATR at 24 h, failed acceptance +0.25; against-H4 cards -0.15; swept cards negative whatever the trend)
+                want = (1 if nm == "PDH" else -1) * (1 if stt == "Accepted" else -1)
+                h4ok = (R["tH4"] == "bullish" and want == 1) or (R["tH4"] == "bearish" and want == -1)
+                if CFG.get("level_with_h4_only", True) and (stt == "Swept" or not h4ok): continue
                 if stt in ("Swept", "Accepted", "Failed acceptance") and lv[nm + "_t"] and NOW - lv[nm + "_t"] <= 2 * 3600:
-                    push("v311|L|%s|%d|%s|%s" % (s, lv["day"], nm, stt), "\U0001F7E1 v3.11 LEVEL — %s %s %s %s (as of %s WAT)\nD1 %s · conviction %s · %s\n%s" % (
-                        s, nm, px(lv[nm]), stt.upper(), wat(lv[nm + "_t"], "%H:%M"), R["tD"], R["conv"],
-                        "a sweep of the %s supports a %s (counter-trend rule)" % ("high" if nm == "PDH" else "low", "short" if nm == "PDH" else "long") if stt != "Accepted" else "acceptance: continuation side",
-                        "Information only, not a trade signal."))
+                    push("v311|L|%s|%d|%s|%s" % (s, lv["day"], nm, stt), "\U0001F7E1 v3.11 LEVEL — %s %s %s %s (as of %s WAT)\n✅ with H4 trend (%s) · leans %s · D1 %s · conviction %s\n%s\n%s" % (
+                        s, nm, px(lv[nm]), stt.upper(), wat(lv[nm + "_t"], "%H:%M"), R["tH4"], "UP" if want == 1 else "DOWN", R["tD"], R["conv"],
+                        "acceptance: continuation side" if stt == "Accepted" else "failed acceptance: back inside, reversal side",
+                        "Context only, not a trade signal (backtest: about 52% follow-through)."))
         if CFG.get("break_alerts", True):
             for z in R["Z"]:
                 if z["rank"] in ("Strong", "Medium") and z.get("last_b") and z["last_b"] == R["h4"][-1]["e"] and NOW - z["last_b"] <= 2 * 3600:
