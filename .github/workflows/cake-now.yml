@@ -1,0 +1,27 @@
+name: Cake scan once (on request)
+# Runs cake_scan.py once when cake_now_request.txt changes (read-only feed calls, Telegram cards to PcJ's chat, never trades),
+# for use before the 15-minute loop picks the Cake scanner up. Commits cake_state.json / cake_alerts.json.
+on:
+  push:
+    paths: ["cake_now_request.txt"]
+permissions:
+  contents: write
+jobs:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Cake scan
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: python3 -I cake_scan.py || echo "cake scan failed"
+      - name: Commit
+        run: |
+          git config user.name "pcj-cake"; git config user.email "pcj-cake@users.noreply.github.com"
+          for f in cake_state.json cake_alerts.json; do [ -f $f ] && git add $f; done
+          git diff --cached --quiet || git commit -qm "cake scan (once)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 7; done
