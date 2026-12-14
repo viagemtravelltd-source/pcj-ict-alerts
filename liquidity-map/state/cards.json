@@ -7201,8 +7201,8 @@
 "ext": 1.5501399999999999,
 "opp": 1.55137,
 "t": 1797233460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -7287,7 +7287,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7307,7 +7307,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7327,7 +7327,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7347,7 +7347,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7367,7 +7367,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7387,7 +7387,7 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7407,6 +7407,82 @@
 "t": 1797237060,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|1|161.708|1797033600|ACCEPTED",
+"sym": "USDJPY",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 5,
+"entry": 161.791,
+"stop": 161.64214547437527,
+"ext": 161.799,
+"opp": 160.957,
+"t": 1797238861,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|1|161.738|1797033600|ACCEPTED",
+"sym": "USDJPY",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 5,
+"entry": 161.791,
+"stop": 161.67214547437527,
+"ext": 161.799,
+"opp": 160.957,
+"t": 1797238861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797238800",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 174.151,
+"stop": 174.2808593463435,
+"tp1": 173.883,
+"t": 1797238861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|-1|1797238800",
+"sym": "GBPAUD",
+"sg": -1,
+"entry": 1.98386,
+"stop": 1.9847950461135493,
+"tp1": 1.97786,
+"t": 1797238861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1797238800",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26523.05,
+"stop": 26592.672078037005,
+"tp1": 26347.8,
+"t": 1797238861,
+"status": "pending",
+"R": null
 }
 ]
