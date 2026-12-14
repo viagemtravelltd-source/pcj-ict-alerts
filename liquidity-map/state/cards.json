@@ -7043,7 +7043,7 @@
 "t": 1797213660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -7081,8 +7081,8 @@
 "ext": 26552.3,
 "opp": 25642.86,
 "t": 1797213660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -7405,8 +7405,8 @@
 "ext": 0.93545,
 "opp": 0.9391,
 "t": 1797237060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -7482,8 +7482,8 @@
 "stop": 26592.672078037005,
 "tp1": 26347.8,
 "t": 1797238861,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -7621,8 +7621,8 @@
 "ext": 26572.3,
 "opp": 26347.8,
 "t": 1797244260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -7713,9 +7713,9 @@
 "ext": 0.64816,
 "opp": 0.65388,
 "t": 1797253261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -7766,7 +7766,7 @@
 "stop": 2.397756529855272,
 "tp1": 2.40315,
 "t": 1797253261,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -7778,8 +7778,8 @@
 "stop": 208.29127306625148,
 "tp1": 208.592,
 "t": 1797253261,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -7797,8 +7797,8 @@
 "ext": 26262.55,
 "opp": 26572.3,
 "t": 1797255060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -7871,7 +7871,7 @@
 "t": 1797257760,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7889,6 +7889,26 @@
 "ext": 112.078,
 "opp": 112.497,
 "t": 1797258661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.3986|1797242400|SWEPT",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 2.40049,
+"stop": 2.3977580634370383,
+"ext": 2.3981500000000002,
+"opp": 2.40315,
+"t": 1797259560,
 "status": "open",
 "R": null,
 "reach": null
