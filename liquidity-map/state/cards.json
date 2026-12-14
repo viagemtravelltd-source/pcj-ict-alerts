@@ -7994,8 +7994,8 @@
 "stop": 1.8586195497035347,
 "tp1": 1.85669,
 "t": 1797260461,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.22
 },
 {
 "kind": "armed",
@@ -8099,7 +8099,7 @@
 "t": 1797264061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -8137,9 +8137,9 @@
 "ext": 0.93238,
 "opp": 0.92735,
 "t": 1797264061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -8179,7 +8179,7 @@
 "t": 1797264061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -8190,7 +8190,7 @@
 "stop": 1.1136639958651728,
 "tp1": 1.11575,
 "t": 1797264061,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -8202,8 +8202,8 @@
 "stop": 26735.08010217053,
 "tp1": 26523.05,
 "t": 1797264061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 0.16
 },
 {
 "kind": "armed",
@@ -8216,5 +8216,25 @@
 "t": 1797264961,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|CHFJPY|-1|186.743|1797224400|RETEST HELD",
+"sym": "CHFJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 186.8185,
+"stop": 186.88040147316843,
+"ext": 186.505,
+"opp": 187.022,
+"t": 1797265860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
