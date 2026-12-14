@@ -1,8 +1,8 @@
 {
 "health": {
 "errors": [],
-"last_run": 1797257794,
-"sent_last": 0,
+"last_run": 1797258695,
+"sent_last": 1,
 "symbols": 3
 },
 "live": {
@@ -2391,7 +2391,7 @@ true
 "S1",
 "S5"
 ],
-"updated": 1797257794
+"updated": 1797258695
 },
 "XAGUSD": {
 "h4": "bear",
@@ -4786,6 +4786,13 @@ true
 "stage": "GET READY",
 "t": 1797255000,
 "text": "M30 closed below the WPSR zone low 43.112 with the H4 trend down.\nS2 FIRES on a retest of 43.112 (within 0.02748) in the next 16 M30 candles that holds, then a bear candle closing below the retest candle's low within 6 candles.\nCancelled by an M30 close above 43.139, or at the session end 10:00 PM WAT."
+},
+{
+"setup": "S2",
+"sg": -1,
+"stage": "GET READY",
+"t": 1797258600,
+"text": "M30 closed below the WPSR zone low 43.112 with the H4 trend down.\nS2 FIRES on a retest of 43.112 (within 0.02930) in the next 16 M30 candles that holds, then a bear candle closing below the retest candle's low within 6 candles.\nCancelled by an M30 close above 43.141, or at the session end 10:00 PM WAT."
 }
 ],
 "price": 42.87,
@@ -4794,7 +4801,7 @@ true
 "S5",
 "S2"
 ],
-"updated": 1797257794
+"updated": 1797258695
 },
 "XAUUSD": {
 "h4": "bear",
@@ -7188,11 +7195,12 @@ false
 "S6G",
 "S1"
 ],
-"updated": 1797257794
+"updated": 1797258695
 }
 },
 "sent": {
 "cake|S1|FIRED|EURUSD|1797249600|-1": 1797256035,
-"cake|S1|GET READY|EURUSD|1797235200|-1": 1797238455
+"cake|S1|GET READY|EURUSD|1797235200|-1": 1797238455,
+"cake|S2|GET READY|XAGUSD|1797258600|-1": 1797258695
 }
 }
