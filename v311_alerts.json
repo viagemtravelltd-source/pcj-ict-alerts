@@ -1842,9 +1842,9 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797206475,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1853,7 +1853,8 @@
    "t": 1797022800
   },
   "filled": 1797213600,
-  "filled_wat": "Mon 14 Dec, 3:00 AM"
+  "filled_wat": "Mon 14 Dec, 3:00 AM",
+  "exit_wat": "Mon 14 Dec, 12:00 PM"
  },
  {
   "id": "v311|S|XAUUSD|1797202800|1",
@@ -1871,9 +1872,9 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797210074,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1882,7 +1883,8 @@
    "t": 1797202800
   },
   "filled": 1797217200,
-  "filled_wat": "Mon 14 Dec, 4:00 AM"
+  "filled_wat": "Mon 14 Dec, 4:00 AM",
+  "exit_wat": "Mon 14 Dec, 12:00 PM"
  },
  {
   "id": "v311|S|USOIL|1797202800|1",
@@ -1925,9 +1927,9 @@
   "rp": 1.0,
   "exp": 1797292800,
   "created": 1797213667,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": "Trigger inside a Medium support zone 3704.76 \u2013 3717.58 (score 7, worn)",
   "fvg": {
@@ -1936,7 +1938,8 @@
    "t": 1797004800
   },
   "filled": 1797220800,
-  "filled_wat": "Mon 14 Dec, 5:00 AM"
+  "filled_wat": "Mon 14 Dec, 5:00 AM",
+  "exit_wat": "Mon 14 Dec, 12:00 PM"
  },
  {
   "id": "v311|S|USOIL|1797206400|1",
@@ -2127,6 +2130,59 @@
    "lo": 161.67,
    "hi": 161.765,
    "t": 1797235200
+  }
+ },
+ {
+  "id": "v311|S|USDJPY|1797238800|1",
+  "sym": "USDJPY",
+  "sg": 1,
+  "kind": "with-trend",
+  "entry": 161.885,
+  "stop": 161.2826162886975,
+  "risk": 0.6023837113024797,
+  "T": [
+   162.704,
+   163.93308277
+  ],
+  "rp": 1.0,
+  "exp": 1797292800,
+  "created": 1797246066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 161.799,
+   "hi": 161.875,
+   "t": 1797238800
+  }
+ },
+ {
+  "id": "v311|S|USOIL|1797238800|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 77.481,
+  "stop": 76.08035850646228,
+  "risk": 1.4006414935377194,
+  "T": [
+   78.818,
+   80.215,
+   80.643
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797246066,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 77.392,
+   "hi": 77.467,
+   "t": 1797238800
   }
  }
 ]
