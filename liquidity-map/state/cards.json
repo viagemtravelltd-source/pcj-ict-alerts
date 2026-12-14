@@ -7158,8 +7158,8 @@
 "stop": 1.114233773779703,
 "tp1": 1.11575,
 "t": 1797231660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -7170,8 +7170,8 @@
 "stop": 43.05244371839797,
 "tp1": 44.247,
 "t": 1797231660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -7203,6 +7203,58 @@
 "t": 1797233460,
 "status": "open",
 "R": null,
+"reach": true
+},
+{
+"kind": "raid",
+"id": "raid|GBPUSD|-1|1.28964|1797033600|ACCEPTED",
+"sym": "GBPUSD",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 1.28938,
+"stop": 1.2903634780610365,
+"ext": 1.28894,
+"opp": 1.29729,
+"t": 1797235261,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.85669|1797033600|ACCEPTED",
+"sym": "GBPCAD",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 1.85556,
+"stop": 1.8573847417137233,
+"ext": 1.85447,
+"opp": 1.8608099999999999,
+"t": 1797235261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1797235200",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.4377,
+"stop": 1.4370258201327881,
+"tp1": 1.43941,
+"t": 1797235261,
+"status": "pending",
+"R": null
 }
 ]
