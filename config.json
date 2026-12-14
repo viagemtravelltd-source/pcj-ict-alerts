@@ -216,5 +216,28 @@
     "lot_map": {
       "BTCUSD": 0.01
     }
+  },
+  "cake": {
+    "paused": false,
+    "get_ready_alerts": true,
+    "equity": 10000,
+    "risk_pct": 1.0,
+    "setups": {
+      "S6G": [
+        "XAUUSD"
+      ],
+      "S1": [
+        "XAUUSD",
+        "XAGUSD",
+        "EURUSD"
+      ],
+      "S5": [
+        "XAGUSD",
+        "EURUSD"
+      ],
+      "S2": [
+        "XAGUSD"
+      ]
+    }
   }
 }
