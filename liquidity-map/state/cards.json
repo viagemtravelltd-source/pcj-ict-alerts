@@ -8117,9 +8117,9 @@
 "ext": 1.6632500000000001,
 "opp": 1.65115,
 "t": 1797264061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -8157,9 +8157,9 @@
 "ext": 0.9327,
 "opp": 0.93834,
 "t": 1797264061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -8190,8 +8190,8 @@
 "stop": 1.1136639958651728,
 "tp1": 1.11575,
 "t": 1797264061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -8235,7 +8235,7 @@
 "t": 1797265860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -8256,5 +8256,97 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.93167|1797033600|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 0.93072,
+"stop": 0.9325319172830168,
+"ext": 0.93238,
+"opp": 0.92735,
+"t": 1797267661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.99097|1797033600|ACCEPTED",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 5,
+"entry": 1.990805,
+"stop": 1.9898152312982766,
+"ext": 1.99132,
+"opp": 1.97786,
+"t": 1797267661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|-1|208.099|1797033600|ACCEPTED",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 5,
+"entry": 207.99599999999998,
+"stop": 208.22920638577605,
+"ext": 207.959,
+"opp": 209.093,
+"t": 1797267661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USTEC|1|26572.3|1797242400|FAILED ACCEPTANCE",
+"sym": "USTEC",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 26315.16,
+"stop": 26759.333309158348,
+"ext": 26734.79,
+"opp": 26403.3,
+"t": 1797267661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1797267600",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26523.05,
+"stop": 26603.493309158348,
+"tp1": 25642.86,
+"t": 1797267661,
+"status": "pending",
+"R": null
 }
 ]
