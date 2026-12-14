@@ -2208,15 +2208,72 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797256866,
-  "status": "pending",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
    "lo": 3692.299,
    "hi": 3694.006,
    "t": 1797249600
+  },
+  "filled": 1797264000,
+  "filled_wat": "Mon 14 Dec, 5:00 PM",
+  "exit_wat": "Mon 14 Dec, 5:00 PM"
+ },
+ {
+  "id": "v311|S|XAUUSD|1797256800|-1",
+  "sym": "XAUUSD",
+  "sg": -1,
+  "kind": "counter-trend (sweep)",
+  "entry": 3686.165,
+  "stop": 3723.192076747737,
+  "risk": 37.02707674773683,
+  "T": [
+   3641.477,
+   3587.428,
+   3507.2591393
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797264067,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": "Trigger inside a Medium resistance zone 3674.54 \u2013 3689.74 (score 6, worn)",
+  "fvg": {
+   "lo": 3686.165,
+   "hi": 3694.006,
+   "t": 1797256800
+  }
+ },
+ {
+  "id": "v311|S|USTEC|1797256800|1",
+  "sym": "USTEC",
+  "sg": 1,
+  "kind": "range edge",
+  "entry": 26520.109999999997,
+  "stop": 26224.049829715786,
+  "risk": 296.06017028421047,
+  "T": [
+   26815.35,
+   27038.25,
+   27322.73
+  ],
+  "rp": 1.0,
+  "exp": 1797292800,
+  "created": 1797264067,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": true,
+  "zone": null,
+  "fvg": {
+   "lo": 26426.05,
+   "hi": 26519.21,
+   "t": 1797256800
   }
  }
 ]
