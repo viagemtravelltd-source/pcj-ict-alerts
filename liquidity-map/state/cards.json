@@ -7693,8 +7693,8 @@
 "ext": 0.53623,
 "opp": 0.53811,
 "t": 1797252361,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -7799,7 +7799,7 @@
 "t": 1797255060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7820,5 +7820,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.85669|1797033600|FAILED ACCEPTANCE",
+"sym": "GBPCAD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 4,
+"entry": 1.85768,
+"stop": 1.8533421003192705,
+"ext": 1.8536000000000001,
+"opp": 1.8608099999999999,
+"t": 1797256860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797256800",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.85802,
+"stop": 1.8597978996807296,
+"tp1": 1.8573499999999998,
+"t": 1797256860,
+"status": "pending",
+"R": null
 }
 ]
