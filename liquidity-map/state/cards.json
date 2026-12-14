@@ -6946,8 +6946,8 @@
 "stop": 187.47605006207812,
 "tp1": 186.788,
 "t": 1797206460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.29
 },
 {
 "kind": "armed",
@@ -7148,5 +7148,41 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCHF|A|1|1797231600",
+"sym": "GBPCHF",
+"sg": 1,
+"entry": 1.11464,
+"stop": 1.114233773779703,
+"tp1": 1.11575,
+"t": 1797231660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|1|1797231600",
+"sym": "XAGUSD",
+"sg": 1,
+"entry": 43.232,
+"stop": 43.05244371839797,
+"tp1": 44.247,
+"t": 1797231660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1797231600",
+"sym": "USOIL",
+"sg": -1,
+"entry": 77.449,
+"stop": 77.54163385103628,
+"tp1": 76.757,
+"t": 1797231660,
+"status": "pending",
+"R": null
 }
 ]
