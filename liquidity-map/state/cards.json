@@ -7221,8 +7221,8 @@
 "ext": 1.28894,
 "opp": 1.29729,
 "t": 1797235261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -7641,8 +7641,40 @@
 "ext": 26262.55,
 "opp": 26552.3,
 "t": 1797247861,
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.07523|1797033600|SWEPT",
+"sym": "EURUSD",
+"sg": 1,
+"sess": false,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 4,
+"entry": 1.0754,
+"stop": 1.0747668343535426,
+"ext": 1.07494,
+"opp": 1.08496,
+"t": 1797249660,
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1797249600",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.3986,
+"stop": 2.398114032151831,
+"tp1": 2.40315,
+"t": 1797249660,
+"status": "pending",
+"R": null
 }
 ]
