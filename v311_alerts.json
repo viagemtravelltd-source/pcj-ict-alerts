@@ -1842,7 +1842,7 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797206475,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -1851,7 +1851,9 @@
    "lo": 3725.384,
    "hi": 3727.774,
    "t": 1797022800
-  }
+  },
+  "filled": 1797213600,
+  "filled_wat": "Mon 14 Dec, 3:00 AM"
  },
  {
   "id": "v311|S|XAUUSD|1797202800|1",
@@ -1905,6 +1907,58 @@
    "lo": 76.555,
    "hi": 76.642,
    "t": 1797202800
+  }
+ },
+ {
+  "id": "v311|S|XAUUSD|1797004800|1",
+  "sym": "XAUUSD",
+  "sg": 1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 3709.7610000000004,
+  "stop": 3677.9803743006705,
+  "risk": 31.780625699329903,
+  "T": [
+   3736.553
+  ],
+  "rp": 1.0,
+  "exp": 1797292800,
+  "created": 1797213667,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": "Trigger inside a Medium support zone 3704.76 \u2013 3717.58 (score 7, worn)",
+  "fvg": {
+   "lo": 3707.211,
+   "hi": 3709.561,
+   "t": 1797004800
+  }
+ },
+ {
+  "id": "v311|S|USOIL|1797206400|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 76.847,
+  "stop": 76.05430662531685,
+  "risk": 0.7926933746831395,
+  "T": [
+   77.72372295,
+   78.818,
+   80.215
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797213667,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 76.677,
+   "hi": 76.833,
+   "t": 1797206400
   }
  }
 ]
