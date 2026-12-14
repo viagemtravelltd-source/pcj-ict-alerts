@@ -48,7 +48,6 @@
     "alert_kinds": [
       "counter-trend (divergence)",
       "with-trend pullback",
-      "with-trend pullback (W1 not aligned)",
       "range edge",
       "range edge (divergence)"
     ],
@@ -90,7 +89,10 @@
         "GBPUSD",
         "USTEC"
       ]
-    }
+    },
+    "notes": [
+      "14 Dec 2026 20:44: 'with-trend pullback (W1 not aligned)' alerts switched off (PcJ): recent-half PF 0.98 on its live list."
+    ]
   },
   "fired_evidence_outside_kz": "⚠️ OUTSIDE THE KILLZONE — backtest ~17 months (bias, outside London / NY AM, 2R): 2,138 trades, PF 0.83, −217R. No edge: paper or minimum size only.",
   "liquidity_map": {
