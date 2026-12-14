@@ -459,6 +459,15 @@ def main():
                 for k in need:
                     try: found += {"S6G": s6g, "S1": s1, "S5": s5, "S2": s2}[k](D)
                     except Exception as e: print(sym, k, "failed:", type(e).__name__, e)
+                try:                                                                   # 14 Dec 2026: snapshot for the PcJ Live page (Cake view)
+                    lv_ = st.setdefault("live", {}); old = [i for i in (lv_.get(sym) or {}).get("items", []) if i["t"] > NOW - 48 * 3600]
+                    seen = {(i["setup"], i["stage"], i["t"], i["sg"]) for i in old}
+                    for x in found:
+                        if (x["setup"], x["stage"], x["t"], x["sg"]) in seen: continue
+                        old.append({k: (list(v) if isinstance(v, tuple) else v) for k, v in x.items() if isinstance(v, (int, float, str, bool, tuple)) or v is None})
+                    h4_ = D.get("h4") or []; tr_ = D.get("tr4") or []
+                    lv_[sym] = dict(updated=NOW, price=h4_[-1]["c"] if h4_ else None, h4=tr_[-1] if tr_ else None, setups=need, items=sorted(old, key=lambda i: i["t"])[-12:])
+                except Exception as e: print(sym, "live snapshot failed:", type(e).__name__, e)
                 for x in found:
                     key = "cake|%s|%s|%s|%d|%d" % (x["setup"], x["stage"], sym, x["t"], x["sg"])
                     if NOW - x["t"] > 2 * 3600: continue                              # only fresh candles

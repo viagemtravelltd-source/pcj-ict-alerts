@@ -26,7 +26,11 @@ if "--page" in sys.argv:          # live.json for the page (published beside ind
     except Exception: I = {}
     try: LMJ = json.load(open(os.path.join(HERE, "liquidity-map", "state", "live.json")))
     except Exception: LMJ = {}
-    json.dump(dict(updated=L.get("updated"), syms={o["data"]["sym"]: o["data"] for o in ops if o["path"].startswith("live/")},
+    try:                                                                       # 14 Dec 2026: TTA Cake scanner (snapshot + paper log)
+        CS = json.load(open(os.path.join(HERE, "cake_state.json"))); CL = json.load(open(os.path.join(HERE, "cake_alerts.json")))
+        CK = dict(health=CS.get("health"), live=CS.get("live") or {}, trades=CL[-80:])
+    except Exception: CK = {}
+    json.dump(dict(cake=CK, updated=L.get("updated"), syms={o["data"]["sym"]: o["data"] for o in ops if o["path"].startswith("live/")},
                    ict_updated=I.get("updated"), ict=I.get("syms") or {}, lm=LMJ), sys.stdout, separators=(",", ":"))
 else:
     json.dump(ops, sys.stdout, separators=(",", ":"))
