@@ -8293,8 +8293,8 @@
 "ext": 1.99132,
 "opp": 1.97786,
 "t": 1797267661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -8365,8 +8365,8 @@
 "ext": 1.9917,
 "opp": 1.97786,
 "t": 1797269461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -8427,7 +8427,7 @@
 "t": 1797271261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -8460,5 +8460,65 @@
 "t": 1797272160,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDUSD|-1|0.64546|1797267600|RETEST HELD",
+"sym": "AUDUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.645525,
+"stop": 0.6460042648237236,
+"ext": 0.64494,
+"opp": 0.64853,
+"t": 1797273061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|-1|0.53492|1797267600|RETEST HELD",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.53487,
+"stop": 0.5353598472024264,
+"ext": 0.53441,
+"opp": 0.53681,
+"t": 1797273061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.8536|1797242400|RETEST HELD",
+"sym": "GBPCAD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.85365,
+"stop": 1.8546103938273395,
+"ext": 1.85274,
+"opp": 1.8573499999999998,
+"t": 1797273061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
