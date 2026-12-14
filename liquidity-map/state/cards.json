@@ -7158,7 +7158,7 @@
 "stop": 1.114233773779703,
 "tp1": 1.11575,
 "t": 1797231660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -7170,7 +7170,7 @@
 "stop": 43.05244371839797,
 "tp1": 44.247,
 "t": 1797231660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -7184,5 +7184,25 @@
 "t": 1797231660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.55041|1797224400|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 1.550275,
+"stop": 1.550955606533088,
+"ext": 1.5501399999999999,
+"opp": 1.55137,
+"t": 1797233460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
