@@ -335,7 +335,7 @@ def main():
             if len(bad) == len(syms): problem = "Price feed returned no data for any symbol (%s)." % res[0][2]
             elif bad: print("no data:", [(s, n) for s, a, n in res if a is None])
     finally:
-        os.remove(HDR)
+        pass                     # 14 Dec 2026: the key file now lives until main() ends (FTMO / prop calls come later); removed in __main__
     nyd = dt.datetime.fromtimestamp(NOW, eng.NY); mm = nyd.hour * 60 + nyd.minute
     for slot, m0 in (("pre-London", 60), ("pre-NY", 390)):                  # 01:00 and 06:30 New York = 07:00 / 12:30 WAT under EST
         k = "WL|%s|%s" % (nyd.date(), slot)
@@ -445,4 +445,6 @@ def main():
 
 
 if __name__ == "__main__":
-    main()
+    try: main()
+    finally:
+        if HDR and os.path.exists(HDR): os.remove(HDR)
