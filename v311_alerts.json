@@ -1852,5 +1852,59 @@
    "hi": 3727.774,
    "t": 1797022800
   }
+ },
+ {
+  "id": "v311|S|XAUUSD|1797202800|1",
+  "sym": "XAUUSD",
+  "sg": 1,
+  "kind": "with-trend",
+  "entry": 3732.9089999999997,
+  "stop": 3678.2529800161074,
+  "risk": 54.65601998389229,
+  "T": [
+   3778.042,
+   3823.05462092,
+   3852.367
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797210074,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 3732.339,
+   "hi": 3732.709,
+   "t": 1797202800
+  }
+ },
+ {
+  "id": "v311|S|USOIL|1797202800|1",
+  "sym": "USOIL",
+  "sg": 1,
+  "kind": "counter-trend (divergence)",
+  "entry": 76.65599999999999,
+  "stop": 76.05394559649507,
+  "risk": 0.6020544035049227,
+  "T": [
+   77.03872295,
+   77.72372295,
+   78.818
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797210074,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 76.555,
+   "hi": 76.642,
+   "t": 1797202800
+  }
  }
 ]
