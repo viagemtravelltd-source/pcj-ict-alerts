@@ -615,6 +615,7 @@ def main():
                 want = (1 if nm == "PDH" else -1) * (1 if stt == "Accepted" else -1)
                 h4ok = (R["tH4"] == "bullish" and want == 1) or (R["tH4"] == "bearish" and want == -1)
                 if CFG.get("level_with_h4_only", True) and (stt == "Swept" or not h4ok): continue
+                if CFG.get("level_symbols") and s not in CFG["level_symbols"]: continue          # 14 Dec 21:20: best-performing pairs only
                 if stt in ("Swept", "Accepted", "Failed acceptance") and lv[nm + "_t"] and NOW - lv[nm + "_t"] <= 2 * 3600:
                     push("v311|L|%s|%d|%s|%s" % (s, lv["day"], nm, stt), "\U0001F7E1 v3.11 LEVEL — %s %s %s %s (as of %s WAT)\n✅ with H4 trend (%s) · leans %s · D1 %s · conviction %s\n%s\n%s" % (
                         s, nm, px(lv[nm]), stt.upper(), wat(lv[nm + "_t"], "%H:%M"), R["tH4"], "UP" if want == 1 else "DOWN", R["tD"], R["conv"],
