@@ -361,6 +361,23 @@ def indicators(D):
         out["trendlines"] = tl
         out["patterns"] = [[x["t"] - 3600, x["side"], x["pat"], bool(x["at"])] for x in sig_candle(h1[-300:], D["wk"], D["tg"]) if x["t"] > NOW - 72 * 3600][-12:]
         out["atr_h1"] = a1[-1]; out["atr_h4"] = D["a4"][-1]
+        # section 13A chart marks, made by the prompt's own renderer code (cake_render.py, extracted from the prompt, checksum checked)
+        import cake_render as CR
+        prev = [b for b in h1 if utc(b["t"]).date() < utc(h1[-1]["t"]).date()]
+        if prev:
+            pd_ = utc(prev[-1]["t"]).date(); pb = [b for b in prev if utc(b["t"]).date() == pd_]
+            out["pivot_d"] = (max(b["h"] for b in pb) + min(b["l"] for b in pb) + pb[-1]["c"]) / 3          # section 4A
+        if w:
+            wb = [b for b in h1 if b["t"] < w["ready"] - 8 * 3600][-120:]
+            wk_ = [b for b in wb if b["t"] >= wb[-1]["t"] - 5 * 86400] if wb else []
+            if wk_: out["pivot_w"] = (max(b["h"] for b in wk_) + min(b["l"] for b in wk_) + wk_[-1]["c"]) / 3; out["wpsr"]["FC"] = wk_[-1]["c"]
+        lv = [x for x in ([w["ZH"], w["ZL"], w["FH"], w["FL"]] if w else []) + [L for _, L in out.get("levels", [])]]
+        rnd = {"XAUUSD": 50.0, "XAGUSD": 0.5, "EURUSD": 0.005}.get(D["sym"])
+        if rnd: c_ = h1[-1]["c"]; base_ = round(c_ / rnd) * rnd; out["round"] = [round(base_ + k * rnd, 6) for k in (-2, -1, 0, 1, 2)]
+        pk = lambda bs: [[b["t"], b["o"], b["h"], b["l"], b["c"]] for b in bs]
+        H4b, H1b = [dict(t=b["t"], o=b["o"], h=b["h"], l=b["l"], c=b["c"]) for b in h4[-120:]], [dict(t=b["t"], o=b["o"], h=b["h"], l=b["l"], c=b["c"]) for b in h1[-150:]]
+        out["bars"] = {"H4": pk(H4b), "H1": pk(H1b)}
+        out["marks"] = {"H4": CR.annotate(H4b, lv), "H1": CR.annotate(H1b, lv)}
     except Exception as e: out["error"] = type(e).__name__
     return out
 
