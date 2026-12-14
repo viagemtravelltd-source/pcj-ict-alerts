@@ -593,9 +593,11 @@ def main():
                 if conf:
                     ok = key not in sent
                     if ok: sent[key] = NOW
-                elif alert:                                                        # 10 Dec 2026: no limit card; the full card goes out when the limit FILLS
+                elif alert:                                                        # limit setups: the LIMIT card when placed (restored 14 Dec 2026, PcJ), FILLED card on fill
                     ok = key not in sent
-                    if ok: sent[key] = NOW
+                    if ok and CFG.get("limit_cards", True) and not (late_fri and s not in eng.CRYPTO):
+                        if not push(key, setup_text(R, x, eq), s): sent[key] = NOW
+                    elif ok: sent[key] = NOW
                 else:
                     ok = key not in sent
                     if ok: sent[key] = NOW
