@@ -1788,9 +1788,9 @@
   "rp": 1.0,
   "exp": 1797206400,
   "created": 1797163265,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 1.57,
+  "reason": "targets",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1799,7 +1799,8 @@
    "t": 1797156000
   },
   "filled": 1797170400,
-  "filled_wat": "Sun 13 Dec, 3:00 PM"
+  "filled_wat": "Sun 13 Dec, 3:00 PM",
+  "exit_wat": "Tue 15 Dec, 12:00 AM"
  },
  {
   "id": "v311|S|USDCAD|1797022800|-1",
@@ -2070,7 +2071,7 @@
   "rp": 1.0,
   "exp": 1797292800,
   "created": 1797238866,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -2079,7 +2080,9 @@
    "lo": 161.6,
    "hi": 161.632,
    "t": 1797231600
-  }
+  },
+  "filled": 1797289200,
+  "filled_wat": "Tue 15 Dec, 12:00 AM"
  },
  {
   "id": "v311|S|XAUUSD|1797235200|-1",
