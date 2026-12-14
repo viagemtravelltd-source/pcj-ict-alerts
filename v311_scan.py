@@ -566,6 +566,15 @@ def main():
         return False
     try: NG.flush(st, A.send, NOW)
     except Exception as e: print("news flush failed:", type(e).__name__)
+    push("v311|NOTE|level-best-pairs", "\U0001F7E1 v3.11 LEVEL — best-performing pairs (16-month backtest, 14 instruments)\n"
+         "Rule: PDH / PDL ACCEPTED or FAILED ACCEPTANCE in the direction of the H4 trend.\n"
+         "1. XAUUSD · +0.85 ATR avg follow-through at 24 h (114 cards; older/recent +1.02 / +0.68)\n"
+         "2. GBPUSD · +0.75 ATR (104; +0.46 / +0.94; 60% reached +1 ATR before -1 ATR)\n"
+         "3. USDCHF · +0.51 ATR (95; +0.11 / +0.85)\n"
+         "4. EURUSD · +0.45 ATR (118; +0.44 / +0.46)\n"
+         "5. NZDUSD · +0.43 ATR (102; +0.36 / +0.50)\n"
+         "Weak or unstable: BTCUSD, AUDUSD, USDJPY, EURGBP, USDCAD, GBPJPY, EURAUD, USOIL, USTEC.\n"
+         "LEVEL acceptance / rejection notifications are now OFF (PcJ, 14 Dec). Context only, not a trade signal.")
     for R in out:
         s = R["sym"]; lv = R["lv"]
         resolve(log, R)
