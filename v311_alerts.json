@@ -1508,7 +1508,7 @@
   "rp": 1.0,
   "exp": 1797033600,
   "created": 1796986865,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1617,7 +1617,7 @@
   "rp": 0.5,
   "exp": 1797033600,
   "created": 1797001266,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1815,7 +1815,7 @@
   "rp": 0.5,
   "exp": 1797206400,
   "created": 1797202875,
-  "status": "pending",
+  "status": "expired",
   "result_r": null,
   "reason": null,
   "alerted": true,
@@ -1823,6 +1823,33 @@
   "fvg": {
    "lo": 1.43739,
    "hi": 1.43744,
+   "t": 1797022800
+  }
+ },
+ {
+  "id": "v311|S|XAUUSD|1797022800|1",
+  "sym": "XAUUSD",
+  "sg": 1,
+  "kind": "with-trend",
+  "entry": 3727.974,
+  "stop": 3678.165613094269,
+  "risk": 49.80838690573137,
+  "T": [
+   3778.042,
+   3823.05462092,
+   3852.367
+  ],
+  "rp": 0.5,
+  "exp": 1797292800,
+  "created": 1797206475,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 3725.384,
+   "hi": 3727.774,
    "t": 1797022800
   }
  }
