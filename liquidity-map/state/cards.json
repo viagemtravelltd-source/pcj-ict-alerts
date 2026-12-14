@@ -7931,7 +7931,7 @@
 "t": 1797260461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7951,7 +7951,7 @@
 "t": 1797260461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7971,7 +7971,7 @@
 "t": 1797260461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -8020,5 +8020,65 @@
 "t": 1797260461,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|-1|208.219|1797224400|RETEST HELD",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 208.195,
+"stop": 208.3469464592432,
+"ext": 208.091,
+"opp": 208.592,
+"t": 1797262260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|-1|104.722|1797033600|RETEST HELD",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 104.6605,
+"stop": 104.81589649545938,
+"ext": 104.562,
+"opp": 105.447,
+"t": 1797262260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|-1|86.749|1797242400|RETEST HELD",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 86.65299999999999,
+"stop": 86.82245769209327,
+"ext": 86.605,
+"opp": 86.959,
+"t": 1797262260,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
