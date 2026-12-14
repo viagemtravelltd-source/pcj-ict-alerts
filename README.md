@@ -17,6 +17,21 @@ Also runs the **Gate Break retest plan** (procedure v3.13, section 8B) on every 
 - Zone / range-middle flags and the main bias of v3.13 are not computed here (they need the full
   analysis run). Backtest on XAUUSD: 75 trades, 64% wins, -0.7R — no validated edge.
 
+Also runs the **TTA Cake Setup** scanner (`cake_scan.py`, Universal v3.0 section 10A), first line `🍰 [TTA CAKE]`:
+
+| Setup | Instruments | GET READY | FIRED |
+|---|---|---|---|
+| S6G gold engulfing at a level, 2R | XAUUSD | an H1 candle ran into the WPSR zone edge, Friday high/low or previous-day high/low against the H4 trend (Mon-Thu, London/NY) | the H1 engulfing closed back on the right side: enter at that close |
+| S1 Cake swing, 2R, BE at +1R | XAUUSD, XAGUSD, EURUSD | confirmed 3-candle H4 fractal against the trend, H4 and D1 trends agree | the 2nd or 3rd H4 candle closed beyond the candle after the fractal |
+| S5 trendline bounce, 2R | XAGUSD, EURUSD | — | SETUP: first touch of a gentle H1 line with the H4 trend, stop order card (3 H1 candles); FILLED when hit |
+| S2 WPSR break-and-retest | XAGUSD | an M30 close through the WPSR zone edge / Friday high-low with the H4 trend | retest held and the trigger candle closed |
+
+Every FIRED / FILLED card is logged as a paper trade in `cake_alerts.json`; a ✅ / ➖ / ❌ message follows at target,
+breakeven or stop. S6G and S1 use the prompt's `cake_test.py` code unchanged; S5 and S2 follow the run 7 rules in section 12.
+Settings in `config.json` → `cake` (`paused`, `get_ready_alerts`, `equity`, `risk_pct`, `setups` → instruments).
+Status from the prompt's backtests: S6G and S1 are paper candidates; S5 and S2 are not qualified (positive only on the
+instruments listed). Paper only.
+
 It only reads prices. It never places, changes or closes an order.
 
 ## Setup (once)
