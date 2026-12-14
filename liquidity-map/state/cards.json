@@ -7735,7 +7735,7 @@
 "t": 1797253261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -7755,7 +7755,7 @@
 "t": 1797253261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -7780,5 +7780,25 @@
 "t": 1797253261,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USTEC|-1|26403.3|1797242400|RETEST HELD",
+"sym": "USTEC",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 26366.510000000002,
+"stop": 26468.343588766395,
+"ext": 26262.55,
+"opp": 26572.3,
+"t": 1797255060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
