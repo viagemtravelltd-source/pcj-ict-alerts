@@ -7850,8 +7850,8 @@
 "stop": 1.8597978996807296,
 "tp1": 1.8573499999999998,
 "t": 1797256860,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 0.38
 },
 {
 "kind": "raid",
@@ -7869,6 +7869,26 @@
 "ext": 1.98691,
 "opp": 1.98142,
 "t": 1797257760,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|-1|112.281|1797242400|RETEST HELD",
+"sym": "CADJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 112.2345,
+"stop": 112.3470099381155,
+"ext": 112.078,
+"opp": 112.497,
+"t": 1797258661,
 "status": "open",
 "R": null,
 "reach": null
