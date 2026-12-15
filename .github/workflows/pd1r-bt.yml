@@ -1,0 +1,39 @@
+name: PcJ PD sweep + gold ref 1R vs 2R backtest
+# Runs when backtest/pd1r_request.txt changes. One job per instrument (in parallel): pulls ~17 months of candles (read-only) and runs the
+# Liquidity Map / WEIGHTY (lm_bt.py), gold-style PD sweep (pd_bt.py) and ICT FIRED (ict_bt.py) backtests; commits backtest/results/*_<SYM>.json.
+on:
+  push:
+    paths: ["backtest/pd1r_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 150
+    strategy:
+      fail-fast: false
+      max-parallel: 12
+      matrix:
+        sym: [XAUUSD, NZDUSD, USDCAD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and run the backtests
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 || echo "fetch failed: $s"
+          rm -rf "$K"
+          export MT_API_KEY= MT_ACCOUNT_ID=
+          python3 backtest/pd1r_bt.py "$s" "$D" > "backtest/results/pd1r_$s.json" 2> "backtest/results/pd1r_$s.log" || echo "failed: $s"
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          s=${{ matrix.sym }}
+          git add backtest/results/pd1r_$s.json backtest/results/pd1r_$s.log
+          git diff --cached --quiet || git commit -qm "pd 1R backtest $s"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done
