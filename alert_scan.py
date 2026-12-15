@@ -187,11 +187,11 @@ def scan(sym):
                         xt = min(y["l"] for y in seg) if sg == 1 else max(y["h"] for y in seg)
                         e_ = M15[k]["c"]; st_ = xt - sg * 0.15 * E.atr_h1[j]; rk = (e_ - st_) * sg
                         if rk <= 0: break
-                        out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, exec=dict(sg=sg, entry=e_, stop=st_, tgt=e_ + sg * 2 * rk), text="\n".join([
+                        out.append(dict(key="PDE|%s|%d|%d" % (sym, p_["day"], sg), stage="REFERENCE", plan=True, kz=True, exec=dict(sg=sg, entry=e_, stop=st_, tgt=e_ + sg * CFG.get("pd_rmult", 1.0) * rk), text="\n".join([
                             "\U0001F7E6 %s SWEEP ENTRY — %s %s %s · PDL / PDH sweep and reclaim" % ("GOLD" if sym == "XAUUSD" else sym, "\U0001F7E2" if sg == 1 else "\U0001F534", side, sym),
                             "━━━━━━━━━━━━━━━━",
                             "ORDER: %s NOW at market ≈ %s" % (side, px(e_)),
-                            "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(st_), px(e_ + sg * 2 * rk)),
+                            "STOP LOSS: %s · TAKE PROFIT: %s (%gR) → close 100%%" % (px(st_), px(e_ + sg * CFG.get("pd_rmult", 1.0) * rk), CFG.get("pd_rmult", 1.0)),
                             "━━━━━━━━━━━━━━━━",
                             "Why: H1 swept the %s at %s WAT, closed back inside; M15 CHoCH closed %s WAT · H4 %s" % (nm, wat(x["e"]), wat(ev["e"]), h4at(ev["e"]) or "range"),
                             PDEV.get(sym, "Backtest: no evidence for this instrument") + " Paper trade first. Not financial advice."])))
@@ -210,12 +210,13 @@ def scan(sym):
                 for j, gs in rs[mname].items():
                     if j >= len(H1) or H1[j]["e"] > NOW or H1[j]["e"] < NOW - CFG["fired_lookback_minutes"] * 60: continue
                     for g in gs:
+                        g = dict(g, tgt=g["entry"] + CFG.get("ref_rmult", 1.0) * (g["entry"] - g["stop"]))   # target = ref_rmult x risk
                         if h4tr == ("bear" if g["side"] == 1 else "bull"): continue
                         side = "BUY" if g["side"] == 1 else "SELL"; ses = eng.session(H1[j]["t"]); kz_ = ses in eng.KZ
                         txt = "\n".join(["🟦 REFERENCE MODEL — %s %s %s · %s" % ("\U0001F7E2" if g["side"] == 1 else "\U0001F534", side, sym, mname),
                                          "━━━━━━━━━━━━━━━━",
                                          "ORDER: %s NOW at market ≈ %s" % (side, px(g["entry"])),
-                                         "STOP LOSS: %s · TAKE PROFIT: %s (2R) → close 100%%" % (px(g["stop"]), px(g["tgt"])),
+                                         "STOP LOSS: %s · TAKE PROFIT: %s (%gR) → close 100%%" % (px(g["stop"]), px(g["tgt"]), CFG.get("ref_rmult", 1.0)),
                                          "━━━━━━━━━━━━━━━━",
                                          "Why: %s · H1 closed %s WAT · H4 %s" % (REF_RULE[mname], wat(H1[j]["e"]), h4tr or "range"),
                                          "Backtest 08 Dec 2026, gold ~17 months: %s, positive in both halves (lost on the other ICT instruments, so gold only)." % REF_EV[mname],
@@ -303,7 +304,7 @@ def watchlist_text(slot):
                                        ("SSL %s %s" % (NAMES[w["dn"][0]][1], px(w["dn"][2]))) if w["dn"] else "") if t)
         L.append("%s %s · grade %s · W1 %s H4 %s · %s\n   %s" % (sym, d, w["grade"] or "–", tf(w["w1"]), tf(w["h4"]), w["loc"] or "mid-range", liq or "no mapped level near"))
     gb_on = CFG.get("gate_break_alerts", True)
-    L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), 7 majors + gold + USTEC + BTCUSD, TP 2R. "
+    L += ["━━━━━━━━━━━━━━━━", "FIRED = with the bias, inside the London (08:00–11:00 WAT) or NY AM (13:00–16:00 WAT) killzone (winter times), ICT instruments, TP %gR. " % CFG.get("fired_rmult", 1.0)
           + ("Gold Gate Break is on. " if gb_on else "") + ("Gold PDL / PDH sweep reversal alerts are on (any hour)." if CFG.get("ref_models") else ""), "Context only — not a trade signal. Not financial advice."]
     try:                                                                       # v3.11 status line (live monitor, 09 Dec 2026)
         hv = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "v311_state.json"))).get("health", {})

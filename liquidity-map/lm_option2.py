@@ -32,6 +32,7 @@ STATE = os.path.join(HERE, "state", "option2_sent.json")
 LABEL = "🅾️ [OPTION2 · RAID REVERSAL]"
 CFG = L.LMC.get("option2", {})
 SYMS = CFG.get("symbols", ["XAUUSD", "XAGUSD"]); MIN = int(CFG.get("min_score", 8))
+TGT_R = float(CFG.get("tgt_r", 1.0))                                            # target in R (1R from 15 Dec 2026, PcJ)
 L.watchlist = lambda now: list(SYMS)
 EVID = {"XAUUSD": "gold, score 8+ with MSS: 77 trades · TP1 PF 1.40 · 2R PF 1.74", "XAGUSD": "silver, score 8+ with MSS: 74 trades · TP1 PF 1.73 · 2R PF 1.98",
         "EURUSD": "EURUSD, score 8+ with MSS: 89 trades · TP1 PF 1.67 · 2R PF 1.64", "USOIL": "oil, score 8+ with MSS: 123 trades · TP1 PF 1.28 · 2R PF 1.36",
@@ -47,7 +48,7 @@ def card(r, test=False):
         f"Session: {r['win']} · raided {L.wat(r['hit'], '%H:%M')} WAT · extreme {fx(r['ext'])}",
         f"Entry now ≈ {fx(e)}",
         f"SL {fx(st)} (just beyond the raid extreme) · risk {fx(risk)}",
-        f"TP1 {fx(e + sg * risk)} (1R) · TP2 {fx(e + sg * 2 * risk)} (2R) · close after 24 h if neither",
+        f"TP {fx(e + sg * TGT_R * risk)} ({TGT_R:g}R) · close after 24 h if not hit",
         f"Why: HTF array {arr} · W1 {r['tr']['W1']} / D1 {r['tr']['D1']} · {'premium' if r['pos'] >= 50 else 'discount'} ({r['pos']}%) · "
         f"M15 MSS {'✓ ' + L.wat(r['mss']['e'], '%H:%M') + ' WAT' if r['mss'] else '✗'} · displacement {'✓' if r['disp'] else '✗'}",
         f"Backtest 17 mo ({EVID.get(r['sym'], 'untested')}). All four (gold, silver, EURUSD, oil): 362 trades, positive in both halves of the data at TP1 and 2R.",
@@ -86,12 +87,12 @@ def main():
                 if not held_ and not a.dry_run:                                     # FTMO prop account (prop_exec.py, system OPTION2, 2R target), 11 Dec 2026
                     sg = -r["side"]; e = r["px"]; st = r["ext"] - sg * 0.15 * r["a1"]
                     try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
-                                     dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
+                                     dict(sg=sg, entry=e, stop=st, tgt=e + TGT_R * (e - st)), key, now, system="OPTION2")
                     except Exception as ex: m_ = "🤖 PROP %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
                     if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); send(m_)
                     try:                                                                # Exness live account (exness_exec.py): forex only (EURUSD here)
                         m_ = EX.run(json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
-                                    dict(sg=sg, entry=e, stop=st, tgt=e + sg * 2 * (e - st) * sg), key, now, system="OPTION2")
+                                    dict(sg=sg, entry=e, stop=st, tgt=e + TGT_R * (e - st)), key, now, system="OPTION2")
                     except Exception as ex: m_ = "💱 EXNESS %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
                     if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); send(m_)
     if not state.get("intro5"):                                                  # one-time: pathway live + a test card
