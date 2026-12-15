@@ -9940,5 +9940,61 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.93238|1797292800|SWEPT",
+"sym": "EURCHF",
+"sg": -1,
+"sess": false,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 0.93221,
+"stop": 0.9329121645684568,
+"ext": 0.93279,
+"opp": 0.92779,
+"t": 1797332460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURUSD|A|-1|1797332400",
+"sym": "EURUSD",
+"sg": -1,
+"entry": 1.07457,
+"stop": 1.074754019040297,
+"tp1": 1.07367,
+"t": 1797332460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797332400",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 173.883,
+"stop": 173.94271495622667,
+"tp1": 173.692,
+"t": 1797332460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPJPY|A|-1|1797332400",
+"sym": "GBPJPY",
+"sg": -1,
+"entry": 207.876,
+"stop": 207.97676663489415,
+"tp1": 207.675,
+"t": 1797332460,
+"status": "pending",
+"R": null
 }
 ]
