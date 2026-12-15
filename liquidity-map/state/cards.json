@@ -9457,9 +9457,9 @@
 "ext": 104.126,
 "opp": 105.456,
 "t": 1797314460,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -10522,6 +10522,38 @@
 "stop": 174.38048408518821,
 "tp1": 173.958,
 "t": 1797362160,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|1|1.67073|1797354000|RETEST HELD",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.6730450000000001,
+"stop": 1.6696424079063885,
+"ext": 1.6733,
+"opp": 1.66676,
+"t": 1797368460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1797368400",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 42.996,
+"stop": 43.30375202132986,
+"tp1": 42.596,
+"t": 1797368460,
 "status": "pending",
 "R": null
 }
