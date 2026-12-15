@@ -9899,7 +9899,7 @@
 "t": 1797331560,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9919,7 +9919,7 @@
 "t": 1797331560,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -9994,6 +9994,18 @@
 "stop": 207.97676663489415,
 "tp1": 207.675,
 "t": 1797332460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797332400",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.85256,
+"stop": 1.8536330086607549,
+"tp1": 1.84905,
+"t": 1797333360,
 "status": "pending",
 "R": null
 }
