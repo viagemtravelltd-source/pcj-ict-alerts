@@ -9357,8 +9357,8 @@
 "ext": 0.60141,
 "opp": 0.59868,
 "t": 1797310861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -9514,7 +9514,7 @@
 "stop": 77.476266356563,
 "tp1": 76.36,
 "t": 1797318061,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -9567,7 +9567,7 @@
 "t": 1797319861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9588,5 +9588,113 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|1|161.983|1797292800|SWEPT",
+"sym": "USDJPY",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 161.81900000000002,
+"stop": 162.0353389711851,
+"ext": 162.016,
+"opp": 161.27,
+"t": 1797321660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.83685|1797292800|SWEPT",
+"sym": "EURGBP",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 3,
+"entry": 0.836595,
+"stop": 0.837274272859455,
+"ext": 0.8372,
+"opp": 0.83381,
+"t": 1797321660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADCHF|1|0.60131|1797292800|FAILED ACCEPTANCE",
+"sym": "CADCHF",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "UNCLEAR",
+"rs": 4,
+"cs": 3,
+"entry": 0.6011299999999999,
+"stop": 0.6020488465321009,
+"ext": 0.60196,
+"opp": 0.59868,
+"t": 1797321660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|CADJPY|A|-1|1797321600",
+"sym": "CADJPY",
+"sg": -1,
+"entry": 112.242,
+"stop": 112.30208600574838,
+"tp1": 112.036,
+"t": 1797321660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCHF|A|-1|1797321600",
+"sym": "EURCHF",
+"sg": -1,
+"entry": 0.93172,
+"stop": 0.9319468473262837,
+"tp1": 0.92779,
+"t": 1797321660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCHF|A|-1|1797321600",
+"sym": "GBPCHF",
+"sg": -1,
+"entry": 1.11449,
+"stop": 1.11474230322786,
+"tp1": 1.11178,
+"t": 1797321660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1797321600",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.621,
+"stop": 86.68745648345367,
+"tp1": 86.426,
+"t": 1797321660,
+"status": "pending",
+"R": null
 }
 ]
