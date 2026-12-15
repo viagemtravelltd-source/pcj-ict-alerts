@@ -3165,6 +3165,13 @@
 "read": "REVERSAL candidate",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
+},
+"low": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Tue 15 Dec 03:15",
+"read": "watch the H1 close: back above 2.00769 = sweep",
+"stage": "RAID",
+"window": "Asia"
 }
 },
 "session": "NY PM"
@@ -4911,10 +4918,17 @@
 "low": 0.77122,
 "low_at": "Mon 14 Dec 21:30",
 "raids": {
+"high": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Tue 15 Dec 03:15",
+"read": "watch the H1 close: back below 0.77189 = sweep",
+"stage": "RAID",
+"window": "Asia"
+},
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 14 Dec 22:00",
-"read": "UNCLEAR: reversal 3/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
@@ -5146,7 +5160,15 @@
 "high_at": "Mon 14 Dec 19:30",
 "low": 0.4633,
 "low_at": "Mon 14 Dec 21:45",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Tue 15 Dec 03:15",
+"read": "watch the H1 close: back below 0.46364 = sweep",
+"stage": "RAID",
+"window": "Asia"
+}
+},
 "session": "NY PM"
 }
 },
@@ -5595,10 +5617,17 @@
 "low": 0.53462,
 "low_at": "Mon 14 Dec 20:45",
 "raids": {
+"high": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Tue 15 Dec 03:15",
+"read": "watch the H1 close: back below 0.53502 = sweep",
+"stage": "RAID",
+"window": "Asia"
+},
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 14 Dec 23:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
@@ -6714,7 +6743,7 @@
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Mon 14 Dec 11:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "London lunch raid"
 }
@@ -6824,7 +6853,7 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 14 Dec 18:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
 "stage": "SWEPT",
 "window": "NY lunch raid"
 }
@@ -6932,7 +6961,7 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 14 Dec 22:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
 "stage": "SWEPT",
 "window": "Off-hours"
 }
