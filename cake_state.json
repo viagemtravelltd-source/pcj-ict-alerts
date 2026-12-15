@@ -1,25 +1,18 @@
 {
 "health": {
 "errors": [],
-"last_run": 1797320804,
-"sent_last": 0,
+"last_run": 1797321713,
+"sent_last": 1,
 "symbols": 3
 },
 "live": {
 "EURUSD": {
 "h4": "bear",
 "ind": {
-"atr_h1": 0.0009178773973946822,
-"atr_h4": 0.002506015011559937,
+"atr_h1": 0.0009194575832950736,
+"atr_h4": 0.002450585367877085,
 "bars": {
 "H1": [
-[
-1796605200,
-1.08256,
-1.08348,
-1.08165,
-1.08227
-],
 [
 1796608800,
 1.08226,
@@ -1062,16 +1055,16 @@
 1.07373,
 1.07217,
 1.07295
+],
+[
+1797318000,
+1.07294,
+1.07373,
+1.07279,
+1.07329
 ]
 ],
 "H4": [
-[
-1794888000,
-1.1007,
-1.10128,
-1.0994,
-1.09958
-],
 [
 1794902400,
 1.09959,
@@ -1904,6 +1897,13 @@
 1.07457,
 1.07332,
 1.07382
+],
+[
+1797307200,
+1.07381,
+1.0739,
+1.07217,
+1.07329
 ]
 ]
 },
@@ -1912,11 +1912,6 @@
 },
 "d1": "bear",
 "fractals": [
-[
-1796774400,
-1.08696,
--1
-],
 [
 1796788800,
 1.08511,
@@ -1961,6 +1956,11 @@
 1797264000,
 1.07367,
 1
+],
+[
+1797292800,
+1.07457,
+-1
 ]
 ],
 "levels": [
@@ -1976,250 +1976,74 @@
 "marks": {
 "H1": [
 {
-"i": 84,
+"i": 83,
 "price": 1.08777,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 97,
+"i": 96,
 "price": 1.07808,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 105,
+"i": 104,
 "price": 1.08496,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 118,
+"i": 117,
 "price": 1.07939,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 123,
+"i": 122,
 "price": 1.07902,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 126,
+"i": 125,
 "price": 1.07877,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 133,
+"i": 132,
 "price": 1.0765,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 144,
+"i": 143,
 "price": 1.07457,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 79,
+"i": 78,
 "price": 1.0845,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 86,
+"i": 85,
 "price": 1.07807,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 91,
-"price": 1.07523,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 99,
-"price": 1.07648,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 112,
-"price": 1.07707,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 120,
-"price": 1.07753,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 136,
-"price": 1.07367,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 145,
-"price": 1.07332,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 126,
-"j": 120,
-"label": "CHoCH",
-"price": 1.07753,
-"side": -1,
-"type": "bms"
-},
-{
-"i": 145,
-"j": 136,
-"label": "BMS",
-"price": 1.07367,
-"side": -1,
-"type": "bms"
-},
-{
-"i": 149,
-"j": 145,
-"label": "BMS",
-"price": 1.07332,
-"side": -1,
-"type": "bms"
-},
-{
-"i1": 133,
-"i2": 149,
-"label": "down trendline",
-"p1": 1.0765,
-"p2": 1.0736927272727272,
-"side": -1,
-"steep": true,
-"type": "tline"
-},
-{
-"broken": null,
-"i_end": 149,
-"label": "W (double bottom) \u00b7 neck not broken",
-"neck": 1.07488,
-"pts": [
-136,
-145
-],
-"side": 1,
-"type": "pattern"
-},
-{
-"at": true,
-"i": 112,
-"price": 1.07922,
-"side": -1,
-"type": "engulf"
-},
-{
-"at": true,
-"i": 124,
-"price": 1.07902,
-"side": -1,
-"type": "engulf"
-}
-],
-"H4": [
-{
-"i": 66,
-"price": 1.0873,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 80,
-"price": 1.08597,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 87,
-"price": 1.08781,
-"side": -1,
-"type": "frac"
-},
-{
 "i": 90,
-"price": 1.0877,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 93,
-"price": 1.08756,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 100,
-"price": 1.08974,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 109,
-"price": 1.08496,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 113,
-"price": 1.07939,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 74,
-"price": 1.08062,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 79,
-"price": 1.07894,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 83,
-"price": 1.08152,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 92,
-"price": 1.08352,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 96,
-"price": 1.08511,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 99,
-"price": 1.08135,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 106,
 "price": 1.07523,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 98,
+"price": 1.07648,
 "side": 1,
 "type": "frac"
 },
@@ -2230,55 +2054,231 @@
 "type": "frac"
 },
 {
-"i": 98,
-"j": 93,
-"label": "BMS",
-"price": 1.08756,
+"i": 119,
+"price": 1.07753,
 "side": 1,
-"type": "bms"
+"type": "frac"
 },
 {
-"i": 104,
-"j": 99,
+"i": 135,
+"price": 1.07367,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 144,
+"price": 1.07332,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 125,
+"j": 119,
 "label": "CHoCH",
-"price": 1.08135,
+"price": 1.07753,
 "side": -1,
 "type": "bms"
 },
 {
-"i": 114,
-"j": 111,
+"i": 144,
+"j": 135,
 "label": "BMS",
-"price": 1.07707,
+"price": 1.07367,
 "side": -1,
 "type": "bms"
 },
 {
-"i1": 100,
-"i2": 119,
+"i": 148,
+"j": 144,
+"label": "BMS",
+"price": 1.07332,
+"side": -1,
+"type": "bms"
+},
+{
+"i1": 132,
+"i2": 149,
 "label": "down trendline",
-"p1": 1.08974,
-"p2": 1.074613076923077,
+"p1": 1.0765,
+"p2": 1.0735172727272728,
 "side": -1,
 "steep": true,
 "type": "tline"
 },
 {
-"broken": 85,
-"i_end": 95,
-"label": "inverse H&S \u00b7 neck broken",
-"neck": 1.08597,
+"broken": null,
+"i_end": 149,
+"label": "W (double bottom) \u00b7 neck not broken",
+"neck": 1.07488,
 "pts": [
-74,
-79,
-83
+135,
+144
 ],
 "side": 1,
 "type": "pattern"
 },
 {
 "at": true,
-"i": 66,
+"i": 111,
+"price": 1.07922,
+"side": -1,
+"type": "engulf"
+},
+{
+"at": true,
+"i": 123,
+"price": 1.07902,
+"side": -1,
+"type": "engulf"
+}
+],
+"H4": [
+{
+"i": 65,
+"price": 1.0873,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 79,
+"price": 1.08597,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 86,
+"price": 1.08781,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 89,
+"price": 1.0877,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 92,
+"price": 1.08756,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 99,
+"price": 1.08974,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 108,
+"price": 1.08496,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 112,
+"price": 1.07939,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 73,
+"price": 1.08062,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 78,
+"price": 1.07894,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 82,
+"price": 1.08152,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 91,
+"price": 1.08352,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 95,
+"price": 1.08511,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 98,
+"price": 1.08135,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 105,
+"price": 1.07523,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 110,
+"price": 1.07707,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 97,
+"j": 92,
+"label": "BMS",
+"price": 1.08756,
+"side": 1,
+"type": "bms"
+},
+{
+"i": 103,
+"j": 98,
+"label": "CHoCH",
+"price": 1.08135,
+"side": -1,
+"type": "bms"
+},
+{
+"i": 113,
+"j": 110,
+"label": "BMS",
+"price": 1.07707,
+"side": -1,
+"type": "bms"
+},
+{
+"i1": 99,
+"i2": 119,
+"label": "down trendline",
+"p1": 1.08974,
+"p2": 1.0738169230769232,
+"side": -1,
+"steep": true,
+"type": "tline"
+},
+{
+"broken": 84,
+"i_end": 94,
+"label": "inverse H&S \u00b7 neck broken",
+"neck": 1.08597,
+"pts": [
+73,
+78,
+82
+],
+"side": 1,
+"type": "pattern"
+},
+{
+"at": true,
+"i": 65,
 "price": 1.08507,
 "side": 1,
 "type": "engulf"
@@ -2320,18 +2320,18 @@ true
 "gentle": false,
 "sg": 1,
 "t1": 1797267600,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 1.07367,
-"v2": 1.0731644444444446
+"v2": 1.0731255555555557
 },
 {
 "broken": false,
 "gentle": false,
 "sg": -1,
 "t1": 1797256800,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 1.0765,
-"v2": 1.0736927272727272
+"v2": 1.0735172727272728
 }
 ],
 "wpsr": {
@@ -2364,29 +2364,29 @@ true
 "stop": 1.0812862275609458,
 "t": 1797249600,
 "why": "H4 fractal high, trigger candle closed beyond it \u00b7 H4 and D1 trend down"
+},
+{
+"setup": "S1",
+"sg": -1,
+"stage": "GET READY",
+"t": 1797321600,
+"text": "Confirmed H4 fractal high 1.07457 \u00b7 H4 and D1 trend down.\nS1 FIRES if one of the next two H4 candles (closing about 1:00 PM and 5:00 PM WAT) is a bear candle that closes below 1.07217.\nRough stop if it fires near there: 1.07707 (2 x H4 ATR or beyond the fractal); 2R target, breakeven at +1R.\nCancelled by an H4 close above 1.07939 (BMS) or if the 2nd candle does not trigger."
 }
 ],
-"price": 1.07382,
+"price": 1.07329,
 "setups": [
 "S1",
 "S5"
 ],
-"updated": 1797320804
+"updated": 1797321713
 },
 "XAGUSD": {
 "h4": "bear",
 "ind": {
-"atr_h1": 0.3669883142832423,
-"atr_h4": 0.9297287084859326,
+"atr_h1": 0.37070343469158246,
+"atr_h4": 0.9092480864512231,
 "bars": {
 "H1": [
-[
-1796407200,
-46.144,
-46.21,
-45.911,
-46.122
-],
 [
 1796410800,
 46.119,
@@ -3429,16 +3429,16 @@ true
 42.711,
 42.476,
 42.594
+],
+[
+1797318000,
+42.586,
+42.996,
+42.577,
+42.868
 ]
 ],
 "H4": [
-[
-1794873600,
-47.175,
-47.731,
-46.809,
-47.426
-],
 [
 1794888000,
 47.426,
@@ -4271,6 +4271,13 @@ true
 42.596,
 41.783,
 42.441
+],
+[
+1797307200,
+42.438,
+42.996,
+42.353,
+42.868
 ]
 ]
 },
@@ -4280,11 +4287,6 @@ true
 },
 "d1": "bear",
 "fractals": [
-[
-1796832000,
-44.656,
-1
-],
 [
 1796846400,
 47.268,
@@ -4329,6 +4331,11 @@ true
 1797264000,
 41.709,
 1
+],
+[
+1797292800,
+41.783,
+1
 ]
 ],
 "levels": [
@@ -4344,31 +4351,240 @@ true
 "marks": {
 "H1": [
 {
-"i": 55,
+"i": 54,
 "price": 45.501,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 66,
+"i": 65,
 "price": 46.517,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 72,
+"i": 71,
 "price": 47.268,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 79,
+"i": 78,
 "price": 46.009,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 87,
+"i": 86,
+"price": 46.796,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 107,
+"price": 44.452,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 120,
+"price": 44.247,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 131,
+"price": 43.332,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 74,
+"price": 44.868,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 81,
+"price": 44.954,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 88,
+"price": 44.119,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 99,
+"price": 42.423,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 111,
+"price": 42.683,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 129,
+"price": 42.454,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 136,
+"price": 41.709,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 142,
+"price": 41.783,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 91,
+"j": 88,
+"label": "BMS",
+"price": 44.119,
+"side": -1,
+"type": "bms"
+},
+{
+"i": 129,
+"j": 111,
+"label": "BMS",
+"price": 42.683,
+"side": -1,
+"type": "bms"
+},
+{
+"i": 134,
+"j": 129,
+"label": "BMS",
+"price": 42.454,
+"side": -1,
+"type": "bms"
+},
+{
+"i1": 136,
+"i2": 149,
+"label": "up trendline",
+"p1": 41.709,
+"p2": 41.86933333333333,
+"side": 1,
+"steep": false,
+"type": "tline"
+},
+{
+"i1": 107,
+"i2": 149,
+"label": "down trendline",
+"p1": 44.452,
+"p2": 43.78969230769231,
+"side": -1,
+"steep": false,
+"type": "tline"
+},
+{
+"broken": 144,
+"i_end": 149,
+"label": "W (double bottom) \u00b7 neck broken",
+"neck": 42.176,
+"pts": [
+136,
+142
+],
+"side": 1,
+"type": "pattern"
+},
+{
+"at": true,
+"i": 108,
+"price": 44.452,
+"side": -1,
+"type": "engulf"
+},
+{
+"at": true,
+"i": 130,
+"price": 42.454,
+"side": 1,
+"type": "engulf"
+},
+{
+"at": false,
+"i": 138,
+"price": 42.171,
+"side": -1,
+"type": "engulf"
+},
+{
+"at": true,
+"i": 140,
+"price": 41.798,
+"side": 1,
+"type": "engulf"
+},
+{
+"at": false,
+"i": 143,
+"price": 42.217,
+"side": -1,
+"type": "engulf"
+},
+{
+"at": false,
+"i": 144,
+"price": 41.865,
+"side": 1,
+"type": "engulf"
+},
+{
+"at": true,
+"i": 149,
+"price": 42.476,
+"side": 1,
+"type": "engulf"
+}
+],
+"H4": [
+{
+"i": 67,
+"price": 44.941,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 74,
+"price": 46.82,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 82,
+"price": 47.268,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 88,
+"price": 46.1,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 99,
+"price": 47.268,
+"side": -1,
+"type": "frac"
+},
+{
+"i": 103,
 "price": 46.796,
 "side": -1,
 "type": "frac"
@@ -4380,325 +4596,123 @@ true
 "type": "frac"
 },
 {
-"i": 121,
-"price": 44.247,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 132,
-"price": 43.332,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 75,
-"price": 44.868,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 82,
-"price": 44.954,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 89,
-"price": 44.119,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 100,
-"price": 42.423,
-"side": 1,
-"type": "frac"
-},
-{
 "i": 112,
-"price": 42.683,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 130,
-"price": 42.454,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 137,
-"price": 41.709,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 143,
-"price": 41.783,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 92,
-"j": 89,
-"label": "BMS",
-"price": 44.119,
-"side": -1,
-"type": "bms"
-},
-{
-"i": 130,
-"j": 112,
-"label": "BMS",
-"price": 42.683,
-"side": -1,
-"type": "bms"
-},
-{
-"i": 135,
-"j": 130,
-"label": "BMS",
-"price": 42.454,
-"side": -1,
-"type": "bms"
-},
-{
-"i1": 137,
-"i2": 149,
-"label": "up trendline",
-"p1": 41.709,
-"p2": 41.857,
-"side": 1,
-"steep": false,
-"type": "tline"
-},
-{
-"i1": 108,
-"i2": 149,
-"label": "down trendline",
-"p1": 44.452,
-"p2": 43.80546153846154,
-"side": -1,
-"steep": false,
-"type": "tline"
-},
-{
-"broken": 145,
-"i_end": 149,
-"label": "W (double bottom) \u00b7 neck broken",
-"neck": 42.176,
-"pts": [
-137,
-143
-],
-"side": 1,
-"type": "pattern"
-},
-{
-"at": true,
-"i": 109,
-"price": 44.452,
-"side": -1,
-"type": "engulf"
-},
-{
-"at": true,
-"i": 131,
-"price": 42.454,
-"side": 1,
-"type": "engulf"
-},
-{
-"at": false,
-"i": 139,
-"price": 42.171,
-"side": -1,
-"type": "engulf"
-},
-{
-"at": true,
-"i": 141,
-"price": 41.798,
-"side": 1,
-"type": "engulf"
-},
-{
-"at": false,
-"i": 144,
-"price": 42.217,
-"side": -1,
-"type": "engulf"
-},
-{
-"at": false,
-"i": 145,
-"price": 41.865,
-"side": 1,
-"type": "engulf"
-}
-],
-"H4": [
-{
-"i": 68,
-"price": 44.941,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 75,
-"price": 46.82,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 83,
-"price": 47.268,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 89,
-"price": 46.1,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 100,
-"price": 47.268,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 104,
-"price": 46.796,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 109,
-"price": 44.452,
-"side": -1,
-"type": "frac"
-},
-{
-"i": 113,
 "price": 44.247,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 59,
+"i": 58,
 "price": 42.568,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 65,
+"i": 64,
 "price": 42.239,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 78,
+"i": 77,
 "price": 43.099,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 87,
+"i": 86,
 "price": 44.627,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 95,
+"i": 94,
 "price": 44.262,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 99,
+"i": 98,
 "price": 44.656,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 107,
+"i": 106,
 "price": 42.423,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 117,
+"i": 116,
 "price": 41.709,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 100,
-"j": 89,
+"i": 99,
+"j": 88,
 "label": "BMS",
 "price": 46.1,
 "side": 1,
 "type": "bms"
 },
 {
-"i": 104,
-"j": 99,
+"i": 103,
+"j": 98,
 "label": "CHoCH",
 "price": 44.656,
 "side": -1,
 "type": "bms"
 },
 {
-"i": 116,
-"j": 107,
+"i": 115,
+"j": 106,
 "label": "BMS",
 "price": 42.423,
 "side": -1,
 "type": "bms"
 },
 {
-"i1": 104,
+"i1": 82,
 "i2": 119,
 "label": "down trendline",
-"p1": 46.796,
-"p2": 42.547666666666665,
+"p1": 47.268,
+"p2": 46.43638095238095,
 "side": -1,
-"steep": true,
+"steep": false,
 "type": "tline"
 },
 {
-"broken": 106,
-"i_end": 101,
+"broken": 105,
+"i_end": 100,
 "label": "H&S \u00b7 neck broken",
 "neck": 43.099,
 "pts": [
-75,
-83,
-89
+74,
+82,
+88
 ],
 "side": -1,
 "type": "pattern"
 },
 {
 "at": true,
-"i": 62,
+"i": 61,
 "price": 44.5,
 "side": -1,
 "type": "engulf"
 },
 {
 "at": true,
-"i": 100,
+"i": 99,
 "price": 44.656,
 "side": 1,
 "type": "engulf"
 },
 {
 "at": true,
-"i": 110,
+"i": 109,
 "price": 44.452,
 "side": -1,
 "type": "engulf"
@@ -4747,16 +4761,22 @@ false
 1,
 "engulfing",
 false
+],
+[
+1797318000,
+1,
+"engulfing",
+true
 ]
 ],
 "pivot_d": 42.625,
 "pivot_w": 44.51,
 "round": [
-41.5,
 42.0,
 42.5,
 43.0,
-43.5
+43.5,
+44.0
 ],
 "trendlines": [
 {
@@ -4764,18 +4784,18 @@ false
 "gentle": true,
 "sg": 1,
 "t1": 1797267600,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 41.709,
-"v2": 41.857
+"v2": 41.86933333333333
 },
 {
 "broken": true,
 "gentle": false,
 "sg": -1,
 "t1": 1797210000,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 44.247,
-"v2": 41.91790909090909
+"v2": 41.83472727272728
 }
 ],
 "wpsr": {
@@ -4811,28 +4831,21 @@ false
 "text": "M30 closed below the Friday low 42.423 with the H4 trend down.\nS2 FIRES on a retest of 42.423 (within 0.03152) in the next 16 M30 candles that holds, then a bear candle closing below the retest candle's low within 6 candles.\nCancelled by an M30 close above 42.455, or at the session end 10:00 PM WAT."
 }
 ],
-"price": 42.441,
+"price": 42.868,
 "setups": [
 "S1",
 "S5",
 "S2"
 ],
-"updated": 1797320804
+"updated": 1797321713
 },
 "XAUUSD": {
 "h4": "bear",
 "ind": {
-"atr_h1": 16.280129914957847,
-"atr_h4": 40.94103732365777,
+"atr_h1": 16.274692063889443,
+"atr_h4": 39.517106086253634,
 "bars": {
 "H1": [
-[
-1796407200,
-3763.482,
-3768.835,
-3754.952,
-3767.027
-],
 [
 1796410800,
 3767.24,
@@ -5875,16 +5888,16 @@ false
 3699.728,
 3690.771,
 3696.108
+],
+[
+1797318000,
+3696.007,
+3711.777,
+3695.573,
+3707.296
 ]
 ],
 "H4": [
-[
-1794873600,
-3862.827,
-3879.955,
-3843.448,
-3870.875
-],
 [
 1794888000,
 3870.949,
@@ -6717,12 +6730,19 @@ false
 3700.628,
 3656.561,
 3694.814
+],
+[
+1797307200,
+3694.98,
+3711.777,
+3690.771,
+3707.296
 ]
 ]
 },
 "bms": {
 "-1": 3718.232,
-"1": 3641.277
+"1": 3652.46
 },
 "d1": "bull",
 "fractals": [
@@ -6790,343 +6810,340 @@ false
 "marks": {
 "H1": [
 {
-"i": 66,
+"i": 65,
 "price": 3816.944,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 72,
+"i": 71,
 "price": 3854.346,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 79,
+"i": 78,
 "price": 3803.096,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 87,
+"i": 86,
 "price": 3831.755,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 108,
+"i": 107,
 "price": 3740.143,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 120,
+"i": 119,
 "price": 3747.638,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 127,
+"i": 126,
 "price": 3716.32,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 132,
+"i": 131,
 "price": 3718.232,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 75,
+"i": 74,
 "price": 3754.034,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 82,
+"i": 81,
 "price": 3755.942,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 101,
+"i": 100,
 "price": 3641.277,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 112,
+"i": 111,
 "price": 3683.321,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 125,
+"i": 124,
 "price": 3699.791,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 130,
+"i": 129,
 "price": 3675.395,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 137,
+"i": 136,
 "price": 3654.347,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 142,
+"i": 141,
 "price": 3652.46,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 89,
-"j": 82,
+"i": 88,
+"j": 81,
 "label": "CHoCH",
 "price": 3755.942,
 "side": -1,
 "type": "bms"
 },
 {
-"i": 128,
-"j": 125,
+"i": 127,
+"j": 124,
 "label": "BMS",
 "price": 3699.791,
 "side": -1,
 "type": "bms"
 },
 {
-"i": 135,
-"j": 130,
+"i": 134,
+"j": 129,
 "label": "BMS",
 "price": 3675.395,
 "side": -1,
 "type": "bms"
 },
 {
-"i1": 101,
+"i1": 100,
 "i2": 149,
 "label": "up trendline",
 "p1": 3641.277,
-"p2": 3654.3692926829267,
+"p2": 3654.642048780488,
 "side": 1,
 "steep": false,
 "type": "tline"
 },
 {
-"i1": 79,
+"i1": 71,
 "i2": 149,
 "label": "down trendline",
-"p1": 3803.096,
-"p2": 3708.4116097560973,
+"p1": 3854.346,
+"p2": 3736.8728000000006,
 "side": -1,
 "steep": false,
 "type": "tline"
 },
 {
-"broken": 143,
+"broken": 142,
 "i_end": 149,
 "label": "W (double bottom) \u00b7 neck broken",
 "neck": 3672.23,
 "pts": [
-137,
-142
+136,
+141
 ],
 "side": 1,
 "type": "pattern"
 },
 {
 "at": true,
-"i": 125,
+"i": 124,
 "price": 3699.791,
 "side": 1,
 "type": "engulf"
 },
 {
 "at": true,
-"i": 143,
+"i": 142,
 "price": 3652.46,
 "side": 1,
 "type": "engulf"
 },
 {
 "at": false,
-"i": 145,
+"i": 144,
 "price": 3667.761,
+"side": 1,
+"type": "engulf"
+},
+{
+"at": false,
+"i": 149,
+"price": 3690.771,
 "side": 1,
 "type": "engulf"
 }
 ],
 "H4": [
 {
-"i": 83,
+"i": 82,
 "price": 3823.158,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 88,
+"i": 87,
 "price": 3795.441,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 92,
+"i": 91,
 "price": 3801.491,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 100,
+"i": 99,
 "price": 3854.346,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 104,
+"i": 103,
 "price": 3831.755,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 109,
+"i": 108,
 "price": 3740.143,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 113,
+"i": 112,
 "price": 3747.638,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 116,
+"i": 115,
 "price": 3718.232,
 "side": -1,
 "type": "frac"
 },
 {
-"i": 59,
-"price": 3587.228,
-"side": 1,
-"type": "frac"
-},
-{
-"i": 65,
+"i": 64,
 "price": 3570.683,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 71,
+"i": 70,
 "price": 3637.553,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 79,
+"i": 78,
 "price": 3630.485,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 87,
+"i": 86,
 "price": 3747.258,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 95,
+"i": 94,
 "price": 3736.553,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 99,
+"i": 98,
 "price": 3717.576,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 108,
+"i": 107,
 "price": 3641.277,
 "side": 1,
 "type": "frac"
 },
 {
-"i": 81,
-"j": 74,
+"i": 117,
+"price": 3652.46,
+"side": 1,
+"type": "frac"
+},
+{
+"i": 80,
+"j": 73,
 "label": "CHoCH",
 "price": 3778.042,
 "side": 1,
 "type": "bms"
 },
 {
-"i": 100,
-"j": 92,
+"i": 99,
+"j": 91,
 "label": "BMS",
 "price": 3801.491,
 "side": 1,
 "type": "bms"
 },
 {
-"i": 105,
-"j": 99,
+"i": 104,
+"j": 98,
 "label": "CHoCH",
 "price": 3717.576,
 "side": -1,
 "type": "bms"
 },
 {
-"i1": 79,
+"i1": 107,
 "i2": 119,
 "label": "up trendline",
-"p1": 3630.485,
-"p2": 3645.3705172413793,
+"p1": 3641.277,
+"p2": 3654.6966,
 "side": 1,
 "steep": false,
 "type": "tline"
 },
 {
-"i1": 100,
-"i2": 119,
-"label": "down trendline",
-"p1": 3854.346,
-"p2": 3698.3881538461537,
-"side": -1,
-"steep": true,
-"type": "tline"
-},
-{
-"broken": 105,
-"i_end": 116,
+"broken": 104,
+"i_end": 115,
 "label": "H&S \u00b7 neck broken",
 "neck": 3717.576,
 "pts": [
-92,
-100,
-104
+91,
+99,
+103
 ],
 "side": -1,
 "type": "pattern"
 },
 {
 "at": true,
-"i": 71,
+"i": 70,
 "price": 3637.553,
 "side": 1,
 "type": "engulf"
 },
 {
 "at": true,
-"i": 113,
+"i": 112,
 "price": 3747.638,
 "side": -1,
 "type": "engulf"
@@ -7181,6 +7198,12 @@ true
 1,
 "engulfing",
 false
+],
+[
+1797318000,
+1,
+"engulfing",
+true
 ]
 ],
 "pivot_d": 3688.112333333333,
@@ -7198,18 +7221,18 @@ false
 "gentle": false,
 "sg": 1,
 "t1": 1797267600,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 3654.347,
-"v2": 3649.8181999999997
+"v2": 3649.4408
 },
 {
 "broken": false,
 "gentle": false,
 "sg": -1,
 "t1": 1797231600,
-"t2": 1797314400,
+"t2": 1797318000,
 "v1": 3716.32,
-"v2": 3724.7327999999993
+"v2": 3725.1151999999993
 }
 ],
 "wpsr": {
@@ -7223,17 +7246,18 @@ false
 }
 },
 "items": [],
-"price": 3694.814,
+"price": 3707.296,
 "setups": [
 "S6G",
 "S1"
 ],
-"updated": 1797320804
+"updated": 1797321713
 }
 },
 "sent": {
 "cake|S1|FIRED|EURUSD|1797249600|-1": 1797256035,
 "cake|S1|GET READY|EURUSD|1797235200|-1": 1797238455,
+"cake|S1|GET READY|EURUSD|1797321600|-1": 1797321713,
 "cake|S2|GET READY|XAGUSD|1797258600|-1": 1797258695,
 "cake|S2|GET READY|XAGUSD|1797264000|-1": 1797264105
 }
