@@ -9377,8 +9377,8 @@
 "ext": 0.93206,
 "opp": 0.93078,
 "t": 1797314460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -9547,7 +9547,7 @@
 "t": 1797318960,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9565,6 +9565,26 @@
 "ext": 1.28145,
 "opp": 1.28492,
 "t": 1797319861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.54894|1797310800|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 1.548185,
+"stop": 1.5494588538197485,
+"ext": 1.54745,
+"opp": 1.5502500000000001,
+"t": 1797320761,
 "status": "open",
 "R": null,
 "reach": null
