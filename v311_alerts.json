@@ -1903,9 +1903,9 @@
   "rp": 0.5,
   "exp": 1797292800,
   "created": 1797210074,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.25,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -1914,7 +1914,8 @@
    "t": 1797202800
   },
   "filled": 1797292800,
-  "filled_wat": "Tue 15 Dec, 1:00 AM"
+  "filled_wat": "Tue 15 Dec, 1:00 AM",
+  "exit_wat": "Tue 15 Dec, 10:00 AM"
  },
  {
   "id": "v311|S|XAUUSD|1797004800|1",
@@ -2361,6 +2362,60 @@
   "fvg": {
    "lo": 0.64448,
    "hi": 0.64465,
+   "t": 1797310800
+  }
+ },
+ {
+  "id": "v311|S|USDCHF|1797318000|-1",
+  "sym": "USDCHF",
+  "sg": -1,
+  "kind": "counter-trend (sweep)",
+  "entry": 0.86712,
+  "stop": 0.8683680324287725,
+  "risk": 0.001248032428772472,
+  "T": [
+   0.85971,
+   0.85960888,
+   0.85529
+  ],
+  "rp": 0.5,
+  "exp": 1797379200,
+  "created": 1797325277,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 0.86712,
+   "hi": 0.86793,
+   "t": 1797318000
+  }
+ },
+ {
+  "id": "v311|S|EURAUD|1797310800|-1",
+  "sym": "EURAUD",
+  "sg": -1,
+  "kind": "range edge (divergence)",
+  "entry": 1.66568,
+  "stop": 1.6685572027342825,
+  "risk": 0.0028772027342824913,
+  "T": [
+   1.66266777,
+   1.65949777,
+   1.65700777
+  ],
+  "rp": 0.5,
+  "exp": 1797379200,
+  "created": 1797325277,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 1.66568,
+   "hi": 1.6657199999999999,
    "t": 1797310800
   }
  }
