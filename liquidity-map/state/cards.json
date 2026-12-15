@@ -9489,8 +9489,8 @@
 "ext": 43998.05,
 "opp": 45710.57,
 "t": 1797316260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -9694,7 +9694,7 @@
 "stop": 86.68745648345367,
 "tp1": 86.426,
 "t": 1797321660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -9706,6 +9706,114 @@
 "stop": 77.41185804537993,
 "tp1": 76.36,
 "t": 1797322560,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1797325200",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 186.8,
+"stop": 186.84253825790407,
+"tp1": 186.505,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1797325200",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.44194,
+"stop": 1.4411569959399582,
+"tp1": 1.4436,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCHF|A|1|1797325200",
+"sym": "USDCHF",
+"sg": 1,
+"entry": 0.86645,
+"stop": 0.8658511805427366,
+"tp1": 0.86786,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1797325200",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.66451,
+"stop": 1.6613316783594303,
+"tp1": 1.6655600000000002,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1797325200",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.9904,
+"stop": 1.9858601614998164,
+"tp1": 1.99097,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1797325200",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.20678,
+"stop": 1.2072459693744746,
+"tp1": 1.20377,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1797325200",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 104.461,
+"stop": 104.59304626749739,
+"tp1": 104.289,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1797325200",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.621,
+"stop": 86.66716673463556,
+"tp1": 86.426,
+"t": 1797325260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1797325200",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3704.401,
+"stop": 3713.5633606803276,
+"tp1": 3667.761,
+"t": 1797325260,
 "status": "pending",
 "R": null
 }
