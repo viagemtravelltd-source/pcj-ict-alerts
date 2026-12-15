@@ -8957,8 +8957,8 @@
 "ext": 1.66784,
 "opp": 1.6509800000000001,
 "t": 1797300060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -9526,8 +9526,8 @@
 "stop": 26234.36607685602,
 "tp1": 25987.75,
 "t": 1797318061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -9545,6 +9545,26 @@
 "ext": 0.8372,
 "opp": 0.83498,
 "t": 1797318960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPUSD|-1|1.28358|1797310800|RETEST HELD",
+"sym": "GBPUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.28316,
+"stop": 1.2841658148838067,
+"ext": 1.28145,
+"opp": 1.28492,
+"t": 1797319861,
 "status": "open",
 "R": null,
 "reach": null
