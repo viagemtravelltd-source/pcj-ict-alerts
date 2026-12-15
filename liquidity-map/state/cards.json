@@ -9694,8 +9694,8 @@
 "stop": 86.68745648345367,
 "tp1": 86.426,
 "t": 1797321660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.93
 },
 {
 "kind": "armed",
@@ -9766,8 +9766,8 @@
 "stop": 1.9858601614998164,
 "tp1": 1.99097,
 "t": 1797325260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.13
 },
 {
 "kind": "armed",
@@ -9828,5 +9828,25 @@
 "t": 1797326160,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.39855|1797267600|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 2.40064,
+"stop": 2.3954753105625883,
+"ext": 2.39584,
+"opp": 2.40351,
+"t": 1797327961,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
