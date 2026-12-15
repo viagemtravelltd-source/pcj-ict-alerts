@@ -3,7 +3,7 @@
 "AUDUSD": "range|Low",
 "BTCUSD": "range|Low",
 "EURAUD": "range|Low",
-"EURGBP": "bearish|Medium",
+"EURGBP": "range|Low",
 "EURUSD": "bearish|High",
 "GBPJPY": "bullish|Low",
 "GBPUSD": "bearish|High",
@@ -19,33 +19,26 @@
 "analysed": 14,
 "day": "2026-12-15",
 "errors": [],
-"last_run": 1797291965,
-"runs_today": 4,
-"sent_last": 0,
-"sent_today": 0,
+"last_run": 1797292868,
+"runs_today": 5,
+"sent_last": 3,
+"sent_today": 3,
 "symbols": 14
 },
 "live": {
 "syms": {
 "AUDUSD": {
-"atr": 0.000906772,
+"atr": 0.000870574,
 "band": {
 "hi": 0.66118,
 "lo": 0.6593,
 "name": "lower edge band",
-"pos": -756
+"pos": -744
 },
 "conv": "Low",
-"e200": 0.691268,
-"e50": 0.677972,
+"e200": 0.690811,
+"e50": 0.67669,
 "h1": [
-[
-1796857200,
-0.65968,
-0.66027,
-0.65957,
-0.65983
-],
 [
 1796860800,
 0.65981,
@@ -542,6 +535,13 @@
 0.64539,
 0.64508,
 0.64508
+],
+[
+1797289200,
+0.64504,
+0.64534,
+0.64494,
+0.64528
 ]
 ],
 "ict": {
@@ -549,15 +549,15 @@
 "grade": "B"
 },
 "lv": {
-"PDH": 0.65388,
+"PDH": 0.65316,
 "PDH_st": "Untouched",
-"PDL": 0.64831,
-"PDL_st": "Accepted"
+"PDL": 0.64494,
+"PDL_st": "Untouched"
 },
-"price": 0.64508,
+"price": 0.64532,
 "setups": [],
 "sym": "AUDUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "range",
 "tH4": "bearish",
 "tW": "range",
@@ -571,16 +571,16 @@
 "worn": false
 },
 {
-"hi": 0.644391,
-"lo": 0.643909,
+"hi": 0.644381,
+"lo": 0.643919,
 "rank": "Weak",
 "role": "support",
 "score": 2,
 "worn": false
 },
 {
-"hi": 0.648576,
-"lo": 0.648094,
+"hi": 0.648566,
+"lo": 0.648104,
 "rank": "Medium",
 "role": "resistance",
 "score": 6,
@@ -595,16 +595,16 @@
 "worn": false
 },
 {
-"hi": 0.652476,
-"lo": 0.651994,
+"hi": 0.652466,
+"lo": 0.652004,
 "rank": "Weak",
 "role": "resistance",
 "score": 1,
 "worn": true
 },
 {
-"hi": 0.637461,
-"lo": 0.636979,
+"hi": 0.637451,
+"lo": 0.636989,
 "rank": "Weak",
 "role": "support",
 "score": 1,
@@ -615,7 +615,7 @@
 "lo": 0.65375,
 "rank": "Strong",
 "role": "resistance",
-"score": 11,
+"score": 10,
 "worn": false
 },
 {
@@ -629,24 +629,17 @@
 ]
 },
 "BTCUSD": {
-"atr": 466.251,
+"atr": 490.108,
 "band": {
 "hi": 51088.0,
 "lo": 45620.9,
 "name": "lower edge band",
-"pos": 3
+"pos": 1
 },
 "conv": "Low",
-"e200": 70909.1,
-"e50": 61269.9,
+"e200": 70658.2,
+"e50": 60659.1,
 "h1": [
-[
-1797030000,
-46748.0,
-46976.9,
-46702.2,
-46931.5
-],
 [
 1797033600,
 46931.7,
@@ -1143,6 +1136,13 @@
 46424.0,
 45017.0,
 45289.6
+],
+[
+1797289200,
+45287.0,
+45847.0,
+45046.8,
+45695.6
 ]
 ],
 "ict": {
@@ -1150,12 +1150,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 48722.9,
+"PDH": 47997.3,
 "PDH_st": "Untouched",
-"PDL": 47400.1,
-"PDL_st": "Accepted"
+"PDL": 45017.0,
+"PDL_st": "Untouched"
 },
-"price": 45792.1,
+"price": 45690.9,
 "setups": [
 {
 "T": [
@@ -1192,54 +1192,54 @@
 }
 ],
 "sym": "BTCUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "range",
 "tH4": "range",
 "tW": "bullish",
 "zones": [
 {
-"hi": 45705.8,
-"lo": 45536.0,
+"hi": 45712.8,
+"lo": 45529.1,
 "rank": "Strong",
-"role": "support",
-"score": 7,
+"role": "in zone",
+"score": 6,
 "worn": false
 },
 {
-"hi": 46241.6,
-"lo": 46071.8,
+"hi": 46248.6,
+"lo": 46064.8,
 "rank": "Weak",
 "role": "resistance",
-"score": 4,
-"worn": false
-},
-{
-"hi": 48297.7,
-"lo": 48127.9,
-"rank": "Weak",
-"role": "resistance",
-"score": 4,
+"score": 3,
 "worn": true
 },
 {
-"hi": 48815.9,
-"lo": 48646.1,
+"hi": 48304.7,
+"lo": 48120.9,
 "rank": "Medium",
 "role": "resistance",
-"score": 5,
+"score": 4,
 "worn": true
 },
 {
-"hi": 41791.0,
-"lo": 41621.2,
+"hi": 48822.9,
+"lo": 48639.1,
+"rank": "Medium",
+"role": "resistance",
+"score": 4,
+"worn": true
+},
+{
+"hi": 41798.0,
+"lo": 41614.2,
 "rank": "Weak",
 "role": "support",
 "score": 1,
 "worn": false
 },
 {
-"hi": 40843.9,
-"lo": 40674.1,
+"hi": 40850.9,
+"lo": 40667.1,
 "rank": "Weak",
 "role": "support",
 "score": 3,
@@ -1254,8 +1254,8 @@
 "worn": false
 },
 {
-"hi": 55145.3,
-"lo": 54975.5,
+"hi": 55152.3,
+"lo": 54968.5,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
@@ -1264,24 +1264,17 @@
 ]
 },
 "EURAUD": {
-"atr": 0.00193562,
+"atr": 0.00190093,
 "band": {
 "hi": 1.65876,
 "lo": 1.63079,
 "name": "upper edge band",
-"pos": 122
+"pos": 121
 },
 "conv": "Low",
-"e200": 1.64295,
-"e50": 1.63145,
+"e200": 1.64317,
+"e50": 1.63275,
 "h1": [
-[
-1796857200,
-1.64967,
-1.65113,
-1.6496,
-1.65017
-],
 [
 1796860800,
 1.65023,
@@ -1778,6 +1771,13 @@
 1.66435,
 1.6637,
 1.66394
+],
+[
+1797289200,
+1.66397,
+1.66539,
+1.66397,
+1.6646
 ]
 ],
 "ict": {
@@ -1785,12 +1785,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 1.66228,
-"PDH_st": "Accepted",
-"PDL": 1.65115,
+"PDH": 1.66556,
+"PDH_st": "Untouched",
+"PDL": 1.65098,
 "PDL_st": "Untouched"
 },
-"price": 1.66487,
+"price": 1.66459,
 "setups": [
 {
 "T": [
@@ -1811,17 +1811,17 @@
 }
 ],
 "sym": "EURAUD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "range",
 "tH4": "bullish",
 "tW": "range",
 "zones": [
 {
-"hi": 1.6625,
-"lo": 1.6616,
-"rank": "Medium",
+"hi": 1.66249,
+"lo": 1.66161,
+"rank": "Weak",
 "role": "support",
-"score": 7,
+"score": 6,
 "worn": true
 },
 {
@@ -1833,24 +1833,24 @@
 "worn": false
 },
 {
-"hi": 1.65933,
-"lo": 1.65843,
+"hi": 1.65932,
+"lo": 1.65844,
 "rank": "Medium",
 "role": "support",
 "score": 7,
 "worn": true
 },
 {
-"hi": 1.65684,
-"lo": 1.65594,
+"hi": 1.65683,
+"lo": 1.65595,
 "rank": "Weak",
 "role": "support",
-"score": 4,
+"score": 5,
 "worn": true
 },
 {
-"hi": 1.67654,
-"lo": 1.67564,
+"hi": 1.67653,
+"lo": 1.67565,
 "rank": "Weak",
 "role": "resistance",
 "score": 1,
@@ -1877,25 +1877,23 @@
 "lo": 1.68299,
 "rank": "Weak",
 "role": "resistance",
-"score": 3,
+"score": 2,
 "worn": false
 }
 ]
 },
 "EURGBP": {
-"atr": 0.000525068,
-"band": null,
-"conv": "Medium",
-"e200": 0.851664,
-"e50": 0.838838,
+"atr": 0.000511135,
+"band": {
+"hi": 0.83685,
+"lo": 0.83292,
+"name": "upper edge band",
+"pos": 81
+},
+"conv": "Low",
+"e200": 0.851509,
+"e50": 0.83873,
 "h1": [
-[
-1796857200,
-0.83445,
-0.83484,
-0.83445,
-0.83449
-],
 [
 1796860800,
 0.83448,
@@ -2392,6 +2390,13 @@
 0.83608,
 0.83573,
 0.8359
+],
+[
+1797289200,
+0.83591,
+0.83623,
+0.83591,
+0.83608
 ]
 ],
 "ict": {
@@ -2399,12 +2404,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 0.83634,
-"PDH_st": "Swept",
-"PDL": 0.83369,
+"PDH": 0.83647,
+"PDH_st": "Untouched",
+"PDL": 0.83381,
 "PDL_st": "Untouched"
 },
-"price": 0.83615,
+"price": 0.8361,
 "setups": [
 {
 "T": [
@@ -2442,8 +2447,8 @@
 }
 ],
 "sym": "EURGBP",
-"t": 1797291965,
-"tD": "bearish",
+"t": 1797292868,
+"tD": "range",
 "tH4": "bullish",
 "tW": "bearish",
 "zones": [
@@ -2482,14 +2487,14 @@
 {
 "hi": 0.83434,
 "lo": 0.83381,
-"rank": "Weak",
+"rank": "Medium",
 "role": "support",
-"score": 5,
+"score": 6,
 "worn": true
 },
 {
-"hi": 0.838513,
-"lo": 0.838297,
+"hi": 0.83851,
+"lo": 0.8383,
 "rank": "Medium",
 "role": "resistance",
 "score": 6,
@@ -2498,9 +2503,9 @@
 {
 "hi": 0.83335,
 "lo": 0.83292,
-"rank": "Weak",
+"rank": "Strong",
 "role": "support",
-"score": 5,
+"score": 7,
 "worn": true
 },
 {
@@ -2514,19 +2519,12 @@
 ]
 },
 "EURUSD": {
-"atr": 0.00100333,
+"atr": 0.000960945,
 "band": null,
 "conv": "High",
-"e200": 1.13524,
-"e50": 1.10585,
+"e200": 1.13463,
+"e50": 1.10461,
 "h1": [
-[
-1796857200,
-1.08922,
-1.08974,
-1.08891,
-1.08898
-],
 [
 1796860800,
 1.08897,
@@ -3023,6 +3021,13 @@
 1.07433,
 1.07408,
 1.07418
+],
+[
+1797289200,
+1.07419,
+1.0744,
+1.07399,
+1.07427
 ]
 ],
 "ict": {
@@ -3030,12 +3035,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 1.08496,
+"PDH": 1.07939,
 "PDH_st": "Untouched",
-"PDL": 1.07612,
-"PDL_st": "Accepted"
+"PDL": 1.07367,
+"PDL_st": "Untouched"
 },
-"price": 1.07409,
+"price": 1.07427,
 "setups": [
 {
 "T": [
@@ -3050,44 +3055,44 @@
 "kind": "with-trend",
 "result": null,
 "sg": -1,
-"status": "pending",
+"status": "expired",
 "stop": 1.07973
 }
 ],
 "sym": "EURUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "range",
 "zones": [
 {
-"hi": 1.07551,
-"lo": 1.07495,
-"rank": "Medium",
+"hi": 1.07549,
+"lo": 1.07497,
+"rank": "Weak",
 "role": "resistance",
 "score": 5,
 "worn": false
 },
 {
-"hi": 1.07922,
-"lo": 1.07866,
-"rank": "Medium",
+"hi": 1.0792,
+"lo": 1.07868,
+"rank": "Strong",
 "role": "resistance",
-"score": 5,
+"score": 6,
 "worn": true
 },
 {
-"hi": 1.08163,
-"lo": 1.08107,
+"hi": 1.08161,
+"lo": 1.08109,
 "rank": "Weak",
 "role": "resistance",
 "score": 4,
 "worn": true
 },
 {
-"hi": 1.0838,
-"lo": 1.08324,
-"rank": "Medium",
+"hi": 1.08378,
+"lo": 1.08326,
+"rank": "Weak",
 "role": "resistance",
 "score": 5,
 "worn": true
@@ -3097,20 +3102,20 @@
 "lo": 1.08496,
 "rank": "Strong",
 "role": "resistance",
-"score": 7,
+"score": 6,
 "worn": true
 },
 {
-"hi": 1.08821,
-"lo": 1.08765,
-"rank": "Medium",
+"hi": 1.08819,
+"lo": 1.08767,
+"rank": "Strong",
 "role": "resistance",
 "score": 6,
 "worn": true
 },
 {
-"hi": 1.09002,
-"lo": 1.08946,
+"hi": 1.09,
+"lo": 1.08948,
 "rank": "Strong",
 "role": "resistance",
 "score": 7,
@@ -3127,19 +3132,12 @@
 ]
 },
 "GBPJPY": {
-"atr": 0.2307,
+"atr": 0.224435,
 "band": null,
 "conv": "Low",
-"e200": 210.848,
-"e50": 209.935,
+"e200": 210.818,
+"e50": 209.851,
 "h1": [
-[
-1796857200,
-210.01,
-210.262,
-210.01,
-210.179
-],
 [
 1796860800,
 210.205,
@@ -3636,6 +3634,13 @@
 207.841,
 207.743,
 207.819
+],
+[
+1797289200,
+207.843,
+207.921,
+207.778,
+207.808
 ]
 ],
 "ict": {
@@ -3643,15 +3648,15 @@
 "grade": "B"
 },
 "lv": {
-"PDH": 209.093,
+"PDH": 208.843,
 "PDH_st": "Untouched",
-"PDL": 208.182,
-"PDL_st": "Accepted"
+"PDL": 207.675,
+"PDL_st": "Untouched"
 },
-"price": 207.851,
+"price": 207.83,
 "setups": [],
 "sym": "GBPJPY",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bullish",
 "tH4": "range",
 "tW": "range",
@@ -3661,13 +3666,13 @@
 "lo": 207.552,
 "rank": "Strong",
 "role": "in zone",
-"score": 11,
+"score": 12,
 "worn": true
 },
 {
 "hi": 208.355,
 "lo": 208.014,
-"rank": "Strong",
+"rank": "Medium",
 "role": "resistance",
 "score": 11,
 "worn": true
@@ -3681,7 +3686,7 @@
 "worn": false
 },
 {
-"hi": 208.764,
+"hi": 208.585,
 "lo": 208.462,
 "rank": "Weak",
 "role": "resistance",
@@ -3698,8 +3703,8 @@
 },
 {
 "hi": 209.212,
-"lo": 208.848,
-"rank": "Strong",
+"lo": 208.764,
+"rank": "Medium",
 "role": "resistance",
 "score": 11,
 "worn": true
@@ -3713,7 +3718,7 @@
 "worn": true
 },
 {
-"hi": 210.303,
+"hi": 210.294,
 "lo": 209.828,
 "rank": "Strong",
 "role": "resistance",
@@ -3723,19 +3728,12 @@
 ]
 },
 "GBPUSD": {
-"atr": 0.0013317,
+"atr": 0.00127444,
 "band": null,
 "conv": "High",
-"e200": 1.33265,
-"e50": 1.31803,
+"e200": 1.33217,
+"e50": 1.31673,
 "h1": [
-[
-1796857200,
-1.30447,
-1.30538,
-1.30447,
-1.30486
-],
 [
 1796860800,
 1.30489,
@@ -4232,6 +4230,13 @@
 1.28479,
 1.28456,
 1.28478
+],
+[
+1797289200,
+1.28488,
+1.28492,
+1.28439,
+1.2848
 ]
 ],
 "ict": {
@@ -4239,38 +4244,38 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 1.29729,
+"PDH": 1.29244,
 "PDH_st": "Untouched",
-"PDL": 1.28964,
-"PDL_st": "Accepted"
+"PDL": 1.28404,
+"PDL_st": "Untouched"
 },
-"price": 1.28445,
+"price": 1.28478,
 "setups": [],
 "sym": "GBPUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "bearish",
 "zones": [
 {
-"hi": 1.28996,
-"lo": 1.28932,
+"hi": 1.28995,
+"lo": 1.28933,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
 "worn": false
 },
 {
-"hi": 1.29211,
-"lo": 1.29147,
-"rank": "Weak",
+"hi": 1.2921,
+"lo": 1.29148,
+"rank": "Medium",
 "role": "resistance",
-"score": 4,
+"score": 5,
 "worn": true
 },
 {
-"hi": 1.29552,
-"lo": 1.29488,
+"hi": 1.29551,
+"lo": 1.29489,
 "rank": "Weak",
 "role": "resistance",
 "score": 3,
@@ -4279,9 +4284,9 @@
 {
 "hi": 1.29792,
 "lo": 1.29707,
-"rank": "Medium",
+"rank": "Weak",
 "role": "resistance",
-"score": 5,
+"score": 4,
 "worn": true
 },
 {
@@ -4301,29 +4306,22 @@
 "worn": true
 },
 {
-"hi": 1.30658,
-"lo": 1.30594,
-"rank": "Medium",
+"hi": 1.30657,
+"lo": 1.30595,
+"rank": "Weak",
 "role": "resistance",
-"score": 5,
+"score": 4,
 "worn": true
 }
 ]
 },
 "NZDUSD": {
-"atr": 0.000708219,
+"atr": 0.000686203,
 "band": null,
 "conv": "High",
-"e200": 0.571119,
-"e50": 0.553534,
+"e200": 0.570758,
+"e50": 0.552798,
 "h1": [
-[
-1796857200,
-0.54318,
-0.54387,
-0.54298,
-0.54355
-],
 [
 1796860800,
 0.54357,
@@ -4820,6 +4818,13 @@
 0.53461,
 0.53442,
 0.53442
+],
+[
+1797289200,
+0.53442,
+0.53481,
+0.53441,
+0.53476
 ]
 ],
 "ict": {
@@ -4827,12 +4832,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 0.54037,
+"PDH": 0.53891,
 "PDH_st": "Untouched",
-"PDL": 0.53445,
+"PDL": 0.53441,
 "PDL_st": "Untouched"
 },
-"price": 0.53466,
+"price": 0.53478,
 "setups": [
 {
 "T": [
@@ -4866,33 +4871,33 @@
 }
 ],
 "sym": "NZDUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "bearish",
 "zones": [
 {
-"hi": 0.534643,
-"lo": 0.534257,
+"hi": 0.534633,
+"lo": 0.534267,
 "rank": "Weak",
 "role": "support",
 "score": 4,
 "worn": false
 },
 {
-"hi": 0.536233,
-"lo": 0.535847,
+"hi": 0.536223,
+"lo": 0.535857,
 "rank": "Weak",
 "role": "resistance",
-"score": 4,
+"score": 2,
 "worn": true
 },
 {
-"hi": 0.539193,
-"lo": 0.538807,
+"hi": 0.539183,
+"lo": 0.538817,
 "rank": "Medium",
 "role": "resistance",
-"score": 5,
+"score": 6,
 "worn": true
 },
 {
@@ -4900,12 +4905,12 @@
 "lo": 0.54012,
 "rank": "Strong",
 "role": "resistance",
-"score": 9,
+"score": 8,
 "worn": true
 },
 {
-"hi": 0.543623,
-"lo": 0.543237,
+"hi": 0.543613,
+"lo": 0.543247,
 "rank": "Medium",
 "role": "resistance",
 "score": 5,
@@ -4920,8 +4925,8 @@
 "worn": true
 },
 {
-"hi": 0.546463,
-"lo": 0.546077,
+"hi": 0.546453,
+"lo": 0.546087,
 "rank": "Weak",
 "role": "resistance",
 "score": 2,
@@ -4938,19 +4943,12 @@
 ]
 },
 "USDCAD": {
-"atr": 0.00128617,
+"atr": 0.00122859,
 "band": null,
 "conv": "Low",
-"e200": 1.40277,
-"e50": 1.41969,
+"e200": 1.40317,
+"e50": 1.42059,
 "h1": [
-[
-1796857200,
-1.4288,
-1.42942,
-1.42867,
-1.42901
-],
 [
 1796860800,
 1.42901,
@@ -5447,6 +5445,13 @@
 1.44276,
 1.44233,
 1.44276
+],
+[
+1797289200,
+1.44281,
+1.44294,
+1.44246,
+1.44266
 ]
 ],
 "ict": {
@@ -5454,38 +5459,38 @@
 "grade": "B"
 },
 "lv": {
-"PDH": 1.44119,
-"PDH_st": "Accepted",
-"PDL": 1.43289,
+"PDH": 1.44472,
+"PDH_st": "Untouched",
+"PDL": 1.43687,
 "PDL_st": "Untouched"
 },
-"price": 1.44281,
+"price": 1.44287,
 "setups": [],
 "sym": "USDCAD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bearish",
 "tH4": "bullish",
 "tW": "bullish",
 "zones": [
 {
-"hi": 1.44172,
-"lo": 1.44108,
+"hi": 1.4417,
+"lo": 1.4411,
 "rank": "Weak",
 "role": "support",
 "score": 3,
 "worn": false
 },
 {
-"hi": 1.43872,
-"lo": 1.43808,
+"hi": 1.4387,
+"lo": 1.4381,
 "rank": "Weak",
 "role": "support",
 "score": 5,
 "worn": true
 },
 {
-"hi": 1.43568,
-"lo": 1.43504,
+"hi": 1.43566,
+"lo": 1.43506,
 "rank": "Medium",
 "role": "support",
 "score": 6,
@@ -5493,52 +5498,53 @@
 },
 {
 "hi": 1.43289,
-"lo": 1.43108,
-"rank": "Medium",
+"lo": 1.43153,
+"rank": "Weak",
 "role": "support",
-"score": 6,
+"score": 5,
 "worn": true
 },
 {
-"hi": 1.42992,
-"lo": 1.42711,
+"hi": 1.43108,
+"lo": 1.42929,
 "rank": "Strong",
 "role": "support",
-"score": 12,
+"score": 11,
 "worn": true
 },
 {
-"hi": 1.42619,
-"lo": 1.42467,
+"hi": 1.42912,
+"lo": 1.42619,
 "rank": "Strong",
 "role": "support",
-"score": 8,
+"score": 9,
 "worn": true
 },
 {
-"hi": 1.42397,
+"hi": 1.42475,
+"lo": 1.42361,
+"rank": "Strong",
+"role": "support",
+"score": 9,
+"worn": true
+},
+{
+"hi": 1.42277,
 "lo": 1.42141,
-"rank": "Medium",
+"rank": "Weak",
 "role": "support",
-"score": 7,
+"score": 4,
 "worn": true
 }
 ]
 },
 "USDCHF": {
-"atr": 0.00111347,
+"atr": 0.00107108,
 "band": null,
 "conv": "High",
-"e200": 0.817021,
-"e50": 0.836738,
+"e200": 0.817514,
+"e50": 0.837908,
 "h1": [
-[
-1796857200,
-0.85305,
-0.8535,
-0.85273,
-0.85341
-],
 [
 1796860800,
 0.85341,
@@ -6035,6 +6041,13 @@
 0.86672,
 0.86633,
 0.86672
+],
+[
+1797289200,
+0.86675,
+0.86695,
+0.86643,
+0.86657
 ]
 ],
 "ict": {
@@ -6042,12 +6055,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 0.8653,
-"PDH_st": "Accepted",
-"PDL": 0.85516,
+"PDH": 0.86799,
+"PDH_st": "Untouched",
+"PDL": 0.85958,
 "PDL_st": "Untouched"
 },
-"price": 0.86673,
+"price": 0.86676,
 "setups": [
 {
 "T": [
@@ -6081,41 +6094,41 @@
 }
 ],
 "sym": "USDCHF",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bullish",
 "tH4": "bullish",
 "tW": "bullish",
 "zones": [
 {
-"hi": 0.866672,
-"lo": 0.866068,
+"hi": 0.866655,
+"lo": 0.866085,
 "rank": "Medium",
 "role": "support",
 "score": 3,
 "worn": false
 },
 {
-"hi": 0.859512,
-"lo": 0.858908,
+"hi": 0.859495,
+"lo": 0.858925,
 "rank": "Weak",
 "role": "support",
-"score": 1,
+"score": 2,
 "worn": true
 },
 {
 "hi": 0.85516,
 "lo": 0.85376,
-"rank": "Strong",
+"rank": "Medium",
 "role": "support",
-"score": 6,
+"score": 5,
 "worn": true
 },
 {
-"hi": 0.851382,
-"lo": 0.850778,
-"rank": "Medium",
+"hi": 0.851365,
+"lo": 0.850795,
+"rank": "Strong",
 "role": "support",
-"score": 4,
+"score": 6,
 "worn": true
 },
 {
@@ -6129,19 +6142,12 @@
 ]
 },
 "USDJPY": {
-"atr": 0.131077,
+"atr": 0.129857,
 "band": null,
 "conv": "High",
-"e200": 158.229,
-"e50": 159.297,
+"e200": 158.264,
+"e50": 159.394,
 "h1": [
-[
-1796857200,
-160.937,
-161.121,
-160.937,
-161.086
-],
 [
 1796860800,
 161.091,
@@ -6638,6 +6644,13 @@
 161.79,
 161.612,
 161.756
+],
+[
+1797289200,
+161.764,
+161.852,
+161.738,
+161.761
 ]
 ],
 "ict": {
@@ -6645,12 +6658,12 @@
 "grade": "B"
 },
 "lv": {
-"PDH": 161.708,
-"PDH_st": "Accepted",
-"PDL": 160.957,
+"PDH": 161.983,
+"PDH_st": "Untouched",
+"PDL": 161.27,
 "PDL_st": "Untouched"
 },
-"price": 161.826,
+"price": 161.774,
 "setups": [
 {
 "T": [
@@ -6703,19 +6716,11 @@
 }
 ],
 "sym": "USDJPY",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bullish",
 "tH4": "bullish",
 "tW": "bullish",
 "zones": [
-{
-"hi": 161.956,
-"lo": 161.894,
-"rank": "Weak",
-"role": "resistance",
-"score": 3,
-"worn": false
-},
 {
 "hi": 161.74,
 "lo": 161.679,
@@ -6725,8 +6730,16 @@
 "worn": false
 },
 {
-"hi": 161.506,
-"lo": 161.444,
+"hi": 161.984,
+"lo": 161.924,
+"rank": "Weak",
+"role": "resistance",
+"score": 5,
+"worn": false
+},
+{
+"hi": 161.505,
+"lo": 161.445,
 "rank": "Medium",
 "role": "support",
 "score": 7,
@@ -6735,17 +6748,17 @@
 {
 "hi": 161.276,
 "lo": 161.165,
-"rank": "Weak",
+"rank": "Medium",
 "role": "support",
-"score": 6,
+"score": 7,
 "worn": true
 },
 {
 "hi": 161.041,
 "lo": 160.895,
-"rank": "Medium",
+"rank": "Weak",
 "role": "support",
-"score": 7,
+"score": 6,
 "worn": true
 },
 {
@@ -6775,19 +6788,12 @@
 ]
 },
 "USOIL": {
-"atr": 0.518807,
+"atr": 0.497607,
 "band": null,
 "conv": "Medium",
-"e200": 84.3308,
-"e50": 86.4972,
+"e200": 84.2542,
+"e50": 86.1104,
 "h1": [
-[
-1796842800,
-81.765,
-81.881,
-81.103,
-81.395
-],
 [
 1796846400,
 81.395,
@@ -7284,6 +7290,13 @@
 77.047,
 76.693,
 76.714
+],
+[
+1797289200,
+76.725,
+76.835,
+76.613,
+76.634
 ]
 ],
 "ict": {
@@ -7291,12 +7304,12 @@
 "grade": "B"
 },
 "lv": {
-"PDH": 80.643,
+"PDH": 77.785,
 "PDH_st": "Untouched",
-"PDL": 75.218,
+"PDL": 76.36,
 "PDL_st": "Untouched"
 },
-"price": 76.657,
+"price": 76.606,
 "setups": [
 {
 "T": [
@@ -7312,7 +7325,7 @@
 "kind": "counter-trend (divergence)",
 "result": null,
 "sg": 1,
-"status": "pending",
+"status": "open",
 "stop": 76.0539
 },
 {
@@ -7351,33 +7364,33 @@
 }
 ],
 "sym": "USOIL",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bearish",
 "tH4": "bearish",
 "tW": "bullish",
 "zones": [
 {
-"hi": 77.2516,
-"lo": 77.0464,
+"hi": 77.2484,
+"lo": 77.0496,
 "rank": "Weak",
 "role": "resistance",
-"score": 5,
-"worn": false
+"score": 4,
+"worn": true
 },
 {
 "hi": 76.277,
 "lo": 75.717,
-"rank": "Medium",
+"rank": "Strong",
 "role": "support",
-"score": 7,
+"score": 8,
 "worn": false
 },
 {
-"hi": 77.9366,
-"lo": 77.7314,
-"rank": "Weak",
+"hi": 77.9089,
+"lo": 77.7101,
+"rank": "Medium",
 "role": "resistance",
-"score": 4,
+"score": 6,
 "worn": false
 },
 {
@@ -7397,8 +7410,8 @@
 "worn": false
 },
 {
-"hi": 73.6006,
-"lo": 73.3954,
+"hi": 73.5974,
+"lo": 73.3986,
 "rank": "Weak",
 "role": "support",
 "score": 2,
@@ -7409,12 +7422,12 @@
 "lo": 80.215,
 "rank": "Strong",
 "role": "resistance",
-"score": 9,
+"score": 8,
 "worn": true
 },
 {
-"hi": 72.8666,
-"lo": 72.6614,
+"hi": 72.8634,
+"lo": 72.6646,
 "rank": "Weak",
 "role": "support",
 "score": 1,
@@ -7423,24 +7436,17 @@
 ]
 },
 "USTEC": {
-"atr": 174.813,
+"atr": 170.647,
 "band": {
 "hi": 27773.4,
 "lo": 26364.5,
 "name": "lower edge band",
-"pos": -17
+"pos": -18
 },
 "conv": "Low",
-"e200": 27944.9,
-"e50": 27782.4,
+"e200": 27926.8,
+"e50": 27717.5,
 "h1": [
-[
-1796842800,
-26803.4,
-26804.1,
-26520.5,
-26730.2
-],
 [
 1796846400,
 26730.8,
@@ -7937,6 +7943,13 @@
 26118.7,
 25916.0,
 26105.8
+],
+[
+1797289200,
+26063.9,
+26151.8,
+26035.3,
+26126.8
 ]
 ],
 "ict": {
@@ -7944,12 +7957,12 @@
 "grade": "C"
 },
 "lv": {
-"PDH": 26523.0,
-"PDH_st": "Failed acceptance",
-"PDL": 25642.9,
+"PDH": 26734.8,
+"PDH_st": "Untouched",
+"PDL": 25916.0,
 "PDL_st": "Untouched"
 },
-"price": 26126.0,
+"price": 26117.5,
 "setups": [
 {
 "T": [
@@ -7970,7 +7983,7 @@
 }
 ],
 "sym": "USTEC",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "range",
 "tH4": "bearish",
 "tW": "range",
@@ -7988,31 +8001,23 @@
 "lo": 25642.9,
 "rank": "Strong",
 "role": "support",
-"score": 10,
+"score": 11,
 "worn": true
 },
 {
-"hi": 26663.6,
-"lo": 26598.1,
+"hi": 26663.5,
+"lo": 26598.2,
 "rank": "Weak",
 "role": "resistance",
 "score": 5,
 "worn": true
 },
 {
-"hi": 25489.3,
-"lo": 25423.8,
+"hi": 25489.2,
+"lo": 25423.9,
 "rank": "Weak",
 "role": "support",
 "score": 2,
-"worn": true
-},
-{
-"hi": 27099.9,
-"lo": 26815.3,
-"rank": "Strong",
-"role": "resistance",
-"score": 9,
 "worn": true
 },
 {
@@ -8022,6 +8027,14 @@
 "role": "support",
 "score": 7,
 "worn": false
+},
+{
+"hi": 27099.9,
+"lo": 26815.3,
+"rank": "Strong",
+"role": "resistance",
+"score": 9,
+"worn": true
 },
 {
 "hi": 25095.1,
@@ -8042,19 +8055,12 @@
 ]
 },
 "XAUUSD": {
-"atr": 16.2832,
+"atr": 16.1263,
 "band": null,
 "conv": "Low",
-"e200": 4147.75,
-"e50": 3884.15,
+"e200": 4142.94,
+"e50": 3875.53,
 "h1": [
-[
-1796842800,
-3785.55,
-3797.14,
-3717.58,
-3790.87
-],
 [
 1796846400,
 3790.82,
@@ -8551,19 +8557,26 @@
 3667.0,
 3657.99,
 3666.55
+],
+[
+1797289200,
+3665.05,
+3665.48,
+3652.46,
+3664.24
 ]
 ],
 "ict": {
 "dir": "bull",
-"grade": "D"
+"grade": "B"
 },
 "lv": {
-"PDH": 3740.14,
-"PDH_st": "Swept",
-"PDL": 3641.28,
+"PDH": 3747.64,
+"PDH_st": "Untouched",
+"PDL": 3652.46,
 "PDL_st": "Untouched"
 },
-"price": 3658.27,
+"price": 3662.28,
 "setups": [
 {
 "T": [
@@ -8628,7 +8641,7 @@
 "kind": "counter-trend (sweep)",
 "result": null,
 "sg": -1,
-"status": "pending",
+"status": "expired",
 "stop": 3745.46
 },
 {
@@ -8677,7 +8690,7 @@
 "kind": "counter-trend (sweep)",
 "result": null,
 "sg": -1,
-"status": "pending",
+"status": "expired",
 "stop": 3723.19
 },
 {
@@ -8694,24 +8707,16 @@
 "kind": "counter-trend (sweep)",
 "result": null,
 "sg": -1,
-"status": "pending",
+"status": "expired",
 "stop": 3723.18
 }
 ],
 "sym": "XAUUSD",
-"t": 1797291965,
+"t": 1797292868,
 "tD": "bullish",
 "tH4": "range",
 "tW": "bearish",
 "zones": [
-{
-"hi": 3645.53,
-"lo": 3637.02,
-"rank": "Medium",
-"role": "support",
-"score": 6,
-"worn": true
-},
 {
 "hi": 3689.74,
 "lo": 3674.54,
@@ -8721,11 +8726,11 @@
 "worn": true
 },
 {
-"hi": 3630.49,
-"lo": 3607.32,
-"rank": "Medium",
+"hi": 3641.28,
+"lo": 3627.77,
+"rank": "Strong",
 "role": "support",
-"score": 6,
+"score": 7,
 "worn": true
 },
 {
@@ -8737,6 +8742,14 @@
 "worn": true
 },
 {
+"hi": 3613.13,
+"lo": 3587.23,
+"rank": "Medium",
+"role": "support",
+"score": 6,
+"worn": true
+},
+{
 "hi": 3747.64,
 "lo": 3736.55,
 "rank": "Strong",
@@ -8745,9 +8758,9 @@
 "worn": true
 },
 {
-"hi": 3587.23,
+"hi": 3570.68,
 "lo": 3557.49,
-"rank": "Weak",
+"rank": "Medium",
 "role": "support",
 "score": 5,
 "worn": true
@@ -8761,9 +8774,9 @@
 "worn": true
 },
 {
-"hi": 3506.92,
-"lo": 3498.41,
-"rank": "Weak",
+"hi": 3506.73,
+"lo": 3498.59,
+"rank": "Medium",
 "role": "support",
 "score": 5,
 "worn": false
@@ -8771,7 +8784,7 @@
 ]
 }
 },
-"updated": 1797291965
+"updated": 1797292868
 },
 "news_hold": [],
 "scorecard_day": "2026-12-12",
@@ -8788,6 +8801,7 @@
 "v311|BIAS|EURGBP|499223": 1797202875,
 "v311|BIAS|EURGBP|499224": 1797206475,
 "v311|BIAS|EURGBP|499240": 1797264067,
+"v311|BIAS|EURGBP|499248": 1797292868,
 "v311|BIAS|EURUSD|499088": 1796716877,
 "v311|BIAS|EURUSD|499116": 1796820379,
 "v311|BIAS|EURUSD|499136": 1796889667,
@@ -8815,6 +8829,7 @@
 "v311|BT|2026-12-13|pre-Asia": 1797209175,
 "v311|BT|2026-12-14|pre-London": 1797230764,
 "v311|BT|2026-12-14|pre-NY": 1797256866,
+"v311|B|AUDUSD|0.64541|1797292800": 1797292868,
 "v311|B|AUDUSD|0.64809|1797264000": 1797264067,
 "v311|B|AUDUSD|0.65375|1796918400": 1796918469,
 "v311|B|AUDUSD|0.65683|1796918400": 1796922066,
@@ -8876,6 +8891,7 @@
 "v311|B|USOIL|81.050|1796918400": 1796918469,
 "v311|B|USTEC|26176.29|1796932800": 1796932866,
 "v311|B|USTEC|26176.29|1797220800": 1797220865,
+"v311|B|USTEC|26176.29|1797292800": 1797292868,
 "v311|B|XAUUSD|3674.54|1796947200": 1796947265,
 "v311|B|XAUUSD|3674.54|1796990400": 1796990474,
 "v311|B|XAUUSD|3674.54|1797264000": 1797264067,
