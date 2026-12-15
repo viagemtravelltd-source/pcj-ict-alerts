@@ -1,0 +1,25 @@
+name: PcJ prop account CLOSE ALL
+# Runs when prop_close_request.txt changes: closes ALL open FTMO positions, commits prop_close.txt.
+on:
+  push:
+    paths: ["prop_close_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          PROP_MT_ACCOUNT_ID: ${{ secrets.PROP_MT_ACCOUNT_ID }}
+        run: python3 -I prop_close.py || echo "close failed"
+      - name: Commit
+        run: |
+          git config user.name "pcj-prop-check"; git config user.email "pcj-prop-check@users.noreply.github.com"
+          git add prop_close.txt; git diff --cached --quiet || git commit -qm "prop close all"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
