@@ -10006,7 +10006,7 @@
 "stop": 1.8536330086607549,
 "tp1": 1.84905,
 "t": 1797333360,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -10460,5 +10460,45 @@
 "t": 1797357660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDNZD|-1|1.20094|1797354000|RETEST HELD",
+"sym": "AUDNZD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.20044,
+"stop": 1.2015919918118738,
+"ext": 1.20023,
+"opp": 1.20447,
+"t": 1797359460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|-1|112.336|1797354000|RETEST HELD",
+"sym": "CADJPY",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 112.2425,
+"stop": 112.39775644281966,
+"ext": 112.226,
+"opp": 112.479,
+"t": 1797359460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
