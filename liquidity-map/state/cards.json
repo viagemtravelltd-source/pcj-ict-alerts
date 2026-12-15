@@ -9957,8 +9957,8 @@
 "ext": 0.93279,
 "opp": 0.92779,
 "t": 1797332460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -9994,7 +9994,7 @@
 "stop": 207.97676663489415,
 "tp1": 207.675,
 "t": 1797332460,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -10091,7 +10091,7 @@
 "t": 1797343260,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -10102,7 +10102,7 @@
 "stop": 1.4407681545971078,
 "tp1": 1.4436,
 "t": 1797343260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -10114,7 +10114,27 @@
 "stop": 43.32775022562945,
 "tp1": 42.423,
 "t": 1797343260,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 0.24
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|42.577|1797328800|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 42.6125,
+"stop": 42.76950075209815,
+"ext": 42.354,
+"opp": 42.996,
+"t": 1797345061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
