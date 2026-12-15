@@ -1,5 +1,5 @@
 {
-"updated": 1797327061,
+"updated": 1797327961,
 "source": "ICT v2.4 FIRED (bias + killzone), news-held cards excluded",
 "signals": [
 {
@@ -19,19 +19,35 @@
 "sym": "GBPUSD"
 },
 {
-"id": "F|AUDUSD|1797326100",
-"sym": "AUDUSD",
-"sg": -1,
-"kind": "ICT FIRED",
-"entry": 0.64428,
-"stop": 0.6461676894937656,
-"risk": 0.0018876894937656097,
-"rp": 0.5,
 "T": [
 0.6405046210124687
 ],
 "created": 1797327061,
+"entry": 0.64428,
 "exp": 1797334261,
+"id": "F|AUDUSD|1797326100",
+"kind": "ICT FIRED",
+"risk": 0.0018876894937656097,
+"rp": 0.5,
+"sg": -1,
+"status": "pending",
+"stop": 0.6461676894937656,
+"sym": "AUDUSD"
+},
+{
+"id": "F|USDCAD|1797327000",
+"sym": "USDCAD",
+"sg": 1,
+"kind": "ICT FIRED",
+"entry": 1.44363,
+"stop": 1.4411569959399582,
+"risk": 0.0024730040600418057,
+"rp": 0.5,
+"T": [
+1.4485760081200836
+],
+"created": 1797327961,
+"exp": 1797335161,
 "status": "pending"
 }
 ]
