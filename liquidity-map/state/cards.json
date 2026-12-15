@@ -8273,8 +8273,8 @@
 "ext": 0.93238,
 "opp": 0.92735,
 "t": 1797267661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -9437,9 +9437,9 @@
 "ext": 1.20377,
 "opp": 1.21284,
 "t": 1797314460,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -9802,8 +9802,8 @@
 "stop": 86.66716673463556,
 "tp1": 86.426,
 "t": 1797325260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 4.22
 },
 {
 "kind": "armed",
@@ -9880,5 +9880,65 @@
 "t": 1797328860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.83636|1797282000|RETEST HELD",
+"sym": "EURGBP",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 0.8368249999999999,
+"stop": 0.8361001511352402,
+"ext": 0.8372,
+"opp": 0.83593,
+"t": 1797331560,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.66297|1797282000|FAILED ACCEPTANCE",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 1.667325,
+"stop": 1.6605918799051853,
+"ext": 1.66092,
+"opp": 1.6646100000000001,
+"t": 1797331560,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.66451|1797310800|FAILED ACCEPTANCE",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 1.667325,
+"stop": 1.6605918799051853,
+"ext": 1.66092,
+"opp": 1.66784,
+"t": 1797331560,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
