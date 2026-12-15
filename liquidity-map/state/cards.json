@@ -8077,8 +8077,8 @@
 "ext": 86.605,
 "opp": 86.959,
 "t": 1797262260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.54,
 "reach": false
 },
 {
@@ -10195,7 +10195,7 @@
 "t": 1797346860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -10206,8 +10206,8 @@
 "stop": 208.02849185259296,
 "tp1": 207.675,
 "t": 1797346860,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 1.32
 },
 {
 "kind": "armed",
@@ -10268,5 +10268,45 @@
 "t": 1797346860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.39584|1797328800|SWEPT",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 2.39663,
+"stop": 2.393503554352658,
+"ext": 2.39391,
+"opp": 2.40168,
+"t": 1797348661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46524|1797292800|RETEST HELD",
+"sym": "NZDCHF",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 4,
+"entry": 0.46547,
+"stop": 0.46489796969661185,
+"ext": 0.46555,
+"opp": 0.46271,
+"t": 1797348661,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
