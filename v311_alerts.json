@@ -2444,9 +2444,9 @@
   "rp": 1.0,
   "exp": 1797379200,
   "created": 1797328867,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": 0.24,
+  "reason": "stop",
   "alerted": false,
   "zone": "Trigger inside a Medium support zone 3674.54 \u2013 3689.74 (score 6, worn)",
   "fvg": {
@@ -2455,7 +2455,8 @@
    "t": 1797300000
   },
   "filled": 1797343200,
-  "filled_wat": "Tue 15 Dec, 3:00 PM"
+  "filled_wat": "Tue 15 Dec, 3:00 PM",
+  "exit_wat": "Tue 15 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USOIL|1797321600|-1",
@@ -2497,7 +2498,7 @@
   "rp": 1.0,
   "exp": 1797379200,
   "created": 1797339668,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -2506,7 +2507,9 @@
    "lo": 161.91,
    "hi": 161.93,
    "t": 1797332400
-  }
+  },
+  "filled": 1797346800,
+  "filled_wat": "Tue 15 Dec, 4:00 PM"
  },
  {
   "id": "v311|S|USDJPY|1797336000|1",
@@ -2532,6 +2535,31 @@
    "lo": 161.943,
    "hi": 161.983,
    "t": 1797336000
+  }
+ },
+ {
+  "id": "v311|S|USDCAD|1797339600|-1",
+  "sym": "USDCAD",
+  "sg": -1,
+  "kind": "with-trend pullback (W1 not aligned)",
+  "entry": 1.4426700000000001,
+  "stop": 1.4442729750282854,
+  "risk": 0.001602975028285325,
+  "T": [
+   1.44184326
+  ],
+  "rp": 1.0,
+  "exp": 1797379200,
+  "created": 1797346868,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 1.4426700000000001,
+   "hi": 1.44286,
+   "t": 1797339600
   }
  }
 ]
