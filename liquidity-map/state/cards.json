@@ -9605,9 +9605,9 @@
 "ext": 162.016,
 "opp": 161.27,
 "t": 1797321660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -9627,7 +9627,7 @@
 "t": 1797321660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9658,7 +9658,7 @@
 "stop": 112.30208600574838,
 "tp1": 112.036,
 "t": 1797321660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -9826,7 +9826,7 @@
 "stop": 26249.883709125854,
 "tp1": 25987.75,
 "t": 1797326160,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -10006,6 +10006,18 @@
 "stop": 1.8536330086607549,
 "tp1": 1.84905,
 "t": 1797333360,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797336000",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 173.883,
+"stop": 173.9375246022105,
+"tp1": 173.692,
+"t": 1797336960,
 "status": "pending",
 "R": null
 }
