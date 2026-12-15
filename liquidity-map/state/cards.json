@@ -9814,8 +9814,8 @@
 "stop": 3713.5633606803276,
 "tp1": 3667.761,
 "t": 1797325260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -10378,8 +10378,8 @@
 "stop": 43.16018259250702,
 "tp1": 42.596,
 "t": 1797350462,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -10446,7 +10446,19 @@
 "stop": 43.173348121613664,
 "tp1": 42.596,
 "t": 1797354060,
-"status": "open",
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1797357600",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.39518,
+"stop": 2.394410893007576,
+"tp1": 2.39916,
+"t": 1797357660,
+"status": "pending",
 "R": null
 }
 ]
