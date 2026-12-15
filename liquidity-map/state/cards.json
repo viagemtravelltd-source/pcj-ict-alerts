@@ -8214,8 +8214,8 @@
 "stop": 0.6010935316315129,
 "tp1": 0.59677,
 "t": 1797264961,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -9077,8 +9077,8 @@
 "ext": 2.39928,
 "opp": 2.4025,
 "t": 1797301860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -9099,7 +9099,7 @@
 "t": 1797301860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9117,6 +9117,66 @@
 "ext": 0.5581,
 "opp": 0.564,
 "t": 1797302761,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.676|1797292800|ACCEPTED",
+"sym": "EURJPY",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 173.63299999999998,
+"stop": 173.7612382886467,
+"ext": 173.6,
+"opp": 174.347,
+"t": 1797303661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|-1|0.55855|1797292800|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 0.5588150000000001,
+"stop": 0.5579697704351315,
+"ext": 0.5581,
+"opp": 0.564,
+"t": 1797303661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CHFJPY|-1|186.44|1797292800|ACCEPTED",
+"sym": "CHFJPY",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 186.4025,
+"stop": 186.552127230306,
+"ext": 186.4,
+"opp": 187.432,
+"t": 1797303661,
 "status": "open",
 "R": null,
 "reach": null
