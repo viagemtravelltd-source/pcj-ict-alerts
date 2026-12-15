@@ -9514,8 +9514,8 @@
 "stop": 77.476266356563,
 "tp1": 76.36,
 "t": 1797318061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 5.75
 },
 {
 "kind": "armed",
@@ -9670,7 +9670,7 @@
 "stop": 0.9319468473262837,
 "tp1": 0.92779,
 "t": 1797321660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -9814,7 +9814,7 @@
 "stop": 3713.5633606803276,
 "tp1": 3667.761,
 "t": 1797325260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -9848,5 +9848,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.39916|1797310800|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 2.4003300000000003,
+"stop": 2.3954604312366894,
+"ext": 2.39584,
+"opp": 2.40419,
+"t": 1797328860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1797328800",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 186.8,
+"stop": 186.83200338233948,
+"tp1": 186.505,
+"t": 1797328860,
+"status": "pending",
+"R": null
 }
 ]
