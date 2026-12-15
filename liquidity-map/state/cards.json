@@ -9847,7 +9847,7 @@
 "t": 1797327961,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -9867,7 +9867,7 @@
 "t": 1797328860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -10020,5 +10020,25 @@
 "t": 1797336960,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDNZD|-1|1.20476|1797328800|RETEST HELD",
+"sym": "AUDNZD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 5,
+"entry": 1.20383,
+"stop": 1.2053511743388248,
+"ext": 1.20352,
+"opp": 1.20722,
+"t": 1797337860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
