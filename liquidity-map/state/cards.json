@@ -7909,8 +7909,8 @@
 "ext": 2.3981500000000002,
 "opp": 2.40315,
 "t": 1797259560,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -8313,8 +8313,8 @@
 "ext": 207.959,
 "opp": 209.093,
 "t": 1797267661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -8385,9 +8385,9 @@
 "ext": 161.983,
 "opp": 160.957,
 "t": 1797271261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -8517,8 +8517,8 @@
 "ext": 1.85274,
 "opp": 1.8573499999999998,
 "t": 1797273061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -8977,8 +8977,8 @@
 "ext": 1.99389,
 "opp": 1.9778099999999998,
 "t": 1797300060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -9297,8 +9297,8 @@
 "ext": 1.11413,
 "opp": 1.11291,
 "t": 1797308160,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -9470,8 +9470,8 @@
 "stop": 2.398634489842395,
 "tp1": 2.40387,
 "t": 1797314460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -9528,5 +9528,25 @@
 "t": 1797318061,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.83568|1797267600|RETEST HELD",
+"sym": "EURGBP",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 0.8366750000000001,
+"stop": 0.8354653025558029,
+"ext": 0.8372,
+"opp": 0.83498,
+"t": 1797318960,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
