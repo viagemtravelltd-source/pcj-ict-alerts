@@ -9337,9 +9337,9 @@
 "ext": 0.5581,
 "opp": 0.564,
 "t": 1797310861,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -10556,5 +10556,25 @@
 "t": 1797368460,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.99433|1797354000|RETEST HELD",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.9962650000000002,
+"stop": 1.9931571238639567,
+"ext": 1.99653,
+"opp": 1.98921,
+"t": 1797369361,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
