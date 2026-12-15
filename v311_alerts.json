@@ -2355,9 +2355,9 @@
   "rp": 0.5,
   "exp": 1797379200,
   "created": 1797318078,
-  "status": "open",
-  "result_r": null,
-  "reason": null,
+  "status": "closed",
+  "result_r": -1.0,
+  "reason": "stop",
   "alerted": false,
   "zone": null,
   "fvg": {
@@ -2366,7 +2366,8 @@
    "t": 1797310800
   },
   "filled": 1797328800,
-  "filled_wat": "Tue 15 Dec, 11:00 AM"
+  "filled_wat": "Tue 15 Dec, 11:00 AM",
+  "exit_wat": "Tue 15 Dec, 3:00 PM"
  },
  {
   "id": "v311|S|USDCHF|1797318000|-1",
@@ -2443,7 +2444,7 @@
   "rp": 1.0,
   "exp": 1797379200,
   "created": 1797328867,
-  "status": "pending",
+  "status": "open",
   "result_r": null,
   "reason": null,
   "alerted": false,
@@ -2452,7 +2453,9 @@
    "lo": 3681.816,
    "hi": 3683.401,
    "t": 1797300000
-  }
+  },
+  "filled": 1797343200,
+  "filled_wat": "Tue 15 Dec, 3:00 PM"
  },
  {
   "id": "v311|S|USOIL|1797321600|-1",
@@ -2503,6 +2506,32 @@
    "lo": 161.91,
    "hi": 161.93,
    "t": 1797332400
+  }
+ },
+ {
+  "id": "v311|S|USDJPY|1797336000|1",
+  "sym": "USDJPY",
+  "sg": 1,
+  "kind": "with-trend",
+  "entry": 161.993,
+  "stop": 161.72221148916813,
+  "risk": 0.2707885108318635,
+  "T": [
+   162.704,
+   163.93610927
+  ],
+  "rp": 1.0,
+  "exp": 1797379200,
+  "created": 1797343268,
+  "status": "pending",
+  "result_r": null,
+  "reason": null,
+  "alerted": false,
+  "zone": null,
+  "fvg": {
+   "lo": 161.943,
+   "hi": 161.983,
+   "t": 1797336000
   }
  }
 ]
