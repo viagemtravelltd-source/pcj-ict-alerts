@@ -11865,8 +11865,8 @@
 "ext": 1.27592,
 "opp": 1.28119,
 "t": 1797420660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -11887,7 +11887,7 @@
 "t": 1797422461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -11898,7 +11898,47 @@
 "stop": 26082.53621082566,
 "tp1": 25975.21,
 "t": 1797422461,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38999|1797379200|RETEST HELD",
+"sym": "GBPNZD",
+"sg": -1,
+"sess": false,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 2.39006,
+"stop": 2.391300810905114,
+"ext": 2.38925,
+"opp": 2.40419,
+"t": 1797424260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|-1|0.92625|1797397200|RETEST HELD",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 5,
+"entry": 0.92486,
+"stop": 0.9267444396547823,
+"ext": 0.92437,
+"opp": 0.92857,
+"t": 1797424260,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
