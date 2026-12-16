@@ -12327,7 +12327,7 @@
 "t": 1797436861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -12374,7 +12374,7 @@
 "stop": 1.1138616832114285,
 "tp1": 1.10522,
 "t": 1797436861,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -12388,5 +12388,25 @@
 "t": 1797436861,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.202|1797379200|RETEST HELD",
+"sym": "EURJPY",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 173.122,
+"stop": 173.29998104009096,
+"ext": 173.085,
+"opp": 174.354,
+"t": 1797438661,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
