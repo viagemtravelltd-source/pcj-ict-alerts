@@ -251,5 +251,16 @@
     }
   },
   "pd_rmult": 2.0,
-  "ref_rmult": 2.0
+  "ref_rmult": 2.0,
+  "institutional": {
+    "paused": false,
+    "symbols": [
+      "XAUUSD",
+      "USTEC",
+      "GBPJPY",
+      "EURUSD",
+      "USOIL"
+    ],
+    "notes": "Institutional analyst (16 Dec 2026): inst_scan.py writes inst/data/<SYM>.json each slot; scheduled Claude briefs 07:00 / 12:30 WAT weekdays + Sunday weekly write inst/briefs/latest.json; the scanner sends the brief and scenario-trigger alerts to PcJ's chat only."
+  }
 }

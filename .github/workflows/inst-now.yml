@@ -1,0 +1,26 @@
+name: Institutional data + alerts once (on request)
+# Runs inst_scan.py once when inst/now_request.txt changes: refreshes inst/data/*.json (read-only feed calls), sends a new brief / triggers to PcJ. Never trades.
+on:
+  push:
+    paths: ["inst/now_request.txt"]
+permissions:
+  contents: write
+jobs:
+  once:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - name: Institutional scan
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
+          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+        run: INST_FORCE=1 python3 -I inst_scan.py || echo "inst scan failed"
+      - name: Commit
+        run: |
+          git config user.name "pcj-inst"; git config user.email "pcj-inst@users.noreply.github.com"
+          git add inst/data inst/state.json 2>/dev/null || true
+          git diff --cached --quiet || git commit -qm "institutional data (once)"
+          for i in 1 2 3 4 5; do git pull -q --rebase origin main && git push -q && break; sleep 7; done

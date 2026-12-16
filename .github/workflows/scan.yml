@@ -4,6 +4,7 @@ name: PcJ ICT alert scan
 # The cron line below only restarts the chain if it ever breaks.
 # Each slot runs the ICT scanner (alert_scan.py), then the procedure v3.11 scanner (v311_scan.py, restored 09 Dec 2026).
 # Then the TTA Cake Setup scanner (cake_scan.py, added 14 Dec 2026: S6G, S1, S5, S2 alerts; read-only, never trades).
+# Then the institutional analyst feed (inst_scan.py, 16 Dec 2026): data for the scheduled briefs, brief delivery, scenario triggers.
 # On the weekend (Friday 22:00 to Sunday 23:00 WAT) only crypto (BTCUSD) is scanned.
 on:
   schedule:
@@ -49,8 +50,9 @@ jobs:
             python3 -I alert_scan.py || echo "scan failed, will retry next slot"
             python3 -I v311_scan.py || echo "v3.11 scan failed, will retry next slot"
             python3 -I cake_scan.py || echo "cake scan failed, will retry next slot"
+            python3 -I inst_scan.py || echo "institutional scan failed, will retry next slot"
             if [ -f state.json ]; then
-              git add state.json; for f in v311_state.json v311_alerts.json cake_state.json cake_alerts.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done
+              git add state.json; for f in v311_state.json v311_alerts.json cake_state.json cake_alerts.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done; [ -d inst ] && git add inst/data inst/state.json 2>/dev/null
               git diff --cached --quiet || git commit -qm "scanner state"
               git pull -q --rebase origin main || true
               git push -q || true
