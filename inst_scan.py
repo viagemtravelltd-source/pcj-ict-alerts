@@ -174,10 +174,13 @@ def facts(sym):
     out["round_numbers"] = [round(base + k * st, 6) for k in (-2, -1, 0, 1, 2, 3)]
     # liquidity sweeps in the last 48 H1 candles: wick beyond a prior H1 swing / PDH / PDL, close back inside
     sw = []
-    refs = [("H1 swing high", x[2], 1) for x in hi1[:-1]] + [("H1 swing low", x[2], -1) for x in lo1[:-1]]
+    refs = [("H1 swing high", x[2], 1, x[1]) for x in hi1] + [("H1 swing low", x[2], -1, x[1]) for x in lo1]
     for b in h1[-48:]:
-        for name, lv, sd in refs + [("PDH", d1[-2]["h"], 1), ("PDL", d1[-2]["l"], -1)]:
+        pdx = next((d for d in reversed(d1) if d["e"] <= b["t"]), None)          # the previous day as seen from this candle
+        for name, lv, sd, ts in refs + ([("PDH", pdx["h"], 1, 0), ("PDL", pdx["l"], -1, 0)] if pdx else []):
+            if ts and ts + 2 * 3600 >= b["t"]: continue                          # the swing must be confirmed before this candle
             if (sd == 1 and b["h"] > lv > b["c"]) or (sd == -1 and b["l"] < lv < b["c"]):
+                sw = [z for z in sw if z["level"] != round(lv, 6)]
                 sw.append(dict(t=iso(b["t"]), what=name, level=round(lv, 6), side="buy-side swept (bearish)" if sd == 1 else "sell-side swept (bullish)"))
     out["sweeps_h1_48h"] = sw[-6:]
     out["fvg"] = fvgs(h4, "H4") + fvgs(h1, "H1")
