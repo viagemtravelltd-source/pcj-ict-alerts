@@ -10541,8 +10541,8 @@
 "ext": 1.6733,
 "opp": 1.66676,
 "t": 1797368460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -12161,8 +12161,8 @@
 "ext": 1.54482,
 "opp": 1.5531700000000002,
 "t": 1797433260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -12230,8 +12230,8 @@
 "stop": 1.6707974659843412,
 "tp1": 1.6752099999999999,
 "t": 1797433260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -12266,8 +12266,8 @@
 "stop": 26188.66697546792,
 "tp1": 25690.95,
 "t": 1797433260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -12350,8 +12350,8 @@
 "stop": 2.0055064800031044,
 "tp1": 2.0091,
 "t": 1797436861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -12374,8 +12374,8 @@
 "stop": 1.1138616832114285,
 "tp1": 1.10522,
 "t": 1797436861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -12386,8 +12386,8 @@
 "stop": 26188.951727220214,
 "tp1": 25690.95,
 "t": 1797436861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -12467,6 +12467,38 @@
 "t": 1797445860,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|1|162.201|1797440400|RETEST HELD",
+"sym": "USDJPY",
+"sg": 1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 162.25799999999998,
+"stop": 162.12962185141146,
+"ext": 162.261,
+"opp": 161.819,
+"t": 1797447661,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1797447600",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26318.0,
+"stop": 26380.715679191984,
+"tp1": 26088.95,
+"t": 1797447661,
+"status": "pending",
+"R": null
 }
 ]
