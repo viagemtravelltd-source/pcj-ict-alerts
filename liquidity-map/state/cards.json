@@ -12070,8 +12070,8 @@
 "stop": 1.4434135780080684,
 "tp1": 1.4472800000000001,
 "t": 1797429661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -12084,5 +12084,45 @@
 "t": 1797429661,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.591|1797415200|RETEST HELD",
+"sym": "EURJPY",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 173.25400000000002,
+"stop": 173.68601055537178,
+"ext": 173.221,
+"opp": 174.132,
+"t": 1797432361,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADCHF|1|0.60326|1797415200|RETEST HELD",
+"sym": "CADCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.60309,
+"stop": 0.6029274677932956,
+"ext": 0.6036,
+"opp": 0.60215,
+"t": 1797432361,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
