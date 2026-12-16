@@ -11957,8 +11957,8 @@
 "ext": 2.38925,
 "opp": 2.40419,
 "t": 1797426061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -12181,9 +12181,9 @@
 "ext": 86.329,
 "opp": 86.871,
 "t": 1797433260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -12218,7 +12218,7 @@
 "stop": 77.82976502971678,
 "tp1": 76.306,
 "t": 1797433260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -12230,7 +12230,7 @@
 "stop": 1.6707974659843412,
 "tp1": 1.6752099999999999,
 "t": 1797433260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -12266,7 +12266,27 @@
 "stop": 26188.66697546792,
 "tp1": 25690.95,
 "t": 1797433260,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|-1|103.603|1797415200|RETEST HELD",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 103.5835,
+"stop": 103.68671621095562,
+"ext": 103.49,
+"opp": 103.99,
+"t": 1797435061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
