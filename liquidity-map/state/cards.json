@@ -10573,8 +10573,8 @@
 "ext": 1.99653,
 "opp": 1.98921,
 "t": 1797369361,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -11107,7 +11107,7 @@
 "t": 1797393660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11200,5 +11200,25 @@
 "t": 1797393660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|-1|0.53485|1797354000|RETEST HELD",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": true,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.53503,
+"stop": 0.5351880540716737,
+"ext": 0.53464,
+"opp": 0.53642,
+"t": 1797395460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
