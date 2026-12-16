@@ -11593,9 +11593,9 @@
 "ext": 1.84491,
 "opp": 1.85389,
 "t": 1797411661,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -11678,8 +11678,8 @@
 "stop": 1.9926926528477629,
 "tp1": 1.99694,
 "t": 1797411661,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -11702,7 +11702,7 @@
 "stop": 0.46429081794809823,
 "tp1": 0.4657,
 "t": 1797411661,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -11794,8 +11794,8 @@
 "stop": 26108.913084744552,
 "tp1": 25975.21,
 "t": 1797415260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.55
 },
 {
 "kind": "raid",
@@ -11867,6 +11867,38 @@
 "t": 1797420660,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38999|1797379200|ACCEPTED",
+"sym": "GBPNZD",
+"sg": -1,
+"sess": false,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "UNCLEAR",
+"rs": 5,
+"cs": 3,
+"entry": 2.39045,
+"stop": 2.391300810905114,
+"ext": 2.38966,
+"opp": 2.40419,
+"t": 1797422461,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1797422400",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26056.45,
+"stop": 26082.53621082566,
+"tp1": 25975.21,
+"t": 1797422461,
+"status": "pending",
+"R": null
 }
 ]
