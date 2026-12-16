@@ -10613,8 +10613,8 @@
 "ext": 1.2840099999999999,
 "opp": 1.2858100000000001,
 "t": 1797373861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -10857,9 +10857,9 @@
 "ext": 42.367,
 "opp": 43.421,
 "t": 1797382860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -10892,5 +10892,45 @@
 "t": 1797383760,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|-1|86.689|1797354000|RETEST HELD",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 86.649,
+"stop": 86.74440582461618,
+"ext": 86.629,
+"opp": 86.871,
+"t": 1797384660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3702.576|1797368400|RETEST HELD",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 3687.976,
+"stop": 3710.7195709529715,
+"ext": 3684.151,
+"opp": 3723.275,
+"t": 1797384660,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
