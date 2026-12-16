@@ -11125,8 +11125,8 @@
 "ext": 0.93554,
 "opp": 0.93019,
 "t": 1797393660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -11741,8 +11741,8 @@
 "ext": 173.591,
 "opp": 174.354,
 "t": 1797415260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -11761,8 +11761,8 @@
 "ext": 206.881,
 "opp": 208.113,
 "t": 1797415260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -11828,5 +11828,25 @@
 "t": 1797418860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.809|1797397200|RETEST HELD",
+"sym": "EURJPY",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 173.52499999999998,
+"stop": 173.89422119432868,
+"ext": 173.46,
+"opp": 174.109,
+"t": 1797419760,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
