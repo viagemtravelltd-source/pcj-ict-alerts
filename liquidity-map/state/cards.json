@@ -10877,9 +10877,9 @@
 "ext": 25596.96,
 "opp": 26318.0,
 "t": 1797382860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -10890,7 +10890,7 @@
 "stop": 2.3945301093531635,
 "tp1": 2.39916,
 "t": 1797383760,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -10929,6 +10929,26 @@
 "ext": 3684.151,
 "opp": 3723.275,
 "t": 1797384660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USTEC|-1|25743.75|1797368400|RETEST HELD",
+"sym": "USTEC",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 25591.65,
+"stop": 25823.763799265478,
+"ext": 25556.96,
+"opp": 26079.74,
+"t": 1797385561,
 "status": "open",
 "R": null,
 "reach": null
