@@ -10695,7 +10695,7 @@
 "t": 1797377460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -10716,5 +10716,49 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|44909.2|1797328800|FAILED ACCEPTANCE",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 44190.56,
+"stop": 46222.585652736154,
+"ext": 46138.96,
+"opp": 43649.06,
+"t": 1797379260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797379200",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.85256,
+"stop": 1.8529065974301433,
+"tp1": 1.84905,
+"t": 1797379260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1797379200",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 42.596,
+"stop": 42.89895148777932,
+"tp1": 42.423,
+"t": 1797379260,
+"status": "pending",
+"R": null
 }
 ]
