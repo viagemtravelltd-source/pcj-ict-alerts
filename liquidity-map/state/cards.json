@@ -11553,8 +11553,8 @@
 "ext": 86.435,
 "opp": 86.706,
 "t": 1797409861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -11702,8 +11702,8 @@
 "stop": 0.46429081794809823,
 "tp1": 0.4657,
 "t": 1797411661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -12037,8 +12037,8 @@
 "ext": 3625.153,
 "opp": 3726.816,
 "t": 1797429661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -12287,7 +12287,7 @@
 "t": 1797435061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -12308,5 +12308,85 @@
 "status": "void",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.202|1797379200|ACCEPTED",
+"sym": "EURJPY",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 173.207,
+"stop": 173.29998104009096,
+"ext": 173.162,
+"opp": 174.354,
+"t": 1797436861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1797436800",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.67269,
+"stop": 1.6715028969854595,
+"tp1": 1.6752099999999999,
+"t": 1797436861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1797436800",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 2.00582,
+"stop": 2.0055064800031044,
+"tp1": 2.0091,
+"t": 1797436861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|-1|1797436800",
+"sym": "GBPAUD",
+"sg": -1,
+"entry": 1.99694,
+"stop": 1.9979724558689944,
+"tp1": 1.9931299999999998,
+"t": 1797436861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCHF|A|-1|1797436800",
+"sym": "GBPCHF",
+"sg": -1,
+"entry": 1.11136,
+"stop": 1.1138616832114285,
+"tp1": 1.10522,
+"t": 1797436861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1797436800",
+"sym": "USTEC",
+"sg": -1,
+"entry": 26056.45,
+"stop": 26188.951727220214,
+"tp1": 25690.95,
+"t": 1797436861,
+"status": "pending",
+"R": null
 }
 ]
