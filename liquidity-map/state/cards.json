@@ -11885,8 +11885,8 @@
 "ext": 2.38966,
 "opp": 2.40419,
 "t": 1797422461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -11917,9 +11917,9 @@
 "ext": 2.38925,
 "opp": 2.40419,
 "t": 1797424260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -11937,6 +11937,26 @@
 "ext": 0.92437,
 "opp": 0.92857,
 "t": 1797424260,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38999|1797379200|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 2.39105,
+"stop": 2.3888587026764325,
+"ext": 2.38925,
+"opp": 2.40419,
+"t": 1797426061,
 "status": "open",
 "R": null,
 "reach": null
