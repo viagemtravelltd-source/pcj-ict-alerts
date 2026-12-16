@@ -10969,8 +10969,8 @@
 "ext": 1.07558,
 "opp": 1.07775,
 "t": 1797386460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -11085,8 +11085,8 @@
 "ext": 1.55057,
 "opp": 1.5531700000000002,
 "t": 1797393660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -11451,7 +11451,7 @@
 "t": 1797408060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11471,7 +11471,7 @@
 "t": 1797408060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11511,7 +11511,7 @@
 "t": 1797408060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -11522,7 +11522,7 @@
 "stop": 1.9925545107591291,
 "tp1": 1.99694,
 "t": 1797408060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -11536,5 +11536,25 @@
 "t": 1797408961,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|-1|86.553|1797397200|RETEST HELD",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 86.5,
+"stop": 86.60631758886251,
+"ext": 86.435,
+"opp": 86.706,
+"t": 1797409861,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
