@@ -52,7 +52,7 @@ jobs:
             python3 -I cake_scan.py || echo "cake scan failed, will retry next slot"
             python3 -I inst_scan.py || echo "institutional scan failed, will retry next slot"
             if [ -f state.json ]; then
-              git add state.json; for f in v311_state.json v311_alerts.json cake_state.json cake_alerts.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done; [ -d inst ] && git add inst/data inst/state.json 2>/dev/null
+              git add state.json; for f in v311_state.json v311_alerts.json cake_state.json cake_alerts.json ftmo/ftmo_trades.json; do [ -f $f ] && git add $f; done; git add inst/data inst/state.json 2>/dev/null || true
               git diff --cached --quiet || git commit -qm "scanner state"
               git pull -q --rebase origin main || true
               git push -q || true
