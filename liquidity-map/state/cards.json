@@ -11015,7 +11015,7 @@
 "t": 1797390060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11035,7 +11035,7 @@
 "t": 1797390060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -11046,7 +11046,27 @@
 "stop": 2.394614158064717,
 "tp1": 2.39916,
 "t": 1797390060,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.55097|1797379200|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 1.551155,
+"stop": 1.5515493095973605,
+"ext": 1.55057,
+"opp": 1.5531700000000002,
+"t": 1797391860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
