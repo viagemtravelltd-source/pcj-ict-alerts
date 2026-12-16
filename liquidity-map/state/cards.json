@@ -11087,7 +11087,7 @@
 "t": 1797393660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11251,7 +11251,7 @@
 "t": 1797402661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11271,7 +11271,7 @@
 "t": 1797402661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -11289,6 +11289,66 @@
 "ext": 0.64132,
 "opp": 0.64341,
 "t": 1797402661,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|-1|0.53445|1797379200|ACCEPTED",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 1,
+"cs": 6,
+"entry": 0.53451,
+"stop": 0.5347641635551993,
+"ext": 0.53413,
+"opp": 0.53682,
+"t": 1797404460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.93405|1797379200|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 0.93422,
+"stop": 0.9356679671038968,
+"ext": 0.93554,
+"opp": 0.93019,
+"t": 1797404460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCAD|-1|0.77196|1797379200|ACCEPTED",
+"sym": "NZDCAD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 0,
+"cs": 5,
+"entry": 0.77197,
+"stop": 0.7723072725230431,
+"ext": 0.77154,
+"opp": 0.77369,
+"t": 1797404460,
 "status": "open",
 "R": null,
 "reach": null
