@@ -1,5 +1,5 @@
 {
-"updated": 1797408060,
+"updated": 1797408961,
 "source": "ICT v2.4 FIRED (bias + killzone), news-held cards excluded",
 "signals": [
 {
@@ -67,19 +67,35 @@
 "sym": "USTEC"
 },
 {
-"id": "F|USDCAD|1797407100",
-"sym": "USDCAD",
-"sg": 1,
-"kind": "ICT FIRED",
-"entry": 1.44483,
-"stop": 1.4414345226444383,
-"risk": 0.0033954773555617823,
-"rp": 0.5,
 "T": [
 1.4516209547111236
 ],
 "created": 1797408060,
+"entry": 1.44483,
 "exp": 1797415260,
+"id": "F|USDCAD|1797407100",
+"kind": "ICT FIRED",
+"risk": 0.0033954773555617823,
+"rp": 0.5,
+"sg": 1,
+"status": "pending",
+"stop": 1.4414345226444383,
+"sym": "USDCAD"
+},
+{
+"id": "F|EURUSD|1797408000",
+"sym": "EURUSD",
+"sg": -1,
+"kind": "ICT FIRED",
+"entry": 1.073,
+"stop": 1.075843891250119,
+"risk": 0.0028438912501189684,
+"rp": 0.5,
+"T": [
+1.067312217499762
+],
+"created": 1797408961,
+"exp": 1797416161,
 "status": "pending"
 }
 ]
