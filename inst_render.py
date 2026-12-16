@@ -55,8 +55,8 @@ function draw(i){const c=document.getElementById('cv'+i);if(!c)return;const D=DA
  (D.zones||[]).forEach(z=>{if(z.tf&&z.tf!==tf&&tf==='H4'&&z.tf==='H1')return;g.fillStyle=z.side==='bull'?'rgba(46,204,113,.10)':'rgba(255,92,92,.10)';const a=y(z.hi),b=y(z.lo);g.fillRect(0,a,W-R,Math.max(1,b-a));});
  B.forEach((b,k)=>{const x=k*w+w/2,up=b[4]>=b[1];g.strokeStyle=g.fillStyle=up?'#2ecc71':'#ff5c5c';g.beginPath();g.moveTo(x,y(b[2]));g.lineTo(x,y(b[3]));g.stroke();
   const t=y(Math.max(b[1],b[4])),bt=y(Math.min(b[1],b[4]));g.fillRect(x-Math.max(1,w*.35),t,Math.max(2,w*.7),Math.max(1,bt-t));});
- lv.forEach(l=>{if(l.v<lo||l.v>hi)return;g.strokeStyle=l.c;g.setLineDash(l.dash?[5,4]:[]);g.lineWidth=l.w||1;g.beginPath();g.moveTo(0,y(l.v));g.lineTo(W-R,y(l.v));g.stroke();g.setLineDash([]);g.lineWidth=1;
-  g.fillStyle=l.c;g.fillText(l.t+' '+fmt(l.v),4,y(l.v)-3);});
+ let last=-99;lv.filter(l=>l.v>=lo&&l.v<=hi).sort((a,b)=>b.v-a.v).forEach(l=>{g.strokeStyle=l.c;g.setLineDash(l.dash?[5,4]:[]);g.lineWidth=l.w||1;g.beginPath();g.moveTo(0,y(l.v));g.lineTo(W-R,y(l.v));g.stroke();g.setLineDash([]);g.lineWidth=1;
+  let ty=Math.max(y(l.v)-3,last+11);last=ty;const tx=l.t+' '+fmt(l.v),tw=g.measureText(tx).width;g.fillStyle='rgba(18,24,33,.85)';g.fillRect(2,ty-9,tw+4,11);g.fillStyle=l.c;g.fillText(tx,4,ty);});
  const p=D.price;if(p){g.fillStyle='#d4af37';g.fillRect(W-R,y(p)-7,R,14);g.fillStyle='#0b0f14';g.fillText(fmt(p),W-R+4,y(p)+3);}
 }
 function fmt(v){const a=Math.abs(v);return a>=500?v.toFixed(2):a>=20?v.toFixed(3):v.toFixed(5);}
@@ -102,7 +102,7 @@ def tab(i, it, D, B):
 <div class='k'><span>Prev close</span><b>{fmt(t.get("prev_close"))}</b></div>
 <div class='k'><span>5D</span><b class='{cls(pf.get("d5"))}'>{pct(pf.get("d5"))}</b></div><div class='k'><span>1M</span><b class='{cls(pf.get("m1"))}'>{pct(pf.get("m1"))}</b></div>
 <div class='k'><span>YTD</span><b class='{cls(pf.get("ytd"))}'>{pct(pf.get("ytd"))}</b></div><div class='k'><span>1Y</span><b class='{cls(pf.get("y1"))}'>{pct(pf.get("y1"))}</b></div>
-<div class='k'><span>ATR D1 / ATR%</span><b>{fmt(at.get("d1"))} / {E(at.get("d1_pct"))}%</b></div></div><p>{E(ctx.get("volatility", ""))}</p></div>
+<div class='k'><span>ATR D1 / ATR%</span><b>{('%.4g' % at['d1']) if at.get('d1') else '–'} / {E(at.get("d1_pct"))}%</b></div></div><p>{E(ctx.get("volatility", ""))}</p></div>
 <div class='card'><h2>3 · Multi-timeframe technicals</h2><div class='tf'><button class='on' onclick="tf({i},'H4',this)">H4</button><button onclick="tf({i},'H1',this)">H1</button><button onclick="tf({i},'D1',this)">D1</button></div>
 <canvas id='cv{i}' data-tf='H4'></canvas><div class='lg'><span><i style='background:#ff8a8a'></i>resistance</span><span><i style='background:#7ee2a8'></i>support</span>
 <span><i style='background:#4aa3ff'></i>scenario A entry</span><span><i style='background:#ff5c5c'></i>stop</span><span><i style='background:#2ecc71'></i>targets</span><span>shaded: FVG / order blocks</span></div>
@@ -125,7 +125,7 @@ def page(title, sub, items, datas, B):
                     zones=[dict(tf=z["tf"], side=z["side"], lo=z["lo"], hi=z["hi"]) for z in d.get("fvg", []) + d.get("order_blocks", [])])
                for it, d in zip(items, datas)]
     return f"""<!DOCTYPE html><html lang='en'><head><meta charset='utf-8'><meta name='viewport' content='width=device-width,initial-scale=1'>
-<title>{E(title)}</title><style>{CSS}</style></head><body><header><h1><b>PcJ</b> Institutional Desk — {E(title)}</h1><div class='sub'>{E(sub)}</div></header>
+<title>{E(title)}</title><meta name='claude:search' content='A dark institutional trading desk dashboard with one tab per instrument: bias, market context, candlestick chart with key levels, levels matrix, liquidity, fundamentals, three scenarios with triggers and invalidation, and execution notes. Similar to a bank FX morning note.'><style>{CSS}</style></head><body><header><h1><b>PcJ</b> Institutional Desk — {E(title)}</h1><div class='sub'>{E(sub)}</div></header>
 <nav>{nav}</nav><main>{tabs}</main><footer>Senior institutional FX analyst view · closed candles only · not financial advice</footer>
 <script>const DATA={json.dumps(js_data, separators=(",", ":"))};{JS}</script></body></html>"""
 

@@ -12,7 +12,7 @@ Runs in each 15-minute slot of scan.yml (after cake_scan.py), and once on reques
               those files, into inst/briefs/latest.json. When a new brief id appears, its Telegram text goes to PcJ's chat.
   3. TRIGGERS each slot, every scenario's entry trigger (H1 / M15 close above / below a level, or a touch) is checked on candles
               closed after the brief; a hit sends one alert card with entry, stop, targets and RR from the live price.
-              A close beyond the scenario's invalidation level first cancels it (one short note).
+              Scenarios stay live until the next brief replaces them; an alert whose price is already past the stop says skip.
 READ-ONLY: GET calls to the price feed only. Never places, changes or closes an order. No credentials in this file.
 """
 import calendar, datetime as dt, json, math, os, sys, tempfile, time
@@ -220,21 +220,12 @@ def check_triggers(B, st, cache):
             if (sym, tf) not in cache: cache[(sym, tf)] = closed(bs, tf, [200, 100], sec)
             allb = cache[(sym, tf)]; k0 = next((i for i, b in enumerate(allb) if b["e"] > t0), len(allb))
             bars = allb[k0:]; prev = allb[k0 - 1] if k0 > 0 else None     # fire on a CROSS after the brief, not on a condition already true
-            lv = float(tg["level"]); cond = tg.get("cond", "close_above"); inv = s.get("invalidation_level")
-            hit = None; dead = None
-            for b in bars:
-                if inv is not None and dead is None:
-                    iv = float(inv)
-                    if (s.get("side") == "BUY" and b["c"] < iv) or (s.get("side") == "SELL" and b["c"] > iv): dead = b; break
+            lv = float(tg["level"]); cond = tg.get("cond", "close_above"); hit = None
+            for b in bars:                      # scenarios stay live until the next brief replaces them; the stop is checked at alert time
                 was = prev is not None and (prev["c"] > lv if cond.endswith("above") else prev["c"] < lv)
                 ok = {"close_above": b["c"] > lv, "close_below": b["c"] < lv, "touch_above": b["h"] >= lv, "touch_below": b["l"] <= lv}.get(cond, False)
                 if ok and not was: hit = b; break
                 prev = b
-            if dead is not None:
-                st["done"][key] = dict(state="invalidated", t=NOW)
-                A.send("%s scenario %s (%s) cancelled — %s closed %s %s (invalidation) before the trigger." % (
-                    sym, s.get("name"), s.get("side"), tf, "below" if s.get("side") == "BUY" else "above", inv)); sent += 1
-                continue
             if hit is None: continue
             q = A.api("GetQuote", symbol=bs); p = (q.get("ask") if s.get("side") == "BUY" else q.get("bid")) if isinstance(q, dict) else None
             p = p or hit["c"]; stp = float(s["stop"]) if s.get("stop") else None
