@@ -10929,8 +10929,8 @@
 "ext": 3684.151,
 "opp": 3723.275,
 "t": 1797384660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -11781,9 +11781,9 @@
 "ext": 3647.739,
 "opp": 3726.816,
 "t": 1797415260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -11826,8 +11826,8 @@
 "stop": 0.6018045232077565,
 "tp1": 0.60324,
 "t": 1797418860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 3.16
 },
 {
 "kind": "raid",
@@ -11957,6 +11957,46 @@
 "ext": 2.38925,
 "opp": 2.40419,
 "t": 1797426061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.54697|1797379200|ACCEPTED",
+"sym": "EURCAD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "CONTINUATION candidate",
+"rs": 3,
+"cs": 4,
+"entry": 1.545915,
+"stop": 1.5476089940368551,
+"ext": 1.54561,
+"opp": 1.5531700000000002,
+"t": 1797426961,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|-1|111.981|1797415200|SWEPT",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 112.2055,
+"stop": 111.94843455660889,
+"ext": 111.966,
+"opp": 112.244,
+"t": 1797426961,
 "status": "open",
 "R": null,
 "reach": null
