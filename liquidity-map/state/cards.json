@@ -10890,8 +10890,8 @@
 "stop": 2.3945301093531635,
 "tp1": 2.39916,
 "t": 1797383760,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -10911,7 +10911,7 @@
 "t": 1797384660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -10931,7 +10931,7 @@
 "t": 1797384660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -10952,5 +10952,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.0765|1797368400|RETEST HELD",
+"sym": "EURUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.07557,
+"stop": 1.076993583974786,
+"ext": 1.07558,
+"opp": 1.07775,
+"t": 1797386460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1797386400",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 42.596,
+"stop": 42.89683368078931,
+"tp1": 41.865,
+"t": 1797386460,
+"status": "pending",
+"R": null
 }
 ]
