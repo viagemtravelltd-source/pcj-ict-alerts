@@ -127,6 +127,11 @@
       "min_score": 8,
       "require_mss": true,
       "tgt_r": 1.0
+    },
+    "pd_watch": {
+      "enabled": true,
+      "symbols": [],
+      "note": "Dayo's PDH/PDL raid + retest alerts (17 Dec 2026); empty symbols = every Liquidity Map instrument except BTC"
     }
   },
   "pd_symbols": [

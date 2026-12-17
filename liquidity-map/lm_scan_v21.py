@@ -956,6 +956,11 @@ def main():
         quiet = not LMC.get("watch_cards", True)                          # off = PcJ's chat skips it; the second chat still gets it
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"], only="second" if quiet else None): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
     resolve_cards(rlog, data, now)
+    try:                                                                       # PDH / PDL watch (Dayo's request, 17 Dec 2026): Dayo's chat only
+        import pd_watch as PW
+        n_ = PW.run(sys.modules[__name__], data, now, allr, state, lambda t_: telegram(t_, a.dry_run, only="second", label=PW.TAG + "\n"))
+        print("pd watch messages:", n_)
+    except Exception as e: print("pd watch failed:", type(e).__name__, e)
     save_sessions(sbook, now, a)
     if not (a.dry_run or a.from_dir):
         try: json.dump(live_snapshot(cands, sbook, now, data, {x["id"] for x in log}), open(os.path.join(HERE, "state", "live.json"), "w"), separators=(",", ":"))
