@@ -12141,9 +12141,9 @@
 "ext": 0.84039,
 "opp": 0.83546,
 "t": 1797433260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -12661,9 +12661,9 @@
 "ext": 1.98957,
 "opp": 1.99949,
 "t": 1797469260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -12821,9 +12821,9 @@
 "ext": 1.98957,
 "opp": 1.99757,
 "t": 1797483660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -12913,9 +12913,9 @@
 "ext": 1.98957,
 "opp": 1.99725,
 "t": 1797494460,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -12994,8 +12994,8 @@
 "stop": 1.2753717177124906,
 "tp1": 1.28423,
 "t": 1797498061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -13049,8 +13049,8 @@
 "ext": 0.83738,
 "opp": 0.83571,
 "t": 1797503460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -13162,6 +13162,18 @@
 "stop": 186.43837657913235,
 "tp1": 185.869,
 "t": 1797508860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CADCHF|A|1|1797508800",
+"sym": "CADCHF",
+"sg": 1,
+"entry": 0.60136,
+"stop": 0.6009367747690948,
+"tp1": 0.60267,
+"t": 1797509760,
 "status": "pending",
 "R": null
 }
