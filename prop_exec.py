@@ -112,6 +112,7 @@ def housekeep(A, CFG, state, now):
     """Every scan: close this system's prop positions before the weekend (FundedNext accounts may not hold over the weekend).
     Returns a list of messages."""
     C = CFG.get("prop", {}); out = []
+    if os.environ.get("EXEC_DISABLED") == "1": return out                          # shadow / standby host (Railway, 17 Dec 2026)
     if not C.get("enabled") or not PROP_ID or not C.get("weekend_flat", True): return out
     u = dt.datetime.fromtimestamp(now, dt.timezone.utc)
     if not (u.weekday() == 4 and (u.hour, u.minute) >= (20, 30)): return out
@@ -134,6 +135,7 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     """system: "ICT FIRED" (prop.symbols, min_rr) or "WEIGHTY" (prop.weighty: gold, 1R target, its own min_rr)."""
     """x = dict(sg, entry, stop, tgt). Returns a message for PcJ's chat, or None when the prop link is off."""
     C = CFG.get("prop", {})
+    if os.environ.get("EXEC_DISABLED") == "1": print("EXEC_DISABLED: prop order not sent (%s %s)" % (system, sym)); return None
     if not C.get("enabled") or not PROP_ID: return None
     P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
     side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, (" (%s)" % system) if system != "ICT FIRED" else "")

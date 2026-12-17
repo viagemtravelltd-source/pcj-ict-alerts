@@ -24,6 +24,7 @@ def _http(method, url, body=None):
 def run(CFG, state, sym, x, key, now, system="ICT FIRED"):
     """x = dict(sg, entry, stop, tgt). Returns a Telegram line, or None when this card is not for the Exness account."""
     C = CFG.get("exness", {})
+    if os.environ.get("EXEC_DISABLED") == "1": print("EXEC_DISABLED: exness order not sent (%s %s)" % (system, sym)); return None
     acc = os.environ.get("EXNESS_METAAPI_ACCOUNT", "").strip() or C.get("account_id", "")
     if not C.get("enabled") or not TOK or not acc: return None
     if system not in C.get("systems", ["ICT FIRED", "PD SWEEP", "OPTION2"]) or sym not in C.get("symbols", []): return None
