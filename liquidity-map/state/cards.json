@@ -13125,8 +13125,8 @@
 "ext": 0.60082,
 "opp": 0.60369,
 "t": 1797508860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -13233,8 +13233,8 @@
 "ext": 85.86,
 "opp": 86.213,
 "t": 1797514260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -13333,6 +13333,26 @@
 "ext": 1.8381699999999999,
 "opp": 1.8484,
 "t": 1797516060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|1|43.48|1797501600|FAILED ACCEPTANCE",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 43.2755,
+"stop": 43.87416288261288,
+"ext": 43.822,
+"opp": 42.986,
+"t": 1797516960,
 "status": "open",
 "R": null,
 "reach": null
