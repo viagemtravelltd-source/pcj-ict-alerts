@@ -43,4 +43,11 @@ for lab, g in groups:
     for R in (1, 1.5, 2): out.append(row(lab, g, R))
     out.append("")
 for R in ("tp1", 2): out.append(row("ARMED limit cards", armed, R))
+res = {}
+for lab, g in groups[1:3] + groups[5:]:
+    for c in g:
+        for R in (1, 2):
+            v = sim(c, R)
+            if v is not None: res.setdefault(lab, {}).setdefault(c["sym"], {}).setdefault(str(R), []).append(v)
+json.dump(res, open(os.path.join(HERE, "results", "lm_cards_by_pair.json"), "w"))
 txt = "\n".join(out); print(txt); open(os.path.join(HERE, "results", "lm_cards_tp.txt"), "w").write(txt + "\n")
