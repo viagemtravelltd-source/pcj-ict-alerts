@@ -590,8 +590,8 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 17 Dec 01:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
-"stage": "ACCEPTED",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "Off-hours"
 }
 },
@@ -2836,8 +2836,8 @@
 "high": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back below 0.83725 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 },
 "low": {
@@ -3062,10 +3062,10 @@
 "window": "Off-hours"
 },
 "low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 22:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
+"quarter": "Q3 Distribution",
+"raided_at": "Thu 17 Dec 13:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -4006,8 +4006,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 1.84453 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -4469,8 +4469,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 206.599 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -4732,8 +4732,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 2.39432 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
+"stage": "ACCEPTED",
 "window": "Off-hours"
 }
 },
@@ -4968,8 +4968,8 @@
 "low": {
 "quarter": "Q3 Distribution",
 "raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 1.27366 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"stage": "SWEPT",
 "window": "Off-hours"
 }
 },
@@ -5878,6 +5878,13 @@
 "low": 0.53147,
 "low_at": "Wed 16 Dec 19:30",
 "raids": {
+"high": {
+"quarter": "Q3 Distribution",
+"raided_at": "Thu 17 Dec 13:45",
+"read": "UNCLEAR: reversal 2/9 vs continuation 3/6",
+"stage": "ACCEPTED",
+"window": "Off-hours"
+},
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 17 Dec 00:30",

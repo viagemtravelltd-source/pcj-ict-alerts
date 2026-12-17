@@ -12721,9 +12721,9 @@
 "ext": 111.913,
 "opp": 112.244,
 "t": 1797469260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -12938,8 +12938,8 @@
 "stop": 103.67774613427356,
 "tp1": 104.006,
 "t": 1797494460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -13062,8 +13062,8 @@
 "stop": 1.071360474528478,
 "tp1": 1.06827,
 "t": 1797505261,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -13176,5 +13176,25 @@
 "t": 1797509760,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.84039|1797465600|SWEPT",
+"sym": "EURGBP",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 0.839075,
+"stop": 0.8414214719363629,
+"ext": 0.8413,
+"opp": 0.83571,
+"t": 1797512461,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
