@@ -13418,8 +13418,8 @@
 "stop": 1.5477416143263718,
 "tp1": 1.5455,
 "t": 1797519660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.79
 },
 {
 "kind": "armed",
@@ -13430,6 +13430,50 @@
 "stop": 0.9322638794218794,
 "tp1": 0.93046,
 "t": 1797519660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.39432|1797454800|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 2.39485,
+"stop": 2.3899145934355626,
+"ext": 2.39044,
+"opp": 2.39672,
+"t": 1797523260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCHF|A|1|1797523200",
+"sym": "AUDCHF",
+"sg": 1,
+"entry": 0.55855,
+"stop": 0.5579568720673435,
+"tp1": 0.55963,
+"t": 1797523260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CADCHF|A|1|1797523200",
+"sym": "CADCHF",
+"sg": 1,
+"entry": 0.60136,
+"stop": 0.6008972953894242,
+"tp1": 0.60267,
+"t": 1797523260,
 "status": "pending",
 "R": null
 }
