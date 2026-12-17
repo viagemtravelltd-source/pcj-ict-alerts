@@ -1,0 +1,25 @@
+name: LM live cards re-scored at TP1 / 1.5R / 2R (on request)
+# Runs backtest/lm_cards_tp.py when backtest/lm_cards_tp_request.txt changes. Read-only feed calls; commits the report.
+on:
+  push:
+    paths: [backtest/lm_cards_tp_request.txt]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  run:
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@v4
+      - name: Re-score
+        env:
+          MT5API_KEY: ${{ secrets.MT_API_KEY }}
+          MT5API_ACCOUNT: ${{ secrets.MT_ACCOUNT_ID }}
+        run: python3 backtest/lm_cards_tp.py
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"; git config user.email "pcj-backtest@users.noreply.github.com"
+          git add backtest/results/lm_cards_tp.txt
+          git diff --cached --quiet || git commit -qm "LM cards re-scored"
+          for i in 1 2 3; do git pull -q --rebase origin main && git push -q && break; sleep 5; done
