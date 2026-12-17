@@ -12964,5 +12964,73 @@
 "t": 1797494460,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.55828|1797454800|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 0.5583450000000001,
+"stop": 0.5598397894211922,
+"ext": 0.55971,
+"opp": 0.5574,
+"t": 1797498061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|1|1797498000",
+"sym": "GBPUSD",
+"sg": 1,
+"entry": 1.27564,
+"stop": 1.2753717177124906,
+"tp1": 1.28423,
+"t": 1797498061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|-1|1797498000",
+"sym": "EURNZD",
+"sg": -1,
+"entry": 2.01327,
+"stop": 2.0143366894772923,
+"tp1": 2.00979,
+"t": 1797498061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CADJPY|A|1|1797498000",
+"sym": "CADJPY",
+"sg": 1,
+"entry": 112.025,
+"stop": 112.00493688332917,
+"tp1": 112.141,
+"t": 1797498061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1797498000",
+"sym": "USOIL",
+"sg": -1,
+"entry": 79.531,
+"stop": 79.62141959492882,
+"tp1": 78.818,
+"t": 1797498061,
+"status": "pending",
+"R": null
 }
 ]
