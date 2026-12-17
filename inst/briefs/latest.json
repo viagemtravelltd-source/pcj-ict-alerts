@@ -1,672 +1,674 @@
 {
- "id": "inst-20261216-early",
+ "id": "inst-20261217-london",
  "kind": "london",
- "title": "London brief · early run",
- "generated": 1797395188,
+ "title": "London brief",
+ "generated": 1797486880,
  "link": "https://claude.ai/artifact/91t3c8e7MF2v5uDbBu6oSj",
  "items": [
   {
    "sym": "XAUUSD",
    "bias": "Bearish",
-   "key_level": "3,716–3,728 (H4 bearish FVG + PDH 3,727)",
-   "file": "XAUUSD-ASIA-RANGE-20261216.html",
-   "summary": "Bearish below 3,728: gold is a sell into the 3,716–3,728 H4 FVG inside a weekly downtrend, with 3,641 (PWL) the first magnet.",
+   "key_level": "3,704–3,728 (PDH 3,704 + equal H1 highs 3,712/3,717 + H4 bearish FVG 3,716–3,728)",
+   "summary": "Bearish below 3,728: the overnight bounce from 3,653 is a correction inside a weekly downtrend, and the 3,712–3,728 supply is the sell zone with 3,672 and 3,653 the magnets.",
+   "file": "XAUUSD-ASIA-RANGE-20261217.html",
    "context": {
-    "volatility": "ATR(14) D1 ≈ 92.6 (2.5%) with the 5-day ATR at 0.94× the 20-day: volatility is easing after the 3.9% drop on 10 Dec. Asia range 3,670.5–3,704.3."
+    "volatility": "Price 3676.711 vs open 3660.43, high 3684.958, low 3652.738, prev close 3660.504. Perf 5D 0.29%, 1M 2.57%, YTD -14.87%, 1Y -28.56%. ATR(14) D1 92.45 (2.51%), H4 35.05, H1 15.86; 5D/20D ATR 0.93 — volatility contracting after the 16 Dec −1.3% day; Asia range 3,652.7–3,685.0."
    },
    "mtf": {
-    "monthly_weekly": "Monthly and weekly structure bearish (W1 BOS below 3,942 in late October); price 32% below the 5,419 52-week high. Weekly support PML 3,426, resistance PWH 3,854.",
-    "daily": "D1 printed a bullish BOS above 3,705 on 3 Dec but is still below the 50/100/200 SMAs (3,843 / 4,081 / 4,196). RSI 46. Price sits between the 0.236 (3,613) and 0.382 (3,729) retracement of the 4,217→3,426 leg: a corrective bounce inside a downtrend.",
-    "h4_h1": "H4 bearish CHoCH (3,718) on 10 Dec; H1 swept sell-side at 3,683 / 3,675 overnight and closed back inside (Asia low 3,670.5). H4 bearish FVG 3,716–3,728 overhead; H4 bullish FVG 3,669–3,691 under price; H4 bullish OB 3,631–3,692."
+    "monthly_weekly": "MN and W1 bearish (W1 BOS below 3,942 on 26 Oct); price ~32% under the 5,419 52-week high. Weekly resistance PWH 3,854, support PWL 3,641 then PML 3,426.",
+    "daily": "D1 bullish BOS above 3,705 (3 Dec) but price is below SMA50/100/200 (3,834 / 4,072 / 4,191); RSI 44. Between the 0.236 (3,613) and 0.382 (3,729) retracement of 4,217→3,426: corrective.",
+    "h4_h1": "H4 bearish (BOS below 3,672 on 16 Dec). H1 swept sell-side at 3,656/3,654 then flipped bullish (CHoCH 3,677 at 03:00 UTC). H4 bull FVG 3,647–3,653 below; H4 bear FVG 3,716–3,728 above; H1 bull FVG 3,668–3,670."
    },
    "levels": [
     {
      "type": "R1",
-     "level": 3727.8,
-     "confluence": "PDH 3,726.8 + H4 bearish FVG 3,716–3,728 + 0.382 fib 3,729",
-     "strength": "Strong"
-    },
-    {
-     "type": "R2",
-     "level": 3740.1,
-     "confluence": "H4 swing high, buy-side liquidity",
+     "level": 3704.3,
+     "confluence": "PDH + 3,700 round",
      "strength": "Medium"
     },
     {
+     "type": "R2",
+     "level": 3727.8,
+     "confluence": "H4 bear FVG 3,716–3,728 + equal highs 3,712/3,717 + 0.382 fib 3,729",
+     "strength": "Strong"
+    },
+    {
      "type": "R3",
-     "level": 3842.0,
-     "confluence": "H4 bearish OB 3,842–3,858 + PWH 3,854 + SMA50 3,843",
+     "level": 3834.0,
+     "confluence": "SMA50 3,834 + H4 bear OB 3,842–3,858 + PWH 3,854",
      "strength": "Strong"
     },
     {
      "type": "S1",
-     "level": 3670.5,
-     "confluence": "Asia low + H4 bullish FVG low 3,669",
+     "level": 3672.2,
+     "confluence": "H4 BOS level + H1 bull FVG 3,668–3,670",
      "strength": "Medium"
     },
     {
      "type": "S2",
-     "level": 3641.3,
-     "confluence": "PWL + H4 swing low",
+     "level": 3652.7,
+     "confluence": "Asia low/equal H1 lows 3,653 + H4 bull FVG 3,647–3,653",
      "strength": "Strong"
     },
     {
      "type": "S3",
-     "level": 3612.4,
-     "confluence": "H4 bullish FVG 3,603–3,612 + 0.236 fib 3,613 + 3,600 round",
-     "strength": "Medium"
+     "level": 3613.4,
+     "confluence": "PDL + 0.236 fib 3,613 + 3,600 round",
+     "strength": "Strong"
     }
    ],
    "liquidity": {
     "stops": [
-     "Buy stops: above 3,712–3,718 (equal H1 highs 3,712 / 3,717) and 3,727 (PDH), then 3,740.",
-     "Sell stops: below 3,670 (Asia low), 3,653 (equal H1 lows) and 3,641 (PWL).",
+     "Buy stops: 3,685 (Asia high), 3,712–3,717 (equal H1 highs), 3,727 (FVG top), 3,740 (H4 swing high).",
+     "Sell stops: 3,675/3,672/3,670 (H1 swing lows), 3,653 (equal lows/Asia low), 3,641 (PWL), 3,613 (PDL).",
      "Round numbers 3,700 and 3,600."
     ],
-    "sentiment": "COT not fetched by this run. Proxy: real yields up after the Fed hike and a firmer dollar keep speculative length light; the 10 Dec flush (−3.9%) shows weak hands still exiting."
+    "sentiment": "COT not checked this run. Proxy: dollar at a 21-month high and 10y yields near 4.9% after the Fed hike keep the non-yielding metal heavy; 16 Dec gold −1.3% while equities rallied (haven demand fading)."
    },
    "fundamentals": {
-    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec (unanimous), dots show two more hikes in 2027; US CPI 3.7% y/y in November. Next FOMC late January. Rate hikes raise the opportunity cost of holding gold.",
-    "commodities": "Oil down on US–Iran de-escalation lowers the inflation-hedge bid for gold.",
-    "risk": "Dollar firm on Fed hikes. Today: UK CPI (07:00 UTC) and US retail sales (13:30 UTC); ECB and BoE 17 Dec, BoJ 18 Dec. A risk-off shock in equities is the main upside risk for gold."
+    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec and its projections put the end-2027 median near 4.6% (more hikes); Bowman (16 Dec) flagged stalled disinflation. Next FOMC late January. Higher real yields raise gold's opportunity cost.",
+    "commodities": "Oil's rebound (Hormuz tanker incidents) adds a mild inflation-hedge bid; not the main driver.",
+    "risk": "DXY +0.7% to 106.6 on 16 Dec (21-month high); US 10y ~4.89% (+5 bp), 2y ~4.71%. Chip-led equity rally (Nasdaq 100 +2%) while European stocks fell ~1%. US Nov retail sales flat (control +0.7%), flash services PMI 51.7 vs 54.4. Today (WAT): BoE 13:00, ECB 14:15 (press conference ~15:45). Fri: BoJ ~04:00 WAT after Japan CPI. A hawkish BoE/ECB that weakens the dollar, or an equity risk-off shock, is the upside risk."
    },
    "scenarios": [
     {
      "name": "A",
-     "label": "Sell the rally into the FVG",
+     "label": "Sell the retest of 3,712–3,728 supply",
      "prob": 60,
      "side": "SELL",
-     "trigger_text": "Price taps 3,716 (H4 bearish FVG 3,716–3,728): sell on an M15 rejection",
+     "trigger_text": "Price taps 3,712 (equal highs under the H4 bear FVG): sell on an M15 rejection",
      "trigger": {
       "tf": "H1",
       "cond": "touch_above",
-      "level": 3716
+      "level": 3712
      },
-     "entry": 3718,
-     "stop": 3741,
-     "t1": 3670,
-     "t2": 3641,
-     "rr": "T1 2.1R · T2 3.3R",
-     "invalidation": "H1 close above 3,741 (H4 swing high)",
-     "invalidation_level": 3741
+     "entry": 3714,
+     "stop": 3732,
+     "t1": 3672,
+     "t2": 3653,
+     "rr": "T1 2.3R · T2 3.4R",
+     "invalidation": "H1 close above 3,732 (above the FVG)",
+     "invalidation_level": 3732
     },
     {
      "name": "B",
-     "label": "Breakout through 3,741",
+     "label": "Breakout above the FVG",
      "prob": 30,
      "side": "BUY",
-     "trigger_text": "H1 close above 3,741 clears the FVG and the H4 swing high",
+     "trigger_text": "H1 close above 3,732 clears the H4 bear FVG and the stops above it",
      "trigger": {
       "tf": "H1",
       "cond": "close_above",
-      "level": 3741
+      "level": 3732
      },
-     "entry": 3742,
+     "entry": 3734,
      "stop": 3712,
      "t1": 3800,
      "t2": 3842,
-     "rr": "T1 1.9R · T2 3.3R",
+     "rr": "T1 3.0R · T2 4.9R",
      "invalidation": "H1 close back below 3,712",
      "invalidation_level": 3712
     },
     {
      "name": "C",
-     "label": "Black swan: PWL breaks",
+     "label": "Dollar-spike flush below PWL",
      "prob": 10,
      "side": "SELL",
-     "trigger_text": "H1 close below 3,640 (PWL) on a hawkish data shock",
+     "trigger_text": "H1 close below 3,641 (PWL) on a hawkish shock/dollar spike",
      "trigger": {
       "tf": "H1",
       "cond": "close_below",
-      "level": 3640
+      "level": 3641
      },
-     "entry": 3638,
-     "stop": 3672,
-     "t1": 3600,
+     "entry": 3639,
+     "stop": 3662,
+     "t1": 3613,
      "t2": 3578,
-     "rr": "T1 1.1R · T2 1.8R",
-     "invalidation": "H1 close back above 3,672",
-     "invalidation_level": 3672
+     "rr": "T1 1.1R · T2 2.7R",
+     "invalidation": "H1 close back above 3,662",
+     "invalidation_level": 3662
     }
    ],
    "execution": {
-    "session": "London open 08:00–11:00 WAT for the FVG test; New York 14:30 WAT (US retail sales) for the breakout or the PWL break.",
+    "session": "London open 08:00–10:00 WAT for the retest; then stand aside 12:30–15:00 WAT around BoE/ECB. NY 14:30–17:00 WAT.",
     "avoid": [
-     "Do not buy into 3,716–3,728 without an H1 close above 3,741.",
-     "Do not sell at 3,670 Asia low into the H4 bullish FVG: wait for the rally.",
-     "No new positions in the 15 minutes either side of US retail sales (14:30 WAT)."
+     "Don't buy into 3,704–3,728 supply under a bearish H4.",
+     "Don't sell at 3,653–3,672 support: that is the target, not the entry.",
+     "No new risk 15 min either side of BoE (13:00 WAT) and ECB (14:15 WAT)."
     ]
    }
   },
   {
    "sym": "USTEC",
-   "bias": "Bearish",
-   "key_level": "26,318 (PDH) / 26,330–26,519 H1 bearish FVG",
-   "file": "USTEC-ASIA-TREND-20261216.html",
-   "summary": "Bearish below 26,318: the Asia squeeze from 25,557 is a lower high candidate under PDH, with 25,916 then 25,643 the downside magnets.",
+   "bias": "Neutral",
+   "key_level": "26,735 (D1 swing high + top of H1 bear OB 26,355–26,735)",
+   "summary": "Neutral: the chip-led rebound flipped H4/H1 bullish, but price is still under the daily SMAs and the 26,735 D1 swing high; buy dips into 26,365–26,420 while it holds, sell a loss of 26,240.",
+   "file": "USTEC-ASIA-RANGE-20261217.html",
    "context": {
-    "volatility": "ATR(14) D1 ≈ 701 (2.7%): elevated; 5-day ATR 0.88× the 20-day. Asia range 25,557–26,048 (sell-side swept below PWL 25,643 and reclaimed)."
+    "volatility": "Price 26549.69 vs open 26347.2, high 26572.43, low 26248.95, prev close 26347.7. Perf 5D 2.74%, 1M 2.81%, YTD 5.1%, 1Y 5.01%. ATR(14) D1 710.85 (2.68%), H4 298.7, H1 141.2; 5D/20D ATR 0.91 — volatility slightly below average; Asia range 26,249–26,572 after a +2% cash session."
    },
    "mtf": {
-    "monthly_weekly": "Monthly CHoCH bearish (below 27,078 in December), weekly bearish since October; Nasdaq-100 about 15% below its October record.",
-    "daily": "D1 bearish CHoCH (26,365) on 10 Dec; below SMA 50/100/200 (27,527 / 28,730 / 29,015). RSI 39.6. Price under the 0.236 retracement (26,432) of the 31,308→24,926 leg.",
-    "h4_h1": "H4 bearish CHoCH 25,916 (15 Dec); H1 BOS lower to 25,557 then a 490-pt squeeze in Asia. Overhead supply: H1 bearish FVG 26,124–26,160 and 26,330–26,519, H1 bearish OB 26,355–26,735. Under price: H1 bullish FVG 25,715–25,858, H4 bullish FVG 25,544–25,861."
+    "monthly_weekly": "MN bearish CHoCH (27,078) in December; W1 bearish (CHoCH 28,772). Weekly resistance PWH 27,079, support PWL 25,643; 52-week low 22,801.",
+    "daily": "D1 bearish (CHoCH 26,365 on 10 Dec), price reclaimed that level. Below SMA50/100/200 (27,462 / 28,701 / 29,010); RSI 46. At the 0.236 fib (26,420) of 31,259→24,926; 0.382 at 27,345.",
+    "h4_h1": "H4 bullish CHoCH 26,318 (16 Dec); H1 BOS 26,168 and higher lows 26,195/26,249. H1 RSI 69 (stretched). Buy-side at 26,552–26,572 swept repeatedly in Asia. H1 bull FVGs 26,452–26,461 and 26,365–26,415; H4 bull FVG 26,168–26,195."
    },
    "levels": [
     {
      "type": "R1",
-     "level": 26318,
-     "confluence": "PDH + H1 bearish FVG 26,330–26,519",
-     "strength": "Strong"
-    },
-    {
-     "type": "R2",
-     "level": 26735,
-     "confluence": "H1 bearish OB top + H1 swing high",
+     "level": 26572.4,
+     "confluence": "Asia high, swept buy-side 26,552–26,572",
      "strength": "Medium"
     },
     {
+     "type": "R2",
+     "level": 26734.8,
+     "confluence": "D1 swing high + H1 bear OB top",
+     "strength": "Strong"
+    },
+    {
      "type": "R3",
-     "level": 27078,
-     "confluence": "PWH + 27,000 round + H4 bearish FVG 27,189 above",
+     "level": 27078.6,
+     "confluence": "PWH + H4 swing high 27,038 + 27,000 round; H4 bear FVG 27,189–27,554 above",
      "strength": "Strong"
     },
     {
      "type": "S1",
-     "level": 25916,
-     "confluence": "H4 CHoCH level + PDL 25,691–25,916 zone",
-     "strength": "Medium"
+     "level": 26420.4,
+     "confluence": "0.236 fib + H1 bull FVG 26,365–26,415 + PDH 26,399",
+     "strength": "Strong"
     },
     {
      "type": "S2",
-     "level": 25643,
-     "confluence": "PWL (swept in Asia) + H4 bullish FVG 25,544–25,861",
-     "strength": "Strong"
+     "level": 26249.0,
+     "confluence": "Asia low + H1 swing low",
+     "strength": "Medium"
     },
     {
      "type": "S3",
-     "level": 24926,
-     "confluence": "PML / 2026 swing low + 25,000 round",
-     "strength": "Strong"
+     "level": 26168.4,
+     "confluence": "H4 bull FVG 26,168–26,195 + H1 BOS level",
+     "strength": "Medium"
     }
    ],
    "liquidity": {
     "stops": [
-     "Buy stops: above 26,192 (equal H1 highs), 26,318 (PDH) and 26,562 (equal highs).",
-     "Sell stops: below 25,921 (equal lows), 25,643 (PWL) and 25,557 (Asia low).",
-     "Round numbers 26,000 and 25,500."
+     "Buy stops: 26,572 (Asia high), 26,735 (D1 swing high), 27,038–27,079 (H4 high/PWH), 27,000 round.",
+     "Sell stops: 26,494/26,477 (H1 lows), 26,407–26,410, 26,249 (Asia low), 26,195, 25,643 (PWL).",
+     "Round numbers 26,500 and 27,000."
     ],
-    "sentiment": "Risk sentiment fragile: AI-capex financing doubts and Fed hikes; the Nasdaq Composite fell 3% on 10 Dec and is only ~0.4% up for 2026 (as of 10 Dec). VIX elevated."
+    "sentiment": "COT not checked this run. Proxy: relief rally led by semis (SOX ~+7%, Nvidia +3.4% on an FT chip-deal report) but Nasdaq breadth was flat (1,617 up / 1,619 down) and 10y yields rose to ~4.89%: narrow, rate-sensitive rally."
    },
    "fundamentals": {
-    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec (unanimous), dots show two more hikes in 2027; US CPI 3.7% y/y in November. Next FOMC late January. Higher discount rates weigh on long-duration tech.",
-    "commodities": "Lower oil eases inflation pressure: a modest offset.",
-    "risk": "US retail sales 13:30 UTC today; a hot print keeps the hike path alive (bearish), a soft one supports a relief bid."
+    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec and its projections put the end-2027 median near 4.6% (more hikes); Bowman (16 Dec) flagged stalled disinflation. A hiking Fed caps long-duration tech multiples.",
+    "commodities": "None material directly; oil's rebound feeds inflation/yield worries.",
+    "risk": "DXY +0.7% to 106.6 on 16 Dec (21-month high); US 10y ~4.89% (+5 bp), 2y ~4.71%. Chip-led equity rally (Nasdaq 100 +2%) while European stocks fell ~1%. US Nov retail sales flat (control +0.7%), flash services PMI 51.7 vs 54.4. Today (WAT): BoE 13:00, ECB 14:15 (press conference ~15:45). Fri: BoJ ~04:00 WAT after Japan CPI. Watch 10y near 5%: a break above is the main headwind."
    },
    "scenarios": [
     {
      "name": "A",
-     "label": "Sell the retest of PDH",
+     "label": "Buy the pullback into 26,365–26,420",
      "prob": 60,
-     "side": "SELL",
-     "trigger_text": "Price taps 26,300 (PDH / H1 bearish FVG): sell on an M15 rejection",
+     "side": "BUY",
+     "trigger_text": "Price dips to 26,420 (0.236 fib + H1 bull FVG/PDH): buy on an M15 rejection",
      "trigger": {
       "tf": "H1",
-      "cond": "touch_above",
-      "level": 26300
+      "cond": "touch_below",
+      "level": 26420
      },
-     "entry": 26300,
-     "stop": 26560,
-     "t1": 25916,
-     "t2": 25643,
-     "rr": "T1 1.5R · T2 2.5R",
-     "invalidation": "H1 close above 26,560",
-     "invalidation_level": 26560
+     "entry": 26420,
+     "stop": 26240,
+     "t1": 26735,
+     "t2": 27040,
+     "rr": "T1 1.8R · T2 3.4R",
+     "invalidation": "H1 close below 26,240 (Asia low)",
+     "invalidation_level": 26240
     },
     {
      "name": "B",
-     "label": "Short squeeze extends",
+     "label": "Rebound fails below Asia low",
      "prob": 30,
-     "side": "BUY",
-     "trigger_text": "H1 close above 26,560 (through PDH and equal highs)",
-     "trigger": {
-      "tf": "H1",
-      "cond": "close_above",
-      "level": 26560
-     },
-     "entry": 26565,
-     "stop": 26250,
-     "t1": 27000,
-     "t2": 27189,
-     "rr": "T1 1.4R · T2 2.0R",
-     "invalidation": "H1 close back below 26,250",
-     "invalidation_level": 26250
-    },
-    {
-     "name": "C",
-     "label": "Black swan: Asia low gives way",
-     "prob": 10,
      "side": "SELL",
-     "trigger_text": "H1 close below 25,540 (Asia low + H4 FVG floor)",
+     "trigger_text": "H1 close below 26,240 breaks the Asia low and the H1 higher-low sequence",
      "trigger": {
       "tf": "H1",
       "cond": "close_below",
-      "level": 25540
+      "level": 26240
      },
-     "entry": 25530,
-     "stop": 25870,
-     "t1": 25000,
-     "t2": 24926,
-     "rr": "T1 1.6R · T2 1.8R",
-     "invalidation": "H1 close back above 25,870",
-     "invalidation_level": 25870
+     "entry": 26235,
+     "stop": 26420,
+     "t1": 25860,
+     "t2": 25643,
+     "rr": "T1 2.0R · T2 3.2R",
+     "invalidation": "H1 close back above 26,420",
+     "invalidation_level": 26420
+    },
+    {
+     "name": "C",
+     "label": "Squeeze through the D1 swing high",
+     "prob": 10,
+     "side": "BUY",
+     "trigger_text": "H1 close above 26,740 takes out the D1 swing high (26,735)",
+     "trigger": {
+      "tf": "H1",
+      "cond": "close_above",
+      "level": 26740
+     },
+     "entry": 26745,
+     "stop": 26550,
+     "t1": 27040,
+     "t2": 27190,
+     "rr": "T1 1.5R · T2 2.3R",
+     "invalidation": "H1 close back below 26,550",
+     "invalidation_level": 26550
     }
    ],
    "execution": {
-    "session": "New York cash open 15:30 WAT and US retail sales 14:30 WAT carry the liquidity; London only for positioning.",
+    "session": "NY cash open 15:30–17:30 WAT has the liquidity; London 09:00–11:00 WAT for the pullback.",
     "avoid": [
-     "Do not chase the Asia squeeze long into 26,300.",
-     "Do not short at 25,900 into the H1 bullish FVG: let price come to the supply.",
-     "Size down: daily ATR is 2.7%."
+     "Don't chase above 26,572 with H1 RSI near 70.",
+     "Don't short ahead of 26,240 breaking: the H4/H1 trend is up.",
+     "Size down around BoE/ECB (13:00 / 14:15 WAT) — yields move the index."
     ]
    }
   },
   {
    "sym": "GBPJPY",
    "bias": "Bearish",
-   "key_level": "208.10 (PDH 208.11 / PWL 208.10 retest)",
-   "file": "GBPJPY-ASIA-TREND-20261216.html",
-   "summary": "Bearish below 208.10: GBPJPY trends lower into BoE (17 Dec) and a widely expected BoJ hike (18 Dec); sell rallies into 208.09–208.28.",
+   "key_level": "207.21–207.55 (H1 bear OB 206.88–207.21 + H4 bear FVG 207.29–207.42 + H1 bear FVG to 207.55)",
+   "summary": "Bearish below 207.72: price sits at 52-week lows into BoE today and an expected BoJ hike tomorrow; sell a retest of 207.30 for 206.70 and 206.37.",
+   "file": "GBPJPY-ASIA-TREND-20261217.html",
    "context": {
-    "volatility": "ATR(14) D1 ≈ 1.07 (0.52%); 5-day ATR 0.86× the 20-day: compressed ahead of BoE / BoJ. Asia range 207.42–207.83."
+    "volatility": "Price 206.964 vs open 206.893, high 207.1, low 206.701, prev close 206.866. Perf 5D -0.74%, 1M -0.55%, YTD -1.87%, 1Y -2.24%. ATR(14) D1 1.0972 (0.53%), H4 0.4544, H1 0.2138; 5D/20D ATR 0.92 — volatility quiet ahead of two central-bank events; Asia range 206.70–207.10."
    },
    "mtf": {
-    "monthly_weekly": "Monthly still bullish (2025 trend) but weekly bearish since September (CHoCH 209.56). Price 1.5% above the 52-week low 206.88; PML 207.02.",
-    "daily": "D1 BOS lower (208.10) on 14 Dec; below SMA 50/100/200 (209.96 / 210.39 / 212.62). RSI 40. Below the 0.236 retracement (208.61) of 213.76→207.02.",
-    "h4_h1": "H4 and H1 bearish (H1 CHoCH 207.64). H1 bearish OBs 208.09–208.28 and 208.33–208.55, H4 bearish FVG 208.34–208.38 above; H4 bullish FVG 207.40–207.61 being tested."
+    "monthly_weekly": "MN bearish CHoCH (206.88) in December; W1 bearish BOS (207.02, 14 Dec). Price at the 52-week low (206.37); 52-week high 219.57.",
+    "daily": "D1 bearish BOS 208.10 (14 Dec); below SMA50/100/200 (209.88 / 210.29 / 212.58). RSI 36. 0.236/0.382 of 213.76→206.37 at 208.12 / 209.20.",
+    "h4_h1": "H4 bearish (BOS 207.47, 16 Dec; low 206.37). H1 bull CHoCH 206.97 is a minor bounce; buy-side 206.97–206.99 swept. Supply stack: H1 bear OB 206.88–207.21, H4 bear FVG 207.29–207.42, H4 bear OB 207.54–208.05."
    },
    "levels": [
     {
      "type": "R1",
-     "level": 208.11,
-     "confluence": "PDH + PWL + H1 bearish OB 208.09–208.28",
-     "strength": "Strong"
+     "level": 207.21,
+     "confluence": "H1 bear OB top + Asia high 207.10",
+     "strength": "Medium"
     },
     {
      "type": "R2",
-     "level": 208.38,
-     "confluence": "H4 bearish FVG 208.34–208.38 + H1 OB 208.33–208.55",
-     "strength": "Medium"
+     "level": 207.55,
+     "confluence": "H4 bear FVG 207.29–207.42 + H1 bear FVG to 207.55 + H4 bear OB low 207.54",
+     "strength": "Strong"
     },
     {
      "type": "R3",
-     "level": 208.61,
-     "confluence": "0.236 fib + H1 OB 208.73–208.99 above",
-     "strength": "Medium"
+     "level": 207.83,
+     "confluence": "PDH 207.825 + buy-side 207.72; H4 bear OB to 208.05",
+     "strength": "Strong"
     },
     {
      "type": "S1",
-     "level": 207.42,
-     "confluence": "Asia low + H4 bullish FVG 207.40–207.61",
+     "level": 206.7,
+     "confluence": "Asia low",
      "strength": "Medium"
     },
     {
      "type": "S2",
-     "level": 207.02,
-     "confluence": "PML / D1 swing low",
+     "level": 206.37,
+     "confluence": "PDL = 52-week low + equal lows 206.38",
      "strength": "Strong"
     },
     {
      "type": "S3",
-     "level": 206.88,
-     "confluence": "52-week low",
-     "strength": "Strong"
+     "level": 205.6,
+     "confluence": "1× D1 ATR below the Asia low; 205.00 round below",
+     "strength": "Weak"
     }
    ],
    "liquidity": {
     "stops": [
-     "Buy stops: above 207.83 (Asia high), 207.93 (equal H1 highs) and 208.11 (PDH).",
-     "Sell stops: below 207.42 (Asia low), 207.02 (PML) and 206.88 (52-week low).",
-     "Round numbers 208.00 and 207.00."
+     "Buy stops: 207.10 (Asia high), 207.72/207.83 (H1 high/PDH), 208.10 (PWL).",
+     "Sell stops: 206.70 (Asia low), 206.38/206.37 (equal lows, 52-week low).",
+     "Round numbers 205.00 and 210.00."
     ],
-    "sentiment": "Yen bid into an expected BoJ hike; carry longs in GBPJPY at risk of an unwind if the BoJ is hawkish."
+    "sentiment": "COT not checked this run. Proxy: yen steadier ahead of the expected BoJ hike while sterling is at a 20-month low vs USD after soft UK CPI/PMIs."
    },
    "fundamentals": {
-    "central_banks": "BoE raised Bank Rate to 4.00% in November (8–1); next decision Thu 17 Dec, 12:00 UTC. BoJ at 1.25%, widely expected to hike to 1.5% on 17–18 Dec (Ueda signalled it).",
-    "commodities": "Lower oil helps Japan's terms of trade (yen-positive).",
-    "risk": "UK CPI today 07:00 UTC is the swing factor for BoE pricing; risk-off in equities (Nasdaq) strengthens the yen."
+    "central_banks": "BoE today 12:00 GMT (13:00 WAT): Bank Rate 4.00%, a 25 bp hike to 4.25% is the consensus (Reuters poll ~57%; markets 75–90%) but a split vote is expected (6-3 or 5-4) after Nov CPI 3.6% (vs 3.7% f'cast), core 2.8% and UK composite PMI 50.5 — dovish-hike risk. BoJ decides Fri 18 Dec (~04:00 WAT): a 25 bp hike to 1.50% widely expected, with ING eyeing 1.75% in March.",
+    "commodities": "Oil up on Hormuz tanker incidents worsens Japan's terms of trade (yen-negative) — a partial offset.",
+    "risk": "DXY +0.7% to 106.6 on 16 Dec (21-month high); US 10y ~4.89% (+5 bp), 2y ~4.71%. Chip-led equity rally (Nasdaq 100 +2%) while European stocks fell ~1%. US Nov retail sales flat (control +0.7%), flash services PMI 51.7 vs 54.4. A hawkish BoJ or MoF intervention talk (USDJPY ~162) is the downside tail; a 'hawkish hike' from the BoE the upside risk."
    },
    "scenarios": [
     {
      "name": "A",
-     "label": "Sell the retest of 208.10",
+     "label": "Sell the retest of 207.30 supply",
      "prob": 60,
      "side": "SELL",
-     "trigger_text": "Price taps 208.09 (PDH / H1 bearish OB): sell on an M15 rejection",
+     "trigger_text": "Price taps 207.30 (H4 bear FVG 207.29–207.42): sell on an M15 rejection",
      "trigger": {
       "tf": "H1",
       "cond": "touch_above",
-      "level": 208.09
+      "level": 207.3
      },
-     "entry": 208.1,
-     "stop": 208.4,
-     "t1": 207.47,
-     "t2": 207.02,
-     "rr": "T1 2.1R · T2 3.6R",
-     "invalidation": "H1 close above 208.40",
-     "invalidation_level": 208.4
+     "entry": 207.32,
+     "stop": 207.72,
+     "t1": 206.7,
+     "t2": 206.37,
+     "rr": "T1 1.5R · T2 2.4R",
+     "invalidation": "H1 close above 207.72 (buy-side/above H1 OB)",
+     "invalidation_level": 207.72,
+     "note": "Event risk: BoE 13:00 WAT; avoid fresh entries 12:45–13:30 WAT."
     },
     {
      "name": "B",
-     "label": "Hawkish UK CPI squeeze",
+     "label": "Hawkish BoE squeeze above PDH",
      "prob": 30,
      "side": "BUY",
-     "trigger_text": "H1 close above 208.40 (through the OB and H4 FVG)",
+     "trigger_text": "H1 close above 207.83 (PDH) on a hawkish BoE",
      "trigger": {
       "tf": "H1",
       "cond": "close_above",
-      "level": 208.4
+      "level": 207.83
      },
-     "entry": 208.42,
-     "stop": 207.95,
-     "t1": 209.1,
-     "t2": 209.5,
-     "rr": "T1 1.4R · T2 2.3R",
-     "invalidation": "H1 close back below 207.95",
-     "invalidation_level": 207.95
+     "entry": 207.85,
+     "stop": 207.45,
+     "t1": 208.35,
+     "t2": 209.1,
+     "rr": "T1 1.2R · T2 3.1R",
+     "invalidation": "H1 close back below 207.45",
+     "invalidation_level": 207.45
     },
     {
      "name": "C",
-     "label": "Black swan: BoJ shock / intervention",
+     "label": "BoJ/intervention flush to new lows",
      "prob": 10,
      "side": "SELL",
-     "trigger_text": "H1 close below 206.85 (52-week low)",
+     "trigger_text": "H1 close below 206.35 (new 52-week low)",
      "trigger": {
       "tf": "H1",
       "cond": "close_below",
-      "level": 206.85
+      "level": 206.35
      },
-     "entry": 206.8,
-     "stop": 207.45,
-     "t1": 205.8,
+     "entry": 206.3,
+     "stop": 206.75,
+     "t1": 205.6,
      "t2": 205.0,
-     "rr": "T1 1.5R · T2 2.8R",
-     "invalidation": "H1 close back above 207.45",
-     "invalidation_level": 207.45
+     "rr": "T1 1.6R · T2 2.9R",
+     "invalidation": "H1 close back above 206.75",
+     "invalidation_level": 206.75
     }
    ],
    "execution": {
-    "session": "London 08:00–11:00 WAT (UK CPI at 08:00 WAT); Tokyo overnight 17–18 Dec for the BoJ.",
+    "session": "London 08:00–12:30 WAT for the retest; the BoE at 13:00 WAT sets the afternoon; Asia Fri (BoJ ~04:00 WAT) carries gap risk.",
     "avoid": [
-     "Do not short into 207.42–207.02 support at the low of the day.",
-     "No new positions in the minutes around UK CPI (08:00 WAT).",
-     "Do not hold large size through the BoJ decision (18 Dec)."
+     "Don't sell at 206.37–206.70: you'd be selling the 52-week-low stops.",
+     "Don't hold full size through the BoE print and overnight into BoJ.",
+     "Don't buy the minor H1 CHoCH under 207.55 supply."
     ]
    }
   },
   {
    "sym": "EURUSD",
    "bias": "Bearish",
-   "key_level": "1.0779 (PDH) / 1.0745–1.0762 supply",
-   "file": "EURUSD-ASIA-TREND-20261216.html",
-   "summary": "Bearish below 1.0779: EURUSD sits on its 52-week low (1.0722) in a clean downtrend; sell rallies into 1.0745–1.0762 ahead of the ECB on Thursday.",
+   "key_level": "1.0692–1.0712 (H4 bear FVG 1.0692–1.0701 + H1 bear OB 1.0693–1.0712)",
+   "summary": "Bearish below 1.0716 but oversold (D1 RSI 26) into the ECB: sell a retest of 1.0692 rather than chase the 1.0662 lows.",
+   "file": "EURUSD-ASIA-TREND-20261217.html",
    "context": {
-    "volatility": "ATR(14) D1 ≈ 0.0058 (0.54%); 5-day ATR 1.03× the 20-day. Asia range 1.0739–1.0763."
+    "volatility": "Price 1.06769 vs open 1.06709, high 1.06827, low 1.0667, prev close 1.06709. Perf 5D -0.78%, 1M -2.68%, YTD -9.1%, 1Y -9.63%. ATR(14) D1 0.0061233 (0.57%), H4 0.002326, H1 0.0009112; 5D/20D ATR 1.12 — volatility expanding (5D ATR 1.12× 20D); Asia range 1.0667–1.0683."
    },
    "mtf": {
-    "monthly_weekly": "Monthly CHoCH bearish (1.1324, October); weekly BOS lower; −8.6% YTD. 52-week low 1.0722 is being tested.",
-    "daily": "D1 BOS lower (1.0752) on 14 Dec; below SMA 50/100/200 (1.1021 / 1.1233 / 1.1389). RSI 31.9 (near oversold). Below the 0.236 retracement (1.0852).",
-    "h4_h1": "H4 BOS 1.0771; H1 CHoCH bearish 1.0758. H1 bearish FVG 1.0745–1.0756 and OB 1.0758–1.0762 just above; H1 bullish OB 1.0730–1.0743 under price."
+    "monthly_weekly": "MN bearish CHoCH (1.1324) and W1 BOS (1.1353); price at the 52-week low 1.0662 (52-week high 1.1849). Round 1.0500 below.",
+    "daily": "D1 bearish BOS 1.0752 (14 Dec); far below SMA50/100/200 (1.1010 / 1.1223 / 1.1384). RSI 25.8 — oversold. 0.236/0.382 of 1.1273→1.0662 at 1.0806 / 1.0895.",
+    "h4_h1": "H4 bearish (BOS 1.0722, low 1.0662). H1 bull CHoCH 1.0670 after the sweep of 1.0662 — a reflex bounce. Supply ladder: H4 bear FVG 1.0692–1.0701, H1 bear OB 1.0693–1.0712, H4 bear FVG 1.0713–1.0735, H4 bear OB 1.0746–1.0779."
    },
    "levels": [
     {
      "type": "R1",
-     "level": 1.0762,
-     "confluence": "H1 bearish FVG 1.0745–1.0756 + OB 1.0758–1.0762 + Asia high 1.0763",
+     "level": 1.0701,
+     "confluence": "H4 bear FVG 1.0692–1.0701 + H1 bear FVG 1.0692–1.0696",
      "strength": "Medium"
     },
     {
      "type": "R2",
-     "level": 1.0779,
-     "confluence": "PDH + H1 OB 1.0777–1.0783",
+     "level": 1.0735,
+     "confluence": "H4 bear FVG 1.0713–1.0735 + H1 bear OB 1.0710–1.0722",
      "strength": "Strong"
     },
     {
      "type": "R3",
-     "level": 1.0807,
-     "confluence": "H4 bearish FVG 1.0792–1.0807",
-     "strength": "Medium"
-    },
-    {
-     "type": "S1",
-     "level": 1.0722,
-     "confluence": "PDL + 52-week low",
+     "level": 1.0763,
+     "confluence": "PDH + equal H1 highs 1.0746 + H4 bear OB 1.0746–1.0779",
      "strength": "Strong"
     },
     {
+     "type": "S1",
+     "level": 1.0667,
+     "confluence": "Asia low + H1 bull FVG 1.0673",
+     "strength": "Weak"
+    },
+    {
      "type": "S2",
-     "level": 1.07,
-     "confluence": "Round number",
-     "strength": "Medium"
+     "level": 1.0662,
+     "confluence": "PDL = 52-week low (sell-side liquidity)",
+     "strength": "Strong"
     },
     {
      "type": "S3",
-     "level": 1.065,
-     "confluence": "Extension target (1× daily ATR below the low)",
-     "strength": "Weak"
+     "level": 1.06,
+     "confluence": "Psychological round level; 1.0500 major round below",
+     "strength": "Medium"
     }
    ],
    "liquidity": {
     "stops": [
-     "Buy stops: above 1.0746 (equal H1 highs), 1.0763 (Asia high) and 1.0779 (PDH).",
-     "Sell stops: below 1.0722 (PDL / 52-week low) — the obvious pool — then 1.0700.",
-     "Round numbers 1.0750 and 1.0700."
+     "Buy stops: 1.0683 (Asia high), 1.0713, 1.0746 (equal H1 highs), 1.0763 (PDH).",
+     "Sell stops: 1.0667 (Asia low), 1.0662 (52-week low) — the obvious pool.",
+     "Round numbers 1.0500 and 1.1000."
     ],
-    "sentiment": "Positioning short EUR is crowded near the year low; RSI ~32 raises squeeze risk on any hawkish ECB surprise."
+    "sentiment": "COT not checked this run. Proxy: DXY at a 21-month high, EUR −0.9% on 16 Dec after a soft euro-area flash PMI (51.3 vs 52.0; France 46.0). Oversold — short-covering risk around the ECB."
    },
    "fundamentals": {
-    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec (unanimous), dots show two more hikes in 2027; US CPI 3.7% y/y in November. Next FOMC late January. ECB deposit rate 2.50% (held 29 Oct, two hikes in 2026); decision Thu 17 Dec — a December hike was ~65% priced after October; Lagarde steps down 7 Feb 2027.",
-    "commodities": "Lower oil eases the euro area's energy-import bill (mildly EUR-positive).",
-    "risk": "DXY firm on Fed hikes. US retail sales today 13:30 UTC; ECB 17 Dec is the event risk."
+    "central_banks": "ECB today 13:15 UTC (14:15 WAT; press ~15:45 WAT) with new staff projections; consensus is a 25 bp hike (Reuters poll: deposit rate 2.50%→2.75%; one calendar shows 2.65%→2.90% — sources disagree on the level). Fed hiked 25 bp to 4.00–4.25% on 9 Dec and its projections put the end-2027 median near 4.6% (more hikes); Bowman (16 Dec) flagged stalled disinflation. Rate differential still favours USD.",
+    "commodities": "Higher oil (Hormuz) hurts the euro area's terms of trade — mild EUR negative.",
+    "risk": "DXY +0.7% to 106.6 on 16 Dec (21-month high); US 10y ~4.89% (+5 bp), 2y ~4.71%. Chip-led equity rally (Nasdaq 100 +2%) while European stocks fell ~1%. US Nov retail sales flat (control +0.7%), flash services PMI 51.7 vs 54.4. A hawkish ECB (guidance for more) is the upside risk to the short."
    },
    "scenarios": [
     {
      "name": "A",
-     "label": "Sell the retest of supply",
+     "label": "Sell the retest of 1.0692 supply",
      "prob": 60,
      "side": "SELL",
-     "trigger_text": "Price taps 1.0756 (H1 bearish FVG / OB): sell on an M15 rejection",
+     "trigger_text": "Price taps 1.0692 (H4 bear FVG/H1 OB): sell on an M15 rejection",
      "trigger": {
       "tf": "H1",
       "cond": "touch_above",
-      "level": 1.0756
+      "level": 1.0692
      },
-     "entry": 1.0757,
-     "stop": 1.0785,
-     "t1": 1.0722,
-     "t2": 1.07,
-     "rr": "T1 1.3R · T2 2.0R",
-     "invalidation": "H1 close above 1.0785",
-     "invalidation_level": 1.0785
+     "entry": 1.0694,
+     "stop": 1.0716,
+     "t1": 1.0662,
+     "t2": 1.0631,
+     "rr": "T1 1.5R · T2 2.9R",
+     "invalidation": "H1 close above 1.0716",
+     "invalidation_level": 1.0716,
+     "note": "ECB at 14:15 WAT: avoid fresh entries 14:00–16:00 WAT."
     },
     {
      "name": "B",
-     "label": "Short squeeze above PDH",
+     "label": "Hawkish ECB short squeeze",
      "prob": 30,
      "side": "BUY",
-     "trigger_text": "H1 close above 1.0790",
+     "trigger_text": "H1 close above 1.0735 (clears the 1.0713–1.0735 H4 FVG)",
      "trigger": {
       "tf": "H1",
       "cond": "close_above",
-      "level": 1.079
+      "level": 1.0735
      },
-     "entry": 1.0792,
-     "stop": 1.076,
-     "t1": 1.0857,
-     "t2": 1.0876,
-     "rr": "T1 2.0R · T2 2.6R",
-     "invalidation": "H1 close back below 1.0760",
-     "invalidation_level": 1.076
+     "entry": 1.0737,
+     "stop": 1.0712,
+     "t1": 1.0763,
+     "t2": 1.079,
+     "rr": "T1 1.0R · T2 2.1R",
+     "invalidation": "H1 close back below 1.0712",
+     "invalidation_level": 1.0712
     },
     {
      "name": "C",
-     "label": "Black swan: year low breaks hard",
+     "label": "Dovish ECB / dollar spike breaks the year low",
      "prob": 10,
      "side": "SELL",
-     "trigger_text": "H1 close below 1.0715 (through the 52-week low)",
+     "trigger_text": "H4 close below 1.0655 (below the 52-week low)",
      "trigger": {
-      "tf": "H1",
+      "tf": "H4",
       "cond": "close_below",
-      "level": 1.0715
+      "level": 1.0655
      },
-     "entry": 1.0712,
-     "stop": 1.0745,
-     "t1": 1.065,
-     "t2": 1.06,
-     "rr": "T1 1.9R · T2 3.4R",
-     "invalidation": "H1 close back above 1.0745",
-     "invalidation_level": 1.0745
+     "entry": 1.0652,
+     "stop": 1.0682,
+     "t1": 1.06,
+     "t2": 1.055,
+     "rr": "T1 1.7R · T2 3.4R",
+     "invalidation": "H4 close back above 1.0682",
+     "invalidation_level": 1.0682
     }
    ],
    "execution": {
-    "session": "London 08:00–11:00 WAT and the London/NY overlap 14:00–17:00 WAT.",
+    "session": "London 08:00–11:00 WAT for the retest; ECB 14:15/15:45 WAT and NY 14:30–17:00 WAT give the big move.",
     "avoid": [
-     "Do not sell at 1.0722 into the 52-week low with RSI near 30: wait for the rally.",
-     "Do not buy the low without an H1 close back above 1.0779.",
-     "Flatten or reduce before the ECB (Thu 14:15 WAT)."
+     "Don't sell 1.0662–1.0667 at the lows with D1 RSI 26.",
+     "Don't fade the ECB press conference in the first 15 minutes.",
+     "Don't buy below 1.0735 without the H1 close."
     ]
    }
   },
   {
    "sym": "USOIL",
    "bias": "Bearish",
-   "key_level": "77.45 (PDH) / 76.96–77.03 H1 bearish FVG",
-   "file": "USOIL-ASIA-RANGE-20261216.html",
-   "summary": "Bearish below 77.45: WTI is de-rating on US–Iran de-escalation; the Asia bounce off 75.19 is a sell into 76.95–77.45.",
+   "key_level": "80.2–80.9 (D1 BOS level 80.215 + H4 bear FVG 79.51–80.52 + H4 bear FVG 80.64–80.91)",
+   "summary": "Bearish below 81.0 on the daily, but the H1 is overbought after a geopolitics-led squeeze: sell the 80.2–80.9 supply, not the current price.",
+   "file": "USOIL-ASIA-RANGE-20261217.html",
    "context": {
-    "volatility": "ATR(14) D1 ≈ 2.56 (3.4%); 5-day ATR 0.76× the 20-day after last week's −7% slide. Asia range 75.43–76.31."
+    "volatility": "Price 79.483 vs open 78.322, high 79.531, low 78.175, prev close 78.326. Perf 5D -1.32%, 1M -3.83%, YTD 38.72%, 1Y 20.45%. ATR(14) D1 2.5953 (3.27%), H4 0.9182, H1 0.3996; 5D/20D ATR 0.8 — volatility subdued vs 20D (0.80×) despite +3.5% on 16 Dec and +1.5% in Asia; Asia range 78.18–79.53."
    },
    "mtf": {
-    "monthly_weekly": "Monthly still bullish from the war spike (113 high) but weekly bearish since the 86.31 CHoCH (16 Nov). +33% YTD, −8.5% in a month.",
-    "daily": "D1 BOS lower (80.22) on 11 Dec; below SMA 50/100/200 (87.9 / 89.5 / 87.0). RSI 30.6 — oversold. Below the 0.236 retracement (82.0) of 104.0→75.2.",
-    "h4_h1": "H4 bearish; H1 bullish CHoCH (76.01) after the equal lows at 75.21–75.22 (PDL / PWL) were swept and reclaimed. H1 bearish FVG 76.96–77.03, equal highs 77.45–77.76 above; H1 bullish FVGs 75.63–75.76 and 76.04–76.12 below."
+    "monthly_weekly": "MN bullish (CHoCH 76.28, March) but W1 bearish CHoCH 86.31 (16 Nov). Weekly range PWL 75.22 – PWH 84.08.",
+    "daily": "D1 bearish BOS 80.215 (11 Dec), low 75.19; below SMA50/100/200 (87.51 / 89.43 / 86.94). RSI 40. 0.236 of 104.03→75.19 at 82.00.",
+    "h4_h1": "H4 bullish CHoCH 77.45 (16 Dec), H1 BOS 78.47 and M15 BOS 79.53; H1 RSI 81 — overbought. Price at the base of H4 bear FVG 79.51–80.52; next H4 bear FVG 80.64–80.91 and H4 bear OB 80.91–81.84. Bull FVGs 78.77–79.15 and 77.81–78.21 below."
    },
    "levels": [
     {
      "type": "R1",
-     "level": 77.03,
-     "confluence": "H1 bearish FVG 76.96–77.03 + H4 FVG 76.83–76.85",
-     "strength": "Medium"
+     "level": 80.215,
+     "confluence": "D1 BOS level + H4 bear FVG 79.51–80.52 + 80.00 round",
+     "strength": "Strong"
     },
     {
      "type": "R2",
-     "level": 77.45,
-     "confluence": "PDH + equal H1 highs 77.45–77.76",
+     "level": 80.912,
+     "confluence": "H4 bear FVG 80.64–80.91 + H4 bear OB 80.91–81.84",
      "strength": "Strong"
     },
     {
      "type": "R3",
-     "level": 79.49,
-     "confluence": "H4 bearish FVG 78.08–79.49",
-     "strength": "Medium"
-    },
-    {
-     "type": "S1",
-     "level": 75.93,
-     "confluence": "H1 swing low + H1 bullish FVG",
-     "strength": "Weak"
-    },
-    {
-     "type": "S2",
-     "level": 75.19,
-     "confluence": "PDL + PWL equal lows (swept and reclaimed)",
+     "level": 81.96,
+     "confluence": "Buy-side 81.76–81.96 + 0.236 fib 82.00 + month open 81.90",
      "strength": "Strong"
     },
     {
+     "type": "S1",
+     "level": 79.15,
+     "confluence": "H1 bull FVG 78.77–79.15",
+     "strength": "Medium"
+    },
+    {
+     "type": "S2",
+     "level": 78.175,
+     "confluence": "Asia low + H4 bull FVG 77.81–78.21",
+     "strength": "Medium"
+    },
+    {
      "type": "S3",
-     "level": 73.5,
-     "confluence": "W1 swing low",
+     "level": 77.17,
+     "confluence": "H1 swing low + H4 bull FVG 76.61–77.17",
      "strength": "Medium"
     }
    ],
    "liquidity": {
     "stops": [
-     "Buy stops: above 77.45–77.76 (equal H1 highs / PDH).",
-     "Sell stops: below 75.19–75.22 (PDL / PWL, already raided once) and 73.50.",
-     "Round numbers 77.00, 76.00 and 75.00."
+     "Buy stops: 79.53 (Asia high), 80.0 round, 81.76–81.96 cluster (H1 highs).",
+     "Sell stops: 78.18 (Asia low), 77.17, 76.93/76.77, 75.22 (PWL).",
+     "Round numbers 80.00 and 78.00."
     ],
-    "sentiment": "Geopolitical risk premium being unwound (US–Iran peace hopes, House vote to curb the war); US crude inventories rose 2.4 mb (week to 4 Dec)."
+    "sentiment": "COT not checked this run. Proxy: risk premium rebuilt on Hormuz tanker incidents and US–Iran tension plus a surprise EIA crude draw (−2.07 mb) — but OPEC cut 2026 demand growth to 0.12 mb/d and the IEA sees a surplus, so rallies are supply-shock driven, not demand."
    },
    "fundamentals": {
-    "central_banks": "Fed hiked 25 bp to 4.00–4.25% on 9 Dec (unanimous), dots show two more hikes in 2027; US CPI 3.7% y/y in November. Next FOMC late January. Higher US rates weigh on demand expectations.",
-    "commodities": "OPEC+ held December quotas; the 2027 framework is the swing factor as Gulf flows normalise; forecasters warn of excess supply in 2027.",
-    "risk": "Headline risk both ways: any breakdown in US–Iran talks re-prices the premium fast (scenario B). EIA inventories Wednesday 15:30 UTC."
+    "central_banks": "Fed hikes and a 21-month-high dollar are a headwind for USD-priced crude. Today (WAT): BoE 13:00, ECB 14:15 (press conference ~15:45). Fri: BoJ ~04:00 WAT after Japan CPI.",
+    "commodities": "OPEC Dec MOMR: 2026 demand growth cut to 0.12 mb/d (7th cut), Saudi Nov output 9.30 mb/d (−12% m/m); OPEC+ output +0.11 mb/d to ~41.45 mb/d. IEA: 2026 demand −2.7 mb/d, surplus into 2027. EIA week to 11 Dec: crude −2.07 mb vs a forecast build, gasoline +3.1 mb.",
+    "risk": "Geopolitics: tanker struck ~96 nm east of Ras Al Khafji (16 Dec), ongoing Strait of Hormuz incidents. DXY +0.7% to 106.6 on 16 Dec (21-month high); US 10y ~4.89% (+5 bp), 2y ~4.71%. Chip-led equity rally (Nasdaq 100 +2%) while European stocks fell ~1%. US Nov retail sales flat (control +0.7%), flash services PMI 51.7 vs 54.4."
    },
    "scenarios": [
     {
      "name": "A",
-     "label": "Sell the bounce into supply",
+     "label": "Sell the retest of 80.2 supply",
      "prob": 60,
      "side": "SELL",
-     "trigger_text": "Price taps 76.95 (H1 bearish FVG): sell on an M15 rejection",
+     "trigger_text": "Price taps 80.20 (D1 BOS level inside the H4 bear FVG): sell on an M15 rejection",
      "trigger": {
       "tf": "H1",
       "cond": "touch_above",
-      "level": 76.95
+      "level": 80.2
      },
-     "entry": 76.95,
-     "stop": 77.55,
-     "t1": 75.95,
-     "t2": 75.19,
-     "rr": "T1 1.7R · T2 2.9R",
-     "invalidation": "H1 close above 77.55",
-     "invalidation_level": 77.55
+     "entry": 80.25,
+     "stop": 81.0,
+     "t1": 79.15,
+     "t2": 78.2,
+     "rr": "T1 1.5R · T2 2.7R",
+     "invalidation": "H1 close above 81.00 (through both H4 bear FVGs)",
+     "invalidation_level": 81.0
     },
     {
      "name": "B",
-     "label": "Geopolitical re-bid",
+     "label": "Geopolitical breakout",
      "prob": 30,
      "side": "BUY",
-     "trigger_text": "H1 close above 77.80 (through PDH and the equal highs)",
+     "trigger_text": "H1 close above 81.00 on further Gulf escalation",
      "trigger": {
       "tf": "H1",
       "cond": "close_above",
-      "level": 77.8
+      "level": 81.0
      },
-     "entry": 77.82,
-     "stop": 77.1,
-     "t1": 78.8,
-     "t2": 79.5,
-     "rr": "T1 1.4R · T2 2.3R",
-     "invalidation": "H1 close back below 77.10",
-     "invalidation_level": 77.1
+     "entry": 81.05,
+     "stop": 80.3,
+     "t1": 81.95,
+     "t2": 83.35,
+     "rr": "T1 1.2R · T2 3.1R",
+     "invalidation": "H1 close back below 80.30",
+     "invalidation_level": 80.3
     },
     {
      "name": "C",
-     "label": "Black swan: glut repricing",
+     "label": "De-escalation unwind",
      "prob": 10,
      "side": "SELL",
-     "trigger_text": "H1 close below 75.10 (PDL / PWL break)",
+     "trigger_text": "H1 close below 78.10 (below the Asia low)",
      "trigger": {
       "tf": "H1",
       "cond": "close_below",
-      "level": 75.1
+      "level": 78.1
      },
-     "entry": 75.05,
-     "stop": 75.8,
-     "t1": 74.0,
-     "t2": 73.5,
-     "rr": "T1 1.4R · T2 2.1R",
-     "invalidation": "H1 close back above 75.80",
-     "invalidation_level": 75.8
+     "entry": 78.05,
+     "stop": 78.8,
+     "t1": 77.17,
+     "t2": 76.38,
+     "rr": "T1 1.2R · T2 2.2R",
+     "invalidation": "H1 close back above 78.80",
+     "invalidation_level": 78.8
     }
    ],
    "execution": {
-    "session": "New York 14:00–19:00 WAT (EIA inventories 16:30 WAT); London for the first test of 76.95–77.45.",
+    "session": "London 09:00–12:00 WAT for the retest; NY 14:00–18:00 WAT on headlines.",
     "avoid": [
-     "Do not short the 75.2 lows with D1 RSI at 30.",
-     "Do not hold through EIA without a stop.",
-     "Size down: daily ATR is 3.4% and headlines move it 5%."
+     "Don't buy at 79.5–80.5 with H1 RSI above 80 into H4 supply.",
+     "Don't hold through unconfirmed Gulf headlines with a tight stop.",
+     "Don't short below 79 — that's chasing into H1 bull FVGs."
     ]
    }
   }
