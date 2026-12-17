@@ -12101,8 +12101,8 @@
 "ext": 173.221,
 "opp": 174.132,
 "t": 1797432361,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 1.43,
 "reach": false
 },
 {
@@ -13376,5 +13376,61 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.92857|1797465600|FAILED ACCEPTANCE",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 0,
+"entry": 0.92788,
+"stop": 0.9298620140170268,
+"ext": 0.92968,
+"opp": 0.92305,
+"t": 1797519660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDUSD|A|-1|1797519600",
+"sym": "NZDUSD",
+"sg": -1,
+"entry": 0.5324,
+"stop": 0.532685858967463,
+"tp1": 0.53114,
+"t": 1797519660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1797519600",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.54715,
+"stop": 1.5477416143263718,
+"tp1": 1.5455,
+"t": 1797519660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCHF|A|-1|1797519600",
+"sym": "EURCHF",
+"sg": -1,
+"entry": 0.93202,
+"stop": 0.9322638794218794,
+"tp1": 0.93046,
+"t": 1797519660,
+"status": "pending",
+"R": null
 }
 ]
