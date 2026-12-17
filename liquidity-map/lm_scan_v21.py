@@ -937,6 +937,9 @@ def main():
                 quiet = not LMC.get("context_cards", True)                 # off = PcJ's chat skips it; the second chat still gets it
                 r["amdx"] = amdx_lines(s, data, now)
                 if LMC.get("paused"): state[key] = now; continue
+                if (LMC.get("drop_weak_raid_reads", True) and stage != "RAID IN PROGRESS"
+                        and r["verdict"].startswith(("UNCLEAR", "CONTINUATION"))):     # 17 Dec 2026 (PcJ): live 7-17 Dec UNCLEAR 25% wins -21R,
+                    state[key] = now; print("weak read not sent:", key, r["verdict"][:40]); continue   # CONTINUATION 32% -5.6R
                 if telegram(raid_card(r, stage), a.dry_run, s, only="second" if quiet else None):
                     state[key] = now; sent += 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep

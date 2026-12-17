@@ -56,6 +56,29 @@ def card(r, test=False):
     return "\n".join(L_)
 
 
+def track(state, data, now, send):
+    """Live results of the cards sent (17 Dec 2026): the same trade as the card (entry at the card price, SL beyond the raid
+    extreme + 0.15 ATR, TP at TGT_R), resolved on closed M15 candles; 24 h max, then closed at the last close. Each close sends
+    one result line with the running record."""
+    T = state.get("track", [])
+    for x in T:
+        if x["status"] != "open" or x["sym"] not in data: continue
+        M = [b for b in data[x["sym"]][0]["M15"] if b["t"] >= x["t"] - (x["t"] % 900) and b["t"] + 900 <= now]
+        sg, e, st, tg = x["sg"], x["e"], x["st"], x["tgt"]; risk = (e - st) * sg; out = why = None
+        if risk <= 0: x["status"] = "void"; continue
+        for b in M:
+            if (sg == 1 and b["l"] <= st) or (sg == -1 and b["h"] >= st): out, why = -1.0, "stop hit"; break
+            if (sg == 1 and b["h"] >= tg) or (sg == -1 and b["l"] <= tg): out, why = round((tg - e) * sg / risk, 2), "TP hit"; break
+        if out is None and now - x["t"] > 24 * 3600 and M: out, why = round((M[-1]["c"] - e) * sg / risk, 2), "24 h close"
+        if out is None: continue
+        x.update(status="closed", R=out, closed=now)
+        done = [y["R"] for y in T if y["status"] == "closed"]
+        send("%s %s %s — %s, %+.2fR\nOPTION2 live record: %d closed · %d%% wins · %+.1fR" % (
+             "✅" if out > 0 else "❌", "BUY" if sg == 1 else "SELL", x["sym"], why, out,
+             len(done), round(100 * sum(r > 0 for r in done) / len(done)), sum(done)))
+    state["track"] = [x for x in T if x["status"] == "open" or x.get("closed", now) > now - 60 * 86400]
+
+
 def main():
     ap = argparse.ArgumentParser(); ap.add_argument("--dry-run", action="store_true"); ap.add_argument("--from-dir")
     a = ap.parse_args()
@@ -84,6 +107,8 @@ def main():
             held_ = NG.window(s, now)
             if NG.gate(state, key + "|card", card(r), s, send, now):
                 sent += 1
+                sg0 = -r["side"]; e0 = r["px"]; st0 = r["ext"] - sg0 * 0.15 * r["a1"]
+                state.setdefault("track", []).append(dict(key=key, sym=s, sg=sg0, e=e0, st=st0, tgt=e0 + TGT_R * (e0 - st0), t=now, status="open"))
                 if not held_ and not a.dry_run:                                     # FTMO prop account (prop_exec.py, system OPTION2, 2R target), 11 Dec 2026
                     sg = -r["side"]; e = r["px"]; st = r["ext"] - sg * 0.15 * r["a1"]
                     try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
@@ -95,6 +120,8 @@ def main():
                                     dict(sg=sg, entry=e, stop=st, tgt=e + TGT_R * (e - st)), key, now, system="OPTION2")
                     except Exception as ex: m_ = "💱 EXNESS %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
                     if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); send(m_)
+    try: track(state, data, now, send)
+    except Exception as ex: print("OPTION2 tracking failed:", type(ex).__name__, ex)
     if not state.get("intro5"):                                                  # one-time: pathway live + a test card
         txt = ("OPTION2 update: now also trades on the FTMO account (1% risk, 2R target, same guards as the other systems). Cards to your chat only; Dayo's feed and WEIGHTY unchanged.\n"
                f"Instruments: {', '.join(SYMS)} .\n"
