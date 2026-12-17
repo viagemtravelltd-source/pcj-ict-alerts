@@ -13018,8 +13018,8 @@
 "stop": 112.00493688332917,
 "tp1": 112.141,
 "t": 1797498061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 5.78
 },
 {
 "kind": "armed",
@@ -13032,5 +13032,25 @@
 "t": 1797498061,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|1|0.83685|1797465600|RETEST HELD",
+"sym": "EURGBP",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 0.837315,
+"stop": 0.8365644272593241,
+"ext": 0.83738,
+"opp": 0.83571,
+"t": 1797503460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
