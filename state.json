@@ -1603,7 +1603,17 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797633961
+"t": 1797634860
+},
+{
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1797631200|BSL",
+"kz": false,
+"line2": "H1 raid of H1 swing 45959.90 closed back at 00:00 WAT",
+"plan": true,
+"stage": "GET READY",
+"t": 1797634860
 },
 {
 "body": "",
@@ -1614,16 +1624,6 @@
 "plan": false,
 "stage": "GET READY",
 "t": 1797630361
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1797609600|BSL",
-"kz": false,
-"line2": "H1 raid of Asia high / low 45462.28 closed back at 18:00 WAT",
-"plan": true,
-"stage": "GET READY",
-"t": 1797615960
 },
 {
 "body": "Entry 44610.30 \u00b7 Stop 45546.99 \u00b7 Target 42736.92 (2R) \u2192 close 100% | Status: open",
@@ -1708,11 +1708,6 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
-"level": 45959.9,
-"side": "BSL"
-},
-{
 "kind": "PWH / PWL",
 "level": 45620.9,
 "side": "SSL"
@@ -1720,6 +1715,11 @@
 {
 "kind": "Asia high / low",
 "level": 45462.3,
+"side": "BSL"
+},
+{
+"kind": "H1 swing",
+"level": 45959.9,
 "side": "BSL"
 },
 {
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 45842.6,
+"price": 45679.3,
 "rng": {
 "hi": 47997.3,
 "lo": 42442.7,
@@ -1780,11 +1780,11 @@
 "level": 45620.94,
 "side": "SSL",
 "state": "opposite",
-"t": "Fri 18 Dec 23:00",
+"t": "Sat 19 Dec 00:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797633961,
+"t": 1797634860,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797633961
+"updated": 1797634860
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4029,7 +4029,8 @@
 "2026-12-14": 0.0,
 "2026-12-15": -2102.23,
 "2026-12-16": 1797.26,
-"2026-12-17": -282.75
+"2026-12-17": -282.75,
+"2026-12-18": -3026.81
 },
 "day": "2026-12-18",
 "day_start": 98407.4,
@@ -4233,8 +4234,8 @@
 "GBPUSD": "GBPUSD",
 "USDCAD": "USDCAD"
 },
-"track_day": "2026-12-18",
-"track_start": 99412.28
+"track_day": "2026-12-19",
+"track_start": 96385.47
 },
 "prop_on_notice": true,
 "scorecard_day": "2026-12-05",
