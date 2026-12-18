@@ -14295,7 +14295,7 @@
 "t": 1797584461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -14606,8 +14606,8 @@
 "stop": 1.4425041053794592,
 "tp1": 1.44808,
 "t": 1797602460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -14734,7 +14734,7 @@
 "stop": 161.78377166738045,
 "tp1": 161.527,
 "t": 1797606060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -14746,8 +14746,8 @@
 "stop": 2.388256091212489,
 "tp1": 2.39161,
 "t": 1797606060,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -14782,7 +14782,7 @@
 "stop": 86.60588266999808,
 "tp1": 86.345,
 "t": 1797606060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -14808,5 +14808,85 @@
 "t": 1797606960,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPUSD|-1|1.27728|1797588000|RETEST HELD",
+"sym": "GBPUSD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.27706,
+"stop": 1.2781894300511984,
+"ext": 1.27647,
+"opp": 1.28178,
+"t": 1797607860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|172.708|1797588000|RETEST HELD",
+"sym": "EURJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 172.666,
+"stop": 172.8229262606311,
+"ext": 172.578,
+"opp": 173.236,
+"t": 1797607860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCAD|-1|0.77165|1797588000|RETEST HELD",
+"sym": "NZDCAD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 6,
+"entry": 0.77139,
+"stop": 0.772079930084777,
+"ext": 0.77117,
+"opp": 0.773,
+"t": 1797607860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CHFJPY|-1|185.928|1797588000|RETEST HELD",
+"sym": "CHFJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 185.9805,
+"stop": 186.05366601834166,
+"ext": 185.811,
+"opp": 186.325,
+"t": 1797607860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
