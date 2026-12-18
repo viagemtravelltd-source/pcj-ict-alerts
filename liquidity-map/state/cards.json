@@ -14213,8 +14213,8 @@
 "ext": 2.38693,
 "opp": 2.40571,
 "t": 1797583560,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -14455,7 +14455,7 @@
 "t": 1797591661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -14564,5 +14564,49 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38999|1797552000|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 2.39069,
+"stop": 2.38611644438268,
+"ext": 2.3865,
+"opp": 2.40571,
+"t": 1797602460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1797602400",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.28006,
+"stop": 1.2811602004780795,
+"tp1": 1.2787899999999999,
+"t": 1797602460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1797602400",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.44318,
+"stop": 1.4425041053794592,
+"tp1": 1.44808,
+"t": 1797602460,
+"status": "pending",
+"R": null
 }
 ]
