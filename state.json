@@ -1596,16 +1596,6 @@
 "BTCUSD": {
 "alerts": [
 {
-"body": "Entry 45978.48 \u00b7 Stop 45335.02 \u00b7 Target 47265.39 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
-"key": "F|BTCUSD|1797630300",
-"kz": false,
-"line2": "NOT the plan setup (see checks)",
-"plan": false,
-"stage": "FIRED",
-"t": 1797635760
-},
-{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
 "key": "R|BTCUSD|1797631200|BSL",
@@ -1613,6 +1603,16 @@
 "line2": "H1 raid of H1 swing 45959.90 closed back at 00:00 WAT",
 "plan": true,
 "stage": "GET READY",
+"t": 1797636660
+},
+{
+"body": "Entry 45978.48 \u00b7 Stop 45335.02 \u00b7 Target 47265.39 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
+"key": "F|BTCUSD|1797630300",
+"kz": false,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
 "t": 1797635760
 },
 {
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 45685.9,
+"price": 45677.4,
 "rng": {
 "hi": 47997.3,
 "lo": 42442.7,
@@ -1784,7 +1784,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797635760,
+"t": 1797636660,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797635760
+"updated": 1797636660
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
