@@ -13650,8 +13650,8 @@
 "stop": 1.279720323377837,
 "tp1": 1.27741,
 "t": 1797552060,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -13671,7 +13671,7 @@
 "t": 1797553860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -13691,7 +13691,7 @@
 "t": 1797553860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -13712,5 +13712,57 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|104.187|1797552000|SWEPT",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 1,
+"entry": 104.0895,
+"stop": 104.25148547205687,
+"ext": 104.229,
+"opp": 103.502,
+"t": 1797555660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|45283.35|1797501600|FAILED ACCEPTANCE",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 45260.86,
+"stop": 46545.35951730796,
+"ext": 46458.51,
+"opp": 44747.13,
+"t": 1797555660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1797555600",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.54923,
+"stop": 1.5494566796362879,
+"tp1": 1.54715,
+"t": 1797555660,
+"status": "pending",
+"R": null
 }
 ]
