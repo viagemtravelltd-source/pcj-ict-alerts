@@ -25,6 +25,21 @@ PLANS = {"stellar_2step": (5.0, 10.0), "stellar_1step": (3.0, 6.0), "stellar_lit
 TRAILING = {"ftmo_1step"}
 
 
+def notify(text, label="🤖 [FTMO]\n"):
+    """FTMO-only messages to PcJ's chat (18 Dec 2026: every other signal alert is paused; FTMO order / skip / progress notices still go out).
+    Uses FTMO_TG_TOKEN / FTMO_TG_CHAT_ID (set in the workflows from the TG_* secrets); prints only when they are blank."""
+    import urllib.parse, urllib.request
+    tok, chat = os.environ.get("FTMO_TG_TOKEN", "").strip(), os.environ.get("FTMO_TG_CHAT_ID", "").strip()
+    text = label + text
+    if not (tok and chat): print("--- FTMO notice (not sent: FTMO_TG_* blank) ---\n" + text); return False
+    try:
+        d = urllib.parse.urlencode(dict(chat_id=chat, text=text[:4000], disable_web_page_preview="true")).encode()
+        r = json.load(urllib.request.urlopen(urllib.request.Request("https://api.telegram.org/bot%s/sendMessage" % tok, data=d), timeout=30))
+        return bool(r.get("ok"))
+    except Exception as e:
+        print("FTMO telegram send failed:", type(e).__name__, getattr(e, "code", "")); return False
+
+
 def server_offset(now, firm="FTMO"):
     """Hour offset of the firm's daily reset clock: FTMO = Prague CE(S)T (UTC+1 / +2), FundedNext = server GMT+2 / +3;
     summer time from the last Sunday of March to the last Sunday of October."""

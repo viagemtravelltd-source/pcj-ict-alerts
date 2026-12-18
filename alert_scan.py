@@ -384,7 +384,7 @@ def main():
     try:                                                                     # prop account housekeeping (weekend close); messages only if prop.report_telegram
         for m_ in PX.progress(sys.modules[__name__], CFG, state, NOW) + PX.housekeep(sys.modules[__name__], CFG, state, NOW):
             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_])
-            if CFG.get("prop", {}).get("report_telegram", False): send(m_)
+            if CFG.get("prop", {}).get("report_telegram", False): PX.notify(m_)
     except Exception as e: print("prop housekeeping failed:", type(e).__name__)
     for s, alerts, note in res:
         for a in alerts or []:
@@ -410,7 +410,7 @@ def main():
                         except Exception as e: m_ = "🤖 PROP %s — not placed: error %s" % (sy_, type(e).__name__)
                         if m_:
                             state.setdefault("prop", {}).setdefault("log", []).append([NOW, m_]); state["prop"]["log"] = state["prop"]["log"][-300:]
-                            if CFG.get("prop", {}).get("report_telegram", False): send(m_)
+                            if CFG.get("prop", {}).get("report_telegram", False): PX.notify(m_)
                             else: print(m_)
                     if (a["stage"] == "FIRED" or a["key"].startswith("PDE|")) and a.get("exec") and not held_:   # Exness live account (exness_exec.py), forex only
                         try: m_ = EX.run(CFG, state, sy_, a["exec"], a["key"], NOW, system="PD SWEEP" if a["key"].startswith("PDE|") else "ICT FIRED")

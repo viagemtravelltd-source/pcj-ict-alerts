@@ -36,10 +36,12 @@ jobs:
           PROP_MT_ACCOUNT_ID: ${{ secrets.PROP_MT_ACCOUNT_ID }}
           TG_BOT_TOKEN: ""   # muted 18 Dec 2026 at PcJ's request (no Telegram to his chat; trading unchanged)
           TG_CHAT_ID: ""
+          FTMO_TG_TOKEN: ${{ secrets.TG_BOT_TOKEN }}     # 18 Dec 2026: FTMO notices only (all other alerts paused)
+          FTMO_TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           EXNESS_METAAPI_TOKEN: ${{ secrets.EXNESS_METAAPI_TOKEN }}
           EXNESS_METAAPI_ACCOUNT: ${{ secrets.EXNESS_METAAPI_ACCOUNT }}
-          WA_PHONE: ${{ secrets.WA_PHONE }}
-          WA_APIKEY: ${{ secrets.WA_APIKEY }}
+          WA_PHONE: ""   # paused 18 Dec 2026 (signal alerts paused except FTMO)
+          WA_APIKEY: ""
           SHIFT_MINUTES: ${{ github.event.inputs.shift_minutes || '330' }}
         run: |
           git config user.name "pcj-scanner"

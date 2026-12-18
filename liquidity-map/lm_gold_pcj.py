@@ -71,7 +71,7 @@ def main():
                 try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, SYM,
                                  dict(sg=c["sg"], entry=c["entry"], stop=c["stop"], tgt=c["T"][0]), key, now, system="WEIGHTY")
                 except Exception as e: m_ = "🤖 PROP %s (WEIGHTY) — not placed: error %s" % (SYM, type(e).__name__)
-                if m_: L.telegram(m_, False, SYM, only="pcj", label=LABEL + "\n")
+                if m_: PX.notify(m_)                                              # FTMO notice (18 Dec 2026: only FTMO reaches PcJ)
     # NO TRADE note (PcJ's directive, 10 Dec 2026): once a weekday, first scan from 9:00 PM WAT, when WEIGHTY sent nothing that day.
     wn = L.dt.datetime.fromtimestamp(now, L.WAT)
     if cfg.get("no_trade_note", True) and wn.weekday() < 5 and wn.hour >= 21 and "sent|" + today not in state and "notrade|" + today not in state:

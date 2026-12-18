@@ -46,6 +46,8 @@ jobs:
           LM_TG_CHAT_ID: ${{ secrets.LM_TG_CHAT_ID }}
           TG_BOT_TOKEN: ""   # muted 18 Dec 2026 at PcJ's request (no Telegram to his chat; trading unchanged)
           TG_CHAT_ID: ""
+          FTMO_TG_TOKEN: ${{ secrets.TG_BOT_TOKEN }}     # 18 Dec 2026: FTMO notices only (all other alerts paused)
+          FTMO_TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           EXNESS_METAAPI_TOKEN: ${{ secrets.EXNESS_METAAPI_TOKEN }}
           EXNESS_METAAPI_ACCOUNT: ${{ secrets.EXNESS_METAAPI_ACCOUNT }}
           LM_BALANCE: ${{ vars.LM_BALANCE }}

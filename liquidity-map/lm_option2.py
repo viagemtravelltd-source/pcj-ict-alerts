@@ -114,7 +114,7 @@ def main():
                     try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
                                      dict(sg=sg, entry=e, stop=st, tgt=e + TGT_R * (e - st)), key, now, system="OPTION2")
                     except Exception as ex: m_ = "🤖 PROP %s (OPTION2) — not placed: error %s" % (s, type(ex).__name__)
-                    if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); send(m_)
+                    if m_: print("EXEC:", m_.replace("\n", " | ")[:400]); PX.notify(m_)
                     try:                                                                # Exness live account (exness_exec.py): forex only (EURUSD here)
                         m_ = EX.run(json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, s,
                                     dict(sg=sg, entry=e, stop=st, tgt=e + TGT_R * (e - st)), key, now, system="OPTION2")
