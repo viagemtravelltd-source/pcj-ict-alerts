@@ -14698,7 +14698,7 @@
 "stop": 0.5356733243258227,
 "tp1": 0.53048,
 "t": 1797606060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -14827,7 +14827,7 @@
 "t": 1797607860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -14847,7 +14847,7 @@
 "t": 1797607860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -14865,9 +14865,9 @@
 "ext": 0.77117,
 "opp": 0.773,
 "t": 1797607860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -14885,8 +14885,92 @@
 "ext": 185.811,
 "opp": 186.325,
 "t": 1797607860,
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|111.879|1797588000|RETEST HELD",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 112.0455,
+"stop": 111.80843479693635,
+"ext": 112.121,
+"opp": 111.746,
+"t": 1797609660,
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|111.921|1797570000|RETEST HELD",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 112.0455,
+"stop": 111.85043479693636,
+"ext": 112.121,
+"opp": 111.636,
+"t": 1797609660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USOIL|1|81.37|1797552000|SWEPT",
+"sym": "USOIL",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 81.146,
+"stop": 81.49372292310075,
+"ext": 81.43,
+"opp": 78.175,
+"t": 1797609660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|CADJPY|A|1|1797609600",
+"sym": "CADJPY",
+"sg": 1,
+"entry": 112.025,
+"stop": 111.92883043908091,
+"tp1": 112.194,
+"t": 1797609660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|1|1797609600",
+"sym": "AUDJPY",
+"sg": 1,
+"entry": 104.377,
+"stop": 104.33788154653232,
+"tp1": 104.722,
+"t": 1797609660,
+"status": "pending",
+"R": null
 }
 ]
