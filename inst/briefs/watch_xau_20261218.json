@@ -1,0 +1,76 @@
+{
+ "id": "watch-xau-20261218",
+ "kind": "watch",
+ "title": "XAUUSD watch (18 Dec dashboard, expires 22:55 WAT tonight)",
+ "generated": 1797576977,
+ "expires": 1797630900,
+ "items": [
+  {
+   "sym": "XAUUSD",
+   "bias": "Bearish",
+   "key_level": "3,712.66",
+   "summary": "Bearish intraday inside the 3,613\u20133,854 D1 range: sell rallies into 3,688\u20133,713 while below 3,712.66.",
+   "scenarios": [
+    {
+     "name": "A",
+     "label": "Sell the Asian supply",
+     "prob": "Medium",
+     "side": "SELL",
+     "trigger_text": "Price tags 3,688 into the 3,688\u20133,700 supply; SELL only after a closed M15 bearish candle back below 3,688",
+     "trigger": {
+      "tf": "M15",
+      "cond": "touch_above",
+      "level": 3688.0
+     },
+     "entry": 3690.0,
+     "stop": 3716.61,
+     "t1": 3660.9,
+     "t2": 3641.3,
+     "rr": "T1 1.1R \u00b7 T2 1.8R",
+     "invalidation": "H1 close above 3,712.66",
+     "invalidation_level": 3712.66,
+     "note": "T1 is about 1R; the plan is valid on T2 (1.8R)"
+    },
+    {
+     "name": "B",
+     "label": "Sweep 3,641 and reclaim",
+     "prob": "Medium",
+     "side": "BUY",
+     "trigger_text": "Sweep below 3,641.28; BUY only after a closed M15 bullish candle back above 3,647",
+     "trigger": {
+      "tf": "M15",
+      "cond": "touch_below",
+      "level": 3641.0
+     },
+     "entry": 3648.2,
+     "stop": 3609.69,
+     "t1": 3690.0,
+     "t2": 3712.66,
+     "rr": "T1 1.1R \u00b7 T2 1.7R",
+     "invalidation": "H1 close below 3,613.44",
+     "invalidation_level": 3613.44,
+     "note": "Against the D1 trend: 0.5% risk. T1 is about 1R; the plan is valid on T2 (1.7R)"
+    },
+    {
+     "name": "C",
+     "label": "Range breakdown (tail)",
+     "prob": "Low",
+     "side": "SELL",
+     "trigger_text": "H4 closes below 3,605.0; SELL the retest of 3,606\u20133,613 after a closed M15 bearish rejection",
+     "trigger": {
+      "tf": "H4",
+      "cond": "close_below",
+      "level": 3605.0
+     },
+     "entry": 3612.0,
+     "stop": 3645.23,
+     "t1": 3570.68,
+     "t2": 3502.66,
+     "rr": "T1 1.2R \u00b7 T2 3.3R",
+     "invalidation": "H4 close back above 3,641.28",
+     "invalidation_level": 3641.28
+    }
+   ]
+  }
+ ]
+}

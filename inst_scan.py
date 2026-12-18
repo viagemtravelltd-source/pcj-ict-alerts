@@ -193,13 +193,16 @@ def facts(sym):
 
 
 # ------------------------------------------------------------------ brief delivery + triggers
+def pr(p): return ("%s%%" % p) if isinstance(p, (int, float)) else str(p)   # numeric prob -> "60%"; text likelihood as is
+
+
 def fmt_brief(B):
     L = ["%s — %s" % (B.get("title", "Institutional brief"), wat(B.get("generated", NOW), "%a %d %b %H:%M WAT")), "━━━━━━━━━━━━━━━━"]
     for it in B.get("items", []):
         L.append("%s %s — %s · key level %s" % ({"Bullish": "🟢", "Bearish": "🔴"}.get(it.get("bias"), "⚪"), it["sym"], it.get("bias", "?"), it.get("key_level", "?")))
         if it.get("summary"): L.append(it["summary"])
         for s in it.get("scenarios", []):
-            L.append("  %s (%s%%) %s: %s → E %s · SL %s · T1 %s · T2 %s · %s" % (s.get("name"), s.get("prob"), s.get("side"), s.get("trigger_text", ""),
+            L.append("  %s (%s) %s: %s → E %s · SL %s · T1 %s · T2 %s · %s" % (s.get("name"), pr(s.get("prob")), s.get("side"), s.get("trigger_text", ""),
                      s.get("entry"), s.get("stop"), s.get("t1"), s.get("t2"), s.get("rr", "")))
         L.append("")
     if B.get("link"): L.append("Dashboards: %s" % B["link"])
@@ -232,7 +235,7 @@ def check_triggers(B, st, cache):
             rr = lambda t: ("%.1fR" % (abs(float(t) - p) / abs(p - stp))) if (t and stp and p != stp) else "?"
             late = stp is not None and ((s.get("side") == "BUY" and p <= stp) or (s.get("side") == "SELL" and p >= stp))
             txt = "\n".join([
-                "%s %s %s — scenario %s triggered (%s%%)" % ("🟢" if s.get("side") == "BUY" else "🔴", s.get("side"), sym, s.get("name"), s.get("prob")),
+                "%s %s %s — scenario %s triggered (%s)" % ("🟢" if s.get("side") == "BUY" else "🔴", s.get("side"), sym, s.get("name"), pr(s.get("prob"))),
                 "━━━━━━━━━━━━━━━━",
                 "Trigger: %s (%s %s %s at %s WAT)" % (s.get("trigger_text", ""), tf, cond.replace("_", " "), lv, wat(hit["e"], "%H:%M")),
                 "Now ≈ %s · plan entry %s" % (px(p), s.get("entry")),
@@ -268,6 +271,18 @@ def main():
             if st.get("brief_sent") != B["id"]:
                 if A.send(fmt_brief(B)): st["brief_sent"] = B["id"]
             if not weekend: print("inst triggers sent:", check_triggers(B, st, {}))
+        # Ad-hoc watches (18 Dec 2026): inst/briefs/watch_*.json use the latest.json schema plus "expires" (unix s). They are checked
+        # alongside the scheduled brief, so a new brief never replaces them; announced once when armed, ignored after expiry.
+        import glob
+        st.setdefault("watch_sent", {})
+        for wf in sorted(glob.glob(os.path.join(BDIR, "watch_*.json"))):
+            try: W = json.load(open(wf))
+            except Exception as e: print("watch", wf, "unreadable", e); continue
+            if not W.get("id") or float(W.get("expires", 0)) < NOW: continue
+            if W["id"] not in st["watch_sent"]:
+                if A.send(fmt_brief(W)): st["watch_sent"][W["id"]] = NOW
+            if not weekend: print("watch", W["id"], "triggers sent:", check_triggers(W, st, {}))
+        st["watch_sent"] = {k: v for k, v in st["watch_sent"].items() if v > NOW - 14 * 86400}
         st["done"] = {k: v for k, v in st["done"].items() if v.get("t", 0) > NOW - 14 * 86400}
     finally:
         if A.HDR and os.path.exists(A.HDR): os.remove(A.HDR)
