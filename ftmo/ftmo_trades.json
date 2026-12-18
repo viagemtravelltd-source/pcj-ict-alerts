@@ -1,23 +1,7 @@
 {
-"updated": 1797581761,
+"updated": 1797582660,
 "source": "ICT v2.4 FIRED (bias + killzone), news-held cards excluded",
 "signals": [
-{
-"T": [
-1.067312217499762
-],
-"created": 1797408961,
-"entry": 1.073,
-"exp": 1797416161,
-"id": "F|EURUSD|1797408000",
-"kind": "ICT FIRED",
-"risk": 0.0028438912501189684,
-"rp": 0.5,
-"sg": -1,
-"status": "expired",
-"stop": 1.075843891250119,
-"sym": "EURUSD"
-},
 {
 "T": [
 1.4508128439838632
@@ -65,6 +49,22 @@
 "status": "expired",
 "stop": 1.4432633254621514,
 "sym": "USDCAD"
+},
+{
+"id": "F|BTCUSD|1797581700",
+"sym": "BTCUSD",
+"sg": -1,
+"kind": "ICT FIRED",
+"entry": 44610.3,
+"stop": 45546.9904446431,
+"risk": 936.6904446430999,
+"rp": 0.5,
+"T": [
+42736.9191107138
+],
+"created": 1797582660,
+"exp": 1797589860,
+"status": "pending"
 }
 ]
 }
