@@ -16,8 +16,8 @@ jobs:
         env:
           MT_API_KEY: ${{ secrets.MT_API_KEY }}
           MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
-          TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
-          TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
+          TG_BOT_TOKEN: ""   # muted 18 Dec 2026 at PcJ's request (no Telegram to his chat; trading unchanged)
+          TG_CHAT_ID: ""
         run: python3 -I cake_scan.py || echo "cake scan failed"
       - name: Commit
         run: |
