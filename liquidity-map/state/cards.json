@@ -14005,8 +14005,8 @@
 "ext": 86.204,
 "opp": 86.405,
 "t": 1797568260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -14040,5 +14040,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|-1|160.913|1797570000|FAILED ACCEPTANCE",
+"sym": "USDJPY",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 161.1,
+"stop": 160.7381878429061,
+"ext": 160.771,
+"opp": 161.402,
+"t": 1797577260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1797577200",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 2.00227,
+"stop": 2.001481021601598,
+"tp1": 2.00304,
+"t": 1797577260,
+"status": "pending",
+"R": null
 }
 ]
