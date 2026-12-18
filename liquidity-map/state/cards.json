@@ -14070,8 +14070,8 @@
 "stop": 2.001481021601598,
 "tp1": 2.00304,
 "t": 1797577260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.98
 },
 {
 "kind": "armed",
@@ -14127,7 +14127,7 @@
 "t": 1797580860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -14176,5 +14176,25 @@
 "t": 1797580860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|CADCHF|-1|0.60011|1797552000|RETEST HELD",
+"sym": "CADCHF",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 6,
+"cs": 3,
+"entry": 0.60076,
+"stop": 0.6003952929079583,
+"ext": 0.59974,
+"opp": 0.60405,
+"t": 1797582661,
+"status": "void",
+"R": null,
+"reach": null
 }
 ]
