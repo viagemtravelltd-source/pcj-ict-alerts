@@ -13781,8 +13781,8 @@
 "ext": 0.86576,
 "opp": 0.87377,
 "t": 1797557460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -13955,7 +13955,7 @@
 "t": 1797566461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -14106,7 +14106,7 @@
 "stop": 86.4288996538959,
 "tp1": 86.274,
 "t": 1797578160,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -14194,6 +14194,26 @@
 "opp": 0.60405,
 "t": 1797582661,
 "status": "void",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38999|1797552000|RETEST HELD",
+"sym": "GBPNZD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 7,
+"cs": 3,
+"entry": 2.3874,
+"stop": 2.391246046208177,
+"ext": 2.38693,
+"opp": 2.40571,
+"t": 1797583560,
+"status": "open",
 "R": null,
 "reach": null
 }
