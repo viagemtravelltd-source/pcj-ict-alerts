@@ -13903,7 +13903,7 @@
 "t": 1797562861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -13916,5 +13916,25 @@
 "t": 1797562861,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.97997|1797552000|RETEST HELD",
+"sym": "GBPAUD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 3,
+"entry": 1.979895,
+"stop": 1.9811521444981832,
+"ext": 1.97911,
+"opp": 1.99681,
+"t": 1797565560,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
