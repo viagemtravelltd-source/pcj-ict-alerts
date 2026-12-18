@@ -1603,7 +1603,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797632161
+"t": 1797633061
 },
 {
 "body": "",
@@ -1638,18 +1638,18 @@
 ],
 "arrays": [
 {
-"dir": "bearish",
-"hi": 47400.1,
-"kind": "FVG",
-"lo": 46139.0,
-"tf": "D1"
-},
-{
 "dir": "bullish",
 "hi": 44996.5,
 "kind": "FVG",
 "lo": 44866.2,
 "tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 47400.1,
+"kind": "FVG",
+"lo": 46139.0,
+"tf": "D1"
 },
 {
 "dir": "bearish",
@@ -1708,14 +1708,14 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
-"level": 45959.9,
-"side": "BSL"
-},
-{
 "kind": "PWH / PWL",
 "level": 45620.9,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 45959.9,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 45905.7,
+"price": 45760.3,
 "rng": {
 "hi": 47997.3,
 "lo": 42442.7,
@@ -1784,7 +1784,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797632161,
+"t": 1797633061,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797632161
+"updated": 1797633061
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
