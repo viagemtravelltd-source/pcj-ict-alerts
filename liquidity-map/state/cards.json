@@ -14039,7 +14039,7 @@
 "t": 1797576361,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -14070,6 +14070,42 @@
 "stop": 2.001481021601598,
 "tp1": 2.00304,
 "t": 1797577260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURUSD|A|-1|1797577200",
+"sym": "EURUSD",
+"sg": -1,
+"entry": 1.07382,
+"stop": 1.074707906180573,
+"tp1": 1.07264,
+"t": 1797578160,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDUSD|A|-1|1797577200",
+"sym": "NZDUSD",
+"sg": -1,
+"entry": 0.53619,
+"stop": 0.5366833613800942,
+"tp1": 0.53507,
+"t": 1797578160,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1797577200",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.405,
+"stop": 86.4288996538959,
+"tp1": 86.274,
+"t": 1797578160,
 "status": "pending",
 "R": null
 }
