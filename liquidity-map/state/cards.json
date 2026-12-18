@@ -13762,7 +13762,7 @@
 "stop": 1.5494566796362879,
 "tp1": 1.54715,
 "t": 1797555660,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -14415,6 +14415,58 @@
 "t": 1797589860,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDUSD|1|0.64669|1797570000|FAILED ACCEPTANCE",
+"sym": "AUDUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.6465449999999999,
+"stop": 0.6479827706566179,
+"ext": 0.64785,
+"opp": 0.64498,
+"t": 1797591661,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.38685|1797588000|SWEPT",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 2.38893,
+"stop": 2.3861169059563374,
+"ext": 2.3865,
+"opp": 2.39161,
+"t": 1797591661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1797591600",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.5484,
+"stop": 1.548627440915717,
+"tp1": 1.54703,
+"t": 1797591661,
+"status": "pending",
+"R": null
 }
 ]
