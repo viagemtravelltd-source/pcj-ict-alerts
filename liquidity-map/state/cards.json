@@ -14490,7 +14490,7 @@
 "stop": 161.5629572623086,
 "tp1": 161.402,
 "t": 1797595260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -14504,5 +14504,45 @@
 "t": 1797595260,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.07264|1797570000|RETEST HELD",
+"sym": "EURUSD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.07079,
+"stop": 1.0732013454370668,
+"ext": 1.07057,
+"opp": 1.07382,
+"t": 1797597060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCHF|1|0.86671|1797570000|RETEST HELD",
+"sym": "USDCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.868155,
+"stop": 0.8661413788288305,
+"ext": 0.86818,
+"opp": 0.86561,
+"t": 1797597060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
