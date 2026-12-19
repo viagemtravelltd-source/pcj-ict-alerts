@@ -1587,7 +1587,17 @@
 "line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1797702360
+"t": 1797703260
+},
+{
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
+"key": "R|BTCUSD|1797699600|SSL",
+"kz": false,
+"line2": "H1 raid of H1 swing 46822.21 closed back at 19:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1797703260
 },
 {
 "body": "",
@@ -1608,16 +1618,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1797635760
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1797620400|SSL",
-"kz": false,
-"line2": "H1 raid of PWH / PWL 45620.94 closed back at 21:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1797630361
 }
 ],
 "arrays": [
@@ -1679,7 +1679,7 @@
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 59,
+"conf": 46,
 "direction": "bearish",
 "grade": "C",
 "htf_poi": {
@@ -1743,12 +1743,13 @@
 }
 ],
 "loc": "equilibrium",
-"mss": {
-"level": 47114.2,
-"t": "Sat 19 Dec 18:15"
+"mss": null,
+"poi": {
+"dir": "bearish",
+"hi": 47205.2,
+"lo": 47186.28
 },
-"poi": null,
-"price": 46861.3,
+"price": 46937.6,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1763,15 +1764,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "ASIA",
-"level": 47249.79,
-"side": "BSL",
-"state": "correct",
-"t": "Sat 19 Dec 17:00",
+"kind": "SWING",
+"level": 46822.21,
+"side": "SSL",
+"state": "opposite",
+"t": "Sat 19 Dec 19:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797702360,
+"t": 1797703260,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4007,7 +4008,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797702360
+"updated": 1797703260
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
