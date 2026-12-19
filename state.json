@@ -1582,12 +1582,12 @@
 {
 "body": "Entry 47177.83 \u00b7 Stop 46580.37 \u00b7 Target 48372.75 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
-"key": "F|BTCUSD|1797714900",
+"key": "F|BTCUSD|1797714000",
 "kz": false,
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797717661
+"t": 1797718561
 },
 {
 "body": "",
@@ -1623,13 +1623,6 @@
 "arrays": [
 {
 "dir": "bearish",
-"hi": 48276.1,
-"kind": "OB",
-"lo": 46903.4,
-"tf": "D1"
-},
-{
-"dir": "bearish",
 "hi": 47400.1,
 "kind": "FVG",
 "lo": 46139.0,
@@ -1637,16 +1630,23 @@
 },
 {
 "dir": "bearish",
-"hi": 48134.6,
+"hi": 48276.1,
 "kind": "OB",
-"lo": 47400.1,
-"tf": "H4"
+"lo": 46903.4,
+"tf": "D1"
 },
 {
 "dir": "bullish",
 "hi": 46752.1,
 "kind": "FVG",
 "lo": 46180.0,
+"tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 48134.6,
+"kind": "OB",
+"lo": 47400.1,
 "tf": "H4"
 },
 {
@@ -1679,7 +1679,7 @@
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 46,
+"conf": 59,
 "direction": "bearish",
 "grade": "C",
 "htf_poi": {
@@ -1713,7 +1713,7 @@
 },
 {
 "kind": "Asia high / low",
-"level": 46054.8,
+"level": 46153.2,
 "side": "SSL"
 },
 {
@@ -1744,12 +1744,8 @@
 ],
 "loc": "equilibrium",
 "mss": null,
-"poi": {
-"dir": "bearish",
-"hi": 47205.2,
-"lo": 47186.28
-},
-"price": 47191.5,
+"poi": null,
+"price": 47043.4,
 "rng": {
 "hi": 50634.0,
 "lo": 42442.7,
@@ -1764,15 +1760,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "SWING",
-"level": 46822.21,
-"side": "SSL",
-"state": "opposite",
-"t": "Sat 19 Dec 20:15",
+"kind": "ASIA",
+"level": 47249.79,
+"side": "BSL",
+"state": "correct",
+"t": "Sat 19 Dec 23:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797717661,
+"t": 1797718561,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4008,7 +4004,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797717661
+"updated": 1797718561
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
