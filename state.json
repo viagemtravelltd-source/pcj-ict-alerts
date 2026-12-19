@@ -1603,7 +1603,7 @@
 "line2": "MEETS THE PLAN (with bias + killzone)",
 "plan": true,
 "stage": "FIRED",
-"t": 1797673560
+"t": 1797674461
 },
 {
 "body": "",
@@ -1645,18 +1645,18 @@
 "tf": "D1"
 },
 {
-"dir": "bullish",
-"hi": 46752.1,
-"kind": "FVG",
-"lo": 46180.0,
-"tf": "H4"
-},
-{
 "dir": "bearish",
 "hi": 48276.1,
 "kind": "OB",
 "lo": 46903.4,
 "tf": "D1"
+},
+{
+"dir": "bullish",
+"hi": 46752.1,
+"kind": "FVG",
+"lo": 46180.0,
+"tf": "H4"
 },
 {
 "dir": "bearish",
@@ -1673,17 +1673,17 @@
 "tf": "H4"
 },
 {
-"dir": "bullish",
-"hi": 44996.5,
-"kind": "FVG",
-"lo": 44866.2,
-"tf": "H4"
-},
-{
 "dir": "bearish",
 "hi": 49204.4,
 "kind": "FVG",
 "lo": 49025.2,
+"tf": "H4"
+},
+{
+"dir": "bullish",
+"hi": 44996.5,
+"kind": "FVG",
+"lo": 44866.2,
 "tf": "H4"
 },
 {
@@ -1708,12 +1708,12 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 47249.8,
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 47249.8,
 "side": "BSL"
 },
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 46941.2,
+"price": 47032.0,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1784,7 +1784,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797673560,
+"t": 1797674461,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797673560
+"updated": 1797674461
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4250,7 +4250,6 @@
 "F|EURUSD|1797336000": 1797336961,
 "F|EURUSD|1797408000": 1797408961,
 "F|GBPUSD|1797602400": 1797603361,
-"F|USDCAD|1797327000": 1797327961,
 "F|USDCAD|1797407100": 1797408060,
 "F|USDCAD|1797432300": 1797433261,
 "F|USDCAD|1797517800": 1797518761,
