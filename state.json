@@ -115,22 +115,6 @@
 "ftmo_signals": [
 {
 "T": [
-43825.03024322644
-],
-"created": 1797498060,
-"entry": 44846.09,
-"exp": 1797505260,
-"id": "F|BTCUSD|1797497100",
-"kind": "ICT FIRED",
-"risk": 510.52987838677655,
-"rp": 0.5,
-"sg": -1,
-"status": "expired",
-"stop": 45356.61987838677,
-"sym": "BTCUSD"
-},
-{
-"T": [
 1.4533333490756972
 ],
 "created": 1797518761,
@@ -192,6 +176,22 @@
 "status": "cancelled",
 "stop": 1.4425041053794592,
 "sym": "USDCAD"
+},
+{
+"T": [
+45897.62296034896
+],
+"created": 1797670861,
+"entry": 46986.17,
+"exp": 1797678061,
+"id": "F|BTCUSD|1797669900",
+"kind": "ICT FIRED",
+"risk": 544.2735198255177,
+"rp": 0.5,
+"sg": -1,
+"status": "pending",
+"stop": 47530.443519825516,
+"sym": "BTCUSD"
 }
 ],
 "heartbeat": "2026-12-19",
@@ -1596,6 +1596,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 46986.17 \u00b7 Stop 47530.44 \u00b7 Target 45897.62 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
+"key": "F|BTCUSD|1797669900",
+"kz": true,
+"line2": "MEETS THE PLAN (with bias + killzone)",
+"plan": true,
+"stage": "FIRED",
+"t": 1797670861
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
 "key": "R|BTCUSD|1797663600|BSL",
@@ -1624,16 +1634,6 @@
 "plan": false,
 "stage": "GET READY",
 "t": 1797630361
-},
-{
-"body": "Entry 44610.30 \u00b7 Stop 45546.99 \u00b7 Target 42736.92 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
-"key": "F|BTCUSD|1797581700",
-"kz": true,
-"line2": "MEETS THE PLAN (with bias + killzone)",
-"plan": true,
-"stage": "FIRED",
-"t": 1797587160
 }
 ],
 "arrays": [
@@ -1645,18 +1645,18 @@
 "tf": "D1"
 },
 {
-"dir": "bearish",
-"hi": 48276.1,
-"kind": "OB",
-"lo": 46903.4,
-"tf": "D1"
-},
-{
 "dir": "bullish",
 "hi": 46752.1,
 "kind": "FVG",
 "lo": 46180.0,
 "tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 48276.1,
+"kind": "OB",
+"lo": 46903.4,
+"tf": "D1"
 },
 {
 "dir": "bearish",
@@ -1673,17 +1673,17 @@
 "tf": "H4"
 },
 {
-"dir": "bearish",
-"hi": 49204.4,
-"kind": "FVG",
-"lo": 49025.2,
-"tf": "H4"
-},
-{
 "dir": "bullish",
 "hi": 44996.5,
 "kind": "FVG",
 "lo": 44866.2,
+"tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 49204.4,
+"kind": "FVG",
+"lo": 49025.2,
 "tf": "H4"
 },
 {
@@ -1708,12 +1708,12 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 47249.8,
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 47249.8,
 "side": "BSL"
 },
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 47085.8,
+"price": 46986.2,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1771,7 +1771,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1780,11 +1780,11 @@
 "level": 47249.79,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 19 Dec 09:00",
+"t": "Sat 19 Dec 10:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797669960,
+"t": 1797670861,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797669960
+"updated": 1797670861
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4032,8 +4032,8 @@
 "2026-12-17": -282.75,
 "2026-12-18": -3026.81
 },
-"day": "2026-12-18",
-"day_start": 98407.4,
+"day": "2026-12-19",
+"day_start": 96385.47,
 "flat_week": "2026-51",
 "hw": 100000.0,
 "initial": 100000,
@@ -4097,6 +4097,10 @@
 [
 1797603361,
 "\ud83e\udd16 PROP BUY USDCAD \u2014 PLACED \u00b7 5.83 lots USDCAD at \u2248 1.4449 \u00b7 SL 1.4425 \u00b7 TP 1.4493 \u00b7 risk \u2248 983.81 (1.00% of 98380.74) \u00b7 ticket 211166105"
+],
+[
+1797670861,
+"\ud83e\udd16 PROP SELL BTCUSD \u2014 not placed: no new prop trades from 8 PM WAT Friday to 11 PM WAT Sunday (no weekend positions)"
 ]
 ],
 "orders": [
@@ -4243,6 +4247,7 @@
 "F|AUDUSD|1797326100": 1797327061,
 "F|BTCUSD|1797497100": 1797498060,
 "F|BTCUSD|1797581700": 1797582660,
+"F|BTCUSD|1797669900": 1797670861,
 "F|EURUSD|1797336000": 1797336961,
 "F|EURUSD|1797408000": 1797408961,
 "F|GBPUSD|1797602400": 1797603361,
@@ -4254,7 +4259,6 @@
 "F|USTEC|1797345900": 1797346860,
 "PDW|NZDUSD|1797552000|-1": 1797606061,
 "PDW|XAUUSD|1797465600|-1": 1797544861,
-"R|AUDUSD|1797321600|BSL": 1797325260,
 "R|AUDUSD|1797512400|BSL": 1797516061,
 "R|AUDUSD|1797588000|BSL": 1797595260,
 "R|AUDUSD|1797591600|BSL": 1797595260,
@@ -4269,14 +4273,12 @@
 "R|GBPUSD|1797490800|BSL": 1797494461,
 "R|GBPUSD|1797508800|BSL": 1797512460,
 "R|GBPUSD|1797512400|BSL": 1797516061,
-"R|USDCAD|1797321600|SSL": 1797325260,
 "R|USDCAD|1797426000|SSL": 1797429661,
 "R|USDCAD|1797490800|SSL": 1797494461,
 "R|USDCAD|1797512400|SSL": 1797516061,
 "R|USDCAD|1797577200|SSL": 1797580860,
 "R|USDCAD|1797580800|SSL": 1797584460,
 "R|USDCAD|1797598800|SSL": 1797602460,
-"R|USTEC|1797321600|BSL": 1797325260,
 "R|USTEC|1797336000|BSL": 1797339661,
 "R|USTEC|1797339600|BSL": 1797343260,
 "R|USTEC|1797397200|BSL": 1797404460,
