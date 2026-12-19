@@ -194,7 +194,7 @@
 "sym": "USDCAD"
 }
 ],
-"heartbeat": "2026-12-18",
+"heartbeat": "2026-12-19",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1708,6 +1708,11 @@
 },
 "levels": [
 {
+"kind": "Asia high / low",
+"level": 47249.8,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
 "level": 47249.8,
 "side": "BSL"
@@ -1718,23 +1723,18 @@
 "side": "BSL"
 },
 {
+"kind": "Asia high / low",
+"level": 46153.2,
+"side": "SSL"
+},
+{
 "kind": "PWH / PWL",
 "level": 45620.9,
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 45462.3,
-"side": "BSL"
-},
-{
 "kind": "H1 swing",
 "level": 45416.3,
-"side": "SSL"
-},
-{
-"kind": "Asia high / low",
-"level": 44266.9,
 "side": "SSL"
 },
 {
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 46934.1,
+"price": 47011.6,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1784,7 +1784,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797659160,
+"t": 1797660060,
 "verdict": "STAND ASIDE"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797659160
+"updated": 1797660060
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
