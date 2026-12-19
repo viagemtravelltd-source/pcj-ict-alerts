@@ -1587,7 +1587,7 @@
 "line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1797700560
+"t": 1797701460
 },
 {
 "body": "",
@@ -1643,17 +1643,17 @@
 "tf": "D1"
 },
 {
-"dir": "bearish",
-"hi": 48134.6,
-"kind": "OB",
-"lo": 47400.1,
-"tf": "H4"
-},
-{
 "dir": "bullish",
 "hi": 46180.0,
 "kind": "OB",
 "lo": 45416.3,
+"tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 48134.6,
+"kind": "OB",
+"lo": 47400.1,
 "tf": "H4"
 },
 {
@@ -1702,11 +1702,6 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 47454.2,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 46180.0,
 "side": "BSL"
@@ -1715,6 +1710,11 @@
 "kind": "Asia high / low",
 "level": 46153.2,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 47454.2,
+"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1748,7 +1748,7 @@
 "t": "Sat 19 Dec 18:15"
 },
 "poi": null,
-"price": 47000.0,
+"price": 46727.7,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1771,7 +1771,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797700560,
+"t": 1797701460,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4007,7 +4007,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797700560
+"updated": 1797701460
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
