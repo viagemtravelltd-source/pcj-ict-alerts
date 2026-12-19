@@ -1580,6 +1580,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 47177.83 \u00b7 Stop 46580.37 \u00b7 Target 48372.75 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
+"key": "F|BTCUSD|1797714000",
+"kz": false,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1797714961
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1797703200|SSL",
@@ -1608,16 +1618,6 @@
 "plan": true,
 "stage": "GET READY",
 "t": 1797669960
-},
-{
-"body": "Entry 45978.48 \u00b7 Stop 45335.02 \u00b7 Target 47265.39 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
-"key": "F|BTCUSD|1797630300",
-"kz": false,
-"line2": "NOT the plan setup (see checks)",
-"plan": false,
-"stage": "FIRED",
-"t": 1797635760
 }
 ],
 "arrays": [
@@ -1627,13 +1627,6 @@
 "kind": "FVG",
 "lo": 46139.0,
 "tf": "D1"
-},
-{
-"dir": "bullish",
-"hi": 46752.1,
-"kind": "FVG",
-"lo": 46180.0,
-"tf": "H4"
 },
 {
 "dir": "bearish",
@@ -1651,16 +1644,16 @@
 },
 {
 "dir": "bullish",
-"hi": 46180.0,
-"kind": "OB",
-"lo": 45416.3,
+"hi": 46752.1,
+"kind": "FVG",
+"lo": 46180.0,
 "tf": "H4"
 },
 {
 "dir": "bullish",
-"hi": 44996.5,
-"kind": "FVG",
-"lo": 44866.2,
+"hi": 46180.0,
+"kind": "OB",
+"lo": 45416.3,
 "tf": "H4"
 },
 {
@@ -1668,6 +1661,13 @@
 "hi": 49204.4,
 "kind": "FVG",
 "lo": 49025.2,
+"tf": "H4"
+},
+{
+"dir": "bullish",
+"hi": 44996.5,
+"kind": "FVG",
+"lo": 44866.2,
 "tf": "H4"
 },
 {
@@ -1698,13 +1698,13 @@
 },
 {
 "kind": "H1 swing",
-"level": 46531.1,
-"side": "SSL"
+"level": 47425.0,
+"side": "BSL"
 },
 {
 "kind": "H1 swing",
-"level": 47425.0,
-"side": "BSL"
+"level": 46531.1,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1749,7 +1749,7 @@
 "hi": 47205.2,
 "lo": 47186.28
 },
-"price": 46958.1,
+"price": 47177.8,
 "rng": {
 "hi": 50634.0,
 "lo": 42442.7,
@@ -1759,7 +1759,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bearish",
+"M15": "bullish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1772,7 +1772,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797714060,
+"t": 1797714961,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4008,7 +4008,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797714060
+"updated": 1797714961
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
