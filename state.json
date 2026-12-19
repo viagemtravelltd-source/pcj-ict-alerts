@@ -1603,7 +1603,7 @@
 "line2": "H1 raid of H1 swing 45959.90 closed back at 00:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1797637561
+"t": 1797638460
 },
 {
 "body": "Entry 45978.48 \u00b7 Stop 45335.02 \u00b7 Target 47265.39 (2R) \u2192 close 100% | Status: open",
@@ -1713,14 +1713,19 @@
 "side": "SSL"
 },
 {
+"kind": "Asia high / low",
+"level": 45462.3,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
 "level": 45959.9,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 45462.3,
-"side": "BSL"
+"kind": "H1 swing",
+"level": 45416.3,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1735,11 +1740,6 @@
 {
 "kind": "PDH / PDL",
 "level": 43804.4,
-"side": "SSL"
-},
-{
-"kind": "H1 swing",
-"level": 43768.6,
 "side": "SSL"
 },
 {
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 45769.7,
+"price": 45694.8,
 "rng": {
 "hi": 47997.3,
 "lo": 42442.7,
@@ -1780,11 +1780,11 @@
 "level": 45620.94,
 "side": "SSL",
 "state": "opposite",
-"t": "Sat 19 Dec 00:00",
+"t": "Sat 19 Dec 01:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797637561,
+"t": 1797638460,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797637561
+"updated": 1797638460
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
