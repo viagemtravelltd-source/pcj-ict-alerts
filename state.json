@@ -1645,18 +1645,18 @@
 "tf": "D1"
 },
 {
-"dir": "bullish",
-"hi": 44996.5,
-"kind": "FVG",
-"lo": 44866.2,
-"tf": "H4"
-},
-{
 "dir": "bearish",
 "hi": 48276.1,
 "kind": "OB",
 "lo": 46903.4,
 "tf": "D1"
+},
+{
+"dir": "bullish",
+"hi": 44996.5,
+"kind": "FVG",
+"lo": 44866.2,
+"tf": "H4"
 },
 {
 "dir": "bearish",
@@ -1708,12 +1708,12 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
+"kind": "PDH / PDL",
 "level": 46180.0,
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
+"kind": "H1 swing",
 "level": 46180.0,
 "side": "BSL"
 },
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 46213.6,
+"price": 46275.3,
 "rng": {
 "hi": 47997.3,
 "lo": 42442.7,
@@ -1784,7 +1784,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797642084,
+"t": 1797642961,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797642084
+"updated": 1797642961
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
