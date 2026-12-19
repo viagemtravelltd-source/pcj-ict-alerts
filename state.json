@@ -1580,14 +1580,14 @@
 "BTCUSD": {
 "alerts": [
 {
-"body": "Entry 46986.17 \u00b7 Stop 47530.44 \u00b7 Target 45897.62 (2R) \u2192 close 100% | Status: open",
+"body": "Entry 46999.97 \u00b7 Stop 47484.50 \u00b7 Target 46030.90 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
-"key": "F|BTCUSD|1797669900",
-"kz": true,
-"line2": "MEETS THE PLAN (with bias + killzone)",
+"key": "F|BTCUSD|1797699600",
+"kz": false,
+"line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1797675360
+"t": 1797700560
 },
 {
 "body": "",
@@ -1629,6 +1629,13 @@
 "tf": "D1"
 },
 {
+"dir": "bullish",
+"hi": 46752.1,
+"kind": "FVG",
+"lo": 46180.0,
+"tf": "H4"
+},
+{
 "dir": "bearish",
 "hi": 48276.1,
 "kind": "OB",
@@ -1644,23 +1651,9 @@
 },
 {
 "dir": "bullish",
-"hi": 46752.1,
-"kind": "FVG",
-"lo": 46180.0,
-"tf": "H4"
-},
-{
-"dir": "bullish",
 "hi": 46180.0,
 "kind": "OB",
 "lo": 45416.3,
-"tf": "H4"
-},
-{
-"dir": "bearish",
-"hi": 49204.4,
-"kind": "FVG",
-"lo": 49025.2,
 "tf": "H4"
 },
 {
@@ -1668,6 +1661,13 @@
 "hi": 44996.5,
 "kind": "FVG",
 "lo": 44866.2,
+"tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 49204.4,
+"kind": "FVG",
+"lo": 49025.2,
 "tf": "H4"
 },
 {
@@ -1692,6 +1692,11 @@
 },
 "levels": [
 {
+"kind": "H1 swing",
+"level": 46822.2,
+"side": "SSL"
+},
+{
 "kind": "Asia high / low",
 "level": 47249.8,
 "side": "BSL"
@@ -1700,11 +1705,6 @@
 "kind": "H1 swing",
 "level": 47454.2,
 "side": "BSL"
-},
-{
-"kind": "H1 swing",
-"level": 46822.2,
-"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1743,9 +1743,12 @@
 }
 ],
 "loc": "equilibrium",
-"mss": null,
+"mss": {
+"level": 47114.2,
+"t": "Sat 19 Dec 18:15"
+},
 "poi": null,
-"price": 47141.4,
+"price": 47000.0,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1755,7 +1758,7 @@
 "D1": "bearish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1768,7 +1771,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797699660,
+"t": 1797700560,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4004,7 +4007,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797699660
+"updated": 1797700560
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
