@@ -1639,16 +1639,16 @@
 "arrays": [
 {
 "dir": "bearish",
-"hi": 47400.1,
-"kind": "FVG",
-"lo": 46139.0,
+"hi": 48276.1,
+"kind": "OB",
+"lo": 46903.4,
 "tf": "D1"
 },
 {
 "dir": "bearish",
-"hi": 48276.1,
-"kind": "OB",
-"lo": 46903.4,
+"hi": 47400.1,
+"kind": "FVG",
+"lo": 46139.0,
 "tf": "D1"
 },
 {
@@ -1714,8 +1714,13 @@
 },
 {
 "kind": "H1 swing",
-"level": 47249.8,
+"level": 47454.2,
 "side": "BSL"
+},
+{
+"kind": "H1 swing",
+"level": 46822.2,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1730,11 +1735,6 @@
 {
 "kind": "PWH / PWL",
 "level": 45620.9,
-"side": "SSL"
-},
-{
-"kind": "H1 swing",
-"level": 45416.3,
 "side": "SSL"
 },
 {
@@ -1761,7 +1761,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 47152.0,
+"price": 47191.0,
 "rng": {
 "hi": 51088.0,
 "lo": 42442.7,
@@ -1780,11 +1780,11 @@
 "level": 47249.79,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 19 Dec 10:00",
+"t": "Sat 19 Dec 13:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797680760,
+"t": 1797681661,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797680760
+"updated": 1797681661
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4264,7 +4264,6 @@
 "R|BTCUSD|1797487200|BSL": 1797490861,
 "R|BTCUSD|1797490800|BSL": 1797494461,
 "R|BTCUSD|1797663600|BSL": 1797667261,
-"R|EURUSD|1797328800|BSL": 1797336061,
 "R|EURUSD|1797490800|BSL": 1797494461,
 "R|EURUSD|1797573600|BSL": 1797577261,
 "R|EURUSD|1797577200|BSL": 1797580860,
@@ -4289,7 +4288,6 @@
 "WL|2026-12-17|pre-NY": 1797507061,
 "WL|2026-12-18|pre-London": 1797573660,
 "WL|2026-12-18|pre-NY": 1797593460,
-"brief|2026-12-15_1250_preny.txt": 1797336061,
 "brief|2026-12-16_0620_prelondon.txt": 1797399060,
 "brief|2026-12-16_1252_preny.txt": 1797422461,
 "brief|2026-12-17_0624_prelondon.txt": 1797485460,
