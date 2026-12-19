@@ -1660,6 +1660,13 @@
 },
 {
 "dir": "bullish",
+"hi": 46180.0,
+"kind": "OB",
+"lo": 45416.3,
+"tf": "H4"
+},
+{
+"dir": "bullish",
 "hi": 44996.5,
 "kind": "FVG",
 "lo": 44866.2,
@@ -1685,19 +1692,12 @@
 "kind": "OB",
 "lo": 59178.3,
 "tf": "D1"
-},
-{
-"dir": "bearish",
-"hi": 65393.7,
-"kind": "OB",
-"lo": 63263.6,
-"tf": "D1"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 55,
+"caption": "structure not aligned",
+"conf": 36,
 "direction": "bearish",
-"grade": "C",
+"grade": "D",
 "htf_poi": {
 "dir": "bearish",
 "hi": 47400.11,
@@ -1708,12 +1708,12 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
+"kind": "PDH / PDL",
 "level": 46180.0,
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
+"kind": "H1 swing",
 "level": 46180.0,
 "side": "BSL"
 },
@@ -1761,16 +1761,16 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 46893.9,
+"price": 46889.2,
 "rng": {
-"hi": 47997.3,
+"hi": 51088.0,
 "lo": 42442.7,
-"pos": 59
+"pos": 51
 },
 "st": {
 "D1": "bearish",
 "H1": "bullish",
-"H4": "bearish",
+"H4": "bullish",
 "M15": "bullish",
 "MN": "bullish",
 "W1": "bearish"
@@ -1784,8 +1784,8 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797651960,
-"verdict": "SHORT BIAS"
+"t": 1797652861,
+"verdict": "STAND ASIDE"
 },
 "EURAUD": {
 "alerts": [
@@ -4020,7 +4020,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797651960
+"updated": 1797652861
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
