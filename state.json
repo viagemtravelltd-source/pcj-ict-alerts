@@ -1629,6 +1629,13 @@
 "tf": "H4"
 },
 {
+"dir": "bullish",
+"hi": 46180.0,
+"kind": "OB",
+"lo": 45416.3,
+"tf": "H4"
+},
+{
 "dir": "bearish",
 "hi": 48276.1,
 "kind": "OB",
@@ -1640,13 +1647,6 @@
 "hi": 48134.6,
 "kind": "OB",
 "lo": 47400.1,
-"tf": "H4"
-},
-{
-"dir": "bullish",
-"hi": 46180.0,
-"kind": "OB",
-"lo": 45416.3,
 "tf": "H4"
 },
 {
@@ -1692,6 +1692,16 @@
 },
 "levels": [
 {
+"kind": "H1 swing",
+"level": 46531.1,
+"side": "SSL"
+},
+{
+"kind": "Asia high / low",
+"level": 46153.2,
+"side": "SSL"
+},
+{
 "kind": "Asia high / low",
 "level": 47249.8,
 "side": "BSL"
@@ -1702,19 +1712,9 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 46531.1,
-"side": "SSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 47454.2,
 "side": "BSL"
-},
-{
-"kind": "Asia high / low",
-"level": 46054.8,
-"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1745,10 +1745,10 @@
 "loc": "equilibrium",
 "mss": {
 "level": 47014.75,
-"t": "Sun 20 Dec 01:30"
+"t": "Sun 20 Dec 01:15"
 },
 "poi": null,
-"price": 46971.3,
+"price": 46680.3,
 "rng": {
 "hi": 50428.9,
 "lo": 42442.7,
@@ -1767,11 +1767,11 @@
 "level": 47249.79,
 "side": "BSL",
 "state": "correct",
-"t": "Sat 19 Dec 23:15",
+"t": "Sat 19 Dec 23:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797732961,
+"t": 1797733861,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4007,7 +4007,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797732961
+"updated": 1797733861
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
