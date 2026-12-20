@@ -1587,7 +1587,7 @@
 "line2": "H1 raid of Asia high / low 46153.25 closed back at 05:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1797744660
+"t": 1797745561
 },
 {
 "body": "Entry 46892.02 \u00b7 Stop 47353.45 \u00b7 Target 45969.16 (2R) \u2192 close 100% | Status: open",
@@ -1636,17 +1636,17 @@
 "tf": "D1"
 },
 {
-"dir": "bullish",
-"hi": 44996.5,
-"kind": "FVG",
-"lo": 44866.2,
-"tf": "H4"
-},
-{
 "dir": "bearish",
 "hi": 48134.6,
 "kind": "OB",
 "lo": 47400.1,
+"tf": "H4"
+},
+{
+"dir": "bullish",
+"hi": 44996.5,
+"kind": "FVG",
+"lo": 44866.2,
 "tf": "H4"
 },
 {
@@ -1692,13 +1692,13 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
-"level": 46153.2,
+"kind": "H1 swing",
+"level": 46531.1,
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 46531.1,
+"kind": "Asia high / low",
+"level": 46153.2,
 "side": "SSL"
 },
 {
@@ -1749,7 +1749,7 @@
 "hi": 46545.11,
 "lo": 46496.32
 },
-"price": 46304.8,
+"price": 46380.0,
 "rng": {
 "hi": 49025.2,
 "lo": 42442.7,
@@ -1772,7 +1772,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797744660,
+"t": 1797745561,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4008,7 +4008,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797744660
+"updated": 1797745561
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
