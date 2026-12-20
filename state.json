@@ -1587,7 +1587,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1797749161
+"t": 1797750060
 },
 {
 "body": "",
@@ -1693,7 +1693,12 @@
 "levels": [
 {
 "kind": "H1 swing",
-"level": 46531.1,
+"level": 46092.4,
+"side": "SSL"
+},
+{
+"kind": "Asia high / low",
+"level": 46092.4,
 "side": "SSL"
 },
 {
@@ -1702,18 +1707,8 @@
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 46092.4,
-"side": "SSL"
-},
-{
 "kind": "H1 swing",
 "level": 47296.9,
-"side": "BSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 47454.2,
 "side": "BSL"
 },
 {
@@ -1725,6 +1720,11 @@
 "kind": "PWH / PWL",
 "level": 45620.9,
 "side": "SSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 47454.2,
+"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1746,10 +1746,10 @@
 "mss": null,
 "poi": {
 "dir": "bearish",
-"hi": 46545.11,
-"lo": 46496.32
+"hi": 46867.96,
+"lo": 46636.94
 },
-"price": 46579.9,
+"price": 46502.4,
 "rng": {
 "hi": 49025.2,
 "lo": 42442.7,
@@ -1772,7 +1772,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797749161,
+"t": 1797750060,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4008,7 +4008,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797749161
+"updated": 1797750060
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4263,7 +4263,6 @@
 "R|USDCAD|1797577200|SSL": 1797580860,
 "R|USDCAD|1797580800|SSL": 1797584460,
 "R|USDCAD|1797598800|SSL": 1797602460,
-"R|USTEC|1797397200|BSL": 1797404460,
 "R|USTEC|1797490800|BSL": 1797494461,
 "R|USTEC|1797508800|BSL": 1797512460,
 "R|USTEC|1797580800|BSL": 1797584460,
