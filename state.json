@@ -1534,12 +1534,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1797775200|SSL",
+"key": "R|BTCUSD|1797778800|SSL",
 "kz": false,
-"line2": "H1 raid of Asia high / low 46092.42 closed back at 16:00 WAT",
+"line2": "H1 raid of Asia high / low 46092.42 closed back at 17:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1797785160
+"t": 1797786060
 },
 {
 "body": "",
@@ -1574,18 +1574,18 @@
 ],
 "arrays": [
 {
-"dir": "bullish",
-"hi": 46180.0,
-"kind": "OB",
-"lo": 45416.3,
-"tf": "H4"
-},
-{
 "dir": "bearish",
 "hi": 48276.1,
 "kind": "OB",
 "lo": 46903.4,
 "tf": "D1"
+},
+{
+"dir": "bullish",
+"hi": 46180.0,
+"kind": "OB",
+"lo": 45416.3,
+"tf": "H4"
 },
 {
 "dir": "bearish",
@@ -1644,8 +1644,8 @@
 },
 "levels": [
 {
-"kind": "H1 swing",
-"level": 46674.3,
+"kind": "Asia high / low",
+"level": 47044.3,
 "side": "BSL"
 },
 {
@@ -1659,8 +1659,13 @@
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 47044.3,
+"kind": "H1 swing",
+"level": 47413.2,
+"side": "BSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 47454.2,
 "side": "BSL"
 },
 {
@@ -1672,11 +1677,6 @@
 "kind": "PWH / PWL",
 "level": 45620.9,
 "side": "SSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 47454.2,
-"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1696,12 +1696,8 @@
 ],
 "loc": "premium",
 "mss": null,
-"poi": {
-"dir": "bearish",
-"hi": 46454.28,
-"lo": 46429.09
-},
-"price": 46530.3,
+"poi": null,
+"price": 46716.4,
 "rng": {
 "hi": 48722.9,
 "lo": 42442.7,
@@ -1724,7 +1720,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797785160,
+"t": 1797786060,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3960,7 +3956,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797785160
+"updated": 1797786060
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
