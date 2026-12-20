@@ -1574,18 +1574,18 @@
 ],
 "arrays": [
 {
-"dir": "bearish",
-"hi": 48276.1,
-"kind": "OB",
-"lo": 46903.4,
-"tf": "D1"
-},
-{
 "dir": "bullish",
 "hi": 46180.0,
 "kind": "OB",
 "lo": 45416.3,
 "tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 48276.1,
+"kind": "OB",
+"lo": 46903.4,
+"tf": "D1"
 },
 {
 "dir": "bearish",
@@ -1649,8 +1649,8 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 46220.1,
+"kind": "Asia high / low",
+"level": 46092.4,
 "side": "SSL"
 },
 {
@@ -1659,14 +1659,14 @@
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 46092.4,
-"side": "SSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 47454.2,
 "side": "BSL"
+},
+{
+"kind": "H1 swing",
+"level": 45863.9,
+"side": "SSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1697,7 +1697,7 @@
 "loc": "premium",
 "mss": null,
 "poi": null,
-"price": 46767.9,
+"price": 46677.4,
 "rng": {
 "hi": 48722.9,
 "lo": 42442.7,
@@ -1720,7 +1720,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797788761,
+"t": 1797789661,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3956,7 +3956,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797788761
+"updated": 1797789661
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4217,7 +4217,8 @@
 "brief|2026-12-17_0624_prelondon.txt": 1797485460,
 "brief|2026-12-17_1251_preny.txt": 1797508860,
 "brief|2026-12-18_0623_prelondon.txt": 1797571861,
-"brief|2026-12-18_1250_preny.txt": 1797595260
+"brief|2026-12-18_1250_preny.txt": 1797595260,
+"brief|2026-12-20_1850_weekly.txt": 1797789661
 },
 "v311_monitor": {}
 }
