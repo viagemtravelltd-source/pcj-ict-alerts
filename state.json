@@ -115,38 +115,6 @@
 "ftmo_signals": [
 {
 "T": [
-1.2735695990438407
-],
-"created": 1797603361,
-"entry": 1.27863,
-"exp": 1797610561,
-"id": "F|GBPUSD|1797602400",
-"kind": "ICT FIRED",
-"risk": 0.002530200478079614,
-"rp": 0.5,
-"sg": -1,
-"status": "expired",
-"stop": 1.2811602004780795,
-"sym": "GBPUSD"
-},
-{
-"T": [
-1.4492717892410818
-],
-"created": 1797603361,
-"entry": 1.44476,
-"exp": 1797610561,
-"id": "F|USDCAD|1797602400",
-"kind": "ICT FIRED",
-"risk": 0.002255894620540877,
-"rp": 0.5,
-"sg": 1,
-"status": "cancelled",
-"stop": 1.4425041053794592,
-"sym": "USDCAD"
-},
-{
-"T": [
 45897.62296034896
 ],
 "created": 1797670861,
@@ -1667,13 +1635,13 @@
 "levels": [
 {
 "kind": "H1 swing",
-"level": 46674.3,
-"side": "BSL"
+"level": 46220.1,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
-"level": 46220.1,
-"side": "SSL"
+"level": 46674.3,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
@@ -1719,7 +1687,7 @@
 "loc": "premium",
 "mss": null,
 "poi": null,
-"price": 46476.9,
+"price": 46419.3,
 "rng": {
 "hi": 48810.7,
 "lo": 42442.7,
@@ -1742,7 +1710,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1797776161,
+"t": 1797777060,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -3978,7 +3946,7 @@
 "verdict": "LONG BIAS"
 }
 },
-"updated": 1797776161
+"updated": 1797777060
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
