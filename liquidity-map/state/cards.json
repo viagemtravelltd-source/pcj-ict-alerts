@@ -15562,7 +15562,7 @@
 "stop": 0.4655951912837184,
 "tp1": 0.46465,
 "t": 1797844560,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16332,5 +16332,25 @@
 "t": 1797879660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.53874|1797872400|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.538835,
+"stop": 1.5394906632014704,
+"ext": 1.53804,
+"opp": 1.54382,
+"t": 1797881460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
