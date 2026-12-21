@@ -15370,8 +15370,8 @@
 "stop": 86.81454570830775,
 "tp1": 86.62,
 "t": 1797837361,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15389,9 +15389,9 @@
 "ext": 186.666,
 "opp": 185.734,
 "t": 1797840060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -15409,8 +15409,8 @@
 "ext": 186.666,
 "opp": 186.353,
 "t": 1797840060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -15434,8 +15434,8 @@
 "stop": 206.94782016693847,
 "tp1": 205.813,
 "t": 1797840060,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -15482,8 +15482,8 @@
 "stop": 1.4401126080407032,
 "tp1": 1.44498,
 "t": 1797840961,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15673,8 +15673,8 @@
 "ext": 0.93491,
 "opp": 0.93046,
 "t": 1797850860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -15725,8 +15725,8 @@
 "ext": 0.93491,
 "opp": 0.93046,
 "t": 1797851761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -15900,5 +15900,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93461|1797847200|FAILED ACCEPTANCE",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.9339200000000001,
+"stop": 0.9351537314385229,
+"ext": 0.93502,
+"opp": 0.93253,
+"t": 1797862560,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1797861600",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.27935,
+"stop": 1.2798625697206478,
+"tp1": 1.27824,
+"t": 1797862560,
+"status": "pending",
+"R": null
 }
 ]
