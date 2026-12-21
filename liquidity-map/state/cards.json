@@ -15994,8 +15994,8 @@
 "stop": 1.9710656508138493,
 "tp1": 1.9738099999999998,
 "t": 1797865261,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -16028,5 +16028,25 @@
 "t": 1797866160,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|-1|0.46464|1797847200|RETEST HELD",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.46453,
+"stop": 0.46489325722969455,
+"ext": 0.46439,
+"opp": 0.46552,
+"t": 1797867061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
