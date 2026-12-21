@@ -15138,8 +15138,8 @@
 "stop": 1.6492129465471232,
 "tp1": 1.659,
 "t": 1797808560,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -15194,7 +15194,27 @@
 "stop": 1.6494946920787281,
 "tp1": 1.659,
 "t": 1797819360,
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|104.691|1797638400|RETEST HELD",
+"sym": "AUDJPY",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 3,
+"entry": 104.8115,
+"stop": 104.61180396101368,
+"ext": 104.773,
+"opp": 104.011,
+"t": 1797822060,
 "status": "open",
-"R": null
+"R": null,
+"reach": null
 }
 ]
