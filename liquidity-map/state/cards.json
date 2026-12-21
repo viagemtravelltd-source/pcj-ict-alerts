@@ -15093,8 +15093,8 @@
 "ext": 47413.2,
 "opp": 46309.7,
 "t": 1797778860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.84,
 "reach": true
 },
 {
@@ -15113,8 +15113,8 @@
 "ext": 47413.2,
 "opp": 46092.42,
 "t": 1797778860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.84,
 "reach": true
 },
 {
@@ -15538,8 +15538,8 @@
 "stop": 0.9269690449797267,
 "tp1": 0.93048,
 "t": 1797844560,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -15930,8 +15930,8 @@
 "stop": 1.2798625697206478,
 "tp1": 1.27824,
 "t": 1797862560,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15951,6 +15951,50 @@
 "t": 1797863460,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3613.435|1797638400|SWEPT",
+"sym": "XAUUSD",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 3620.458,
+"stop": 3610.2401280314484,
+"ext": 3612.435,
+"opp": 3712.665,
+"t": 1797865261,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|-1|1797865200",
+"sym": "USDCAD",
+"sg": -1,
+"entry": 1.44124,
+"stop": 1.4415699167794487,
+"tp1": 1.4399899999999999,
+"t": 1797865261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1797865200",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.9721899999999999,
+"stop": 1.9710656508138493,
+"tp1": 1.9738099999999998,
+"t": 1797865261,
+"status": "pending",
+"R": null
 }
 ]
