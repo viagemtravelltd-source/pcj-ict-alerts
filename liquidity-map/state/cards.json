@@ -15275,7 +15275,7 @@
 "t": 1797825660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -15308,5 +15308,45 @@
 "t": 1797832860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|-1|1.10822|1797829200|RETEST HELD",
+"sym": "GBPCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 1.108465,
+"stop": 1.1087101819428273,
+"ext": 1.10793,
+"opp": 1.10909,
+"t": 1797834660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|112.32|1797829200|RETEST HELD",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 112.3745,
+"stop": 112.26394627030112,
+"ext": 112.386,
+"opp": 112.19,
+"t": 1797834660,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
