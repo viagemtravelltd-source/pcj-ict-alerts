@@ -15253,8 +15253,8 @@
 "ext": 0.648,
 "opp": 0.64433,
 "t": 1797825660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -15504,5 +15504,29 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1797843600",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.44082,
+"stop": 1.4406468146092244,
+"tp1": 1.44498,
+"t": 1797843661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|1|1797843600",
+"sym": "XAUUSD",
+"sg": 1,
+"entry": 3643.693,
+"stop": 3637.9933520376508,
+"tp1": 3690.357,
+"t": 1797843661,
+"status": "pending",
+"R": null
 }
 ]
