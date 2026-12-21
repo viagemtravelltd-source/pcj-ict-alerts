@@ -15458,8 +15458,8 @@
 "stop": 172.99027468220228,
 "tp1": 172.478,
 "t": 1797840060,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 3.19
 },
 {
 "kind": "armed",
@@ -15501,8 +15501,8 @@
 "ext": 0.56333,
 "opp": 0.55859,
 "t": 1797842760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -15526,7 +15526,7 @@
 "stop": 3637.9933520376508,
 "tp1": 3690.357,
 "t": 1797843661,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -15564,5 +15564,45 @@
 "t": 1797844560,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|42.736|1797829200|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 42.6815,
+"stop": 42.90158924747422,
+"ext": 42.536,
+"opp": 43.618,
+"t": 1797845460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|-1|45337.93|1797829200|RETEST HELD",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 45329.100000000006,
+"stop": 45553.9554295616,
+"ext": 45216.28,
+"opp": 46190.49,
+"t": 1797845460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
