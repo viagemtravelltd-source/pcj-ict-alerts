@@ -15162,8 +15162,8 @@
 "stop": 3665.1138427713336,
 "tp1": 3712.665,
 "t": 1797815760,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15184,5 +15184,17 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1797818400",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.65005,
+"stop": 1.6494946920787281,
+"tp1": 1.659,
+"t": 1797819360,
+"status": "pending",
+"R": null
 }
 ]
