@@ -15526,8 +15526,8 @@
 "stop": 3637.9933520376508,
 "tp1": 3690.357,
 "t": 1797843661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -15817,6 +15817,26 @@
 "ext": 44851.43,
 "opp": 46048.91,
 "t": 1797855360,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|1|1.65091|1797847200|RETEST HELD",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 1.651845,
+"stop": 1.650031318197562,
+"ext": 1.65185,
+"opp": 1.64752,
+"t": 1797856261,
 "status": "open",
 "R": null,
 "reach": null
