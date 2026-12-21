@@ -15971,7 +15971,7 @@
 "t": 1797865261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -16118,8 +16118,8 @@
 "stop": 0.9260843730744085,
 "tp1": 0.92742,
 "t": 1797868860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.34
 },
 {
 "kind": "armed",
@@ -16369,6 +16369,26 @@
 "ext": 112.447,
 "opp": 112.19,
 "t": 1797882360,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3612.435|1797638400|SWEPT",
+"sym": "XAUUSD",
+"sg": 1,
+"sess": false,
+"win": "NY PM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 3613.425,
+"stop": 3610.1359821951614,
+"ext": 3612.091,
+"opp": 3712.665,
+"t": 1797884160,
 "status": "open",
 "R": null,
 "reach": null
