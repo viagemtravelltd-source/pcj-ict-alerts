@@ -15635,7 +15635,7 @@
 "t": 1797849961,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -15706,6 +15706,58 @@
 "stop": 1.543221439467104,
 "tp1": 1.53976,
 "t": 1797850860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93432|1797639300|RETEST HELD",
+"sym": "AUDCAD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 0.9347799999999999,
+"stop": 0.9338483423345365,
+"ext": 0.93491,
+"opp": 0.93046,
+"t": 1797851761,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56248|1797639300|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.562305,
+"stop": 0.5634374756205436,
+"ext": 0.56333,
+"opp": 0.55859,
+"t": 1797851761,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|1|1797850800",
+"sym": "XAUUSD",
+"sg": 1,
+"entry": 3643.693,
+"stop": 3639.872970379403,
+"tp1": 3656.53,
+"t": 1797851761,
 "status": "pending",
 "R": null
 }
