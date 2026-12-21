@@ -15614,8 +15614,8 @@
 "stop": 3640.4477411778184,
 "tp1": 3656.53,
 "t": 1797848160,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15758,8 +15758,8 @@
 "stop": 3639.872970379403,
 "tp1": 3656.53,
 "t": 1797851761,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -15777,6 +15777,46 @@
 "ext": 1.21078,
 "opp": 1.20402,
 "t": 1797854460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56218|1797829200|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.561535,
+"stop": 0.5634398702190762,
+"ext": 0.56333,
+"opp": 0.56072,
+"t": 1797855360,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|-1|45216.28|1797847200|RETEST HELD",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 44993.83,
+"stop": 45418.34183810016,
+"ext": 44851.43,
+"opp": 46048.91,
+"t": 1797855360,
 "status": "open",
 "R": null,
 "reach": null
