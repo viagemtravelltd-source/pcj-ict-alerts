@@ -15446,8 +15446,8 @@
 "stop": 0.9263738561320134,
 "tp1": 0.92742,
 "t": 1797840060,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 0.48
 },
 {
 "kind": "armed",
@@ -15616,5 +15616,25 @@
 "t": 1797848160,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56248|1797639300|ACCEPTED",
+"sym": "AUDCHF",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 3,
+"entry": 0.562585,
+"stop": 0.5621234208493306,
+"ext": 0.56333,
+"opp": 0.55859,
+"t": 1797849961,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
