@@ -1,21 +1,5 @@
 {
 "AUDCAD": {
-"NYAM|2026-12-16": {
-"high": 0.92499,
-"high_at": "Wed 16 Dec 16:00",
-"low": 0.92305,
-"low_at": "Wed 16 Dec 17:15",
-"raids": {
-"high": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 00:45",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.92962,
 "high_at": "Thu 17 Dec 17:45",
@@ -197,25 +181,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.93331,
+"high_at": "Mon 21 Dec 20:45",
+"low": 0.93262,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "AUDCHF": {
-"NYAM|2026-12-16": {
-"high": 0.55791,
-"high_at": "Wed 16 Dec 15:45",
-"low": 0.55625,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.55918,
 "high_at": "Thu 17 Dec 15:30",
@@ -245,7 +221,15 @@
 "high_at": "Mon 21 Dec 17:45",
 "low": 0.56102,
 "low_at": "Mon 21 Dec 16:00",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Mon 21 Dec 21:45",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -410,25 +394,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.5623,
+"high_at": "Mon 21 Dec 21:45",
+"low": 0.5618,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "AUDJPY": {
-"NYAM|2026-12-16": {
-"high": 103.736,
-"high_at": "Wed 16 Dec 15:30",
-"low": 103.406,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"high": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 01:30",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 104.019,
 "high_at": "Thu 17 Dec 17:45",
@@ -603,25 +579,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 104.945,
+"high_at": "Mon 21 Dec 21:45",
+"low": 104.859,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "AUDNZD": {
-"NYAM|2026-12-16": {
-"high": 1.20034,
-"high_at": "Wed 16 Dec 17:30",
-"low": 1.19821,
-"low_at": "Wed 16 Dec 16:00",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 20:00",
-"read": "REVERSAL candidate",
-"stage": "SWEPT",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.2078,
 "high_at": "Thu 17 Dec 16:45",
@@ -816,32 +784,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.20946,
+"high_at": "Mon 21 Dec 21:30",
+"low": 1.20868,
+"low_at": "Mon 21 Dec 20:30",
+"raids": {},
+"session": "NY PM"
 }
 },
 "AUDUSD": {
-"NYAM|2026-12-16": {
-"high": 0.6405,
-"high_at": "Wed 16 Dec 15:30",
-"low": 0.63763,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"high": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 01:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "Off-hours"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:00",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
-"stage": "SWEPT",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.64354,
 "high_at": "Thu 17 Dec 17:45",
@@ -1022,25 +975,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.64916,
+"high_at": "Mon 21 Dec 20:45",
+"low": 0.64852,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "BTCUSD": {
-"NYPM|2026-12-09": {
-"high": 51050.0,
-"high_at": "Wed 09 Dec 19:45",
-"low": 49108.47,
-"low_at": "Wed 09 Dec 20:30",
-"raids": {
-"low": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 10 Dec 02:45",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
-"window": "Asia"
-}
-},
-"session": "NY PM"
-},
 "NYPM|2026-12-10": {
 "high": 47627.98,
 "high_at": "Thu 10 Dec 21:00",
@@ -1236,32 +1181,17 @@
 "low_at": "Sun 20 Dec 21:45",
 "raids": {},
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 44867.66,
+"high_at": "Mon 21 Dec 19:45",
+"low": 44405.06,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "CADCHF": {
-"NYAM|2026-12-16": {
-"high": 0.60357,
-"high_at": "Wed 16 Dec 15:30",
-"low": 0.6021,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 08:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "London"
-},
-"low": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 10:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
-"stage": "ACCEPTED",
-"window": "London"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.60257,
 "high_at": "Thu 17 Dec 15:30",
@@ -1479,25 +1409,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.60274,
+"high_at": "Mon 21 Dec 21:45",
+"low": 0.60211,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "CADJPY": {
-"NYAM|2026-12-16": {
-"high": 112.222,
-"high_at": "Wed 16 Dec 15:30",
-"low": 111.943,
-"low_at": "Wed 16 Dec 16:00",
-"raids": {
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:30",
-"read": "watch the H1 close: back above 111.943 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 111.917,
 "high_at": "Thu 17 Dec 17:30",
@@ -1707,32 +1629,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 112.492,
+"high_at": "Mon 21 Dec 21:45",
+"low": 112.373,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "CHFJPY": {
-"NYAM|2026-12-16": {
-"high": 186.04,
-"high_at": "Wed 16 Dec 17:00",
-"low": 185.687,
-"low_at": "Wed 16 Dec 16:15",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 09:30",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
-"window": "London"
-},
-"low": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 08:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "London"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 186.142,
 "high_at": "Thu 17 Dec 17:45",
@@ -1935,25 +1842,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 186.669,
+"high_at": "Mon 21 Dec 20:45",
+"low": 186.569,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURAUD": {
-"NYAM|2026-12-16": {
-"high": 1.67439,
-"high_at": "Wed 16 Dec 17:00",
-"low": 1.6711,
-"low_at": "Wed 16 Dec 17:45",
-"raids": {
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "REVERSAL candidate",
-"stage": "ACCEPTED",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.66797,
 "high_at": "Thu 17 Dec 15:30",
@@ -1991,7 +1890,15 @@
 "high_at": "Mon 21 Dec 15:45",
 "low": 1.64842,
 "low_at": "Mon 21 Dec 17:45",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Mon 21 Dec 21:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -2156,25 +2063,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.64943,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.64791,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURCAD": {
-"NYAM|2026-12-16": {
-"high": 1.54762,
-"high_at": "Wed 16 Dec 16:00",
-"low": 1.54482,
-"low_at": "Wed 16 Dec 15:30",
-"raids": {
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.54791,
 "high_at": "Thu 17 Dec 16:00",
@@ -2385,32 +2284,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.53905,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.53745,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURCHF": {
-"NYAM|2026-12-16": {
-"high": 0.9328,
-"high_at": "Wed 16 Dec 16:15",
-"low": 0.931,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 09:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
-"stage": "SWEPT",
-"window": "London"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 23:00",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.93212,
 "high_at": "Thu 17 Dec 15:30",
@@ -2627,32 +2511,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.9268,
+"high_at": "Mon 21 Dec 20:00",
+"low": 0.9265,
+"low_at": "Mon 21 Dec 20:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURGBP": {
-"NYAM|2026-12-16": {
-"high": 0.83887,
-"high_at": "Wed 16 Dec 17:00",
-"low": 0.83751,
-"low_at": "Wed 16 Dec 16:30",
-"raids": {
-"high": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back below 0.83887 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 2/6",
-"stage": "SWEPT",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.84094,
 "high_at": "Thu 17 Dec 16:30",
@@ -2847,32 +2716,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.83759,
+"high_at": "Mon 21 Dec 20:00",
+"low": 0.83724,
+"low_at": "Mon 21 Dec 19:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURJPY": {
-"NYAM|2026-12-16": {
-"high": 173.419,
-"high_at": "Wed 16 Dec 15:30",
-"low": 173.067,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 09:30",
-"read": "REVERSAL candidate",
-"stage": "SWEPT",
-"window": "London"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:45",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 173.171,
 "high_at": "Thu 17 Dec 17:45",
@@ -3060,32 +2914,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 172.994,
+"high_at": "Mon 21 Dec 20:15",
+"low": 172.909,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURNZD": {
-"NYAM|2026-12-16": {
-"high": 2.0086,
-"high_at": "Wed 16 Dec 17:00",
-"low": 2.00528,
-"low_at": "Wed 16 Dec 15:45",
-"raids": {
-"high": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 02:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
-"stage": "SWEPT",
-"window": "Asia"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 2.01277,
 "high_at": "Thu 17 Dec 16:00",
@@ -3303,32 +3142,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.99416,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.99235,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "EURUSD": {
-"NYAM|2026-12-16": {
-"high": 1.07096,
-"high_at": "Wed 16 Dec 15:30",
-"low": 1.06719,
-"low_at": "Wed 16 Dec 17:45",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 11:30",
-"read": "REVERSAL candidate",
-"stage": "SWEPT",
-"window": "London lunch raid"
-},
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.07159,
 "high_at": "Thu 17 Dec 17:15",
@@ -3524,25 +3348,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.07033,
+"high_at": "Mon 21 Dec 20:45",
+"low": 1.06954,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPAUD": {
-"NYAM|2026-12-16": {
-"high": 1.99757,
-"high_at": "Wed 16 Dec 16:00",
-"low": 1.9941499999999999,
-"low_at": "Wed 16 Dec 15:30",
-"raids": {
-"low": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 01:30",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.98618,
 "high_at": "Thu 17 Dec 17:45",
@@ -3580,7 +3396,15 @@
 "high_at": "Mon 21 Dec 15:45",
 "low": 1.96813,
 "low_at": "Mon 21 Dec 16:45",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Mon 21 Dec 21:45",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -3752,32 +3576,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.96943,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.96767,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPCAD": {
-"NYAM|2026-12-16": {
-"high": 1.8467099999999999,
-"high_at": "Wed 16 Dec 16:30",
-"low": 1.84239,
-"low_at": "Wed 16 Dec 17:15",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 21:30",
-"read": "REVERSAL candidate",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY PM"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 1.84239 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.8460800000000002,
 "high_at": "Thu 17 Dec 17:45",
@@ -3988,32 +3797,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.83758,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.83574,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPCHF": {
-"NYAM|2026-12-16": {
-"high": 1.11363,
-"high_at": "Wed 16 Dec 16:30",
-"low": 1.11011,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY PM"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 1.11011 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.10993,
 "high_at": "Thu 17 Dec 17:45",
@@ -4223,32 +4017,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.10674,
+"high_at": "Mon 21 Dec 20:00",
+"low": 1.10635,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPJPY": {
-"NYAM|2026-12-16": {
-"high": 206.935,
-"high_at": "Wed 16 Dec 15:30",
-"low": 206.384,
-"low_at": "Wed 16 Dec 17:15",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 21:30",
-"read": "REVERSAL candidate",
-"stage": "SWEPT",
-"window": "NY PM"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 206.373 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 206.572,
 "high_at": "Thu 17 Dec 17:30",
@@ -4443,32 +4222,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 206.573,
+"high_at": "Mon 21 Dec 21:00",
+"low": 206.462,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPNZD": {
-"NYAM|2026-12-16": {
-"high": 2.39607,
-"high_at": "Wed 16 Dec 16:30",
-"low": 2.3928599999999998,
-"low_at": "Wed 16 Dec 15:45",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:30",
-"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
-"stage": "SWEPT",
-"window": "NY lunch raid"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 2.39286 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 2.39717,
 "high_at": "Thu 17 Dec 17:30",
@@ -4506,7 +4270,15 @@
 "high_at": "Mon 21 Dec 15:30",
 "low": 2.37945,
 "low_at": "Mon 21 Dec 16:45",
-"raids": {},
+"raids": {
+"low": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Mon 21 Dec 21:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -4685,32 +4457,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 2.38116,
+"high_at": "Mon 21 Dec 20:15",
+"low": 2.37891,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "GBPUSD": {
-"NYAM|2026-12-16": {
-"high": 1.27774,
-"high_at": "Wed 16 Dec 15:30",
-"low": 1.27277,
-"low_at": "Wed 16 Dec 17:15",
-"raids": {
-"high": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 09:30",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
-"window": "London"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:00",
-"read": "watch the H1 close: back above 1.27277 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.27804,
 "high_at": "Thu 17 Dec 17:30",
@@ -4913,25 +4670,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.27807,
+"high_at": "Mon 21 Dec 20:45",
+"low": 1.27707,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "NZDCAD": {
-"NYAM|2026-12-16": {
-"high": 0.77127,
-"high_at": "Wed 16 Dec 15:45",
-"low": 0.7693,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 22:45",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "SWEPT",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.7703,
 "high_at": "Thu 17 Dec 17:45",
@@ -4965,8 +4714,8 @@
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 21 Dec 21:00",
-"read": "watch the H1 close: back above 0.77165 = sweep",
-"stage": "RAID",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
 "window": "NY PM"
 }
 },
@@ -5134,25 +4883,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.77184,
+"high_at": "Mon 21 Dec 20:45",
+"low": 0.77118,
+"low_at": "Mon 21 Dec 21:30",
+"raids": {},
+"session": "NY PM"
 }
 },
 "NZDCHF": {
-"NYAM|2026-12-16": {
-"high": 0.4649,
-"high_at": "Wed 16 Dec 16:00",
-"low": 0.46363,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 22:45",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
-"stage": "SWEPT",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.46359,
 "high_at": "Thu 17 Dec 15:30",
@@ -5182,7 +4923,15 @@
 "high_at": "Mon 21 Dec 17:00",
 "low": 0.46425,
 "low_at": "Mon 21 Dec 16:30",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q4 X (reversal / continuation)",
+"raided_at": "Mon 21 Dec 21:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "NY PM"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -5347,25 +5096,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.46505,
+"high_at": "Mon 21 Dec 21:45",
+"low": 0.4646,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "NZDJPY": {
-"NYAM|2026-12-16": {
-"high": 86.442,
-"high_at": "Wed 16 Dec 15:30",
-"low": 86.183,
-"low_at": "Wed 16 Dec 17:15",
-"raids": {
-"low": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:00",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "SWEPT",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 86.195,
 "high_at": "Thu 17 Dec 17:45",
@@ -5553,25 +5294,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 86.797,
+"high_at": "Mon 21 Dec 21:45",
+"low": 86.716,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "NZDUSD": {
-"NYAM|2026-12-16": {
-"high": 0.53372,
-"high_at": "Wed 16 Dec 15:45",
-"low": 0.53143,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"low": {
-"quarter": "Q1 Accumulation",
-"raided_at": "Thu 17 Dec 00:30",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.53323,
 "high_at": "Thu 17 Dec 17:45",
@@ -5773,25 +5506,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.53686,
+"high_at": "Mon 21 Dec 19:45",
+"low": 0.53634,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "USDCAD": {
-"NYAM|2026-12-16": {
-"high": 1.44791,
-"high_at": "Wed 16 Dec 17:30",
-"low": 1.44303,
-"low_at": "Wed 16 Dec 15:30",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 1.44714,
 "high_at": "Thu 17 Dec 15:45",
@@ -5988,32 +5713,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 1.43856,
+"high_at": "Mon 21 Dec 20:15",
+"low": 1.43719,
+"low_at": "Mon 21 Dec 21:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "USDCHF": {
-"NYAM|2026-12-16": {
-"high": 0.87327,
-"high_at": "Wed 16 Dec 17:30",
-"low": 0.87047,
-"low_at": "Wed 16 Dec 15:30",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY lunch raid"
-},
-"low": {
-"quarter": "Q2 Manipulation",
-"raided_at": "Thu 17 Dec 10:15",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
-"stage": "ACCEPTED",
-"window": "London"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 0.8718,
 "high_at": "Thu 17 Dec 15:45",
@@ -6201,32 +5911,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 0.86646,
+"high_at": "Mon 21 Dec 21:45",
+"low": 0.86573,
+"low_at": "Mon 21 Dec 20:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "USDJPY": {
-"NYAM|2026-12-16": {
-"high": 162.195,
-"high_at": "Wed 16 Dec 17:30",
-"low": 161.819,
-"low_at": "Wed 16 Dec 15:45",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:15",
-"read": "UNCLEAR: reversal 5/9 vs continuation 4/6",
-"stage": "FAILED ACCEPTANCE",
-"window": "NY lunch raid"
-},
-"low": {
-"quarter": "Q3 Distribution",
-"raided_at": "Thu 17 Dec 13:15",
-"read": "watch the H1 close: back above 161.819 = sweep",
-"stage": "RAID",
-"window": "Off-hours"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 161.661,
 "high_at": "Thu 17 Dec 17:45",
@@ -6429,25 +6124,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 161.726,
+"high_at": "Mon 21 Dec 21:45",
+"low": 161.609,
+"low_at": "Mon 21 Dec 20:45",
+"raids": {},
+"session": "NY PM"
 }
 },
 "USOIL": {
-"NYAM|2026-12-16": {
-"high": 77.752,
-"high_at": "Wed 16 Dec 15:30",
-"low": 77.169,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 18:00",
-"read": "REVERSAL candidate",
-"stage": "ACCEPTED",
-"window": "NY lunch raid"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 81.37,
 "high_at": "Thu 17 Dec 17:30",
@@ -6636,25 +6323,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 81.712,
+"high_at": "Mon 21 Dec 21:30",
+"low": 81.14,
+"low_at": "Mon 21 Dec 20:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "USTEC": {
-"NYAM|2026-12-16": {
-"high": 26167.7,
-"high_at": "Wed 16 Dec 16:00",
-"low": 25806.45,
-"low_at": "Wed 16 Dec 17:00",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "REVERSAL candidate",
-"stage": "ACCEPTED",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 27298.19,
 "high_at": "Thu 17 Dec 17:45",
@@ -6864,25 +6543,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 27948.8,
+"high_at": "Mon 21 Dec 21:45",
+"low": 27825.55,
+"low_at": "Mon 21 Dec 20:00",
+"raids": {},
+"session": "NY PM"
 }
 },
 "XAGUSD": {
-"NYAM|2026-12-16": {
-"high": 42.162,
-"high_at": "Wed 16 Dec 15:30",
-"low": 41.35,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 19:45",
-"read": "REVERSAL candidate",
-"stage": "SWEPT",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 43.478,
 "high_at": "Thu 17 Dec 15:45",
@@ -7085,25 +6756,17 @@
 }
 },
 "session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 42.224,
+"high_at": "Mon 21 Dec 19:30",
+"low": 41.91,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
+"session": "NY PM"
 }
 },
 "XAUUSD": {
-"NYAM|2026-12-16": {
-"high": 3650.173,
-"high_at": "Wed 16 Dec 15:30",
-"low": 3613.435,
-"low_at": "Wed 16 Dec 17:30",
-"raids": {
-"high": {
-"quarter": "Q4 X (reversal / continuation)",
-"raided_at": "Wed 16 Dec 21:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
-"window": "NY PM"
-}
-},
-"session": "NY AM"
-},
 "NYAM|2026-12-17": {
 "high": 3681.38,
 "high_at": "Thu 17 Dec 17:45",
@@ -7305,6 +6968,14 @@
 "window": "Off-hours"
 }
 },
+"session": "NY PM"
+},
+"NYPM|2026-12-21": {
+"high": 3625.915,
+"high_at": "Mon 21 Dec 19:30",
+"low": 3612.062,
+"low_at": "Mon 21 Dec 21:15",
+"raids": {},
 "session": "NY PM"
 }
 }
