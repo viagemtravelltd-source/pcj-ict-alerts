@@ -15949,8 +15949,8 @@
 "ext": 42.237,
 "opp": 42.963,
 "t": 1797863460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -16629,8 +16629,8 @@
 "ext": 112.56,
 "opp": 112.373,
 "t": 1797896761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17006,8 +17006,8 @@
 "stop": 81.54612492887007,
 "tp1": 80.658,
 "t": 1797909360,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -17160,5 +17160,57 @@
 "status": "void",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92546|1797915600|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.9261699999999999,
+"stop": 0.9251764269677502,
+"ext": 0.92526,
+"opp": 0.92669,
+"t": 1797923760,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92558|1797897600|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.9261699999999999,
+"stop": 0.9251764269677502,
+"ext": 0.92526,
+"opp": 0.92863,
+"t": 1797923760,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1797922800",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 1.9909599999999998,
+"stop": 1.990461367503725,
+"tp1": 1.99627,
+"t": 1797923760,
+"status": "pending",
+"R": null
 }
 ]
