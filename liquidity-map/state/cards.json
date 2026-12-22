@@ -16994,8 +16994,8 @@
 "stop": 1.069340253745553,
 "tp1": 1.06764,
 "t": 1797908461,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -17179,7 +17179,7 @@
 "t": 1797923760,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -17229,8 +17229,8 @@
 "ext": 1.06747,
 "opp": 1.07002,
 "t": 1797924661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17326,6 +17326,38 @@
 "stop": 81.75609328509876,
 "tp1": 81.43,
 "t": 1797926460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.9262|1797872400|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.92682,
+"stop": 0.9251705036129109,
+"ext": 0.92526,
+"opp": 0.92769,
+"t": 1797927361,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|1|1797926400",
+"sym": "XAUUSD",
+"sg": 1,
+"entry": 3594.154,
+"stop": 3586.3265885851342,
+"tp1": 3612.062,
+"t": 1797927361,
 "status": "pending",
 "R": null
 }
