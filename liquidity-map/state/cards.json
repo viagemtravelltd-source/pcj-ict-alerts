@@ -17401,8 +17401,8 @@
 "ext": 82.425,
 "opp": 80.071,
 "t": 1797932761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -17519,7 +17519,7 @@
 "t": 1797943561,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -17552,5 +17552,25 @@
 "t": 1797944461,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|112.565|1797915600|RETEST HELD",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 112.62950000000001,
+"stop": 112.51500801873529,
+"ext": 112.652,
+"opp": 112.447,
+"t": 1797945361,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
