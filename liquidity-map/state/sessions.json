@@ -1768,8 +1768,8 @@
 "low": {
 "quarter": "Q2 Manipulation",
 "raided_at": "Tue 22 Dec 08:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "BREAKOUT CONFIRMED \u2014 retest held",
+"stage": "RETEST HELD",
 "window": "London"
 }
 },
@@ -4991,6 +4991,13 @@
 "low": 1.27707,
 "low_at": "Mon 21 Dec 21:45",
 "raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Tue 22 Dec 09:15",
+"read": "watch the H1 close: back below 1.27807 = sweep",
+"stage": "RAID",
+"window": "London"
+},
 "low": {
 "quarter": "Q4 X (reversal / continuation)",
 "raided_at": "Mon 21 Dec 22:00",
@@ -5727,7 +5734,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Tue 22 Dec 02:30",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
@@ -5920,7 +5927,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Tue 22 Dec 02:30",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
@@ -6637,7 +6644,15 @@
 "high_at": "Mon 21 Dec 16:00",
 "low": 80.772,
 "low_at": "Mon 21 Dec 17:15",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q2 Manipulation",
+"raided_at": "Tue 22 Dec 09:15",
+"read": "watch the H1 close: back below 81.825 = sweep",
+"stage": "RAID",
+"window": "London"
+}
+},
 "session": "NY AM"
 },
 "NYPM|2026-12-07": {
@@ -6805,7 +6820,7 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Tue 22 Dec 02:30",
-"read": "UNCLEAR: reversal 4/9 vs continuation 3/6",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
 "stage": "SWEPT",
 "window": "Asia"
 }
