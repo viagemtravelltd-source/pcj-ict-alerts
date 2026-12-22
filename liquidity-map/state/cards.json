@@ -16529,8 +16529,8 @@
 "ext": 0.5623,
 "opp": 0.56072,
 "t": 1797894060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -16652,5 +16652,45 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.96704|1797897600|SWEPT",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 1.967685,
+"stop": 1.9665293042067762,
+"ext": 1.96679,
+"opp": 1.9774699999999998,
+"t": 1797901260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3613.435|1797897600|SWEPT",
+"sym": "XAUUSD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 3607.522,
+"stop": 3610.9003188274683,
+"ext": 3612.744,
+"opp": 3690.357,
+"t": 1797901260,
+"status": "void",
+"R": null,
+"reach": null
 }
 ]
