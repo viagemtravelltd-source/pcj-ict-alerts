@@ -16130,7 +16130,7 @@
 "stop": 1.2802441417489259,
 "tp1": 1.2770299999999999,
 "t": 1797868860,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16142,7 +16142,7 @@
 "stop": 1.5434380477685254,
 "tp1": 1.53976,
 "t": 1797868860,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16154,7 +16154,7 @@
 "stop": 1.8437862235946807,
 "tp1": 1.8381699999999999,
 "t": 1797868860,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16166,7 +16166,7 @@
 "stop": 207.03299353694092,
 "tp1": 206.603,
 "t": 1797868860,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16178,7 +16178,7 @@
 "stop": 27697.77514209539,
 "tp1": 27894.44,
 "t": 1797868860,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16317,8 +16317,8 @@
 "ext": 1.9928599999999999,
 "opp": 1.99621,
 "t": 1797878760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -16469,8 +16469,8 @@
 "ext": 2.37891,
 "opp": 2.38386,
 "t": 1797889561,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -16671,7 +16671,7 @@
 "t": 1797901260,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -16712,5 +16712,117 @@
 "status": "open",
 "R": null,
 "reach": true
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|-1|1.43633|1797897600|FAILED ACCEPTANCE",
+"sym": "USDCAD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 1.4380700000000002,
+"stop": 1.4359533291086413,
+"ext": 1.43613,
+"opp": 1.44262,
+"t": 1797904861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.99166|1797897600|FAILED ACCEPTANCE",
+"sym": "EURNZD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 3,
+"entry": 1.99483,
+"stop": 1.990693276102225,
+"ext": 1.9909599999999998,
+"opp": 1.99675,
+"t": 1797904861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|1|86.797|1797886800|FAILED ACCEPTANCE",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 86.67,
+"stop": 86.91491475464888,
+"ext": 86.899,
+"opp": 86.716,
+"t": 1797904861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDJPY|1|86.846|1797872400|FAILED ACCEPTANCE",
+"sym": "NZDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 86.67,
+"stop": 86.91491475464888,
+"ext": 86.899,
+"opp": 86.69,
+"t": 1797904861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3612.062|1797897600|SWEPT",
+"sym": "XAUUSD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 2,
+"entry": 3614.413,
+"stop": 3601.256517482649,
+"ext": 3603.155,
+"opp": 3690.357,
+"t": 1797904861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDJPY|A|-1|1797904800",
+"sym": "NZDJPY",
+"sg": -1,
+"entry": 86.873,
+"stop": 86.88991475464887,
+"tp1": 86.62,
+"t": 1797904861,
+"status": "pending",
+"R": null
 }
 ]
