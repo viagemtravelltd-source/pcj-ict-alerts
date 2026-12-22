@@ -16409,8 +16409,8 @@
 "ext": 1.8359999999999999,
 "opp": 1.84386,
 "t": 1797885061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -16609,8 +16609,8 @@
 "ext": 1.83429,
 "opp": 1.83758,
 "t": 1797896761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -16841,8 +16841,8 @@
 "ext": 1.53651,
 "opp": 1.54464,
 "t": 1797905760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -17006,7 +17006,7 @@
 "stop": 81.54612492887007,
 "tp1": 80.658,
 "t": 1797909360,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -17047,7 +17047,7 @@
 "t": 1797912060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -17100,5 +17100,25 @@
 "t": 1797912960,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDUSD|-1|0.64821|1797872400|RETEST HELD",
+"sym": "AUDUSD",
+"sg": -1,
+"sess": true,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.648085,
+"stop": 0.6485521200856196,
+"ext": 0.64785,
+"opp": 0.64909,
+"t": 1797913860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
