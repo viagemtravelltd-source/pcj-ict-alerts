@@ -16751,7 +16751,7 @@
 "t": 1797904861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -16941,8 +16941,8 @@
 "ext": 0.46425,
 "opp": 0.46505,
 "t": 1797906661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -17117,8 +17117,28 @@
 "ext": 0.64785,
 "opp": 0.64909,
 "t": 1797913860,
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|-1|0.83732|1797915600|RETEST HELD",
+"sym": "EURGBP",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.837445,
+"stop": 0.837549340001754,
+"ext": 0.83717,
+"opp": 0.83803,
+"t": 1797921061,
 "status": "open",
 "R": null,
-"reach": false
+"reach": null
 }
 ]
