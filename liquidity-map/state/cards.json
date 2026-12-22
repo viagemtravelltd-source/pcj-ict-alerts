@@ -15745,8 +15745,8 @@
 "ext": 0.56333,
 "opp": 0.55859,
 "t": 1797851761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.16,
 "reach": null
 },
 {
@@ -17177,8 +17177,8 @@
 "ext": 0.92526,
 "opp": 0.92669,
 "t": 1797923760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -17197,8 +17197,8 @@
 "ext": 0.92526,
 "opp": 0.92863,
 "t": 1797923760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17345,8 +17345,8 @@
 "ext": 0.92526,
 "opp": 0.92769,
 "t": 1797927361,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17460,5 +17460,45 @@
 "t": 1797937262,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|CADJPY|1|112.48|1797933600|RETEST HELD",
+"sym": "CADJPY",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 112.5435,
+"stop": 112.42962764303027,
+"ext": 112.549,
+"opp": 112.298,
+"t": 1797939060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|41.133|1797933600|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 41.057500000000005,
+"stop": 41.29320350963733,
+"ext": 41.009,
+"opp": 41.563,
+"t": 1797939060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
