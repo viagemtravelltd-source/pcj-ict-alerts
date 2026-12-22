@@ -17708,5 +17708,73 @@
 "t": 1797951661,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46562|1797897600|SWEPT",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 0.46531,
+"stop": 0.46589231048103247,
+"ext": 0.46582,
+"opp": 0.46407,
+"t": 1797955260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797955200",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 173.003,
+"stop": 173.11303541061443,
+"tp1": 172.664,
+"t": 1797955260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1797955200",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.28029,
+"stop": 1.2806140504852292,
+"tp1": 1.27854,
+"t": 1797955260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1797955200",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.9661499999999998,
+"stop": 1.9648604352493224,
+"tp1": 1.96704,
+"t": 1797955260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1797955200",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 41.563,
+"stop": 41.72734145995926,
+"tp1": 41.503,
+"t": 1797955260,
+"status": "pending",
+"R": null
 }
 ]
