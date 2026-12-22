@@ -16961,8 +16961,8 @@
 "ext": 86.647,
 "opp": 86.846,
 "t": 1797906661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -16981,8 +16981,8 @@
 "ext": 86.647,
 "opp": 86.797,
 "t": 1797906661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17358,6 +17358,30 @@
 "stop": 3586.3265885851342,
 "tp1": 3612.062,
 "t": 1797927361,
+"status": "open",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797930000",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.83508,
+"stop": 1.8360998034378178,
+"tp1": 1.83429,
+"t": 1797930061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1797930000",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.64731,
+"stop": 1.6463749526327767,
+"tp1": 1.6495199999999999,
+"t": 1797930061,
 "status": "pending",
 "R": null
 }
