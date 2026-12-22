@@ -17231,7 +17231,7 @@
 "t": 1797924661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -17249,9 +17249,9 @@
 "ext": 2.37637,
 "opp": 2.38213,
 "t": 1797924661,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -17292,5 +17292,41 @@
 "status": "void",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|1|1797926400",
+"sym": "EURNZD",
+"sg": 1,
+"entry": 1.99166,
+"stop": 1.9908386626820305,
+"tp1": 1.99627,
+"t": 1797926460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCHF|A|1|1797926400",
+"sym": "EURCHF",
+"sg": 1,
+"entry": 0.92558,
+"stop": 0.9253205036129108,
+"tp1": 0.92669,
+"t": 1797926460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1797926400",
+"sym": "USOIL",
+"sg": -1,
+"entry": 81.627,
+"stop": 81.75609328509876,
+"tp1": 81.43,
+"t": 1797926460,
+"status": "pending",
+"R": null
 }
 ]
