@@ -16822,7 +16822,7 @@
 "stop": 86.88991475464887,
 "tp1": 86.62,
 "t": 1797904861,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -17370,8 +17370,8 @@
 "stop": 1.8360998034378178,
 "tp1": 1.83429,
 "t": 1797930061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -17401,6 +17401,26 @@
 "ext": 82.425,
 "opp": 80.071,
 "t": 1797932761,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.96615|1797915600|FAILED ACCEPTANCE",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 1.966815,
+"stop": 1.9635073563939331,
+"ext": 1.96381,
+"opp": 1.96947,
+"t": 1797933660,
 "status": "open",
 "R": null,
 "reach": null
