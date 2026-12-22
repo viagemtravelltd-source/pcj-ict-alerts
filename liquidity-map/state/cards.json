@@ -17477,8 +17477,8 @@
 "ext": 112.549,
 "opp": 112.298,
 "t": 1797939060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -17550,8 +17550,8 @@
 "stop": 1.8381162429973843,
 "tp1": 1.83508,
 "t": 1797944461,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.55
 },
 {
 "kind": "raid",
@@ -17572,5 +17572,73 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|1|0.53891|1797897600|SWEPT",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 0.53853,
+"stop": 0.5391729972962239,
+"ext": 0.53906,
+"opp": 0.53447,
+"t": 1797948060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797948000",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 173.003,
+"stop": 173.03255911526878,
+"tp1": 172.664,
+"t": 1797948060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797948000",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.83616,
+"stop": 1.8381853684975713,
+"tp1": 1.83429,
+"t": 1797948060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPJPY|A|-1|1797948000",
+"sym": "GBPJPY",
+"sg": -1,
+"entry": 207.0,
+"stop": 207.04774776831636,
+"tp1": 206.555,
+"t": 1797948060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDCAD|A|-1|1797948000",
+"sym": "NZDCAD",
+"sg": -1,
+"entry": 0.77243,
+"stop": 0.7732671447228592,
+"tp1": 0.77196,
+"t": 1797948060,
+"status": "pending",
+"R": null
 }
 ]
