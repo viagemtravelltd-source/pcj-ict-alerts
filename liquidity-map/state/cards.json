@@ -17614,8 +17614,8 @@
 "stop": 1.8381853684975713,
 "tp1": 1.83429,
 "t": 1797948060,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.92
 },
 {
 "kind": "armed",
@@ -17798,7 +17798,27 @@
 "stop": 3582.9772901352094,
 "tp1": 3594.154,
 "t": 1797962460,
+"status": "closed",
+"R": 1.8
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|1|161.673|1797958800|RETEST HELD",
+"sym": "USDJPY",
+"sg": 1,
+"sess": true,
+"win": "NY PM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 161.709,
+"stop": 161.61505201066274,
+"ext": 161.703,
+"opp": 161.519,
+"t": 1797967861,
 "status": "open",
-"R": null
+"R": null,
+"reach": null
 }
 ]
