@@ -15969,8 +15969,8 @@
 "ext": 3612.435,
 "opp": 3712.665,
 "t": 1797865261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -15982,7 +15982,7 @@
 "stop": 1.4415699167794487,
 "tp1": 1.4399899999999999,
 "t": 1797865261,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -16649,8 +16649,8 @@
 "ext": 28019.79,
 "opp": 27825.55,
 "t": 1797896761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -16690,6 +16690,26 @@
 "opp": 3690.357,
 "t": 1797901260,
 "status": "void",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.5623|1797886800|SWEPT",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.562135,
+"stop": 0.5625071331736167,
+"ext": 0.56242,
+"opp": 0.5618,
+"t": 1797902160,
+"status": "open",
 "R": null,
 "reach": null
 }
