@@ -17725,8 +17725,8 @@
 "ext": 0.46582,
 "opp": 0.46407,
 "t": 1797955260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -17774,8 +17774,8 @@
 "stop": 41.72734145995926,
 "tp1": 41.503,
 "t": 1797955260,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": 0.37
 },
 {
 "kind": "armed",
@@ -17820,5 +17820,25 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|47997.26|1797897600|SWEPT",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 0,
+"entry": 47994.08,
+"stop": 48282.93184452139,
+"ext": 48198.56,
+"opp": 44405.06,
+"t": 1797976860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
