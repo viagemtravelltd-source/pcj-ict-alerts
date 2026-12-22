@@ -17857,9 +17857,9 @@
 "ext": 0.83598,
 "opp": 0.83698,
 "t": 1797978660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -17879,7 +17879,7 @@
 "t": 1797978660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -17897,6 +17897,46 @@
 "ext": 186.702,
 "opp": 187.342,
 "t": 1797978660,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56249|1797958800|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "NY PM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 0.562465,
+"stop": 0.5629242314388112,
+"ext": 0.56283,
+"opp": 0.56095,
+"t": 1797980460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.5627|1797973200|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 0.562465,
+"stop": 0.5629242314388112,
+"ext": 0.56283,
+"opp": 0.56215,
+"t": 1797980460,
 "status": "open",
 "R": null,
 "reach": null
