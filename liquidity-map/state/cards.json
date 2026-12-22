@@ -17098,8 +17098,8 @@
 "stop": 81.48182671966505,
 "tp1": 80.658,
 "t": 1797912960,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -17137,7 +17137,27 @@
 "ext": 0.83717,
 "opp": 0.83803,
 "t": 1797921061,
-"status": "open",
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|-1|1.10503|1797897600|SWEPT",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 1.104575,
+"stop": 1.1046654697245122,
+"ext": 1.10478,
+"opp": 1.11019,
+"t": 1797922860,
+"status": "void",
 "R": null,
 "reach": null
 }
