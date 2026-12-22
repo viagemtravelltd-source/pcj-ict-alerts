@@ -15213,8 +15213,8 @@
 "ext": 104.773,
 "opp": 104.011,
 "t": 1797822060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.42,
 "reach": false
 },
 {
@@ -16901,9 +16901,9 @@
 "ext": 1.27546,
 "opp": 1.27824,
 "t": 1797906661,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -16923,7 +16923,7 @@
 "t": 1797906661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -16943,7 +16943,7 @@
 "t": 1797906661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -16963,7 +16963,7 @@
 "t": 1797906661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -16983,6 +16983,18 @@
 "t": 1797906661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|EURUSD|A|-1|1797908400",
+"sym": "EURUSD",
+"sg": -1,
+"entry": 1.06912,
+"stop": 1.069340253745553,
+"tp1": 1.06764,
+"t": 1797908461,
+"status": "pending",
+"R": null
 }
 ]
