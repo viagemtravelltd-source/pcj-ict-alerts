@@ -15693,8 +15693,8 @@
 "ext": 0.56333,
 "opp": 0.55859,
 "t": 1797850860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.16,
 "reach": null
 },
 {
@@ -17199,7 +17199,7 @@
 "t": 1797923760,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -17347,7 +17347,7 @@
 "t": 1797927361,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -17424,5 +17424,41 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURGBP|A|-1|1797937200",
+"sym": "EURGBP",
+"sg": -1,
+"entry": 0.83832,
+"stop": 0.838495136199168,
+"tp1": 0.83482,
+"t": 1797937262,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1797937200",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.53734,
+"stop": 1.539141329933753,
+"tp1": 1.53461,
+"t": 1797937262,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1797937200",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 173.003,
+"stop": 173.15314743390877,
+"tp1": 172.664,
+"t": 1797937262,
+"status": "pending",
+"R": null
 }
 ]
