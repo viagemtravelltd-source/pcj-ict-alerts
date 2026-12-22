@@ -17640,5 +17640,73 @@
 "t": 1797948060,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.37399|1797897600|SWEPT",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 2.3751800000000003,
+"stop": 2.3725592459821994,
+"ext": 2.37292,
+"opp": 2.38657,
+"t": 1797951661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1797951600",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 41.563,
+"stop": 41.77748311072536,
+"tp1": 41.35,
+"t": 1797951661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1797951600",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.96704,
+"stop": 1.9655577764223473,
+"tp1": 1.96821,
+"t": 1797951661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1797951600",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.83508,
+"stop": 1.835757485033459,
+"tp1": 1.83429,
+"t": 1797951661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|1|1797951600",
+"sym": "XAUUSD",
+"sg": 1,
+"entry": 3594.154,
+"stop": 3581.7157256627283,
+"tp1": 3612.062,
+"t": 1797951661,
+"status": "pending",
+"R": null
 }
 ]
