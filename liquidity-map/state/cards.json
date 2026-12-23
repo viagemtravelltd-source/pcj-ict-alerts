@@ -18447,7 +18447,7 @@
 "t": 1798011061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -18465,8 +18465,56 @@
 "ext": 186.562,
 "opp": 186.948,
 "t": 1798011061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|-1|1798012800",
+"sym": "EURNZD",
+"sg": -1,
+"entry": 1.99135,
+"stop": 1.9921721850969616,
+"tp1": 1.98451,
+"t": 1798012861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1798012800",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.20966,
+"stop": 1.2103169503100788,
+"tp1": 1.20664,
+"t": 1798012861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1798012800",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.4368699999999999,
+"stop": 1.4363575691580983,
+"tp1": 1.4384000000000001,
+"t": 1798012861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1798012800",
+"sym": "USTEC",
+"sg": -1,
+"entry": 27615.5,
+"stop": 27637.152452074133,
+"tp1": 27329.75,
+"t": 1798012861,
+"status": "pending",
+"R": null
 }
 ]
