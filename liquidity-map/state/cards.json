@@ -18239,7 +18239,7 @@
 "t": 1797994861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -18994,8 +18994,8 @@
 "stop": 2.3723683011341117,
 "tp1": 2.37726,
 "t": 1798041660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -19016,5 +19016,29 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1798048800",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 161.581,
+"stop": 161.54745013490384,
+"tp1": 161.787,
+"t": 1798048860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1798048800",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 186.866,
+"stop": 186.8964793005284,
+"tp1": 186.609,
+"t": 1798048860,
+"status": "pending",
+"R": null
 }
 ]
