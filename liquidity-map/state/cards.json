@@ -18490,8 +18490,8 @@
 "stop": 1.2103169503100788,
 "tp1": 1.20664,
 "t": 1798012861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -18996,5 +18996,25 @@
 "t": 1798041660,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.43851|1797984000|FAILED ACCEPTANCE",
+"sym": "USDCAD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 3,
+"entry": 1.4377,
+"stop": 1.4405923330234311,
+"ext": 1.44041,
+"opp": 1.4331800000000001,
+"t": 1798045261,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
