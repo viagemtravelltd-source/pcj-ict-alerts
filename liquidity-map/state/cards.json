@@ -18538,8 +18538,8 @@
 "stop": 1.6439507415092185,
 "tp1": 1.64655,
 "t": 1798016461,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -18630,8 +18630,8 @@
 "stop": 1.6438196368115199,
 "tp1": 1.64645,
 "t": 1798024560,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -18661,8 +18661,8 @@
 "ext": 1.98806,
 "opp": 1.99188,
 "t": 1798026360,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -18676,5 +18676,25 @@
 "t": 1798027260,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.43635|1798002000|RETEST HELD",
+"sym": "USDCAD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 1.43831,
+"stop": 1.435863775903256,
+"ext": 1.43834,
+"opp": 1.43434,
+"t": 1798030861,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
