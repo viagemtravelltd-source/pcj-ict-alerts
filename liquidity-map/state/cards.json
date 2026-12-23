@@ -17589,8 +17589,8 @@
 "ext": 0.53906,
 "opp": 0.53447,
 "t": 1797948060,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -17877,8 +17877,8 @@
 "ext": 172.871,
 "opp": 173.074,
 "t": 1797978660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -18271,6 +18271,30 @@
 "t": 1797996660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1797998400",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.2776,
+"stop": 1.2784731781477339,
+"tp1": 1.27506,
+"t": 1797998460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDCAD|A|-1|1797998400",
+"sym": "NZDCAD",
+"sg": -1,
+"entry": 0.7717,
+"stop": 0.7719183979388299,
+"tp1": 0.77064,
+"t": 1797998460,
+"status": "pending",
+"R": null
 }
 ]
