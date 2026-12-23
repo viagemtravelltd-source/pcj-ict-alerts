@@ -18765,9 +18765,9 @@
 "ext": 0.5616,
 "opp": 0.56281,
 "t": 1798036261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -18805,9 +18805,9 @@
 "ext": 3574.697,
 "opp": 3612.293,
 "t": 1798036261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -18868,5 +18868,49 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.06707|1798020000|RETEST HELD",
+"sym": "EURUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.06646,
+"stop": 1.0675586388202447,
+"ext": 1.06633,
+"opp": 1.06959,
+"t": 1798038061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798038000",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.373205016605967,
+"tp1": 2.37726,
+"t": 1798038061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1798038000",
+"sym": "USOIL",
+"sg": -1,
+"entry": 81.43,
+"stop": 81.74643247549159,
+"tp1": 78.818,
+"t": 1798038061,
+"status": "pending",
+"R": null
 }
 ]
