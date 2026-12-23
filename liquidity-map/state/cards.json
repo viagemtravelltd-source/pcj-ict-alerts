@@ -18952,5 +18952,49 @@
 "status": "open",
 "R": null,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|-1|1.10373|1797984000|SWEPT",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": false,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 1.104015,
+"stop": 1.1029643382047318,
+"ext": 1.10312,
+"opp": 1.10727,
+"t": 1798041660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1798041600",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.64425,
+"stop": 1.6436782151440987,
+"tp1": 1.64645,
+"t": 1798041660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798041600",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.3723683011341117,
+"tp1": 2.37726,
+"t": 1798041660,
+"status": "pending",
+"R": null
 }
 ]
