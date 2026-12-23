@@ -17659,7 +17659,7 @@
 "t": 1797951661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -17762,8 +17762,8 @@
 "stop": 1.9648604352493224,
 "tp1": 1.96704,
 "t": 1797955260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.69
 },
 {
 "kind": "armed",
@@ -18077,8 +18077,48 @@
 "ext": 206.603,
 "opp": 206.877,
 "t": 1797983160,
+"status": "closed",
+"R": 2.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|1|0.53891|1797984000|SWEPT",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 0.5388999999999999,
+"stop": 0.5391522699220391,
+"ext": 0.53906,
+"opp": 0.53531,
+"t": 1797987660,
 "status": "open",
 "R": null,
-"reach": false
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|47997.26|1797984000|SWEPT",
+"sym": "BTCUSD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 47427.5,
+"stop": 48191.10453513611,
+"ext": 48090.84,
+"opp": 44583.91,
+"t": 1797987660,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
