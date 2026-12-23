@@ -18282,8 +18282,8 @@
 "stop": 1.2784731781477339,
 "tp1": 1.27506,
 "t": 1797998460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -18445,8 +18445,8 @@
 "ext": 0.86645,
 "opp": 0.86436,
 "t": 1798011061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -18502,8 +18502,8 @@
 "stop": 1.4363575691580983,
 "tp1": 1.4384000000000001,
 "t": 1798012861,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -18550,6 +18550,38 @@
 "stop": 1.104728330156095,
 "tp1": 1.10616,
 "t": 1798016461,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.92526|1798002000|RETEST HELD",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 0.92596,
+"stop": 0.9249209506295774,
+"ext": 0.92595,
+"opp": 0.92427,
+"t": 1798017360,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1798016400",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.20966,
+"stop": 1.2103709181450732,
+"tp1": 1.20664,
+"t": 1798017360,
 "status": "pending",
 "R": null
 }
