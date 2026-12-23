@@ -18179,7 +18179,7 @@
 "t": 1797993060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -18220,5 +18220,37 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.37399|1797984000|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 2,
+"entry": 2.37666,
+"stop": 2.372120884743449,
+"ext": 2.37243,
+"opp": 2.38213,
+"t": 1797994861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDCAD|A|-1|1797994800",
+"sym": "NZDCAD",
+"sg": -1,
+"entry": 0.7717,
+"stop": 0.772845428549509,
+"tp1": 0.77064,
+"t": 1797994861,
+"status": "pending",
+"R": null
 }
 ]
