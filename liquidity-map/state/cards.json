@@ -17421,8 +17421,8 @@
 "ext": 1.96381,
 "opp": 1.96947,
 "t": 1797933660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.23,
 "reach": true
 },
 {
@@ -18550,7 +18550,7 @@
 "stop": 1.104728330156095,
 "tp1": 1.10616,
 "t": 1798016461,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -18606,6 +18606,18 @@
 "stop": 206.81551554243336,
 "tp1": 206.26,
 "t": 1798020060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798020000",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3612.293,
+"stop": 3615.5972614487227,
+"tp1": 3592.855,
+"t": 1798020960,
 "status": "pending",
 "R": null
 }
