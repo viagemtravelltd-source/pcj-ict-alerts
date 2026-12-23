@@ -18827,7 +18827,7 @@
 "t": 1798037160,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -18847,7 +18847,7 @@
 "t": 1798037160,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -18865,9 +18865,9 @@
 "ext": 40.694,
 "opp": 41.501,
 "t": 1798037160,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -18912,5 +18912,45 @@
 "t": 1798038061,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.96381|1797984000|SWEPT",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 1.962755,
+"stop": 1.96236770490034,
+"ext": 1.96265,
+"opp": 1.9701300000000002,
+"t": 1798038960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3592.855|1798020000|RETEST HELD",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 5,
+"entry": 3575.254,
+"stop": 3599.852457266879,
+"ext": 3574.335,
+"opp": 3613.634,
+"t": 1798038960,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
