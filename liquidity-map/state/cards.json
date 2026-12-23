@@ -18367,7 +18367,7 @@
 "t": 1798007460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -18387,7 +18387,7 @@
 "t": 1798007460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -18405,6 +18405,26 @@
 "ext": 1.83183,
 "opp": 1.83427,
 "t": 1798007460,
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|-1|1.10524|1797984000|FAILED ACCEPTANCE",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 2,
+"entry": 1.105505,
+"stop": 1.104336681719495,
+"ext": 1.10447,
+"opp": 1.10727,
+"t": 1798009260,
 "status": "open",
 "R": null,
 "reach": null
