@@ -19579,7 +19579,7 @@
 "t": 1798095660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -19599,7 +19599,7 @@
 "t": 1798095660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -19774,7 +19774,7 @@
 "stop": 0.8638576785442862,
 "tp1": 0.86732,
 "t": 1798102861,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -19999,7 +19999,7 @@
 "t": 1798117260,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -20010,7 +20010,27 @@
 "stop": 1.6402527967836216,
 "tp1": 1.64202,
 "t": 1798117260,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|1|206.815|1798070400|RETEST HELD",
+"sym": "GBPJPY",
+"sg": 1,
+"sess": false,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 2,
+"entry": 207.053,
+"stop": 206.72603261866115,
+"ext": 207.096,
+"opp": 205.943,
+"t": 1798119061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
