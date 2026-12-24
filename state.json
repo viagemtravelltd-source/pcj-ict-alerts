@@ -1342,7 +1342,7 @@
 "line2": "H1 raid of Asia high / low 0.65239 closed back at 19:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798139760
+"t": 1798140660
 }
 ],
 "arrays": [
@@ -1470,7 +1470,7 @@
 "loc": "premium",
 "mss": null,
 "poi": null,
-"price": 0.65168,
+"price": 0.6517,
 "rng": {
 "hi": 0.6536,
 "lo": 0.64433,
@@ -1493,7 +1493,7 @@
 "void_t": null
 },
 "sym": "AUDUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "SHORT BIAS"
 },
 "BTCUSD": {
@@ -1638,7 +1638,7 @@
 "hi": 47988.25,
 "lo": 47833.78
 },
-"price": 48390.8,
+"price": 48412.0,
 "rng": {
 "hi": 49870.7,
 "lo": 42442.7,
@@ -1654,7 +1654,7 @@
 },
 "sweep": null,
 "sym": "BTCUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -1829,7 +1829,7 @@
 "hi": 1.6414900000000001,
 "lo": 1.64135
 },
-"price": 1.64313,
+"price": 1.64276,
 "rng": {
 "hi": 1.67061,
 "lo": 1.63807,
@@ -1852,7 +1852,7 @@
 "void_t": null
 },
 "sym": "EURAUD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "LONG BIAS"
 },
 "EURGBP": {
@@ -1865,7 +1865,7 @@
 "line2": "H1 raid of Asia high / low 0.83651 closed back at 20:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798139760
+"t": 1798140660
 },
 {
 "body": "Entry 0.83669 \u00b7 Stop 0.83560 \u00b7 Target 0.83888 (2R) \u2192 close 100% | Status: open",
@@ -1975,14 +1975,14 @@
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 0.83708,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 0.83624,
 "side": "SSL"
+},
+{
+"kind": "Asia high / low",
+"level": 0.83708,
+"side": "BSL"
 },
 {
 "kind": "H1 swing",
@@ -2010,20 +2010,20 @@
 "side": "SSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 0.8413,
-"side": "BSL"
-},
-{
 "kind": "PMH / PML",
 "level": 0.83193,
 "side": "SSL"
+},
+{
+"kind": "PWH / PWL",
+"level": 0.8413,
+"side": "BSL"
 }
 ],
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 0.83675,
+"price": 0.8366,
 "rng": {
 "hi": 0.83858,
 "lo": 0.83482,
@@ -2046,7 +2046,7 @@
 "void_t": null
 },
 "sym": "EURGBP",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "STAND ASIDE"
 },
 "EURUSD": {
@@ -2217,7 +2217,7 @@
 "loc": "discount",
 "mss": null,
 "poi": null,
-"price": 1.07083,
+"price": 1.07063,
 "rng": {
 "hi": 1.08496,
 "lo": 1.0662,
@@ -2240,7 +2240,7 @@
 "void_t": null
 },
 "sym": "EURUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "STAND ASIDE"
 },
 "GBPJPY": {
@@ -2401,7 +2401,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 207.139,
+"price": 207.158,
 "rng": {
 "hi": 209.346,
 "lo": 205.418,
@@ -2424,7 +2424,7 @@
 "void_t": null
 },
 "sym": "GBPJPY",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "STAND ASIDE"
 },
 "GBPUSD": {
@@ -2585,7 +2585,7 @@
 "loc": "discount",
 "mss": null,
 "poi": null,
-"price": 1.27962,
+"price": 1.27969,
 "rng": {
 "hi": 1.3042,
 "lo": 1.27142,
@@ -2601,7 +2601,7 @@
 },
 "sweep": null,
 "sym": "GBPUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "SHORT BIAS"
 },
 "NZDUSD": {
@@ -2772,7 +2772,7 @@
 "loc": "premium",
 "mss": null,
 "poi": null,
-"price": 0.53921,
+"price": 0.53916,
 "rng": {
 "hi": 0.54037,
 "lo": 0.53048,
@@ -2795,7 +2795,7 @@
 "void_t": null
 },
 "sym": "NZDUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "SHORT BIAS"
 },
 "USDCAD": {
@@ -2808,7 +2808,7 @@
 "line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1798139760
+"t": 1798140660
 },
 {
 "body": "",
@@ -2881,18 +2881,18 @@
 "tf": "H4"
 },
 {
-"dir": "bearish",
-"hi": 1.44247,
-"kind": "OB",
-"lo": 1.44051,
-"tf": "H4"
-},
-{
 "dir": "bullish",
 "hi": 1.42815,
 "kind": "FVG",
 "lo": 1.42798,
 "tf": "D1"
+},
+{
+"dir": "bearish",
+"hi": 1.44247,
+"kind": "OB",
+"lo": 1.44051,
+"tf": "H4"
 },
 {
 "dir": "bearish",
@@ -2976,7 +2976,7 @@
 "loc": "discount",
 "mss": null,
 "poi": null,
-"price": 1.43482,
+"price": 1.43477,
 "rng": {
 "hi": 1.44916,
 "lo": 1.4309,
@@ -2999,7 +2999,7 @@
 "void_t": null
 },
 "sym": "USDCAD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "LONG BIAS"
 },
 "USDCHF": {
@@ -3122,14 +3122,14 @@
 "side": "SSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 0.85958,
-"side": "SSL"
-},
-{
 "kind": "Asia high / low",
 "level": 0.86509,
 "side": "BSL"
+},
+{
+"kind": "PWH / PWL",
+"level": 0.85958,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -3160,7 +3160,7 @@
 "loc": "discount",
 "mss": null,
 "poi": null,
-"price": 0.862,
+"price": 0.86237,
 "rng": {
 "hi": 0.87023,
 "lo": 0.8613,
@@ -3183,7 +3183,7 @@
 "void_t": null
 },
 "sym": "USDCHF",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "LONG BIAS"
 },
 "USDJPY": {
@@ -3301,13 +3301,13 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
-"level": 161.857,
+"kind": "PDH / PDL",
+"level": 161.944,
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 161.944,
+"kind": "Asia high / low",
+"level": 161.857,
 "side": "BSL"
 },
 {
@@ -3358,7 +3358,7 @@
 "hi": 161.804,
 "lo": 161.802
 },
-"price": 161.897,
+"price": 161.903,
 "rng": {
 "hi": 162.261,
 "lo": 160.771,
@@ -3381,7 +3381,7 @@
 "void_t": null
 },
 "sym": "USDJPY",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "LONG BIAS"
 },
 "USOIL": {
@@ -3945,11 +3945,11 @@
 "void_t": null
 },
 "sym": "XAUUSD",
-"t": 1798139760,
+"t": 1798140660,
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798139760
+"updated": 1798140660
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
