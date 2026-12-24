@@ -19497,8 +19497,8 @@
 "ext": 161.877,
 "opp": 161.71,
 "t": 1798093861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -20314,7 +20314,7 @@
 "stop": 1.282527816704084,
 "tp1": 1.278,
 "t": 1798128060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -20326,7 +20326,7 @@
 "stop": 1.8363737520417718,
 "tp1": 1.8340100000000001,
 "t": 1798128060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -20364,5 +20364,25 @@
 "t": 1798128960,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|-1|0.56233|1798088400|RETEST HELD",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 0.562305,
+"stop": 0.5626194292274651,
+"ext": 0.56202,
+"opp": 0.56353,
+"t": 1798129861,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
