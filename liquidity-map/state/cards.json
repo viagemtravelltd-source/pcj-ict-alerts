@@ -19123,7 +19123,7 @@
 "t": 1798066861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -19153,8 +19153,8 @@
 "ext": 1.64065,
 "opp": 1.6422400000000001,
 "t": 1798070460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -19175,7 +19175,7 @@
 "t": 1798070460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -19306,8 +19306,8 @@
 "stop": 1.6402944994972966,
 "tp1": 1.64388,
 "t": 1798078560,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -19357,6 +19357,26 @@
 "ext": 1.98441,
 "opp": 1.98665,
 "t": 1798082161,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93466|1798070400|RETEST HELD",
+"sym": "AUDCAD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 0.9352499999999999,
+"stop": 0.9342925979397001,
+"ext": 0.93529,
+"opp": 0.93131,
+"t": 1798083060,
 "status": "open",
 "R": null,
 "reach": null
