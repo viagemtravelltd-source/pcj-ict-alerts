@@ -19705,9 +19705,9 @@
 "ext": 1.43487,
 "opp": 1.43693,
 "t": 1798102861,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -19997,8 +19997,8 @@
 "ext": 105.558,
 "opp": 105.4,
 "t": 1798117260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -20029,6 +20029,26 @@
 "ext": 207.096,
 "opp": 205.943,
 "t": 1798119061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93585|1798106400|SWEPT",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.9353100000000001,
+"stop": 0.9361839885613779,
+"ext": 0.93608,
+"opp": 0.93493,
+"t": 1798119960,
 "status": "open",
 "R": null,
 "reach": null
