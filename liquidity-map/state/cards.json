@@ -19013,8 +19013,8 @@
 "ext": 1.44041,
 "opp": 1.4331800000000001,
 "t": 1798045261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -19738,7 +19738,7 @@
 "stop": 0.9228312492850725,
 "tp1": 0.92614,
 "t": 1798102861,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -19793,8 +19793,8 @@
 "ext": 48238.57,
 "opp": 46066.99,
 "t": 1798104661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -20091,7 +20091,7 @@
 "t": 1798122660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -20109,9 +20109,9 @@
 "ext": 1.43354,
 "opp": 1.44041,
 "t": 1798122660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": true
 },
 {
 "kind": "raid",
@@ -20132,5 +20132,41 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1798124400",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 161.856,
+"stop": 161.83314910968983,
+"tp1": 161.944,
+"t": 1798124460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1798124400",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.95986,
+"stop": 1.9590953178691775,
+"tp1": 1.96081,
+"t": 1798124460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798124400",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37019,
+"stop": 2.369447307617371,
+"tp1": 2.37214,
+"t": 1798124460,
+"status": "pending",
+"R": null
 }
 ]
