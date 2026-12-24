@@ -20414,8 +20414,8 @@
 "stop": 1.43320453146094,
 "tp1": 1.43488,
 "t": 1798135261,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.67
 },
 {
 "kind": "armed",
@@ -20447,6 +20447,30 @@
 "t": 1798137060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|USDCAD|A|1|1798138800",
+"sym": "USDCAD",
+"sg": 1,
+"entry": 1.43421,
+"stop": 1.4337277792137302,
+"tp1": 1.43516,
+"t": 1798138861,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1798138800",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 161.856,
+"stop": 161.80465857251798,
+"tp1": 161.944,
+"t": 1798138861,
+"status": "pending",
+"R": null
 }
 ]
