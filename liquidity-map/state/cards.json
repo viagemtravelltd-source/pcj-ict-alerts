@@ -18785,8 +18785,8 @@
 "ext": 0.46558,
 "opp": 0.46452,
 "t": 1798036261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -19651,7 +19651,7 @@
 "t": 1798099261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -19762,7 +19762,7 @@
 "stop": 105.53514582489825,
 "tp1": 105.271,
 "t": 1798102861,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -19776,5 +19776,25 @@
 "t": 1798102861,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|BTCUSD|1|47997.26|1798070400|RETEST HELD",
+"sym": "BTCUSD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 4,
+"entry": 48151.41,
+"stop": 47798.885918271444,
+"ext": 48238.57,
+"opp": 46066.99,
+"t": 1798104661,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
