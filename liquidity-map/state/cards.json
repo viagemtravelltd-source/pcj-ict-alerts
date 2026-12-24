@@ -19674,8 +19674,8 @@
 "stop": 1.535158194300197,
 "tp1": 1.5328300000000001,
 "t": 1798099261,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -19906,7 +19906,27 @@
 "stop": 1.2780460015137833,
 "tp1": 1.2755,
 "t": 1798110061,
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.92438|1798106400|RETEST HELD",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.92472,
+"stop": 0.9240783355302256,
+"ext": 0.9247,
+"opp": 0.92292,
+"t": 1798112760,
 "status": "open",
-"R": null
+"R": null,
+"reach": null
 }
 ]
