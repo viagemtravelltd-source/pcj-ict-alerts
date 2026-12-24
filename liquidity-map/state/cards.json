@@ -19649,8 +19649,8 @@
 "ext": 187.401,
 "opp": 187.059,
 "t": 1798099261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -19725,9 +19725,9 @@
 "ext": 48238.57,
 "opp": 46066.99,
 "t": 1798102861,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -19793,6 +19793,26 @@
 "ext": 48238.57,
 "opp": 46066.99,
 "t": 1798104661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCHF|1|0.86509|1798088400|RETEST HELD",
+"sym": "USDCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.865665,
+"stop": 0.8646822618142874,
+"ext": 0.8657,
+"opp": 0.86357,
+"t": 1798105561,
 "status": "open",
 "R": null,
 "reach": null
