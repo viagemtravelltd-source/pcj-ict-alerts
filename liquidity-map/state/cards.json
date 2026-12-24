@@ -19103,7 +19103,7 @@
 "t": 1798066861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -19296,5 +19296,29 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1798077600",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.64065,
+"stop": 1.6402944994972966,
+"tp1": 1.64388,
+"t": 1798078560,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1798077600",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.20966,
+"stop": 1.210186061283309,
+"tp1": 1.20879,
+"t": 1798078560,
+"status": "pending",
+"R": null
 }
 ]
