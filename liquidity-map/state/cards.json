@@ -18910,8 +18910,8 @@
 "stop": 81.74643247549159,
 "tp1": 78.818,
 "t": 1798038061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 3.36
 },
 {
 "kind": "raid",
@@ -20131,7 +20131,7 @@
 "t": 1798123561,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -20166,6 +20166,18 @@
 "stop": 2.369447307617371,
 "tp1": 2.37214,
 "t": 1798124460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|1|1798124400",
+"sym": "XAGUSD",
+"sg": 1,
+"entry": 42.369,
+"stop": 42.26672505809867,
+"tp1": 44.247,
+"t": 1798125361,
 "status": "pending",
 "R": null
 }
