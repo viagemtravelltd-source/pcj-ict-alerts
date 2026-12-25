@@ -20129,8 +20129,8 @@
 "ext": 187.577,
 "opp": 186.56,
 "t": 1798123561,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.38,
 "reach": true
 },
 {
@@ -20532,5 +20532,17 @@
 "status": "closed",
 "R": 2.0,
 "reach": false
+},
+{
+"kind": "armed",
+"id": "armed|BTCUSD|A|1|1798210800",
+"sym": "BTCUSD",
+"sg": 1,
+"entry": 49377.07,
+"stop": 49256.14644812876,
+"tp1": 49623.79,
+"t": 1798210861,
+"status": "pending",
+"R": null
 }
 ]
