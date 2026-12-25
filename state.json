@@ -1535,6 +1535,13 @@
 "arrays": [
 {
 "dir": "bullish",
+"hi": 49936.9,
+"kind": "OB",
+"lo": 48247.8,
+"tf": "H4"
+},
+{
+"dir": "bullish",
 "hi": 48110.6,
 "kind": "FVG",
 "lo": 47929.2,
@@ -1581,13 +1588,6 @@
 "kind": "OB",
 "lo": 59178.3,
 "tf": "D1"
-},
-{
-"dir": "bearish",
-"hi": 65393.7,
-"kind": "OB",
-"lo": 63263.6,
-"tf": "D1"
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
@@ -1596,10 +1596,10 @@
 "grade": "C",
 "htf_poi": {
 "dir": "bullish",
-"hi": 48110.56,
+"hi": 49936.93,
 "inside": false,
-"kind": "FVG",
-"lo": 47929.25,
+"kind": "OB",
+"lo": 48247.84,
 "tf": "H4"
 },
 "levels": [
@@ -1609,12 +1609,12 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 49623.8,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 49623.8,
 "side": "BSL"
 },
@@ -1658,14 +1658,14 @@
 "mss": null,
 "poi": {
 "dir": "bullish",
-"hi": 50230.4,
-"lo": 50094.44
+"hi": 48974.57,
+"lo": 48592.01
 },
-"price": 50278.7,
+"price": 50318.3,
 "rng": {
-"hi": 50261.7,
+"hi": 50669.7,
 "lo": 42442.7,
-"pos": 94
+"pos": 96
 },
 "st": {
 "D1": "bullish",
@@ -1677,7 +1677,7 @@
 },
 "sweep": null,
 "sym": "BTCUSD",
-"t": 1798199160,
+"t": 1798200060,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3967,7 +3967,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798199160
+"updated": 1798200060
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4207,13 +4207,11 @@
 "R|EURUSD|1797940800|BSL": 1797944461,
 "R|EURUSD|1797944400|BSL": 1797948060,
 "R|EURUSD|1798113600|BSL": 1798117260,
-"R|GBPUSD|1797847200|BSL": 1797854460,
 "R|GBPUSD|1797854400|BSL": 1797858061,
 "R|GBPUSD|1797858000|BSL": 1797861660,
 "R|GBPUSD|1797926400|BSL": 1797930060,
 "R|GBPUSD|1797944400|BSL": 1797948060,
 "R|GBPUSD|1798113600|BSL": 1798117260,
-"R|USDCAD|1797850800|SSL": 1797854460,
 "R|USDCAD|1797919200|SSL": 1797922860,
 "R|USDCAD|1797926400|SSL": 1797930060,
 "R|USDCAD|1797940800|SSL": 1797944461,
@@ -4228,14 +4226,14 @@
 "WL|2026-12-24|pre-NY": 1798111860,
 "WL|2026-12-25|pre-London": 1798178460,
 "WL|2026-12-25|pre-NY": 1798198261,
-"brief|2026-12-21_1256_preny.txt": 1797854460,
 "brief|2026-12-22_0621_prelondon.txt": 1797917460,
 "brief|2026-12-22_1250_preny.txt": 1797940860,
 "brief|2026-12-23_0623_prelondon.txt": 1798003861,
 "brief|2026-12-23_1250_preny.txt": 1798027260,
 "brief|2026-12-24_0625_prelondon.txt": 1798090261,
 "brief|2026-12-24_1256_preny.txt": 1798113661,
-"brief|2026-12-25_0624_prelondon.txt": 1798176660
+"brief|2026-12-25_0624_prelondon.txt": 1798176660,
+"brief|2026-12-25_1250_preny.txt": 1798200060
 },
 "v311_monitor": {}
 }
