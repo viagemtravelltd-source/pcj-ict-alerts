@@ -1514,12 +1514,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798099200|BSL",
-"kz": true,
-"line2": "H1 raid of PDH / PDL 48090.84 closed back at 10:00 WAT",
+"key": "R|BTCUSD|1798164000|BSL",
+"kz": false,
+"line2": "H1 raid of H1 swing 49475.10 closed back at 04:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798105560
+"t": 1798167660
 }
 ],
 "arrays": [
@@ -1619,12 +1619,12 @@
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
+"kind": "Asia high / low",
 "level": 46844.9,
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "PDH / PDL",
 "level": 46844.9,
 "side": "SSL"
 },
@@ -1651,7 +1651,7 @@
 "hi": 48974.57,
 "lo": 48592.01
 },
-"price": 49461.2,
+"price": 49346.1,
 "rng": {
 "hi": 49936.9,
 "lo": 42442.7,
@@ -1665,9 +1665,16 @@
 "MN": "bullish",
 "W1": "bearish"
 },
-"sweep": null,
+"sweep": {
+"kind": "SWING",
+"level": 49475.1,
+"side": "BSL",
+"state": "opposite",
+"t": "Fri 25 Dec 04:00",
+"void_t": null
+},
 "sym": "BTCUSD",
-"t": 1798166760,
+"t": 1798167660,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3957,7 +3964,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798166760
+"updated": 1798167660
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
