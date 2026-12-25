@@ -1514,12 +1514,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798182000|BSL",
+"key": "R|BTCUSD|1798203600|BSL",
 "kz": true,
-"line2": "H1 raid of PDH / PDL 49936.93 closed back at 09:00 WAT",
+"line2": "H1 raid of PDH / PDL 49936.93 closed back at 15:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798188360
+"t": 1798207261
 },
 {
 "body": "Entry 49226.45 \u00b7 Stop 49694.52 \u00b7 Target 48290.31 (2R) \u2192 close 100% | Status: open",
@@ -1597,17 +1597,12 @@
 "htf_poi": {
 "dir": "bullish",
 "hi": 49936.93,
-"inside": false,
+"inside": true,
 "kind": "OB",
 "lo": 48247.84,
 "tf": "H4"
 },
 "levels": [
-{
-"kind": "H1 swing",
-"level": 49623.8,
-"side": "BSL"
-},
 {
 "kind": "Asia high / low",
 "level": 49623.8,
@@ -1619,14 +1614,19 @@
 "side": "BSL"
 },
 {
+"kind": "Asia high / low",
+"level": 49167.0,
+"side": "SSL"
+},
+{
 "kind": "H1 swing",
 "level": 49167.0,
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 49167.0,
-"side": "SSL"
+"kind": "H1 swing",
+"level": 50669.7,
+"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1661,7 +1661,7 @@
 "hi": 48974.57,
 "lo": 48592.01
 },
-"price": 49599.5,
+"price": 49744.4,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1675,9 +1675,16 @@
 "MN": "bullish",
 "W1": "bearish"
 },
-"sweep": null,
+"sweep": {
+"kind": "PD",
+"level": 49936.93,
+"side": "BSL",
+"state": "opposite",
+"t": "Fri 25 Dec 15:00",
+"void_t": null
+},
 "sym": "BTCUSD",
-"t": 1798206360,
+"t": 1798207261,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3967,7 +3974,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798206360
+"updated": 1798207261
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4207,7 +4214,6 @@
 "R|EURUSD|1797940800|BSL": 1797944461,
 "R|EURUSD|1797944400|BSL": 1797948060,
 "R|EURUSD|1798113600|BSL": 1798117260,
-"R|GBPUSD|1797858000|BSL": 1797861660,
 "R|GBPUSD|1797926400|BSL": 1797930060,
 "R|GBPUSD|1797944400|BSL": 1797948060,
 "R|GBPUSD|1798113600|BSL": 1798117260,
