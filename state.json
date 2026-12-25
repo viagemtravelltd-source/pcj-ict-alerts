@@ -130,7 +130,7 @@
 "sym": "USDCAD"
 }
 ],
-"heartbeat": "2026-12-24",
+"heartbeat": "2026-12-25",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1604,14 +1604,24 @@
 },
 "levels": [
 {
+"kind": "Asia high / low",
+"level": 49623.8,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
-"level": 49475.1,
+"level": 49623.8,
 "side": "BSL"
 },
 {
 "kind": "PDH / PDL",
 "level": 49936.9,
 "side": "BSL"
+},
+{
+"kind": "Asia high / low",
+"level": 49167.0,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -1624,17 +1634,7 @@
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 47242.9,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
-"level": 46844.9,
-"side": "SSL"
-},
-{
-"kind": "Asia high / low",
 "level": 46844.9,
 "side": "SSL"
 },
@@ -1661,7 +1661,7 @@
 "hi": 48974.57,
 "lo": 48592.01
 },
-"price": 49699.0,
+"price": 49659.1,
 "rng": {
 "hi": 49936.9,
 "lo": 42442.7,
@@ -1675,16 +1675,9 @@
 "MN": "bullish",
 "W1": "bearish"
 },
-"sweep": {
-"kind": "SWING",
-"level": 49475.1,
-"side": "BSL",
-"state": "opposite",
-"t": "Fri 25 Dec 04:00",
-"void_t": null
-},
+"sweep": null,
 "sym": "BTCUSD",
-"t": 1798177560,
+"t": 1798178460,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3974,7 +3967,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798177560
+"updated": 1798178460
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4230,7 +4223,6 @@
 "R|USDCAD|1798009200|SSL": 1798012860,
 "R|USDCAD|1798023600|SSL": 1798027260,
 "R|USDCAD|1798092000|SSL": 1798095660,
-"WL|2026-12-21|pre-London": 1797832860,
 "WL|2026-12-21|pre-NY": 1797852661,
 "WL|2026-12-22|pre-London": 1797919260,
 "WL|2026-12-22|pre-NY": 1797939060,
@@ -4238,6 +4230,7 @@
 "WL|2026-12-23|pre-NY": 1798025460,
 "WL|2026-12-24|pre-London": 1798092060,
 "WL|2026-12-24|pre-NY": 1798111860,
+"WL|2026-12-25|pre-London": 1798178460,
 "brief|2026-12-21_1256_preny.txt": 1797854460,
 "brief|2026-12-22_0621_prelondon.txt": 1797917460,
 "brief|2026-12-22_1250_preny.txt": 1797940860,
