@@ -1514,12 +1514,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798239600|BSL",
+"key": "R|BTCUSD|1798250400|BSL",
 "kz": false,
-"line2": "H1 raid of PDH / PDL 49936.93 closed back at 01:00 WAT",
+"line2": "H1 raid of Asia high / low 49623.79 closed back at 04:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798249561
+"t": 1798254061
 },
 {
 "body": "Entry 49697.06 \u00b7 Stop 49018.80 \u00b7 Target 51053.59 (2R) \u2192 close 100% | Status: open",
@@ -1610,14 +1610,14 @@
 "tf": "D1"
 }
 ],
-"caption": "raid seen or partly aligned \u2014 setup not complete",
-"conf": 74,
+"caption": "no setup: wait for a raid and a 15m MSS",
+"conf": 55,
 "direction": "bullish",
-"grade": "B",
+"grade": "C",
 "htf_poi": {
 "dir": "bullish",
 "hi": 49936.93,
-"inside": false,
+"inside": true,
 "kind": "OB",
 "lo": 48247.84,
 "tf": "H4"
@@ -1626,11 +1626,6 @@
 {
 "kind": "Asia high / low",
 "level": 49623.8,
-"side": "BSL"
-},
-{
-"kind": "H1 swing",
-"level": 50258.4,
 "side": "BSL"
 },
 {
@@ -1647,6 +1642,11 @@
 "kind": "PDH / PDL",
 "level": 49067.0,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 50258.4,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1675,16 +1675,13 @@
 }
 ],
 "loc": "premium",
-"mss": {
-"level": 49513.5,
-"t": "Fri 25 Dec 22:30"
-},
+"mss": null,
 "poi": {
 "dir": "bullish",
-"hi": 49647.48,
-"lo": 49466.46
+"hi": 48974.57,
+"lo": 48592.01
 },
-"price": 49772.8,
+"price": 49487.4,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1694,20 +1691,20 @@
 "D1": "bullish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
 "sweep": {
 "kind": "ASIA",
-"level": 49167.01,
-"side": "SSL",
-"state": "correct",
-"t": "Fri 25 Dec 17:00",
+"level": 49623.79,
+"side": "BSL",
+"state": "opposite",
+"t": "Sat 26 Dec 04:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798253161,
+"t": 1798254061,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3997,7 +3994,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798253161
+"updated": 1798254061
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
