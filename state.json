@@ -1496,6 +1496,16 @@
 "alerts": [
 {
 "body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1798290000|BSL",
+"kz": true,
+"line2": "H1 raid of H1 swing 49415.44 closed back at 15:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1798293660
+},
+{
+"body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1798279200|SSL",
 "kz": true,
@@ -1513,16 +1523,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1798282861
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798250400|BSL",
-"kz": false,
-"line2": "H1 raid of Asia high / low 49623.79 closed back at 04:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1798260360
 },
 {
 "body": "Entry 49697.06 \u00b7 Stop 49018.80 \u00b7 Target 51053.59 (2R) \u2192 close 100% | Status: open",
@@ -1593,10 +1593,10 @@
 "tf": "H4"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 49,
+"caption": "structure not aligned",
+"conf": 14,
 "direction": "bullish",
-"grade": "C",
+"grade": "D",
 "htf_poi": {
 "dir": "bullish",
 "hi": 49936.93,
@@ -1607,38 +1607,38 @@
 },
 "levels": [
 {
+"kind": "H1 swing",
+"level": 49415.4,
+"side": "BSL"
+},
+{
 "kind": "PDH / PDL",
 "level": 49067.0,
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 48700.4,
-"side": "SSL"
-},
-{
-"kind": "Asia high / low",
-"level": 48700.4,
-"side": "SSL"
-},
-{
 "kind": "Asia high / low",
 "level": 50109.6,
 "side": "BSL"
 },
 {
+"kind": "Asia high / low",
+"level": 48700.4,
+"side": "SSL"
+},
+{
 "kind": "H1 swing",
-"level": 50109.6,
+"level": 48620.2,
+"side": "SSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 50669.7,
 "side": "BSL"
 },
 {
 "kind": "PWH / PWL",
 "level": 47997.3,
-"side": "BSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 50669.7,
 "side": "BSL"
 },
 {
@@ -1659,12 +1659,8 @@
 ],
 "loc": "premium",
 "mss": null,
-"poi": {
-"dir": "bullish",
-"hi": 48974.57,
-"lo": 48592.01
-},
-"price": 49273.0,
+"poi": null,
+"price": 49408.4,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1679,16 +1675,16 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "PD",
-"level": 49067.03,
-"side": "SSL",
-"state": "correct",
-"t": "Sat 26 Dec 12:00",
+"kind": "SWING",
+"level": 49415.44,
+"side": "BSL",
+"state": "opposite",
+"t": "Sat 26 Dec 15:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798292760,
-"verdict": "LONG BIAS"
+"t": 1798293660,
+"verdict": "STAND ASIDE"
 },
 "EURAUD": {
 "alerts": [
@@ -3977,7 +3973,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798292760
+"updated": 1798293660
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4215,9 +4211,7 @@
 "R|BTCUSD|1798268400|SSL": 1798272061,
 "R|BTCUSD|1798272000|SSL": 1798275688,
 "R|BTCUSD|1798279200|SSL": 1798286460,
-"R|EURUSD|1797944400|BSL": 1797948060,
 "R|EURUSD|1798113600|BSL": 1798117260,
-"R|GBPUSD|1797944400|BSL": 1797948060,
 "R|GBPUSD|1798113600|BSL": 1798117260,
 "R|USDCAD|1798009200|SSL": 1798012860,
 "R|USDCAD|1798023600|SSL": 1798027260,
