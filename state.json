@@ -112,24 +112,7 @@
 }
 ]
 },
-"ftmo_signals": [
-{
-"T": [
-1.438200022952088
-],
-"created": 1798096560,
-"entry": 1.43589,
-"exp": 1798103760,
-"id": "F|USDCAD|1798095600",
-"kind": "ICT FIRED",
-"risk": 0.00115501147604391,
-"rp": 0.5,
-"sg": 1,
-"status": "expired",
-"stop": 1.4347349885239562,
-"sym": "USDCAD"
-}
-],
+"ftmo_signals": [],
 "heartbeat": "2026-12-26",
 "ict_log": [
 {
@@ -1634,12 +1617,12 @@
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 50109.6,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 50109.6,
 "side": "BSL"
 },
@@ -1667,7 +1650,7 @@
 "loc": "premium",
 "mss": null,
 "poi": null,
-"price": 48929.6,
+"price": 48953.9,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1690,7 +1673,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798268461,
+"t": 1798269361,
 "verdict": "STAND ASIDE"
 },
 "EURAUD": {
@@ -3980,7 +3963,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798268461
+"updated": 1798269361
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
