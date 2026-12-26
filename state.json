@@ -1495,6 +1495,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 48939.53 \u00b7 Stop 50174.51 \u00b7 Target 46469.56 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
+"key": "F|BTCUSD|1798277400",
+"kz": true,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1798278361
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1798268400|SSL",
@@ -1502,7 +1512,7 @@
 "line2": "H1 raid of PDH / PDL 49067.03 closed back at 09:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798277460
+"t": 1798278361
 },
 {
 "body": "",
@@ -1612,8 +1622,8 @@
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 50109.6,
+"kind": "PWH / PWL",
+"level": 47997.3,
 "side": "BSL"
 },
 {
@@ -1622,8 +1632,8 @@
 "side": "BSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 47997.3,
+"kind": "H1 swing",
+"level": 50109.6,
 "side": "BSL"
 },
 {
@@ -1654,7 +1664,7 @@
 "hi": 49039.0,
 "lo": 49020.23
 },
-"price": 49054.6,
+"price": 48939.5,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1664,7 +1674,7 @@
 "D1": "bullish",
 "H1": "bearish",
 "H4": "bearish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1677,7 +1687,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798277460,
+"t": 1798278361,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3967,7 +3977,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798277460
+"updated": 1798278361
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
