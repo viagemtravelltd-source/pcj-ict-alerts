@@ -1514,12 +1514,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798236000|BSL",
+"key": "R|BTCUSD|1798239600|BSL",
 "kz": false,
-"line2": "H1 raid of PDH / PDL 49936.93 closed back at 00:00 WAT",
+"line2": "H1 raid of PDH / PDL 49936.93 closed back at 01:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798245960
+"t": 1798246860
 },
 {
 "body": "Entry 49697.06 \u00b7 Stop 49018.80 \u00b7 Target 51053.59 (2R) \u2192 close 100% | Status: open",
@@ -1624,11 +1624,6 @@
 },
 "levels": [
 {
-"kind": "PDH / PDL",
-"level": 49936.9,
-"side": "BSL"
-},
-{
 "kind": "Asia high / low",
 "level": 49623.8,
 "side": "BSL"
@@ -1644,19 +1639,24 @@
 "side": "SSL"
 },
 {
+"kind": "PDH / PDL",
+"level": 50669.7,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
 "level": 50669.7,
 "side": "BSL"
 },
 {
+"kind": "PDH / PDL",
+"level": 49067.0,
+"side": "SSL"
+},
+{
 "kind": "PWH / PWL",
 "level": 47997.3,
 "side": "BSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 46844.9,
-"side": "SSL"
 },
 {
 "kind": "PMH / PML",
@@ -1681,7 +1681,7 @@
 "hi": 49647.48,
 "lo": 49466.46
 },
-"price": 49885.2,
+"price": 49879.0,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1704,7 +1704,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798245960,
+"t": 1798246860,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3994,7 +3994,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798245960
+"updated": 1798246860
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
