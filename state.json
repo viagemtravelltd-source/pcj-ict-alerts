@@ -1502,7 +1502,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1798278361
+"t": 1798279261
 },
 {
 "body": "",
@@ -1538,6 +1538,13 @@
 "arrays": [
 {
 "dir": "bullish",
+"hi": 49067.0,
+"kind": "FVG",
+"lo": 48090.8,
+"tf": "D1"
+},
+{
+"dir": "bullish",
 "hi": 49936.9,
 "kind": "OB",
 "lo": 48247.8,
@@ -1545,23 +1552,16 @@
 },
 {
 "dir": "bullish",
-"hi": 49067.0,
+"hi": 48110.6,
 "kind": "FVG",
-"lo": 48090.8,
-"tf": "D1"
+"lo": 47929.2,
+"tf": "H4"
 },
 {
 "dir": "bearish",
 "hi": 50258.4,
 "kind": "OB",
 "lo": 49238.3,
-"tf": "H4"
-},
-{
-"dir": "bullish",
-"hi": 48110.6,
-"kind": "FVG",
-"lo": 47929.2,
 "tf": "H4"
 },
 {
@@ -1593,24 +1593,19 @@
 "tf": "H4"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 49,
+"caption": "structure not aligned",
+"conf": 14,
 "direction": "bullish",
-"grade": "C",
+"grade": "D",
 "htf_poi": {
 "dir": "bullish",
-"hi": 49936.93,
+"hi": 49067.03,
 "inside": true,
-"kind": "OB",
-"lo": 48247.84,
-"tf": "H4"
+"kind": "FVG",
+"lo": 48090.84,
+"tf": "D1"
 },
 "levels": [
-{
-"kind": "PDH / PDL",
-"level": 49067.0,
-"side": "SSL"
-},
 {
 "kind": "Asia high / low",
 "level": 48700.4,
@@ -1619,6 +1614,11 @@
 {
 "kind": "H1 swing",
 "level": 48700.4,
+"side": "SSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 49067.0,
 "side": "SSL"
 },
 {
@@ -1627,12 +1627,12 @@
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 50109.6,
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 50109.6,
 "side": "BSL"
 },
@@ -1659,12 +1659,8 @@
 ],
 "loc": "premium",
 "mss": null,
-"poi": {
-"dir": "bullish",
-"hi": 49039.0,
-"lo": 49020.23
-},
-"price": 48939.5,
+"poi": null,
+"price": 48794.1,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
@@ -1679,16 +1675,16 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "PD",
-"level": 49067.03,
-"side": "SSL",
-"state": "correct",
-"t": "Sat 26 Dec 10:00",
+"kind": "ASIA",
+"level": 49623.79,
+"side": "BSL",
+"state": "opposite",
+"t": "Sat 26 Dec 04:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798278361,
-"verdict": "LONG BIAS"
+"t": 1798279261,
+"verdict": "STAND ASIDE"
 },
 "EURAUD": {
 "alerts": [
@@ -3977,7 +3973,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798278361
+"updated": 1798279261
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
