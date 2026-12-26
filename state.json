@@ -1498,11 +1498,11 @@
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
 "key": "R|BTCUSD|1798279200|SSL",
-"kz": false,
+"kz": true,
 "line2": "H1 raid of PDH / PDL 49067.03 closed back at 12:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798285560
+"t": 1798286460
 },
 {
 "body": "Entry 48939.53 \u00b7 Stop 50174.51 \u00b7 Target 46469.56 (2R) \u2192 close 100% | Status: open",
@@ -1612,12 +1612,12 @@
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "H1 swing",
 "level": 48700.4,
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
+"kind": "Asia high / low",
 "level": 48700.4,
 "side": "SSL"
 },
@@ -1661,14 +1661,14 @@
 "mss": null,
 "poi": {
 "dir": "bullish",
-"hi": 48974.57,
-"lo": 48592.01
+"hi": 49174.78,
+"lo": 49155.19
 },
-"price": 49214.5,
+"price": 49235.0,
 "rng": {
 "hi": 50669.7,
 "lo": 42442.7,
-"pos": 82
+"pos": 83
 },
 "st": {
 "D1": "bullish",
@@ -1687,7 +1687,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798285560,
+"t": 1798286460,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3977,7 +3977,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798285560
+"updated": 1798286460
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4214,8 +4214,7 @@
 "PDW|USDCAD|1798070400|1": 1798128061,
 "R|BTCUSD|1798268400|SSL": 1798272061,
 "R|BTCUSD|1798272000|SSL": 1798275688,
-"R|EURUSD|1797933600|BSL": 1797940860,
-"R|EURUSD|1797937200|BSL": 1797940860,
+"R|BTCUSD|1798279200|SSL": 1798286460,
 "R|EURUSD|1797940800|BSL": 1797944461,
 "R|EURUSD|1797944400|BSL": 1797948060,
 "R|EURUSD|1798113600|BSL": 1798117260,
@@ -4231,7 +4230,6 @@
 "WL|2026-12-24|pre-NY": 1798111860,
 "WL|2026-12-25|pre-London": 1798178460,
 "WL|2026-12-25|pre-NY": 1798198261,
-"brief|2026-12-22_1250_preny.txt": 1797940860,
 "brief|2026-12-23_0623_prelondon.txt": 1798003861,
 "brief|2026-12-23_1250_preny.txt": 1798027260,
 "brief|2026-12-24_0625_prelondon.txt": 1798090261,
