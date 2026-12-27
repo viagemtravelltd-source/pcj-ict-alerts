@@ -1502,7 +1502,7 @@
 "line2": "Plan setup, outside the killzones",
 "plan": true,
 "stage": "FIRED",
-"t": 1798331460
+"t": 1798332360
 },
 {
 "body": "",
@@ -1512,7 +1512,7 @@
 "line2": "H1 raid of PDH / PDL 49067.03 closed back at 00:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798331460
+"t": 1798332360
 },
 {
 "body": "Entry 49188.30 \u00b7 Stop 49638.18 \u00b7 Target 48288.55 (2R) \u2192 close 100% | Status: open",
@@ -1612,14 +1612,14 @@
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 49701.3,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 49067.0,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 49701.3,
+"side": "BSL"
 },
 {
 "kind": "Asia high / low",
@@ -1632,13 +1632,13 @@
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 50669.7,
+"kind": "PWH / PWL",
+"level": 47997.3,
 "side": "BSL"
 },
 {
-"kind": "PWH / PWL",
-"level": 47997.3,
+"kind": "PDH / PDL",
+"level": 50669.7,
 "side": "BSL"
 },
 {
@@ -1663,7 +1663,7 @@
 "t": "Sun 27 Dec 01:15"
 },
 "poi": null,
-"price": 49384.5,
+"price": 49329.5,
 "rng": {
 "hi": 50669.7,
 "lo": 43768.6,
@@ -1686,7 +1686,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798331460,
+"t": 1798332360,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3976,7 +3976,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798331460
+"updated": 1798332360
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
