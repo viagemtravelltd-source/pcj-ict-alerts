@@ -24,6 +24,7 @@ sys.path.insert(0, os.path.dirname(os.path.dirname(os.path.abspath(__file__)))) 
 import pcj_ict_engine as eng
 import amdx as AX                        # price-action AMDX read (08 Dec 2026)
 import sessions as SS                     # session windows (New York time, DST-correct), session highs / lows, AMDX quarter
+import dayo_copy as DC                    # copy of Dayo's ARMED + BREAKOUT cards to PcJ, info only (27 Dec 2026)
 
 PAIRS = ("EURUSD GBPUSD AUDUSD NZDUSD USDCAD USDCHF USDJPY EURGBP EURAUD EURNZD EURCAD EURCHF EURJPY GBPAUD "
          "GBPNZD GBPCAD GBPCHF GBPJPY AUDNZD AUDCAD AUDCHF AUDJPY NZDCAD NZDCHF NZDJPY CADCHF CADJPY CHFJPY").split()
@@ -944,6 +945,9 @@ def main():
                     state[key] = now; sent += 1
                     if r.get("plan"): state[f"armed|{s}|A|{r['plan']['sg']}|{r['plan']['raid_end']}"] = now   # no separate ARMED card for this sweep
                     if stage in ("SWEPT", "ACCEPTED", "RETEST HELD", "FAILED ACCEPTANCE"): log_raid(rlog, r, key, now)
+                    if stage in ("SWEPT", "ACCEPTED", "RETEST HELD", "FAILED ACCEPTANCE") and rlog and rlog[-1]["id"] == key:
+                        try: DC.copy(sys.modules[__name__], raid_card(r, stage), rlog[-1], data, a.dry_run)   # copy to PcJ (27 Dec 2026)
+                        except Exception as e: print("dayo copy failed:", type(e).__name__, e)
                 for k2 in EARLIER.get(stage, []): state.setdefault(base + "|" + k2, now)  # never send an earlier stage after a later one
     for c in sorted(cands, key=lambda c: -c["score"]):                         # ARMED: early warning, sent once per sweep / money candle
         pend_a = c["setup"] == "A" and c["fired"] is None and c.get("limit") and c["T"] and now - c["raid_end"] <= 30 * 60
@@ -955,7 +959,12 @@ def main():
         if LMC.get("paused"): state[key] = now; continue
         quiet = not LMC.get("watch_cards", True)                          # off = PcJ's chat skips it; the second chat still gets it
         if telegram(armed_card(c, quotes), a.dry_run, c["sym"], only="second" if quiet else None): state[key] = now; sent += 1; log_armed(rlog, c, key, now)
+        if rlog and rlog[-1]["id"] == key and rlog[-1]["kind"] == "armed":
+            try: DC.copy(sys.modules[__name__], armed_card(c, quotes), rlog[-1], data, a.dry_run)   # copy to PcJ (27 Dec 2026)
+            except Exception as e: print("dayo copy failed:", type(e).__name__, e)
     resolve_cards(rlog, data, now)
+    try: DC.resolve(sys.modules[__name__], data, now, a.dry_run)
+    except Exception as e: print("dayo copy resolve failed:", type(e).__name__, e)
     try:                                                                       # PDH / PDL watch (Dayo's request, 17 Dec 2026): Dayo's chat only
         import pd_watch as PW
         n_ = PW.run(sys.modules[__name__], data, now, allr, state, lambda t_: telegram(t_, a.dry_run, only="second", label=PW.TAG + "\n"))
