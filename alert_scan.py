@@ -271,6 +271,12 @@ def send_whatsapp(text):
 LABEL = "🟦 [ICT v2.4]"          # first line of every message from this scanner; v3.11 sets its own (🟪 [PROCEDURE v3.11])
 
 
+def send_ict(text):
+    """ICT v2.4 FIRED cards (28 Dec 2026: back on for PcJ, alerts only): normal channel if set, else the FTMO notice channel."""
+    if TG_T and TG_C: return send(text)
+    return PX.notify(text, label=LABEL + "\n")
+
+
 def send(text):
     text = LABEL + "\n" + text
     if not (TG_T and TG_C) and not (WA_P and WA_K): print("--- dry run (no Telegram / WhatsApp secrets) ---\n" + text + "\n"); return True
@@ -373,7 +379,7 @@ def main():
             parts.append(txt[:cut]); txt = txt[cut:].lstrip("\n")
         if parts and all(send(("📰 [MACRO BRIEF]\n" if i == 0 else "") + p_) for i, p_ in enumerate(parts)): sent[k] = NOW
     n = 0
-    try: NG.flush(state, send, NOW)                                          # release trade cards held for news (news_guard.py)
+    try: NG.flush(state, send_ict, NOW)                                        # release trade cards held for news (news_guard.py)
     except Exception as e: print("news flush failed:", type(e).__name__)
     PC_ = CFG.get("prop", {})                                                # one Telegram notice each time the prop link is switched on / off
     if bool(PC_.get("enabled")) != bool(state.get("prop_on_notice")):
@@ -398,7 +404,7 @@ def main():
             if CFG["killzone_only"] and not a["kz"] and a["stage"] != "GATE BREAK": continue
             if a["stage"] == "FIRED" or a["key"].startswith("PDE|"):                 # trade cards: held 30 min either side of high-impact news
                 sy_ = a["key"].split("|")[1]; held_ = NG.window(sy_, NOW)
-                if NG.gate(state, a["key"], a["text"], sy_, send, NOW):
+                if NG.gate(state, a["key"], a["text"], sy_, send_ict if a["stage"] == "FIRED" else send, NOW):
                     sent[a["key"]] = NOW; n += 1
                     if a["stage"] == "FIRED" and a.get("exec") and not held_:          # FTMO executor feed (ftmo/ftmo_trades.json): live cards only
                         x_ = a["exec"]; FT = state.setdefault("ftmo_signals", [])
