@@ -35,7 +35,7 @@ def main():
     L.resolve(log, data, now)
     nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12; sent = 0
     cfg = L.LMC.get("weighty", L.LMC.get("gold_pcj", {}))
-    try: NG.flush(state, lambda t_: L.telegram(t_, a.dry_run, SYM, only="pcj", label=LABEL + "\n"), now)
+    try: NG.flush(state, lambda t_: PX.notify(t_, label=LABEL + "\n"), now)
     except Exception as e: print("news flush failed:", type(e).__name__)
     today = L.wat(now, "%Y-%m-%d"); day = state.setdefault("day|" + today, {})       # near misses of the day, for the NO TRADE note
     room = cfg.get("min_room", 1.25)                                            # 10 Dec 2026 12:30: room to the first liquidity level 1.25R+ (was 1.5R)
@@ -65,7 +65,7 @@ def main():
         txt = txt.replace("Backtest 10 Dec 2026, gold ~17 months, RR 1.5+ entries, 1R exit: 61 trades, 59% win, PF 1.50, positive in both halves",
                           "Backtest 10 Dec 2026, gold ~17 months, WEIGHTY rules (1 h CHoCH, room 1.25R+, 1R exit): 63 trades, 59% win, PF 1.43, positive in both halves")
         held_ = NG.window(SYM, now)
-        if NG.gate(state, key, txt, SYM, lambda t_: L.telegram(t_, a.dry_run, SYM, only="pcj", label=LABEL + "\n"), now):   # sent, or held around high-impact news
+        if NG.gate(state, key, txt, SYM, lambda t_: PX.notify(t_, label=LABEL + "\n"), now):   # sent, or held around high-impact news
             state[key] = now; sent += 1; L.log_alert(log, c, key, now); state["sent|" + today] = now
             if not held_ and not a.dry_run:                                        # FTMO prop account (prop_exec.py, system WEIGHTY): live cards only
                 try: m_ = PX.run(PXA, json.load(open(os.path.join(os.path.dirname(HERE), "config.json"))), state, SYM,
@@ -84,7 +84,7 @@ def main():
             L_ += ["· %s %.2f (%s WAT) — %s" % (x["side"], x["entry"], L.wat(x["t"], "%I:%M %p").lstrip("0"), x["why"]) for x in near]
         else: L_.append("No sweep-and-CHoCH setup formed on gold today.")
         L_.append("Scanning continues tomorrow. Rules: sweep, M15 CHoCH within %d min, room %gR+, score 6/9+, 1R exit." % (win // 60, room))
-        if L.telegram("\n".join(L_), a.dry_run, SYM, only="pcj", label=LABEL + "\n"): state["notrade|" + today] = now
+        if PX.notify("\n".join(L_), label=LABEL + "\n"): state["notrade|" + today] = now
     try:                                                                       # 11 Dec 2026: the three-system ALIGNMENT card (07:01 / 12:31 WAT digests) to PcJ's chat too
         ap_ = os.path.join(HERE, "state", "alignment_last.json")
         if os.path.exists(ap_):

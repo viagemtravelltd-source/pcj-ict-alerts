@@ -151,6 +151,7 @@ def run(A, CFG, state, sym, x, key, now, system="ICT FIRED"):
     """x = dict(sg, entry, stop, tgt). Returns a message for PcJ's chat, or None when the prop link is off."""
     C = CFG.get("prop", {})
     if os.environ.get("EXEC_DISABLED") == "1": print("EXEC_DISABLED: prop order not sent (%s %s)" % (system, sym)); return None
+    if C.get("systems") and system not in C["systems"]: return None               # 27 Dec 2026: FTMO trades OPTION2 + WEIGHTY only
     if not C.get("enabled") or not PROP_ID: return None
     P = state.setdefault("prop", {}); orders = P.setdefault("orders", [])
     side = "BUY" if x["sg"] == 1 else "SELL"; head = "🤖 PROP %s %s%s — " % (side, sym, (" (%s)" % system) if system != "ICT FIRED" else "")

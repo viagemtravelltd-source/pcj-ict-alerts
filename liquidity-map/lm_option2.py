@@ -87,7 +87,7 @@ def main():
     data = {s: v for s, v in data.items() if s in SYMS}
     if not data: print("OPTION2: no data"); return
     state = json.load(open(STATE)) if os.path.exists(STATE) else {}
-    send = lambda t_: L.telegram(t_, a.dry_run, None, only="pcj", label=LABEL + "\n")
+    send = lambda t_: PX.notify(t_, label=LABEL + "\n")          # 27 Dec 2026: OPTION2 cards back on in PcJ's chat
     try: NG.flush(state, send, now)
     except Exception as e: print("news flush failed:", type(e).__name__)
     nyn = L.dt.datetime.fromtimestamp(now, L.NY); late_fri = nyn.weekday() == 4 and nyn.hour >= 12

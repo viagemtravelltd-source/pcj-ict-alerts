@@ -134,7 +134,7 @@
       "note": "Dayo's PDH/PDL raid + retest alerts (17 Dec 2026); empty symbols = every Liquidity Map instrument except BTC"
     },
     "dayo_copy": {
-      "enabled": true,
+      "enabled": false,
       "note": "27 Dec 2026: copy Dayo's ARMED + BREAKOUT CONFIRMED cards to PcJ, info only, scored with spread"
     }
   },
@@ -204,7 +204,11 @@
         "GBPJPY"
       ],
       "min_rr": 0.8
-    }
+    },
+    "systems": [
+      "OPTION2",
+      "WEIGHTY"
+    ]
   },
   "exness": {
     "enabled": true,
