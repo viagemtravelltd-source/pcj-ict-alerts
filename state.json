@@ -113,7 +113,7 @@
 ]
 },
 "ftmo_signals": [],
-"heartbeat": "2026-12-26",
+"heartbeat": "2026-12-27",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1607,29 +1607,29 @@
 },
 "levels": [
 {
+"kind": "Asia high / low",
+"level": 49094.8,
+"side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 49094.8,
+"side": "SSL"
+},
+{
+"kind": "Asia high / low",
+"level": 49389.4,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
 "level": 49431.9,
 "side": "BSL"
 },
 {
-"kind": "H1 swing",
-"level": 48911.8,
-"side": "SSL"
-},
-{
-"kind": "Asia high / low",
-"level": 48700.4,
-"side": "SSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 48620.2,
 "side": "SSL"
-},
-{
-"kind": "Asia high / low",
-"level": 50109.6,
-"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1660,10 +1660,10 @@
 "loc": "premium",
 "mss": {
 "level": 49329.4,
-"t": "Sun 27 Dec 01:30"
+"t": "Sun 27 Dec 01:15"
 },
 "poi": null,
-"price": 49199.2,
+"price": 49209.9,
 "rng": {
 "hi": 50669.7,
 "lo": 43768.6,
@@ -1682,11 +1682,11 @@
 "level": 49067.03,
 "side": "SSL",
 "state": "correct",
-"t": "Sun 27 Dec 00:15",
+"t": "Sun 27 Dec 00:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798350361,
+"t": 1798351260,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3976,7 +3976,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798350361
+"updated": 1798351260
 },
 "news_hold": [],
 "problem_day": "2026-12-13",
@@ -4219,7 +4219,6 @@
 "R|USDCAD|1798009200|SSL": 1798012860,
 "R|USDCAD|1798023600|SSL": 1798027260,
 "R|USDCAD|1798092000|SSL": 1798095660,
-"WL|2026-12-23|pre-London": 1798005660,
 "WL|2026-12-23|pre-NY": 1798025460,
 "WL|2026-12-24|pre-London": 1798092060,
 "WL|2026-12-24|pre-NY": 1798111860,
