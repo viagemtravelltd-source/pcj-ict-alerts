@@ -1593,10 +1593,10 @@
 "tf": "H4"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 52,
+"caption": "raid seen or partly aligned \u2014 setup not complete",
+"conf": 74,
 "direction": "bullish",
-"grade": "C",
+"grade": "B",
 "htf_poi": {
 "dir": "bullish",
 "hi": 49936.93,
@@ -1617,6 +1617,11 @@
 "side": "BSL"
 },
 {
+"kind": "PDH / PDL",
+"level": 50109.6,
+"side": "BSL"
+},
+{
 "kind": "H1 swing",
 "level": 49094.8,
 "side": "SSL"
@@ -1625,11 +1630,6 @@
 "kind": "Asia high / low",
 "level": 49094.8,
 "side": "SSL"
-},
-{
-"kind": "PDH / PDL",
-"level": 50109.6,
-"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1662,16 +1662,20 @@
 "level": 49329.4,
 "t": "Sun 27 Dec 01:15"
 },
-"poi": null,
-"price": 49597.1,
+"poi": {
+"dir": "bullish",
+"hi": 49286.21,
+"lo": 49267.8
+},
+"price": 49619.5,
 "rng": {
 "hi": 50669.7,
 "lo": 43768.6,
-"pos": 79
+"pos": 84
 },
 "st": {
 "D1": "bullish",
-"H1": "bearish",
+"H1": "bullish",
 "H4": "bearish",
 "M15": "bullish",
 "MN": "bullish",
@@ -1686,7 +1690,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798357560,
+"t": 1798359360,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3976,7 +3980,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798357560
+"updated": 1798359360
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
