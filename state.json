@@ -1495,6 +1495,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "Entry 49427.72 \u00b7 Stop 50252.16 \u00b7 Target 47778.83 (2R) \u2192 close 100% | Status: open",
+"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
+"key": "F|BTCUSD|1798378200",
+"kz": true,
+"line2": "NOT the plan setup (see checks)",
+"plan": false,
+"stage": "FIRED",
+"t": 1798379161
+},
+{
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
 "key": "R|BTCUSD|1798369200|BSL",
@@ -1523,26 +1533,9 @@
 "plan": true,
 "stage": "GET READY",
 "t": 1798332360
-},
-{
-"body": "Entry 49188.30 \u00b7 Stop 49638.18 \u00b7 Target 48288.55 (2R) \u2192 close 100% | Status: open",
-"head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
-"key": "F|BTCUSD|1798319700",
-"kz": false,
-"line2": "NOT the plan setup (see checks)",
-"plan": false,
-"stage": "FIRED",
-"t": 1798325161
 }
 ],
 "arrays": [
-{
-"dir": "bearish",
-"hi": 50258.4,
-"kind": "OB",
-"lo": 49238.3,
-"tf": "H4"
-},
 {
 "dir": "bullish",
 "hi": 49508.7,
@@ -1555,6 +1548,13 @@
 "hi": 49431.9,
 "kind": "OB",
 "lo": 49094.8,
+"tf": "H4"
+},
+{
+"dir": "bearish",
+"hi": 50258.4,
+"kind": "OB",
+"lo": 49238.3,
 "tf": "H4"
 },
 {
@@ -1607,11 +1607,6 @@
 },
 "levels": [
 {
-"kind": "PDH / PDL",
-"level": 50109.6,
-"side": "BSL"
-},
-{
 "kind": "H1 swing",
 "level": 49431.9,
 "side": "BSL"
@@ -1630,6 +1625,11 @@
 "kind": "H1 swing",
 "level": 49094.8,
 "side": "SSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 50109.6,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1664,7 +1664,7 @@
 "hi": 49508.68,
 "lo": 49330.64
 },
-"price": 49798.7,
+"price": 49427.7,
 "rng": {
 "hi": 50669.7,
 "lo": 43768.6,
@@ -1674,7 +1674,7 @@
 "D1": "bullish",
 "H1": "bullish",
 "H4": "bullish",
-"M15": "bullish",
+"M15": "bearish",
 "MN": "bullish",
 "W1": "bearish"
 },
@@ -1687,7 +1687,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798378260,
+"t": 1798379161,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -3977,7 +3977,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798378260
+"updated": 1798379161
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
