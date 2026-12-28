@@ -20942,7 +20942,7 @@
 "stop": 49471.97565075658,
 "tp1": 44405.06,
 "t": 1798423260,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -20954,7 +20954,7 @@
 "stop": 0.5391297403318608,
 "tp1": 0.53447,
 "t": 1798424160,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -20966,7 +20966,7 @@
 "stop": 2.3726097588584985,
 "tp1": 2.38657,
 "t": 1798424160,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -21242,6 +21242,38 @@
 "stop": 1.535013125936631,
 "tp1": 1.53286,
 "t": 1798455660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|1|1.43606|1798434000|RETEST HELD",
+"sym": "USDCAD",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.43743,
+"stop": 1.4354625801364185,
+"ext": 1.43734,
+"opp": 1.4335,
+"t": 1798460161,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCHF|A|-1|1798459200",
+"sym": "AUDCHF",
+"sg": -1,
+"entry": 0.56209,
+"stop": 0.5623836855787905,
+"tp1": 0.56175,
+"t": 1798460161,
 "status": "pending",
 "R": null
 }
