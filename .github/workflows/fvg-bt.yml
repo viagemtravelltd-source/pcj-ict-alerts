@@ -1,0 +1,39 @@
+name: PcJ H4 FVG touch backtest on request
+# Runs when backtest/fvg_request.txt changes: pulls ~17 months of XAUUSD candles (read-only), measures the moves after the first touch of
+# each H4 fair value gap (backtest/fvg_bt.py) and commits backtest/results/fvg_<SYM>.json. Sends nothing.
+on:
+  push:
+    paths: ["backtest/fvg_request.txt"]
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  bt:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    strategy:
+      fail-fast: false
+      max-parallel: 1
+      matrix:
+        sym: [XAUUSD]
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles and run
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; D="$RUNNER_TEMP/data"; s=${{ matrix.sym }}; mkdir -p "$K" "$D/$s" backtest/results; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          for i in 1 2 3; do python3 -I pcj_ict_engine.py fetch --symbol "$s" --keydir "$K" --out "$D/$s" | tail -2 && break; sleep 30; done
+          rm -rf "$K"
+          export MT_API_KEY= MT_ACCOUNT_ID=
+          python3 backtest/fvg_bt.py "$D" "backtest/results/fvg_$s.json" "$s" 2> "backtest/results/fvg_$s.log" || echo "fvg failed: $s"
+      - name: Commit
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          s=${{ matrix.sym }}
+          git add backtest/results/fvg_$s.* || true
+          git diff --cached --quiet || git commit -qm "fvg backtest $s"
+          for i in 1 2 3 4 5 6; do git pull -q --rebase origin main && git push -q && break; sleep $((RANDOM % 15 + 5)); done
