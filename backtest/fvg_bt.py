@@ -16,12 +16,14 @@ except Exception: pass
 def pipsz(sym): return 0.1 if sym == "XAUUSD" else 0.01 if sym in ("XAGUSD", "USOIL") or sym.endswith("JPY") else 1.0 if sym in ("BTCUSD", "USTEC") else 0.0001
 
 
-def excursion(M15, mt, t0, ref, P):
+def excursion(M15, mt, t0, ref, P, skip=0):
+    """skip: on the touching candle, the side price came FROM happened before the touch: ignore it (1 = its high, -1 = its low)."""
     j = bisect.bisect_left(mt, t0); out = {}; first = {}
     up = dn = 0.0
-    for b in M15[j:]:
+    for n, b in enumerate(M15[j:]):
         if b["t"] >= t0 + 48 * 3600: break
-        u = (b["h"] - ref) / P; d = (ref - b["l"]) / P
+        hi = ref if (n == 0 and skip == 1) else b["h"]; lo = ref if (n == 0 and skip == -1) else b["l"]
+        u = (hi - ref) / P; d = (ref - lo) / P
         for lv in (50, 100):
             if lv not in first:
                 hu, hd = u >= lv, d >= lv
@@ -34,11 +36,12 @@ def excursion(M15, mt, t0, ref, P):
     return out, first
 
 
-def trade(M15, mt, t0, e, sg, P, sl, tp, cost):
+def trade(M15, mt, t0, e, sg, P, sl, tp, cost, skip=0):
     st = e - sg * sl * P; tg = e + sg * tp * P; last = None
-    for b in M15[bisect.bisect_left(mt, t0):]:
+    for n, b in enumerate(M15[bisect.bisect_left(mt, t0):]):
         if b["t"] >= t0 + 48 * 3600: break
         last = b
+        if n == 0 and skip: b = dict(b, h=e) if skip == 1 else dict(b, l=e)
         if (sg == 1 and b["l"] <= st) or (sg == -1 and b["h"] >= st): return -1.0 - cost
         if (sg == 1 and b["h"] >= tg) or (sg == -1 and b["l"] <= tg): return tp / sl - cost
     return ((last["c"] - e) * sg / (sl * P) if last else 0) - cost
@@ -62,9 +65,11 @@ def main():
                 if (sg == 1 and b["l"] <= hi) or (sg == -1 and b["h"] >= lo):
                     # touched: from the edge. A candle that opens inside / beyond the zone (gap) uses its open
                     ref = edge if (sg == 1 and b["o"] >= hi) or (sg == -1 and b["o"] <= lo) else b["o"]
-                    ex, first = excursion(M15, mt, b["t"], ref, P)
+                    gap = (sg == 1 and b["o"] < hi) or (sg == -1 and b["o"] > lo)
+                    skip = 0 if gap else sg
+                    ex, first = excursion(M15, mt, b["t"], ref, P, skip)
                     cost = spread / P
-                    tr = {f"{k}_{tp}": round(trade(M15, mt, b["t"], ref, s_, P, 50, tp, cost / 50), 3)
+                    tr = {f"{k}_{tp}": round(trade(M15, mt, b["t"], ref, s_, P, 50, tp, cost / 50, skip), 3)
                           for k, s_ in (("bounce", sg), ("break", -sg)) for tp in (50, 100)}
                     ny = dt.datetime.fromtimestamp(b["t"], NY).hour if NY else None
                     touches.append(dict(t=b["t"], born=born, sg=sg, size=round(size, 1), wait_h=round((b["t"] - born) / 3600, 1), ny_hour=ny,
