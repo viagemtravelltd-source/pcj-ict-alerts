@@ -21590,7 +21590,47 @@
 "stop": 2.3740772292988614,
 "tp1": 2.37842,
 "t": 1798488061,
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|1|207.852|1798491600|SWEPT",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 207.81599999999997,
+"stop": 207.92945683615292,
+"ext": 207.898,
+"opp": 207.576,
+"t": 1798498860,
 "status": "open",
-"R": null
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|105.943|1798491600|FAILED ACCEPTANCE",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 105.9,
+"stop": 106.00661948812885,
+"ext": 105.988,
+"opp": 105.783,
+"t": 1798498860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
