@@ -20906,7 +20906,7 @@
 "stop": 1.2795077441933285,
 "tp1": 1.27505,
 "t": 1798423260,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -20930,8 +20930,8 @@
 "stop": 105.57796275208956,
 "tp1": 105.214,
 "t": 1798423260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 8.34
 },
 {
 "kind": "armed",
@@ -21005,6 +21005,26 @@
 "ext": 3584.923,
 "opp": 3662.575,
 "t": 1798434061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56175|1798434000|SWEPT",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 0.561515,
+"stop": 0.5619587654431082,
+"ext": 0.56186,
+"opp": 0.56026,
+"t": 1798440360,
 "status": "open",
 "R": null,
 "reach": null
