@@ -20985,8 +20985,8 @@
 "ext": 162.287,
 "opp": 161.71,
 "t": 1798430461,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -21050,8 +21050,8 @@
 "stop": 105.6032928339226,
 "tp1": 105.182,
 "t": 1798441261,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21074,8 +21074,8 @@
 "stop": 105.59588620292813,
 "tp1": 105.182,
 "t": 1798444861,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21106,6 +21106,46 @@
 "opp": 206.181,
 "t": 1798445761,
 "status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.53286|1798434000|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.534055,
+"stop": 1.5335488667427029,
+"ext": 1.53206,
+"opp": 1.5352999999999999,
+"t": 1798446660,
+"status": "void",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.83182|1798434000|RETEST HELD",
+"sym": "GBPCAD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.83271,
+"stop": 1.8324912694297812,
+"ext": 1.83072,
+"opp": 1.83443,
+"t": 1798446660,
+"status": "void",
 "R": null,
 "reach": null
 }
