@@ -21442,8 +21442,8 @@
 "stop": 105.84996493598324,
 "tp1": 105.558,
 "t": 1798473661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21557,6 +21557,26 @@
 "ext": 0.92194,
 "opp": 0.92464,
 "t": 1798479061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USTEC|1|27894.14|1798477200|RETEST HELD",
+"sym": "USTEC",
+"sg": 1,
+"sess": true,
+"win": "NY PM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 27922.22,
+"stop": 27844.38830105402,
+"ext": 27936.15,
+"opp": 27682.15,
+"t": 1798486260,
 "status": "open",
 "R": null,
 "reach": null
