@@ -21007,7 +21007,7 @@
 "t": 1798434061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -21286,8 +21286,8 @@
 "stop": 1.278264312968057,
 "tp1": 1.2757100000000001,
 "t": 1798462860,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -21305,6 +21305,26 @@
 "ext": 1.9908299999999999,
 "opp": 1.9823300000000001,
 "t": 1798463761,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CHFJPY|1|188.026|1798434000|FAILED ACCEPTANCE",
+"sym": "CHFJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 188.1255,
+"stop": 188.52050786458844,
+"ext": 188.482,
+"opp": 187.588,
+"t": 1798464660,
 "status": "open",
 "R": null,
 "reach": null
