@@ -66,6 +66,9 @@ def main():
     sp = sorted(b["s"] for b in C["H1"] if b.get("s") is not None); spread = (sp[len(sp) // 2] if sp else 0) * M["spec"]["point"]
     end = M15[-1]["t"] - 48 * 3600; touches = []; t4, td = ctx_fns(H4)
     G = C[TF]
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), ".."))
+    from cake_scan import atr14
+    GA = atr14(G)
     for i in range(2, len(G)):
         a, c = G[i - 2], G[i]
         for sg, lo, hi in ((1, a["h"], c["l"]), (-1, c["h"], a["l"])):
@@ -91,6 +94,13 @@ def main():
                             ct = cb["t"] + 900
                             conf = {f"conf_{tp}": round(trade(M15, mt, ct, cb["c"], -sg, P, 50, tp, cost / 50), 3) for tp in (50, 100)}
                             conf["conf_wait_m"] = (ct - b["t"]) // 60; break
+                    # ATR-scaled version for other instruments: stop 0.25 x H4 ATR (about 50 pips on gold), target 2x stop
+                    a_ = GA[i] or 0
+                    if a_ > 0:
+                        sl_p = 0.25 * a_ / P
+                        conf["atr_stop_pips"] = round(sl_p, 1)
+                        conf["batr_100"] = round(trade(M15, mt, b["t"], ref, -sg, P, sl_p, 2 * sl_p, cost / sl_p, skip), 3)
+                        conf["batr_50"] = round(trade(M15, mt, b["t"], ref, -sg, P, sl_p, sl_p, cost / sl_p, skip), 3)
                     ny = dt.datetime.fromtimestamp(b["t"], NY).hour if NY else None
                     touches.append(dict(t=b["t"], born=born, sg=sg, size=round(size, 1), wait_h=round((b["t"] - born) / 3600, 1), ny_hour=ny,
                                         h4=t4(b["t"]), d1=td(b["t"]), **conf,

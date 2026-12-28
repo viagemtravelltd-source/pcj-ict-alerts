@@ -13,9 +13,9 @@ jobs:
     timeout-minutes: 60
     strategy:
       fail-fast: false
-      max-parallel: 1
+      max-parallel: 11
       matrix:
-        sym: [XAUUSD]
+        sym: [AUDCAD, AUDCHF, AUDJPY, AUDNZD, AUDUSD, BTCUSD, CADCHF, CADJPY, CHFJPY, EURAUD, EURCAD, EURCHF, EURGBP, EURJPY, EURNZD, EURUSD, GBPAUD, GBPCAD, GBPCHF, GBPJPY, GBPNZD, GBPUSD, NZDCAD, NZDCHF, NZDJPY, NZDUSD, USDCAD, USDCHF, USDJPY, USOIL, USTEC, XAGUSD, XAUUSD]
     steps:
       - uses: actions/checkout@v4
       - name: Fetch candles and run
@@ -29,7 +29,6 @@ jobs:
           rm -rf "$K"
           export MT_API_KEY= MT_ACCOUNT_ID=
           python3 backtest/fvg_bt.py "$D" "backtest/results/fvg_$s.json" "$s" H4 2> "backtest/results/fvg_$s.log" || echo "fvg failed: $s"
-          python3 backtest/fvg_bt.py "$D" "backtest/results/fvg_${s}_H1.json" "$s" H1 2> "backtest/results/fvg_${s}_H1.log" || echo "fvg H1 failed: $s"
       - name: Commit
         run: |
           git config user.name "pcj-backtest"
