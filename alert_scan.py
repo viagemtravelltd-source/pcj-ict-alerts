@@ -455,3 +455,5 @@ if __name__ == "__main__":
     try: main()
     finally:
         if HDR and os.path.exists(HDR): os.remove(HDR)
+        try: subprocess.run([sys.executable, "-I", os.path.join(HERE, "fvg_scan.py")], timeout=300)   # 28 Dec 2026: XAUUSD H4 FVG BREAK alerts (own process)
+        except Exception as e: print("fvg break scan failed:", type(e).__name__)

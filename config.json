@@ -276,5 +276,12 @@
       "USOIL"
     ],
     "notes": "Institutional analyst (16 Dec 2026): inst_scan.py writes inst/data/<SYM>.json each slot; scheduled Claude briefs 07:00 / 12:30 WAT weekdays + Sunday weekly write inst/briefs/latest.json; the scanner sends the brief and scenario-trigger alerts to PcJ's chat only."
+  },
+  "fvg_break": {
+    "enabled": true,
+    "paused": false,
+    "symbol": "XAUUSD",
+    "stop_pips": 50,
+    "target_pips": 100
   }
 }
