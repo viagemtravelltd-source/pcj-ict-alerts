@@ -20729,8 +20729,8 @@
 "ext": 1.97897,
 "opp": 1.98654,
 "t": 1798412460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.18,
 "reach": true
 },
 {
@@ -20742,8 +20742,8 @@
 "stop": 0.92158368378969,
 "tp1": 0.92501,
 "t": 1798412460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -0.11
 },
 {
 "kind": "armed",
@@ -21406,8 +21406,8 @@
 "stop": 188.1788970873237,
 "tp1": 187.936,
 "t": 1798470060,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21478,8 +21478,8 @@
 "stop": 87.4941087401879,
 "tp1": 87.294,
 "t": 1798473661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -21629,6 +21629,26 @@
 "ext": 105.988,
 "opp": 105.783,
 "t": 1798498860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.63832|1798491600|SWEPT",
+"sym": "EURAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 1.638765,
+"stop": 1.637559711943442,
+"ext": 1.63778,
+"opp": 1.64033,
+"t": 1798499760,
 "status": "open",
 "R": null,
 "reach": null
