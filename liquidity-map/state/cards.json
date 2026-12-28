@@ -21038,8 +21038,8 @@
 "stop": 0.561918889340029,
 "tp1": 0.56036,
 "t": 1798441261,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21107,7 +21107,7 @@
 "t": 1798445761,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -21146,6 +21146,26 @@
 "opp": 1.83443,
 "t": 1798446660,
 "status": "void",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|105.558|1798434000|SWEPT",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 105.7715,
+"stop": 105.79688620292812,
+"ext": 105.773,
+"opp": 105.182,
+"t": 1798447560,
+"status": "open",
 "R": null,
 "reach": null
 }
