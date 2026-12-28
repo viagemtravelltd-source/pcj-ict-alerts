@@ -20,7 +20,7 @@ MODE (environment variable):
 Secrets come only from Railway variables (MT_API_KEY, MT_ACCOUNT_ID, PROP_MT_ACCOUNT_ID, TG_BOT_TOKEN, TG_CHAT_ID,
 LM_TG_TOKEN, LM_TG_CHAT_ID, EXNESS_METAAPI_TOKEN, EXNESS_METAAPI_ACCOUNT, WA_PHONE, WA_APIKEY). This file holds none.
 """
-import datetime as dt, os, shutil, subprocess, sys, time
+import datetime as dt, os, shutil, signal, subprocess, sys, time
 
 REPO = os.environ.get("REPO_URL", "https://github.com/viagemtravelltd-source/pcj-ict-alerts")
 WORK = os.environ.get("WORK_DIR", "/app/work")
@@ -28,7 +28,7 @@ MODE = os.environ.get("MODE", "shadow").strip().lower()
 JOBS = [j.strip() for j in os.environ.get("JOBS", "scan").split(",") if j.strip()]
 SLOT_DELAY = int(os.environ.get("SLOT_DELAY", "20"))
 STATE_DIR = os.environ.get("STATE_DIR", "/data/state")
-SECRET_SENDERS = ("TG_BOT_TOKEN", "TG_CHAT_ID", "LM_TG_TOKEN", "LM_TG_CHAT_ID", "WA_PHONE", "WA_APIKEY",
+SECRET_SENDERS = ("TG_BOT_TOKEN", "TG_CHAT_ID", "FTMO_TG_TOKEN", "FTMO_TG_CHAT_ID", "LM_TG_TOKEN", "LM_TG_CHAT_ID", "WA_PHONE", "WA_APIKEY",
                   "EXNESS_METAAPI_TOKEN", "EXNESS_METAAPI_ACCOUNT")
 # files the scanners write (kept on the volume in live mode); everything else comes from GitHub each slot
 STATE_PATHS = ("state.json", "v311_state.json", "v311_alerts.json", "cake_state.json", "cake_alerts.json", "ict_alerts.json",
@@ -39,13 +39,38 @@ def log(*a):
     print(dt.datetime.now(dt.timezone.utc).strftime("%Y-%m-%d %H:%M:%S UTC"), *a, flush=True)
 
 
+def reap():
+    """28 Dec 2026: this runner is PID 1 in the container, so every orphaned grandchild (a curl left behind by a scanner)
+    became a zombie that nobody collected. After 10 days the process limit was full and every scan failed with
+    BlockingIOError. Collect them every slot."""
+    n = 0
+    while True:
+        try:
+            pid, _ = os.waitpid(-1, os.WNOHANG)
+        except ChildProcessError:
+            break
+        if pid == 0: break
+        n += 1
+    return n
+
+
 def sh(cmd, cwd=WORK, env=None, timeout=600):
+    """Each child runs in its own process group; on a timeout the whole group (scanner and its curls) is killed."""
     try:
-        r = subprocess.run(cmd, cwd=cwd, env=env, timeout=timeout, capture_output=True, text=True)
-        out = (r.stdout + r.stderr).strip()
-        return r.returncode, out
+        p = subprocess.Popen(cmd, cwd=cwd, env=env, stdout=subprocess.PIPE, stderr=subprocess.STDOUT, text=True, start_new_session=True)
+    except OSError as e:
+        reap(); return 1, "could not start: %s" % e
+    try:
+        out, _ = p.communicate(timeout=timeout)
+        rc = p.returncode
     except subprocess.TimeoutExpired:
-        return 124, "timeout after %ss" % timeout
+        try: os.killpg(p.pid, signal.SIGKILL)
+        except OSError: pass
+        out, _ = p.communicate(); rc = 124; out = (out or "") + "\ntimeout after %ss" % timeout
+    try: os.killpg(p.pid, signal.SIGKILL)   # anything the scanner left running
+    except OSError: pass
+    reap()
+    return rc, (out or "").strip()
 
 
 def sync_code():
@@ -75,6 +100,11 @@ def save_state():
 
 def child_env(extra=None):
     e = dict(os.environ)
+    if os.environ.get("MUTE_PCJ", "1") == "1":
+        # as scan.yml / liquidity-map.yml since 18 Dec 2026: PcJ's chat only through the FTMO notice channel (PX.notify),
+        # which carries ICT v2.4, OPTION2, WEIGHTY, H4 FVG BREAK and FTMO notices; the old direct sender stays muted
+        e.setdefault("FTMO_TG_TOKEN", e.get("TG_BOT_TOKEN", "")); e.setdefault("FTMO_TG_CHAT_ID", e.get("TG_CHAT_ID", ""))
+        e["TG_BOT_TOKEN"] = e["TG_CHAT_ID"] = e["WA_PHONE"] = e["WA_APIKEY"] = ""
     if MODE != "live":
         for k in SECRET_SENDERS: e[k] = ""
         e["EXEC_DISABLED"] = "1"
@@ -91,6 +121,8 @@ def run(name, cmd, extra=None, timeout=600):
 
 
 def slot(first):
+    z = reap()
+    if z: log("collected %d leftover processes" % z)
     if not sync_code(): return
     py = [sys.executable, "-I"]
     if "scan" in JOBS:
