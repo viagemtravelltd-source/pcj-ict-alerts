@@ -4,7 +4,7 @@ candle i for 10 days; only the FIRST touch counts (M15 candle trading into the z
   - max move up / down within 4, 8, 24, 48 h; which of +/-50 and +/-100 pips is reached first (pip = 0.1 on gold)
   - baseline: the same numbers from every H4 open (does a touch move more than any random moment?)
   - trades at the touched edge, with the gap (bounce) and against it (break), stop 50 pips, TP 50 / 100 pips, 48 h max, spread charged
-usage: fvg_bt.py DATA_DIR OUT.json SYMBOL"""
+usage: fvg_bt.py DATA_DIR OUT.json SYMBOL [H4|H1]   (H1: gaps of 3 H1 candles, live 3 days)"""
 import bisect, datetime as dt, json, os, statistics, sys
 
 NY = None
@@ -58,20 +58,22 @@ def ctx_fns(H4):
 
 
 def main():
-    d, outp, sym = sys.argv[1:4]
+    d, outp, sym = sys.argv[1:4]; TF = sys.argv[4] if len(sys.argv) > 4 else "H4"
+    TS = {"H4": 4 * 3600, "H1": 3600}[TF]; LIVE = {"H4": 10 * 86400, "H1": 3 * 86400}[TF]
     d = os.path.join(d, sym) if os.path.isdir(os.path.join(d, sym)) else d
     M = json.load(open(os.path.join(d, "meta.json"))); C = json.load(open(os.path.join(d, "candles.json")))
     P = pipsz(sym); H4 = C["H4"]; M15 = C["M15"]; mt = [b["t"] for b in M15]
     sp = sorted(b["s"] for b in C["H1"] if b.get("s") is not None); spread = (sp[len(sp) // 2] if sp else 0) * M["spec"]["point"]
     end = M15[-1]["t"] - 48 * 3600; touches = []; t4, td = ctx_fns(H4)
-    for i in range(2, len(H4)):
-        a, c = H4[i - 2], H4[i]
+    G = C[TF]
+    for i in range(2, len(G)):
+        a, c = G[i - 2], G[i]
         for sg, lo, hi in ((1, a["h"], c["l"]), (-1, c["h"], a["l"])):
             if hi <= lo: continue
-            born = c["t"] + 4 * 3600; size = (hi - lo) / P
+            born = c["t"] + TS; size = (hi - lo) / P
             edge = hi if sg == 1 else lo
             for b in M15[bisect.bisect_left(mt, born):]:
-                if b["t"] >= born + 10 * 86400 or b["t"] > end: break
+                if b["t"] >= born + LIVE or b["t"] > end: break
                 if (sg == 1 and b["l"] <= hi) or (sg == -1 and b["h"] >= lo):
                     # touched: from the edge. A candle that opens inside / beyond the zone (gap) uses its open
                     ref = edge if (sg == 1 and b["o"] >= hi) or (sg == -1 and b["o"] <= lo) else b["o"]
@@ -98,7 +100,7 @@ def main():
     for b in H4:
         if b["t"] < M15[0]["t"] or b["t"] > end: continue
         ex, first = excursion(M15, mt, b["t"], b["o"], P); base.append(dict(t=b["t"], ex={str(k): v for k, v in ex.items()}, first=first))
-    json.dump(dict(symbol=sym, pip=P, spread_pips=round(spread / P, 1), start=M15[0]["t"], end=M15[-1]["t"], touches=touches, base=base), open(outp, "w"))
+    json.dump(dict(symbol=sym, tf=TF, pip=P, spread_pips=round(spread / P, 1), start=M15[0]["t"], end=M15[-1]["t"], touches=touches, base=base), open(outp, "w"))
     print(sym, len(touches), "touches", len(base), "baseline")
 
 
