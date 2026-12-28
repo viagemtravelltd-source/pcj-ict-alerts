@@ -105,6 +105,8 @@ def child_env(extra=None):
         # which carries ICT v2.4, OPTION2, WEIGHTY, H4 FVG BREAK and FTMO notices; the old direct sender stays muted
         e.setdefault("FTMO_TG_TOKEN", e.get("TG_BOT_TOKEN", "")); e.setdefault("FTMO_TG_CHAT_ID", e.get("TG_CHAT_ID", ""))
         e["TG_BOT_TOKEN"] = e["TG_CHAT_ID"] = e["WA_PHONE"] = e["WA_APIKEY"] = ""
+    if os.environ.get("NO_DAYO") == "1":   # 28 Dec 2026 comparison run: Dayo's chat stays with GitHub only
+        e["LM_TG_TOKEN"] = e["LM_TG_CHAT_ID"] = ""
     if MODE != "live":
         for k in SECRET_SENDERS: e[k] = ""
         e["EXEC_DISABLED"] = "1"

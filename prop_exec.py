@@ -30,7 +30,7 @@ def notify(text, label="🤖 [FTMO]\n"):
     Uses FTMO_TG_TOKEN / FTMO_TG_CHAT_ID (set in the workflows from the TG_* secrets); prints only when they are blank."""
     import urllib.parse, urllib.request
     tok, chat = os.environ.get("FTMO_TG_TOKEN", "").strip(), os.environ.get("FTMO_TG_CHAT_ID", "").strip()
-    text = label + text
+    text = os.environ.get("ALERT_TAG", "") + label + text   # ALERT_TAG: set on Railway while it runs beside GitHub (28 Dec 2026 comparison)
     if not (tok and chat): print("--- FTMO notice (not sent: FTMO_TG_* blank) ---\n" + text); return False
     try:
         d = urllib.parse.urlencode(dict(chat_id=chat, text=text[:4000], disable_web_page_preview="true")).encode()
