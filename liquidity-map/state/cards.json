@@ -20813,8 +20813,8 @@
 "ext": 1.98767,
 "opp": 1.9823300000000001,
 "t": 1798422361,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -21274,8 +21274,8 @@
 "stop": 0.5623836855787905,
 "tp1": 0.56175,
 "t": 1798460161,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -21288,5 +21288,25 @@
 "t": 1798462860,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|1|1.98654|1798156800|FAILED ACCEPTANCE",
+"sym": "EURNZD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 1.98509,
+"stop": 1.9911340813115659,
+"ext": 1.9908299999999999,
+"opp": 1.9823300000000001,
+"t": 1798463761,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
