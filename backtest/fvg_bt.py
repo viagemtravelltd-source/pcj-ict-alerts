@@ -47,13 +47,23 @@ def trade(M15, mt, t0, e, sg, P, sl, tp, cost, skip=0):
     return ((last["c"] - e) * sg / (sl * P) if last else 0) - cost
 
 
+def ctx_fns(H4):
+    """H4 and D1 trend (cake_scan.structure: break of the last confirmed swing), known at time t."""
+    sys.path.insert(0, os.path.join(os.path.dirname(os.path.abspath(__file__)), "..")); av = sys.argv; sys.argv = av[:1]
+    import cake_scan as K; sys.argv = av
+    h4 = [dict(b, e=b["t"] + 14400) for b in H4]; tr = K.structure(h4); e4 = [b["e"] for b in h4]
+    d1 = K.daily(h4); trd = K.structure(d1); ed = [b["e"] for b in d1]
+    f = lambda T, E: (lambda t: (lambda k: {"bull": 1, "bear": -1}.get(T[k]) if k >= 0 else None)(bisect.bisect_right(E, t) - 1))
+    return f(tr, e4), f(trd, ed)
+
+
 def main():
     d, outp, sym = sys.argv[1:4]
     d = os.path.join(d, sym) if os.path.isdir(os.path.join(d, sym)) else d
     M = json.load(open(os.path.join(d, "meta.json"))); C = json.load(open(os.path.join(d, "candles.json")))
     P = pipsz(sym); H4 = C["H4"]; M15 = C["M15"]; mt = [b["t"] for b in M15]
     sp = sorted(b["s"] for b in C["H1"] if b.get("s") is not None); spread = (sp[len(sp) // 2] if sp else 0) * M["spec"]["point"]
-    end = M15[-1]["t"] - 48 * 3600; touches = []
+    end = M15[-1]["t"] - 48 * 3600; touches = []; t4, td = ctx_fns(H4)
     for i in range(2, len(H4)):
         a, c = H4[i - 2], H4[i]
         for sg, lo, hi in ((1, a["h"], c["l"]), (-1, c["h"], a["l"])):
@@ -71,8 +81,17 @@ def main():
                     cost = spread / P
                     tr = {f"{k}_{tp}": round(trade(M15, mt, b["t"], ref, s_, P, 50, tp, cost / 50, skip), 3)
                           for k, s_ in (("bounce", sg), ("break", -sg)) for tp in (50, 100)}
+                    # confirmation: an M15 candle CLOSES through the far edge of the gap within 2 h of the touch: enter (break) at that close
+                    far = lo if sg == 1 else hi; conf = {}
+                    k0 = bisect.bisect_left(mt, b["t"])
+                    for cb in M15[k0:k0 + 8]:
+                        if (cb["c"] - far) * -sg > 0:
+                            ct = cb["t"] + 900
+                            conf = {f"conf_{tp}": round(trade(M15, mt, ct, cb["c"], -sg, P, 50, tp, cost / 50), 3) for tp in (50, 100)}
+                            conf["conf_wait_m"] = (ct - b["t"]) // 60; break
                     ny = dt.datetime.fromtimestamp(b["t"], NY).hour if NY else None
                     touches.append(dict(t=b["t"], born=born, sg=sg, size=round(size, 1), wait_h=round((b["t"] - born) / 3600, 1), ny_hour=ny,
+                                        h4=t4(b["t"]), d1=td(b["t"]), **conf,
                                         ex={str(k): v for k, v in ex.items()}, first=first, **tr))
                     break
     base = []
