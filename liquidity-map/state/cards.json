@@ -20918,8 +20918,8 @@
 "stop": 1.4333217162274199,
 "tp1": 1.43621,
 "t": 1798423260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.85
 },
 {
 "kind": "armed",
@@ -21088,5 +21088,25 @@
 "t": 1798444861,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|1|207.578|1798156800|RETEST HELD",
+"sym": "GBPJPY",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 207.764,
+"stop": 207.45654414998754,
+"ext": 207.793,
+"opp": 206.181,
+"t": 1798445761,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
