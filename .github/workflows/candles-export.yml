@@ -1,0 +1,33 @@
+name: Candles export
+# Read-only. Downloads price candles for five markets and saves them on this branch only.
+# This branch is separate from main and holds no trading or alert workflow.
+on:
+  push:
+    branches: ["candles-export"]
+permissions:
+  contents: write
+concurrency:
+  group: candles-export
+  cancel-in-progress: false
+jobs:
+  export:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - name: Fetch candles
+        env:
+          MT_API_KEY: ${{ secrets.MT_API_KEY }}
+          MT_ACCOUNT_ID: ${{ secrets.MT_ACCOUNT_ID }}
+        run: |
+          K="$RUNNER_TEMP/keys"; mkdir -p "$K" data; chmod 700 "$K"
+          printf 'x-api-key: %s' "$MT_API_KEY" > "$K/.mtk"; printf '%s' "$MT_ACCOUNT_ID" > "$K/.uid"; chmod 600 "$K/.mtk" "$K/.uid"
+          python3 -I export.py "$K" data | tee data/log.txt
+          rm -rf "$K"
+      - name: Save on this branch
+        run: |
+          git config user.name "pcj-backtest"
+          git config user.email "pcj-backtest@users.noreply.github.com"
+          git add data
+          git commit -qm "candles for the indicator backtest"
+          git push -q origin HEAD:candles-export
