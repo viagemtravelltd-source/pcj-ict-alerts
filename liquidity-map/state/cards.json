@@ -21209,8 +21209,8 @@
 "ext": 174.101,
 "opp": 173.384,
 "t": 1798455660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.05,
 "reach": null
 },
 {
@@ -21537,8 +21537,8 @@
 "ext": 0.92194,
 "opp": 0.92375,
 "t": 1798479061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -21557,8 +21557,8 @@
 "ext": 0.92194,
 "opp": 0.92464,
 "t": 1798479061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -21577,8 +21577,8 @@
 "ext": 27936.15,
 "opp": 27682.15,
 "t": 1798486260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -22406,8 +22406,8 @@
 "stop": 80.9386253292653,
 "tp1": 79.974,
 "t": 1798538460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.69
 },
 {
 "kind": "raid",
@@ -22467,7 +22467,7 @@
 "t": 1798540261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -22487,7 +22487,7 @@
 "t": 1798541161,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -22507,7 +22507,7 @@
 "t": 1798541161,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -22527,7 +22527,7 @@
 "t": 1798541161,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -22550,6 +22550,98 @@
 "stop": 0.9223116181357893,
 "tp1": 0.92742,
 "t": 1798542060,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.98233|1798502400|FAILED ACCEPTANCE",
+"sym": "EURNZD",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 2,
+"entry": 1.98491,
+"stop": 1.980031042692606,
+"ext": 1.98033,
+"opp": 1.9908299999999999,
+"t": 1798542960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92252|1798520400|FAILED ACCEPTANCE",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.92411,
+"stop": 0.9218116181357894,
+"ext": 0.92193,
+"opp": 0.92357,
+"t": 1798542960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93629|1798502400|FAILED ACCEPTANCE",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 0,
+"entry": 0.93628,
+"stop": 0.9372968378611505,
+"ext": 0.93717,
+"opp": 0.92945,
+"t": 1798542960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|106.096|1798520400|FAILED ACCEPTANCE",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 106.0535,
+"stop": 106.26681475488701,
+"ext": 106.247,
+"opp": 105.792,
+"t": 1798542960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1798542000",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 188.308,
+"stop": 188.35162708615997,
+"tp1": 188.013,
+"t": 1798542960,
 "status": "pending",
 "R": null
 }
