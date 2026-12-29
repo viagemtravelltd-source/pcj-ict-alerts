@@ -21889,8 +21889,8 @@
 "ext": 1.2120199999999999,
 "opp": 1.21015,
 "t": 1798509660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -21909,9 +21909,9 @@
 "ext": 1.2120199999999999,
 "opp": 1.20666,
 "t": 1798509660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -21929,9 +21929,9 @@
 "ext": 1.2120199999999999,
 "opp": 1.20666,
 "t": 1798509660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -22125,6 +22125,26 @@
 "ext": 208.085,
 "opp": 207.769,
 "t": 1798527660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|CHFJPY|-1|188.013|1798520400|RETEST HELD",
+"sym": "CHFJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 187.9645,
+"stop": 188.10157122088654,
+"ext": 187.879,
+"opp": 188.308,
+"t": 1798529460,
 "status": "open",
 "R": null,
 "reach": null
