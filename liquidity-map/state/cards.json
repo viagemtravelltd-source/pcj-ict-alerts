@@ -22382,8 +22382,8 @@
 "stop": 1.533563337817741,
 "tp1": 1.5310000000000001,
 "t": 1798538460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -22406,7 +22406,7 @@
 "stop": 80.9386253292653,
 "tp1": 79.974,
 "t": 1798538460,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -22445,6 +22445,26 @@
 "ext": 188.519,
 "opp": 188.013,
 "t": 1798539361,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92225|1798491600|SWEPT",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.9237500000000001,
+"stop": 0.9218321656846963,
+"ext": 0.92193,
+"opp": 0.92329,
+"t": 1798540261,
 "status": "open",
 "R": null,
 "reach": null
