@@ -21994,7 +21994,51 @@
 "stop": 0.935991347683859,
 "tp1": 0.93453,
 "t": 1798510560,
+"status": "closed",
+"R": 0.22
+},
+{
+"kind": "raid",
+"id": "raid|USDCAD|-1|1.43527|1798491600|FAILED ACCEPTANCE",
+"sym": "USDCAD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 0,
+"entry": 1.43586,
+"stop": 1.4338846670647114,
+"ext": 1.43405,
+"opp": 1.4371,
+"t": 1798513260,
 "status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPJPY|A|-1|1798513200",
+"sym": "GBPJPY",
+"sg": -1,
+"entry": 207.929,
+"stop": 208.06422495828207,
+"tp1": 207.578,
+"t": 1798513260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCHF|A|-1|1798513200",
+"sym": "AUDCHF",
+"sg": -1,
+"entry": 0.56341,
+"stop": 0.5636837622774931,
+"tp1": 0.56209,
+"t": 1798513260,
+"status": "pending",
 "R": null
 }
 ]
