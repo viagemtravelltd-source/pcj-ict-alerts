@@ -23119,7 +23119,7 @@
 "t": 1798561860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -23139,6 +23139,62 @@
 "t": 1798561860,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.93717|1798538400|FAILED ACCEPTANCE",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.93588,
+"stop": 0.9374965562783341,
+"ext": 0.93735,
+"opp": 0.93492,
+"t": 1798563661,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798563600",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.791,
+"stop": 105.92985283438068,
+"tp1": 105.157,
+"t": 1798563661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPJPY|A|-1|1798563600",
+"sym": "GBPJPY",
+"sg": -1,
+"entry": 207.578,
+"stop": 207.8444415106022,
+"tp1": 207.022,
+"t": 1798563661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|NZDCAD|A|-1|1798563600",
+"sym": "NZDCAD",
+"sg": -1,
+"entry": 0.77253,
+"stop": 0.7734307761966599,
+"tp1": 0.77196,
+"t": 1798563661,
+"status": "pending",
+"R": null
 }
 ]
