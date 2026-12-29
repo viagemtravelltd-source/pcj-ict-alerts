@@ -21949,8 +21949,8 @@
 "ext": 0.93587,
 "opp": 0.92945,
 "t": 1798509660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -22015,7 +22015,7 @@
 "t": 1798513260,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -22127,7 +22127,7 @@
 "t": 1798527660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -22147,6 +22147,106 @@
 "t": 1798529460,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56403|1798502400|SWEPT",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.563995,
+"stop": 0.5647218820325929,
+"ext": 0.56463,
+"opp": 0.55977,
+"t": 1798531260,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46554|1798502400|SWEPT",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.46521999999999997,
+"stop": 0.46595052966112677,
+"ext": 0.46588,
+"opp": 0.46348,
+"t": 1798531260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDUSD|A|-1|1798531200",
+"sym": "AUDUSD",
+"sg": -1,
+"entry": 0.65183,
+"stop": 0.6520729262834285,
+"tp1": 0.65001,
+"t": 1798531260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798531200",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3616.876,
+"stop": 3623.39642451956,
+"tp1": 3594.742,
+"t": 1798531260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1798531200",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.6366,
+"stop": 1.6360553564989992,
+"tp1": 1.63778,
+"t": 1798531260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798531200",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.988,
+"stop": 106.08094578398267,
+"tp1": 105.792,
+"t": 1798531260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1798531200",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 42.568,
+"stop": 42.71543244912107,
+"tp1": 41.877,
+"t": 1798531260,
+"status": "pending",
+"R": null
 }
 ]
