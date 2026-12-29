@@ -21611,7 +21611,7 @@
 "t": 1798498860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -21631,7 +21631,7 @@
 "t": 1798498860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -21651,7 +21651,7 @@
 "t": 1798499760,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -21732,5 +21732,65 @@
 "status": "closed",
 "R": -1.0,
 "reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.96089|1798502400|SWEPT",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 1.961195,
+"stop": 1.9603199399539593,
+"ext": 1.96055,
+"opp": 1.9697900000000002,
+"t": 1798506061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.37399|1798502400|SWEPT",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 1,
+"entry": 2.37554,
+"stop": 2.3726925734553723,
+"ext": 2.37296,
+"opp": 2.37899,
+"t": 1798506061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|105.988|1798502400|SWEPT",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 105.9925,
+"stop": 106.01827088517233,
+"ext": 106.0,
+"opp": 105.157,
+"t": 1798506061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
