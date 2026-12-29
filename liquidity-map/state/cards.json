@@ -22569,9 +22569,9 @@
 "ext": 1.98033,
 "opp": 1.9908299999999999,
 "t": 1798542960,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -23424,5 +23424,25 @@
 "t": 1798578061,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDUSD|-1|0.64943|1798578000|RETEST HELD",
+"sym": "AUDUSD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 0.650085,
+"stop": 0.649808431026884,
+"ext": 0.6491,
+"opp": 0.64998,
+"t": 1798583461,
+"status": "void",
+"R": null,
+"reach": null
 }
 ]
