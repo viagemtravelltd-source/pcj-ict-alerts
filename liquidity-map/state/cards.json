@@ -21517,8 +21517,8 @@
 "ext": 208.072,
 "opp": 206.181,
 "t": 1798477260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -22074,8 +22074,8 @@
 "stop": 208.11390292760413,
 "tp1": 207.769,
 "t": 1798524061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -22086,7 +22086,7 @@
 "stop": 80.79917195122916,
 "tp1": 79.974,
 "t": 1798524061,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -22125,8 +22125,8 @@
 "ext": 208.085,
 "opp": 207.769,
 "t": 1798527660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -22258,6 +22258,74 @@
 "stop": 0.5647218820325929,
 "tp1": 0.56341,
 "t": 1798532160,
+"status": "open",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDNZD|1|1.21202|1798520400|FAILED ACCEPTANCE",
+"sym": "AUDNZD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 1.21068,
+"stop": 1.2129791920952027,
+"ext": 1.21282,
+"opp": 1.20968,
+"t": 1798534860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798534800",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.373360475700328,
+"tp1": 2.3787599999999998,
+"t": 1798534860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1798534800",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 162.588,
+"stop": 162.52845619678035,
+"tp1": 162.751,
+"t": 1798534860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1798534800",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.96089,
+"stop": 1.9593075296332465,
+"tp1": 1.96394,
+"t": 1798534860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDNZD|A|-1|1798534800",
+"sym": "AUDNZD",
+"sg": -1,
+"entry": 1.21107,
+"stop": 1.2129791920952027,
+"tp1": 1.20968,
+"t": 1798534860,
 "status": "pending",
 "R": null
 }
