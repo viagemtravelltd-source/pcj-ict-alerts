@@ -22258,8 +22258,8 @@
 "stop": 0.5647218820325929,
 "tp1": 0.56341,
 "t": 1798532160,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.77
 },
 {
 "kind": "raid",
@@ -22644,5 +22644,25 @@
 "t": 1798542960,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|1|1.96172|1798538400|RETEST HELD",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 1.9635150000000001,
+"stop": 1.9608147450343312,
+"ext": 1.96347,
+"opp": 1.95956,
+"t": 1798543861,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
