@@ -22338,7 +22338,7 @@
 "stop": 3625.838176339591,
 "tp1": 3594.742,
 "t": 1798535760,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -23213,8 +23213,8 @@
 "ext": 105.736,
 "opp": 106.096,
 "t": 1798567261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -23330,7 +23330,27 @@
 "stop": 1.9817234562555122,
 "tp1": 1.98541,
 "t": 1798570861,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDUSD|-1|0.64996|1798563600|RETEST HELD",
+"sym": "AUDUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 0.6495850000000001,
+"stop": 0.6503876648783659,
+"ext": 0.64945,
+"opp": 0.65195,
+"t": 1798572661,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
