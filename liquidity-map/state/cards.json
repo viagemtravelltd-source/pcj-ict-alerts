@@ -21769,8 +21769,8 @@
 "ext": 2.37296,
 "opp": 2.37899,
 "t": 1798506061,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -22277,9 +22277,9 @@
 "ext": 1.21282,
 "opp": 1.20968,
 "t": 1798534860,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -22326,8 +22326,8 @@
 "stop": 1.2129791920952027,
 "tp1": 1.20968,
 "t": 1798534860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -22371,7 +22371,7 @@
 "t": 1798538460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -22741,6 +22741,46 @@
 "ext": 0.93717,
 "opp": 0.93411,
 "t": 1798545660,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.10688|1798538400|RETEST HELD",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 5,
+"entry": 1.107895,
+"stop": 1.1063524485748737,
+"ext": 1.10791,
+"opp": 1.10458,
+"t": 1798548360,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|42.43|1798538400|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "London lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 0,
+"cs": 5,
+"entry": 42.304500000000004,
+"stop": 42.585140469192254,
+"ext": 42.217,
+"opp": 42.95,
+"t": 1798548360,
 "status": "open",
 "R": null,
 "reach": null
