@@ -22394,7 +22394,7 @@
 "stop": 2.37323204886459,
 "tp1": 2.37827,
 "t": 1798538460,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -22703,7 +22703,7 @@
 "t": 1798545660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -22975,7 +22975,7 @@
 "t": 1798560061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -23216,5 +23216,17 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798567200",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.791,
+"stop": 105.85449548906777,
+"tp1": 105.157,
+"t": 1798568161,
+"status": "pending",
+"R": null
 }
 ]
