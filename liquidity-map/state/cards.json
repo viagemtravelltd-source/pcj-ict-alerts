@@ -22394,8 +22394,8 @@
 "stop": 2.37323204886459,
 "tp1": 2.37827,
 "t": 1798538460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 5.65
 },
 {
 "kind": "armed",
@@ -23215,7 +23215,7 @@
 "t": 1798567261,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -23228,5 +23228,65 @@
 "t": 1798568161,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURUSD|-1|1.06356|1798563600|RETEST HELD",
+"sym": "EURUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.06296,
+"stop": 1.0641696744839797,
+"ext": 1.06256,
+"opp": 1.06839,
+"t": 1798569060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3552.145|1798563600|RETEST HELD",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 3549.693,
+"stop": 3559.006857121956,
+"ext": 3547.881,
+"opp": 3591.733,
+"t": 1798569060,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAGUSD|-1|41.287|1798563600|RETEST HELD",
+"sym": "XAGUSD",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 41.2495,
+"stop": 41.457287245185015,
+"ext": 41.185,
+"opp": 42.294,
+"t": 1798569060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
