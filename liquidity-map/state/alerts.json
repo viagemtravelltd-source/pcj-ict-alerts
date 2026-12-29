@@ -523,5 +523,43 @@
   "exit_wat": "Thu 24 Dec 2026, 7:30 PM",
   "reason": "closed at Friday close",
   "fill_by": null
+ },
+ {
+  "id": "EURAUD|A|1|1798510500",
+  "sym": "EURAUD",
+  "setup": "A",
+  "side": "BUY",
+  "sg": 1,
+  "fired": 1798510500,
+  "alerted": 1798510560,
+  "fired_wat": "Tue 29 Dec 2026, 3:15 AM",
+  "entry": 1.6383450000000002,
+  "stop": 1.636381072937224,
+  "risk": 0.0019639270627762606,
+  "targets": [
+   1.64193,
+   1.64418,
+   1.64661
+  ],
+  "weights": [
+   0.4,
+   0.35,
+   0.25
+  ],
+  "px_at_alert": 1.639985,
+  "spread": 0.00017000000000022553,
+  "score": 7,
+  "missing": [
+   "H1",
+   "session"
+  ],
+  "evidence": "PAPER",
+  "expires": 1798524900,
+  "status": "pending",
+  "result_r": null,
+  "exit": null,
+  "exit_wat": null,
+  "reason": null,
+  "fill_by": 1798524900
  }
 ]

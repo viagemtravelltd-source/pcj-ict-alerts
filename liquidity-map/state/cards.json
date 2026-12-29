@@ -20873,8 +20873,8 @@
 "ext": 42.947,
 "opp": 41.669,
 "t": 1798423260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.19,
 "reach": true
 },
 {
@@ -20906,8 +20906,8 @@
 "stop": 1.2795077441933285,
 "tp1": 1.27505,
 "t": 1798423260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -0.0
 },
 {
 "kind": "armed",
@@ -21430,7 +21430,7 @@
 "stop": 0.921825939515334,
 "tp1": 0.9229,
 "t": 1798473661,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -21466,7 +21466,7 @@
 "stop": 0.8347086556094555,
 "tp1": 0.83568,
 "t": 1798473661,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -21811,7 +21811,7 @@
 "t": 1798506961,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -21829,8 +21829,8 @@
 "ext": 1.6366100000000001,
 "opp": 1.64832,
 "t": 1798507860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -21982,6 +21982,18 @@
 "stop": 0.6523954335995937,
 "tp1": 0.64951,
 "t": 1798509660,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|-1|1798509600",
+"sym": "AUDCAD",
+"sg": -1,
+"entry": 0.93479,
+"stop": 0.935991347683859,
+"tp1": 0.93453,
+"t": 1798510560,
 "status": "pending",
 "R": null
 }
