@@ -22086,8 +22086,8 @@
 "stop": 80.79917195122916,
 "tp1": 79.974,
 "t": 1798524061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 5.75
 },
 {
 "kind": "raid",
@@ -22105,9 +22105,9 @@
 "ext": 0.83429,
 "opp": 0.83737,
 "t": 1798527660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -22222,8 +22222,8 @@
 "stop": 1.6360553564989992,
 "tp1": 1.63778,
 "t": 1798531260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -22326,6 +22326,30 @@
 "stop": 1.2129791920952027,
 "tp1": 1.20968,
 "t": 1798534860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798534800",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3616.876,
+"stop": 3625.838176339591,
+"tp1": 3594.742,
+"t": 1798535760,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1798534800",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.2797399999999999,
+"stop": 1.279940006965038,
+"tp1": 1.2788300000000001,
+"t": 1798535760,
 "status": "pending",
 "R": null
 }
