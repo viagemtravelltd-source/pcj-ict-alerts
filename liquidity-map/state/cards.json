@@ -21609,8 +21609,8 @@
 "ext": 207.898,
 "opp": 207.576,
 "t": 1798498860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -21649,8 +21649,8 @@
 "ext": 1.63778,
 "opp": 1.64033,
 "t": 1798499760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -21749,9 +21749,9 @@
 "ext": 1.96055,
 "opp": 1.9697900000000002,
 "t": 1798506061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -21789,9 +21789,9 @@
 "ext": 106.0,
 "opp": 105.157,
 "t": 1798506061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -21809,6 +21809,26 @@
 "ext": 2.37296,
 "opp": 2.37577,
 "t": 1798506961,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.63807|1798502400|RETEST HELD",
+"sym": "EURAUD",
+"sg": -1,
+"sess": false,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 2,
+"entry": 1.637045,
+"stop": 1.6387766612509913,
+"ext": 1.6366100000000001,
+"opp": 1.64832,
+"t": 1798507860,
 "status": "open",
 "R": null,
 "reach": null
