@@ -22352,5 +22352,61 @@
 "t": 1798535760,
 "status": "closed",
 "R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|1|0.53845|1798520400|FAILED ACCEPTANCE",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.5380199999999999,
+"stop": 0.539323007139219,
+"ext": 0.53921,
+"opp": 0.53662,
+"t": 1798538460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1798538400",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.5326499999999998,
+"stop": 1.533563337817741,
+"tp1": 1.5310000000000001,
+"t": 1798538460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798538400",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.37323204886459,
+"tp1": 2.37827,
+"t": 1798538460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1798538400",
+"sym": "USOIL",
+"sg": -1,
+"entry": 80.677,
+"stop": 80.9386253292653,
+"tp1": 79.974,
+"t": 1798538460,
+"status": "pending",
+"R": null
 }
 ]
