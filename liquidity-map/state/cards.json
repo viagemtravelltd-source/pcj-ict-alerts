@@ -21305,8 +21305,8 @@
 "ext": 1.9908299999999999,
 "opp": 1.9823300000000001,
 "t": 1798463761,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.31,
 "reach": true
 },
 {
@@ -21325,8 +21325,8 @@
 "ext": 188.482,
 "opp": 187.588,
 "t": 1798464660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.85,
 "reach": false
 },
 {
@@ -22836,5 +22836,25 @@
 "t": 1798549261,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCAD|-1|0.77161|1798538400|RETEST HELD",
+"sym": "NZDCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.77193,
+"stop": 0.7720268110793137,
+"ext": 0.7713,
+"opp": 0.77398,
+"t": 1798551061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
