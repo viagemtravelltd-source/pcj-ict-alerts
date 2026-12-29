@@ -22314,8 +22314,8 @@
 "stop": 1.9593075296332465,
 "tp1": 1.96394,
 "t": 1798534860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.93
 },
 {
 "kind": "armed",
@@ -22427,7 +22427,7 @@
 "t": 1798539361,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -22538,7 +22538,7 @@
 "stop": 0.6525445608763457,
 "tp1": 0.64888,
 "t": 1798542060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -22591,7 +22591,7 @@
 "t": 1798542960,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -22642,8 +22642,8 @@
 "stop": 188.35162708615997,
 "tp1": 188.013,
 "t": 1798542960,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -22661,6 +22661,26 @@
 "ext": 1.96347,
 "opp": 1.95956,
 "t": 1798543861,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|1|208.072|1798502400|RETEST HELD",
+"sym": "GBPJPY",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 5,
+"cs": 3,
+"entry": 208.35399999999998,
+"stop": 207.96250006942225,
+"ext": 208.39,
+"opp": 206.931,
+"t": 1798544760,
 "status": "open",
 "R": null,
 "reach": null
