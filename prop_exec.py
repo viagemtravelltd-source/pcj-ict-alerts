@@ -30,6 +30,9 @@ def notify(text, label="🤖 [FTMO]\n"):
     Uses FTMO_TG_TOKEN / FTMO_TG_CHAT_ID (set in the workflows from the TG_* secrets); prints only when they are blank."""
     import urllib.parse, urllib.request
     tok, chat = os.environ.get("FTMO_TG_TOKEN", "").strip(), os.environ.get("FTMO_TG_CHAT_ID", "").strip()
+    try:   # 29 Dec 2026: PcJ "pause all alert" -> config.json "pcj_alerts_paused" mutes this channel (GitHub and Railway alike)
+        if json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "config.json"))).get("pcj_alerts_paused"): tok = ""
+    except Exception: pass
     text = os.environ.get("ALERT_TAG", "") + label + text   # ALERT_TAG: set on Railway while it runs beside GitHub (28 Dec 2026 comparison)
     if not (tok and chat): print("--- FTMO notice (not sent: FTMO_TG_* blank) ---\n" + text); return False
     try:
