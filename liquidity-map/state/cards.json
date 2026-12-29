@@ -22550,7 +22550,7 @@
 "stop": 0.9223116181357893,
 "tp1": 0.92742,
 "t": 1798542060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -22631,7 +22631,7 @@
 "t": 1798542960,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -22661,8 +22661,8 @@
 "ext": 1.96347,
 "opp": 1.95956,
 "t": 1798543861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -22821,8 +22821,8 @@
 "ext": 208.39,
 "opp": 206.931,
 "t": 1798549261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": null
 },
 {
@@ -22886,8 +22886,8 @@
 "stop": 106.06152843513972,
 "tp1": 105.792,
 "t": 1798556461,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.67
 },
 {
 "kind": "armed",
@@ -23015,7 +23015,7 @@
 "t": 1798560061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -23074,8 +23074,8 @@
 "stop": 207.6820745270438,
 "tp1": 208.034,
 "t": 1798560061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -23100,5 +23100,45 @@
 "t": 1798560061,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURJPY|-1|173.432|1798538400|RETEST HELD",
+"sym": "EURJPY",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 173.125,
+"stop": 173.53124264688947,
+"ext": 173.105,
+"opp": 173.77,
+"t": 1798561860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|-1|3567.775|1798502400|RETEST HELD",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 3554.687,
+"stop": 3574.6736183189546,
+"ext": 3556.835,
+"opp": 3643.438,
+"t": 1798561860,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
