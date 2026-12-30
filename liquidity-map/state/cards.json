@@ -24811,7 +24811,7 @@
 "t": 1798662661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24831,7 +24831,7 @@
 "t": 1798662661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24851,7 +24851,7 @@
 "t": 1798662661,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24869,8 +24869,20 @@
 "ext": 75.96,
 "opp": 77.092,
 "t": 1798662661,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|BTCUSD|A|-1|1798664400",
+"sym": "BTCUSD",
+"sg": -1,
+"entry": 48407.52,
+"stop": 48477.13013259664,
+"tp1": 47669.85,
+"t": 1798664460,
+"status": "pending",
+"R": null
 }
 ]
