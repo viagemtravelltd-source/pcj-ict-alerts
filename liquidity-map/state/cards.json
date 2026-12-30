@@ -24602,8 +24602,8 @@
 "stop": 2.374198435407548,
 "tp1": 2.36988,
 "t": 1798642860,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -24635,6 +24635,42 @@
 "t": 1798644660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1798646400",
+"sym": "USTEC",
+"sg": -1,
+"entry": 27886.24,
+"stop": 27899.40056707714,
+"tp1": 27317.55,
+"t": 1798646460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1798646400",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.27349,
+"stop": 1.2740553922385185,
+"tp1": 1.27295,
+"t": 1798646460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798646400",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3556.605,
+"stop": 3560.8718456211636,
+"tp1": 3530.462,
+"t": 1798646460,
+"status": "pending",
+"R": null
 }
 ]
