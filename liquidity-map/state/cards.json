@@ -23194,8 +23194,8 @@
 "stop": 0.7734307761966599,
 "tp1": 0.77196,
 "t": 1798563661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 0.63
 },
 {
 "kind": "raid",
@@ -23461,9 +23461,9 @@
 "ext": 1.9794800000000001,
 "opp": 1.983,
 "t": 1798587061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -23483,7 +23483,7 @@
 "t": 1798587061,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -23504,5 +23504,17 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798588800",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.3729482878545443,
+"tp1": 2.37827,
+"t": 1798588861,
+"status": "pending",
+"R": null
 }
 ]
