@@ -24127,7 +24127,7 @@
 "t": 1798617660,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "armed",
@@ -24159,7 +24159,7 @@
 "t": 1798619461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24179,7 +24179,7 @@
 "t": 1798619461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24199,7 +24199,7 @@
 "t": 1798619461,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24219,6 +24219,106 @@
 "t": 1798619461,
 "status": "open",
 "R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.37399|1798588800|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 2.37441,
+"stop": 2.3668902699506424,
+"ext": 2.36726,
+"opp": 2.38285,
+"t": 1798621261,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDNZD|-1|1.20968|1798588800|FAILED ACCEPTANCE",
+"sym": "AUDNZD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 1.2109800000000002,
+"stop": 1.2079828964181298,
+"ext": 1.20815,
+"opp": 1.21346,
+"t": 1798621261,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURGBP|A|-1|1798621200",
+"sym": "EURGBP",
+"sg": -1,
+"entry": 0.83501,
+"stop": 0.8353960193656709,
+"tp1": 0.83456,
+"t": 1798621261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCAD|A|-1|1798621200",
+"sym": "EURCAD",
+"sg": -1,
+"entry": 1.5319099999999999,
+"stop": 1.5329297063051857,
+"tp1": 1.53002,
+"t": 1798621261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCHF|A|-1|1798621200",
+"sym": "EURCHF",
+"sg": -1,
+"entry": 0.92195,
+"stop": 0.9222611505834154,
+"tp1": 0.90711,
+"t": 1798621261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPCAD|A|-1|1798621200",
+"sym": "GBPCAD",
+"sg": -1,
+"entry": 1.8351600000000001,
+"stop": 1.8355340582483612,
+"tp1": 1.83339,
+"t": 1798621261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798621200",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3556.605,
+"stop": 3570.0465880160677,
+"tp1": 3537.358,
+"t": 1798621261,
+"status": "pending",
+"R": null
 }
 ]
