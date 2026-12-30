@@ -24506,8 +24506,8 @@
 "stop": 1.6365113805765226,
 "tp1": 1.6402299999999999,
 "t": 1798639260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -24790,7 +24790,7 @@
 "stop": 2.373280365869179,
 "tp1": 2.38285,
 "t": 1798660860,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -24913,6 +24913,26 @@
 "ext": 1.05946,
 "opp": 1.06325,
 "t": 1798668960,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDUSD|-1|0.53468|1798650000|RETEST HELD",
+"sym": "NZDUSD",
+"sg": -1,
+"sess": true,
+"win": "NY PM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.53466,
+"stop": 0.5350589309075899,
+"ext": 0.5344,
+"opp": 0.53673,
+"t": 1798669861,
 "status": "open",
 "R": null,
 "reach": null
