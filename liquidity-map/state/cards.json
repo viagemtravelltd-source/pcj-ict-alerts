@@ -23900,5 +23900,37 @@
 "t": 1798606860,
 "status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|USDJPY|-1|162.548|1798588800|FAILED ACCEPTANCE",
+"sym": "USDJPY",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 0,
+"entry": 162.55,
+"stop": 162.02152381089948,
+"ext": 162.043,
+"opp": 162.855,
+"t": 1798610460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1798610400",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.95956,
+"stop": 1.9592737231459958,
+"tp1": 1.9609,
+"t": 1798610460,
+"status": "pending",
+"R": null
 }
 ]
