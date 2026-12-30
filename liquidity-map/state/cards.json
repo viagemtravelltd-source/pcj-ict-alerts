@@ -24318,7 +24318,7 @@
 "stop": 3570.0465880160677,
 "tp1": 3537.358,
 "t": 1798621261,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -24537,9 +24537,9 @@
 "ext": 0.64712,
 "opp": 0.64896,
 "t": 1798641060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -24559,7 +24559,7 @@
 "t": 1798641060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -24579,6 +24579,42 @@
 "t": 1798641060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
+},
+{
+"kind": "armed",
+"id": "armed|USDCHF|A|1|1798642800",
+"sym": "USDCHF",
+"sg": 1,
+"entry": 0.86657,
+"stop": 0.8662041356089876,
+"tp1": 0.86789,
+"t": 1798642860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|-1|1798642800",
+"sym": "GBPNZD",
+"sg": -1,
+"entry": 2.37276,
+"stop": 2.374198435407548,
+"tp1": 2.36988,
+"t": 1798642860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAGUSD|A|-1|1798642800",
+"sym": "XAGUSD",
+"sg": -1,
+"entry": 41.36,
+"stop": 41.525132776861454,
+"tp1": 41.022,
+"t": 1798642860,
+"status": "pending",
+"R": null
 }
 ]
