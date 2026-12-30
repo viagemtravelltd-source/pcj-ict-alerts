@@ -22801,8 +22801,8 @@
 "ext": 173.998,
 "opp": 173.432,
 "t": 1798549261,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -23117,8 +23117,8 @@
 "ext": 173.105,
 "opp": 173.77,
 "t": 1798561860,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -23305,8 +23305,8 @@
 "ext": 207.05,
 "opp": 208.223,
 "t": 1798569961,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -23675,7 +23675,7 @@
 "t": 1798596060,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -23713,8 +23713,8 @@
 "ext": 105.871,
 "opp": 105.673,
 "t": 1798598760,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -23845,9 +23845,9 @@
 "ext": 87.509,
 "opp": 87.195,
 "t": 1798603261,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": 2.0,
+"reach": true
 },
 {
 "kind": "raid",
@@ -23865,8 +23865,40 @@
 "ext": 187.807,
 "opp": 187.416,
 "t": 1798603261,
+"status": "closed",
+"R": 2.0,
+"reach": true
+},
+{
+"kind": "raid",
+"id": "raid|AUDCAD|1|0.9361|1798578000|FAILED ACCEPTANCE",
+"sym": "AUDCAD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 0.93589,
+"stop": 0.9375070318587763,
+"ext": 0.93738,
+"opp": 0.93566,
+"t": 1798606860,
 "status": "open",
 "R": null,
-"reach": true
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1798606800",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.9598,
+"stop": 1.9588566633879954,
+"tp1": 1.9609,
+"t": 1798606860,
+"status": "pending",
+"R": null
 }
 ]
