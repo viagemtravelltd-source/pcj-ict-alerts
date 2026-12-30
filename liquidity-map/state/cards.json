@@ -24518,8 +24518,8 @@
 "stop": 1.9822767861371118,
 "tp1": 1.9794800000000001,
 "t": 1798639260,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 2.19
 },
 {
 "kind": "raid",
@@ -24670,6 +24670,30 @@
 "stop": 3560.8718456211636,
 "tp1": 3530.462,
 "t": 1798646460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPUSD|A|-1|1798650000",
+"sym": "GBPUSD",
+"sg": -1,
+"entry": 1.27282,
+"stop": 1.2735839713643387,
+"tp1": 1.27046,
+"t": 1798650061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPNZD|A|1|1798650000",
+"sym": "GBPNZD",
+"sg": 1,
+"entry": 2.37399,
+"stop": 2.3722904357965526,
+"tp1": 2.38285,
+"t": 1798650061,
 "status": "pending",
 "R": null
 }
