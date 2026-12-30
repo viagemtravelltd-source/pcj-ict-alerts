@@ -24370,7 +24370,7 @@
 "stop": 1.2112871035818702,
 "tp1": 1.20968,
 "t": 1798622161,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -24760,5 +24760,25 @@
 "t": 1798657261,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPJPY|-1|206.301|1798650000|RETEST HELD",
+"sym": "GBPJPY",
+"sg": -1,
+"sess": true,
+"win": "NY lunch raid",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 206.179,
+"stop": 206.4276354292286,
+"ext": 206.115,
+"opp": 206.781,
+"t": 1798659060,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
