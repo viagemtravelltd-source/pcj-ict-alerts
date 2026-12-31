@@ -26451,7 +26451,7 @@
 "t": 1798741861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -26471,7 +26471,7 @@
 "t": 1798741861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -26489,6 +26489,26 @@
 "ext": 86.663,
 "opp": 87.0,
 "t": 1798741861,
+"status": "open",
+"R": null,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|AUDJPY|1|105.508|1798711200|FAILED ACCEPTANCE",
+"sym": "AUDJPY",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 0,
+"entry": 105.4825,
+"stop": 105.79252320082357,
+"ext": 105.77,
+"opp": 105.226,
+"t": 1798743661,
 "status": "open",
 "R": null,
 "reach": null
