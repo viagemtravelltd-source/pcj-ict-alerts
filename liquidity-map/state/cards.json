@@ -26050,8 +26050,8 @@
 "stop": 50325.57187885454,
 "tp1": 51300.17,
 "t": 1798729261,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -26062,7 +26062,7 @@
 "stop": 172.2454755688387,
 "tp1": 171.938,
 "t": 1798729261,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -26088,5 +26088,65 @@
 "t": 1798730161,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.97946|1798675200|RETEST HELD",
+"sym": "EURNZD",
+"sg": -1,
+"sess": false,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.98032,
+"stop": 1.9806767006020776,
+"ext": 1.9789400000000001,
+"opp": 1.98403,
+"t": 1798731061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.98003|1798693200|RETEST HELD",
+"sym": "EURNZD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.98032,
+"stop": 1.9812467006020775,
+"ext": 1.9789400000000001,
+"opp": 1.98706,
+"t": 1798731061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|USTEC|-1|27395.5|1798675200|FAILED ACCEPTANCE",
+"sym": "USTEC",
+"sg": 1,
+"sess": false,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 2,
+"entry": 27320.65,
+"stop": 27285.01610874637,
+"ext": 27298.46,
+"opp": 27961.24,
+"t": 1798731061,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
