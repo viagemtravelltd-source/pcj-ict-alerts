@@ -372,7 +372,8 @@ def pre_london(L, info, st, now):
         if not A: continue
         rev = max(r["ev"], key=lambda x: x["t"])["ev"] in ("SWEEP", "RECLAIMED"); sd = r["side"]
         if rev:
-            tgt = "%s (Asian %s), then %s (%s)" % (fx(A["l"] if sd == 1 else A["h"]), "low" if sd == 1 else "high", fx(r["opp"]), "PDL" if sd == 1 else "PDH")
+            tg_ = sorted([(A["l"] if sd == 1 else A["h"], "Asian " + ("low" if sd == 1 else "high")), (r["opp"], "PDL" if sd == 1 else "PDH")], key=lambda x: abs(x[0] - I["px"]))
+            tgt = ", then ".join("%s (%s)" % (fx(p_), n_) for p_, n_ in tg_)
             scen = "retest of %s from %s that holds = reversal %s case; H1 close back %s %s (raid extreme) = scenario invalid, continuation" % (
                 fx(r["L"]), "below" if sd == 1 else "above", "SELL" if sd == 1 else "BUY", "above" if sd == 1 else "below", fx(r.get("ext", r["L"])))
         else:
