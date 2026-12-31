@@ -25737,8 +25737,8 @@
 "ext": 0.92324,
 "opp": 0.91989,
 "t": 1798709460,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": true
 },
 {
@@ -25826,6 +25826,42 @@
 "stop": 1.8362522404139472,
 "tp1": 1.8319999999999999,
 "t": 1798714860,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798718400",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.508,
+"stop": 105.53786088161347,
+"tp1": 105.226,
+"t": 1798718460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURAUD|A|1|1798718400",
+"sym": "EURAUD",
+"sg": 1,
+"entry": 1.63116,
+"stop": 1.6304848241321424,
+"tp1": 1.63321,
+"t": 1798718460,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|GBPAUD|A|1|1798718400",
+"sym": "GBPAUD",
+"sg": 1,
+"entry": 1.95785,
+"stop": 1.957315095180569,
+"tp1": 1.96176,
+"t": 1798718460,
 "status": "pending",
 "R": null
 }
