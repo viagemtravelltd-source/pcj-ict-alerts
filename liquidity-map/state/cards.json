@@ -25881,9 +25881,9 @@
 "ext": 0.56568,
 "opp": 0.56238,
 "t": 1798722061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -25994,8 +25994,8 @@
 "stop": 187.04564359253615,
 "tp1": 186.645,
 "t": 1798725661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.46
 },
 {
 "kind": "raid",
@@ -26013,9 +26013,9 @@
 "ext": 0.46537,
 "opp": 0.46402,
 "t": 1798726560,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -26086,7 +26086,7 @@
 "stop": 1.2141816674127646,
 "tp1": 1.21717,
 "t": 1798730161,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -26145,6 +26145,26 @@
 "ext": 27298.46,
 "opp": 27961.24,
 "t": 1798731061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURNZD|-1|1.98114|1798711200|RETEST HELD",
+"sym": "EURNZD",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 1.98015,
+"stop": 1.9823567006020775,
+"ext": 1.9789400000000001,
+"opp": 1.98746,
+"t": 1798731960,
 "status": "open",
 "R": null,
 "reach": null
