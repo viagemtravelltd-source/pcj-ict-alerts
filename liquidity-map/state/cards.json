@@ -25301,9 +25301,9 @@
 "ext": 1.95489,
 "opp": 1.96429,
 "t": 1798689661,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -25366,8 +25366,8 @@
 "stop": 105.47385947954274,
 "tp1": 105.251,
 "t": 1798689661,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -25418,7 +25418,59 @@
 "stop": 105.46344094528968,
 "tp1": 105.213,
 "t": 1798693260,
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.10408|1798664400|RETEST HELD",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": true,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 1.104775,
+"stop": 1.103713265380836,
+"ext": 1.10466,
+"opp": 1.10279,
+"t": 1798696860,
 "status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCHF|1|1.10418|1798650000|RETEST HELD",
+"sym": "GBPCHF",
+"sg": 1,
+"sess": true,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 1.104775,
+"stop": 1.103813265380836,
+"ext": 1.10466,
+"opp": 1.10263,
+"t": 1798696860,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1798696800",
+"sym": "USOIL",
+"sg": -1,
+"entry": 79.1,
+"stop": 79.20531763685877,
+"tp1": 78.818,
+"t": 1798696860,
+"status": "pending",
 "R": null
 }
 ]
