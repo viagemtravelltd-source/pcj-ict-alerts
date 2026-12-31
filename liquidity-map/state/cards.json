@@ -25354,7 +25354,7 @@
 "stop": 162.26588912447755,
 "tp1": 162.528,
 "t": 1798689661,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -25494,8 +25494,8 @@
 "stop": 3580.89998212929,
 "tp1": 3513.474,
 "t": 1798697761,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -25546,8 +25546,8 @@
 "stop": 105.53594244772427,
 "tp1": 105.033,
 "t": 1798700461,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -25590,8 +25590,8 @@
 "stop": 3576.046625407398,
 "tp1": 3513.474,
 "t": 1798704061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -25673,9 +25673,9 @@
 "ext": 3579.583,
 "opp": 3519.639,
 "t": 1798707660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -25838,8 +25838,8 @@
 "stop": 105.53786088161347,
 "tp1": 105.226,
 "t": 1798718460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -25894,8 +25894,8 @@
 "stop": 105.51845296149823,
 "tp1": 105.226,
 "t": 1798722061,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -25996,5 +25996,25 @@
 "t": 1798725661,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|1|0.46494|1798664400|FAILED ACCEPTANCE",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": true,
+"win": "London",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.46446,
+"stop": 0.4654621214594018,
+"ext": 0.46537,
+"opp": 0.46402,
+"t": 1798726560,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
