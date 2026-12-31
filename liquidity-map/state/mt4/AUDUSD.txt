@@ -1,8 +1,8 @@
-HDR|v1|AUDUSD|1798685183|0.6476
+HDR|v1|AUDUSD|1798686091|0.64815
 BIAS|ICT|bearish C · equilibrium · MN bullish W1 bearish D1 bearish H4 bearish H1 bearish M15 bullish
 TEXT|ICT|no setup: wait for a raid and a 15m MSS
 BIAS|V311|D1 range · H4 bearish · W1 range · conviction Low
-BIAS|LM|bearish C · W1 bearish D1 bearish H4 bearish H1 bearish M15 bullish
+BIAS|LM|bearish C · W1 bearish D1 bearish H4 bearish H1 bullish M15 bullish
 LVL|SES|London high|0.64896
 LVL|SES|London low|0.64763
 LVL|SES|NY AM high|0.6488
@@ -10,12 +10,12 @@ LVL|SES|NY AM low|0.64681
 LVL|SES|NY PM high|0.64753
 LVL|SES|NY PM low|0.64681
 LVL|HTF|H1 swing high|0.64753
-LVL|HTF|H1 swing low|0.64671
-LVL|HTF|PDL|0.64671
 LVL|HTF|Asia low|0.64903
-LVL|HTF|PWL|0.64513
-LVL|HTF|Asia high|0.65056
+LVL|HTF|PDL|0.64671
+LVL|HTF|H1 swing low|0.64671
 LVL|HTF|PDH|0.65056
+LVL|HTF|Asia high|0.65056
+LVL|HTF|PWL|0.64513
 LVL|HTF|PWH|0.6536
 LVL|HTF|PML|0.65585
 LVL|HTF|PMH|0.70341
@@ -27,8 +27,8 @@ ZONE|ARR|H4 OB bullish|0.64418|0.64515|1
 ZONE|ARR|H4 FVG bullish|0.64404|0.64418|1
 ZONE|ARR|D1 FVG bullish|0.64341|0.64433|1
 ZONE|ARR|H4 FVG bullish|0.64221|0.64257|1
-ZONE|ARR|H4 FVG bullish|0.64099|0.64108|1
 ZONE|ARR|D1 FVG bearish|0.65388|0.655|-1
+ZONE|ARR|H4 FVG bullish|0.64099|0.64108|1
 ZONE|V311Z|Weak support 4|0.643925|0.644375|1
 ZONE|V311Z|Medium resistance 6|0.64541|0.64621|-1
 ZONE|V311Z|Weak support 3|0.64142|0.6421|1
@@ -37,4 +37,5 @@ ZONE|V311Z|Weak support 1|0.636995|0.637445|1
 ZONE|V311Z|Weak resistance 1|0.65201|0.65246|-1
 ZONE|V311Z|Strong resistance 10|0.65375|0.65534|-1
 ZONE|V311Z|Strong resistance 8|0.65585|0.65683|-1
-SETUP|LM|LM Setup C 1/9|1|0.648625|0.646486||||spotted, not sent (score 1/9 < 6, blocked)|0
+SETUP|LM|LM Setup C 2/9|1|0.649055|0.646486||||spotted, not sent (score 2/9 < 6, blocked)|0
+SETUP|LM|LM Setup A 1/9|1|0.648439|0.647024|0.65056|0.6536|0.65585|armed limit|0

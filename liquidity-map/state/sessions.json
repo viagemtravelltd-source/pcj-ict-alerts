@@ -440,7 +440,7 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
-"read": "CONTINUATION candidate",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
 "stage": "ACCEPTED",
 "window": "Asia"
 }
@@ -3409,8 +3409,15 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
-"read": "UNCLEAR: reversal 3/9 vs continuation 3/6",
-"stage": "ACCEPTED",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
+"window": "Asia"
+},
+"low": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Thu 31 Dec 03:45",
+"read": "UNCLEAR: reversal 5/9 vs continuation 3/6",
+"stage": "SWEPT",
 "window": "Asia"
 }
 },
@@ -3631,8 +3638,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:45",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
+"read": "CONTINUATION candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -4567,7 +4574,7 @@
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
 "read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -4808,8 +4815,8 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 },
 "low": {
@@ -5051,7 +5058,7 @@
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
 "read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -5521,8 +5528,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:30",
-"read": "BREAKOUT CONFIRMED \u2014 retest held",
-"stage": "RETEST HELD",
+"read": "REVERSAL candidate",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -5747,11 +5754,18 @@
 "low": 86.77,
 "low_at": "Wed 30 Dec 20:15",
 "raids": {
+"high": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Thu 31 Dec 03:45",
+"read": "UNCLEAR: reversal 5/9 vs continuation 1/6",
+"stage": "SWEPT",
+"window": "Asia"
+},
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -5985,8 +5999,8 @@
 "low": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 02:00",
-"read": "CONTINUATION candidate",
-"stage": "ACCEPTED",
+"read": "UNCLEAR: reversal 4/9 vs continuation 4/6",
+"stage": "FAILED ACCEPTANCE",
 "window": "Asia"
 }
 },
@@ -7160,7 +7174,15 @@
 "high_at": "Wed 30 Dec 21:45",
 "low": 27395.5,
 "low_at": "Wed 30 Dec 20:30",
-"raids": {},
+"raids": {
+"high": {
+"quarter": "Q1 Accumulation",
+"raided_at": "Thu 31 Dec 03:45",
+"read": "CONTINUATION candidate",
+"stage": "ACCEPTED",
+"window": "Asia"
+}
+},
 "session": "NY PM"
 }
 },
@@ -7399,8 +7421,8 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 03:30",
-"read": "watch the H1 close: back below 40.739 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 4/9 vs continuation 2/6",
+"stage": "ACCEPTED",
 "window": "Asia"
 },
 "low": {
@@ -7627,8 +7649,8 @@
 "high": {
 "quarter": "Q1 Accumulation",
 "raided_at": "Thu 31 Dec 03:15",
-"read": "watch the H1 close: back below 3537.143 = sweep",
-"stage": "RAID",
+"read": "UNCLEAR: reversal 2/9 vs continuation 3/6",
+"stage": "ACCEPTED",
 "window": "Asia"
 },
 "low": {
