@@ -25243,7 +25243,7 @@
 "t": 1798687861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -25263,7 +25263,7 @@
 "t": 1798687861,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -25281,8 +25281,92 @@
 "ext": 2.37242,
 "opp": 2.376,
 "t": 1798687861,
+"status": "closed",
+"R": -1.0,
+"reach": false
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.95618|1798675200|FAILED ACCEPTANCE",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 1,
+"entry": 1.9560149999999998,
+"stop": 1.9546057379405661,
+"ext": 1.95489,
+"opp": 1.96429,
+"t": 1798689661,
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPNZD|-1|2.37399|1798675200|FAILED ACCEPTANCE",
+"sym": "GBPNZD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 7,
+"cs": 2,
+"entry": 2.37441,
+"stop": 2.372024676691241,
+"ext": 2.37242,
+"opp": 2.376,
+"t": 1798689661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|XAUUSD|1|3572.828|1798675200|SWEPT",
+"sym": "XAUUSD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 6,
+"cs": 0,
+"entry": 3573.73,
+"stop": 3579.3542843037926,
+"ext": 3576.978,
+"opp": 3513.474,
+"t": 1798689661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDJPY|A|1|1798689600",
+"sym": "USDJPY",
+"sg": 1,
+"entry": 162.343,
+"stop": 162.26588912447755,
+"tp1": 162.528,
+"t": 1798689661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798689600",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.44,
+"stop": 105.47385947954274,
+"tp1": 105.251,
+"t": 1798689661,
+"status": "pending",
+"R": null
 }
 ]
