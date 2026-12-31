@@ -25137,9 +25137,9 @@
 "ext": 0.93649,
 "opp": 0.93299,
 "t": 1798686060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -25614,8 +25614,8 @@
 "stop": 0.9347279866152988,
 "tp1": 0.93629,
 "t": 1798704061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.4
 },
 {
 "kind": "raid",
@@ -25633,9 +25633,9 @@
 "ext": 1.6287500000000001,
 "opp": 1.6373199999999999,
 "t": 1798707660,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -25686,8 +25686,8 @@
 "stop": 0.9347054161427775,
 "tp1": 0.93629,
 "t": 1798707660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 1.35
 },
 {
 "kind": "armed",
@@ -25757,9 +25757,9 @@
 "ext": 1.6287500000000001,
 "opp": 1.6402299999999999,
 "t": 1798711260,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -25782,8 +25782,8 @@
 "stop": 50527.56669000241,
 "tp1": 51300.17,
 "t": 1798711260,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -25862,8 +25862,8 @@
 "stop": 1.957315095180569,
 "tp1": 1.96176,
 "t": 1798718460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -25906,8 +25906,8 @@
 "stop": 80.60108807212673,
 "tp1": 79.974,
 "t": 1798722061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 4.75
 },
 {
 "kind": "armed",
@@ -26016,5 +26016,65 @@
 "status": "open",
 "R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCHF|A|1|1798729200",
+"sym": "USDCHF",
+"sg": 1,
+"entry": 0.87017,
+"stop": 0.8696370657057271,
+"tp1": 0.8728,
+"t": 1798729261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USTEC|A|-1|1798729200",
+"sym": "USTEC",
+"sg": -1,
+"entry": 27512.2,
+"stop": 27568.14389125363,
+"tp1": 27427.96,
+"t": 1798729261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|BTCUSD|A|1|1798729200",
+"sym": "BTCUSD",
+"sg": 1,
+"entry": 50609.59,
+"stop": 50325.57187885454,
+"tp1": 51300.17,
+"t": 1798729261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURJPY|A|-1|1798729200",
+"sym": "EURJPY",
+"sg": -1,
+"entry": 172.139,
+"stop": 172.2454755688387,
+"tp1": 171.938,
+"t": 1798729261,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCHF|A|1|1798729200",
+"sym": "AUDCHF",
+"sg": 1,
+"entry": 0.5646,
+"stop": 0.5639703881081775,
+"tp1": 0.56568,
+"t": 1798729261,
+"status": "pending",
+"R": null
 }
 ]
