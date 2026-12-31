@@ -25719,7 +25719,7 @@
 "t": 1798709460,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -25739,6 +25739,50 @@
 "t": 1798709460,
 "status": "open",
 "R": null,
+"reach": true
+},
+{
+"kind": "raid",
+"id": "raid|EURAUD|-1|1.63321|1798675200|FAILED ACCEPTANCE",
+"sym": "EURAUD",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 1.635435,
+"stop": 1.6284468581650884,
+"ext": 1.6287500000000001,
+"opp": 1.6402299999999999,
+"t": 1798711260,
+"status": "open",
+"R": null,
 "reach": null
+},
+{
+"kind": "armed",
+"id": "armed|EURCHF|A|1|1798711200",
+"sym": "EURCHF",
+"sg": 1,
+"entry": 0.9229,
+"stop": 0.922281582322662,
+"tp1": 0.9245,
+"t": 1798711260,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|BTCUSD|A|1|1798711200",
+"sym": "BTCUSD",
+"sg": 1,
+"entry": 50609.59,
+"stop": 50527.56669000241,
+"tp1": 51300.17,
+"t": 1798711260,
+"status": "pending",
+"R": null
 }
 ]
