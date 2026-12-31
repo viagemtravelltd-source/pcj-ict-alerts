@@ -24337,8 +24337,8 @@
 "ext": 0.8358,
 "opp": 0.83456,
 "t": 1798622161,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.67,
 "reach": true
 },
 {
@@ -24357,8 +24357,8 @@
 "ext": 0.8358,
 "opp": 0.8345,
 "t": 1798622161,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.67,
 "reach": true
 },
 {
@@ -24694,8 +24694,8 @@
 "stop": 2.3722904357965526,
 "tp1": 2.38285,
 "t": 1798650061,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 5.21
 },
 {
 "kind": "raid",
@@ -24713,8 +24713,8 @@
 "ext": 0.91989,
 "opp": 0.92244,
 "t": 1798653660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -24973,8 +24973,8 @@
 "ext": 0.91991,
 "opp": 0.92114,
 "t": 1798675260,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -25117,9 +25117,9 @@
 "ext": 1.98706,
 "opp": 1.97621,
 "t": 1798686060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -25241,8 +25241,8 @@
 "ext": 1.6314600000000001,
 "opp": 1.6402299999999999,
 "t": 1798687861,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -1.0,
 "reach": false
 },
 {
@@ -25590,7 +25590,7 @@
 "stop": 3576.046625407398,
 "tp1": 3513.474,
 "t": 1798704061,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -25686,7 +25686,7 @@
 "stop": 0.9347054161427775,
 "tp1": 0.93629,
 "t": 1798707660,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -25698,7 +25698,47 @@
 "stop": 42.400522890982565,
 "tp1": 41.702,
 "t": 1798707660,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURGBP|-1|0.83353|1798675200|RETEST HELD",
+"sym": "EURGBP",
+"sg": -1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 0.8335250000000001,
+"stop": 0.833749245625705,
+"ext": 0.83329,
+"opp": 0.8358,
+"t": 1798709460,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|1|0.92244|1798675200|RETEST HELD",
+"sym": "EURCHF",
+"sg": 1,
+"sess": false,
+"win": "London",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 5,
+"entry": 0.92326,
+"stop": 0.9220956801326328,
+"ext": 0.92324,
+"opp": 0.91989,
+"t": 1798709460,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
