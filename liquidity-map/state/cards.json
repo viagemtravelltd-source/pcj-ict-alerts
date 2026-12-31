@@ -25482,7 +25482,7 @@
 "stop": 2.373576379391937,
 "tp1": 2.38026,
 "t": 1798697761,
-"status": "pending",
+"status": "unfilled",
 "R": null
 },
 {
@@ -26187,7 +26187,7 @@
 "t": 1798732860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -26227,7 +26227,7 @@
 "t": 1798732860,
 "status": "open",
 "R": null,
-"reach": null
+"reach": true
 },
 {
 "kind": "raid",
@@ -26326,7 +26326,7 @@
 "stop": 1.9537583278439252,
 "tp1": 1.95618,
 "t": 1798732860,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -26338,7 +26338,7 @@
 "stop": 0.7710683366309269,
 "tp1": 0.76906,
 "t": 1798732860,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -26350,7 +26350,27 @@
 "stop": 3596.5459450651592,
 "tp1": 3555.401,
 "t": 1798732860,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCAD|-1|1.52416|1798711200|RETEST HELD",
+"sym": "EURCAD",
+"sg": -1,
+"sess": true,
+"win": "NY AM",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 2,
+"cs": 6,
+"entry": 1.524765,
+"stop": 1.5249622595877488,
+"ext": 1.5239500000000001,
+"opp": 1.5302099999999998,
+"t": 1798734661,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
