@@ -25321,8 +25321,8 @@
 "ext": 2.37242,
 "opp": 2.376,
 "t": 1798689661,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": true
 },
 {
@@ -25385,8 +25385,8 @@
 "ext": 1.82965,
 "opp": 1.83548,
 "t": 1798691508,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 2.0,
 "reach": false
 },
 {
@@ -25494,7 +25494,7 @@
 "stop": 3580.89998212929,
 "tp1": 3513.474,
 "t": 1798697761,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -25515,7 +25515,7 @@
 "t": 1798699560,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "raid",
@@ -25535,7 +25535,7 @@
 "t": 1798699560,
 "status": "open",
 "R": null,
-"reach": null
+"reach": false
 },
 {
 "kind": "armed",
@@ -25546,6 +25546,38 @@
 "stop": 105.53594244772427,
 "tp1": 105.033,
 "t": 1798700461,
+"status": "pending",
+"R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPAUD|-1|1.95489|1798693200|FAILED ACCEPTANCE",
+"sym": "GBPAUD",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 9,
+"cs": 1,
+"entry": 1.956445,
+"stop": 1.954224162265096,
+"ext": 1.9545,
+"opp": 1.96176,
+"t": 1798701360,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDUSD|A|-1|1798700400",
+"sym": "AUDUSD",
+"sg": -1,
+"entry": 0.64962,
+"stop": 0.6497905249262157,
+"tp1": 0.64705,
+"t": 1798701360,
 "status": "pending",
 "R": null
 }
