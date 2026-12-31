@@ -25698,8 +25698,8 @@
 "stop": 42.400522890982565,
 "tp1": 41.702,
 "t": 1798707660,
-"status": "open",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "raid",
@@ -25813,9 +25813,9 @@
 "ext": 42.443,
 "opp": 40.129,
 "t": 1798713061,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -25850,8 +25850,8 @@
 "stop": 1.6304848241321424,
 "tp1": 1.63321,
 "t": 1798718460,
-"status": "open",
-"R": null
+"status": "closed",
+"R": 3.04
 },
 {
 "kind": "armed",
@@ -25920,5 +25920,81 @@
 "t": 1798722960,
 "status": "closed",
 "R": 0.59
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92074|1798693200|SWEPT",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.92177,
+"stop": 0.9202013968585367,
+"ext": 0.92035,
+"opp": 0.92156,
+"t": 1798725661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|EURCHF|-1|0.92091|1798711200|SWEPT",
+"sym": "EURCHF",
+"sg": 1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 1,
+"entry": 0.92177,
+"stop": 0.9202013968585367,
+"ext": 0.92035,
+"opp": 0.9245,
+"t": 1798725661,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798725600",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3572.828,
+"stop": 3575.180465874386,
+"tp1": 3567.775,
+"t": 1798725661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USDCHF|A|1|1798725600",
+"sym": "USDCHF",
+"sg": 1,
+"entry": 0.87017,
+"stop": 0.869222609221552,
+"tp1": 0.8728,
+"t": 1798725661,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|CHFJPY|A|-1|1798725600",
+"sym": "CHFJPY",
+"sg": -1,
+"entry": 186.883,
+"stop": 187.04564359253615,
+"tp1": 186.645,
+"t": 1798725661,
+"status": "pending",
+"R": null
 }
 ]
