@@ -25046,8 +25046,8 @@
 "stop": 1.635164067502463,
 "tp1": 1.63717,
 "t": 1798682460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
 },
 {
 "kind": "armed",
@@ -25058,7 +25058,47 @@
 "stop": 1.95939950672397,
 "tp1": 1.9609,
 "t": 1798682460,
-"status": "pending",
-"R": null
+"status": "closed",
+"R": -1.0
+},
+{
+"kind": "raid",
+"id": "raid|NZDCAD|-1|0.7697|1798675200|RETEST HELD",
+"sym": "NZDCAD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 0.77007,
+"stop": 0.770088634914888,
+"ext": 0.76906,
+"opp": 0.77482,
+"t": 1798684260,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|NZDCHF|-1|0.46399|1798675200|RETEST HELD",
+"sym": "NZDCHF",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 3,
+"cs": 5,
+"entry": 0.46423000000000003,
+"stop": 0.4642401461459385,
+"ext": 0.46352,
+"opp": 0.46611,
+"t": 1798684260,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
