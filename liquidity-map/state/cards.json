@@ -24065,8 +24065,8 @@
 "ext": 1.97621,
 "opp": 1.98885,
 "t": 1798617660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": -0.03,
 "reach": null
 },
 {
@@ -24105,8 +24105,8 @@
 "ext": 2.36726,
 "opp": 2.38285,
 "t": 1798617660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.56,
 "reach": null
 },
 {
@@ -24125,8 +24125,8 @@
 "ext": 0.46611,
 "opp": 0.46465,
 "t": 1798617660,
-"status": "open",
-"R": null,
+"status": "closed",
+"R": 0.41,
 "reach": true
 },
 {
@@ -25565,9 +25565,9 @@
 "ext": 1.9545,
 "opp": 1.96176,
 "t": 1798701360,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "armed",
@@ -25578,6 +25578,42 @@
 "stop": 0.6497905249262157,
 "tp1": 0.64705,
 "t": 1798701360,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|XAUUSD|A|-1|1798704000",
+"sym": "XAUUSD",
+"sg": -1,
+"entry": 3572.828,
+"stop": 3576.046625407398,
+"tp1": 3513.474,
+"t": 1798704061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|EURNZD|A|-1|1798704000",
+"sym": "EURNZD",
+"sg": -1,
+"entry": 1.98403,
+"stop": 1.9852542462909468,
+"tp1": 1.98003,
+"t": 1798704061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDCAD|A|1|1798704000",
+"sym": "AUDCAD",
+"sg": 1,
+"entry": 0.93538,
+"stop": 0.9347279866152988,
+"tp1": 0.93629,
+"t": 1798704061,
 "status": "pending",
 "R": null
 }
