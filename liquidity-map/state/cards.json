@@ -25864,5 +25864,49 @@
 "t": 1798718460,
 "status": "pending",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56472|1798693200|FAILED ACCEPTANCE",
+"sym": "AUDCHF",
+"sg": -1,
+"sess": true,
+"win": "Off-hours",
+"read": "reversal",
+"verdict": "REVERSAL candidate",
+"rs": 8,
+"cs": 2,
+"entry": 0.5642149999999999,
+"stop": 0.5657866711881492,
+"ext": 0.56568,
+"opp": 0.56238,
+"t": 1798722061,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "armed",
+"id": "armed|AUDJPY|A|-1|1798722000",
+"sym": "AUDJPY",
+"sg": -1,
+"entry": 105.496,
+"stop": 105.51845296149823,
+"tp1": 105.226,
+"t": 1798722061,
+"status": "pending",
+"R": null
+},
+{
+"kind": "armed",
+"id": "armed|USOIL|A|-1|1798722000",
+"sym": "USOIL",
+"sg": -1,
+"entry": 80.492,
+"stop": 80.60108807212673,
+"tp1": 79.974,
+"t": 1798722061,
+"status": "pending",
+"R": null
 }
 ]
