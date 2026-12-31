@@ -25157,9 +25157,9 @@
 "ext": 0.56456,
 "opp": 0.56141,
 "t": 1798686060,
-"status": "open",
-"R": null,
-"reach": null
+"status": "closed",
+"R": -1.0,
+"reach": false
 },
 {
 "kind": "raid",
@@ -25210,7 +25210,7 @@
 "stop": 105.52891790104601,
 "tp1": 105.251,
 "t": 1798686060,
-"status": "pending",
+"status": "open",
 "R": null
 },
 {
@@ -25366,7 +25366,47 @@
 "stop": 105.47385947954274,
 "tp1": 105.251,
 "t": 1798689661,
-"status": "pending",
+"status": "open",
 "R": null
+},
+{
+"kind": "raid",
+"id": "raid|GBPCAD|-1|1.8301|1798675200|RETEST HELD",
+"sym": "GBPCAD",
+"sg": -1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 1,
+"cs": 6,
+"entry": 1.83012,
+"stop": 1.8307502337927546,
+"ext": 1.82965,
+"opp": 1.83548,
+"t": 1798691508,
+"status": "open",
+"R": null,
+"reach": null
+},
+{
+"kind": "raid",
+"id": "raid|AUDCHF|1|0.56398|1798675200|RETEST HELD",
+"sym": "AUDCHF",
+"sg": 1,
+"sess": false,
+"win": "Asia",
+"read": "continuation",
+"verdict": "BREAKOUT CONFIRMED \u2014 retest held",
+"rs": 4,
+"cs": 4,
+"entry": 0.564665,
+"stop": 0.563663127347732,
+"ext": 0.56472,
+"opp": 0.56141,
+"t": 1798691508,
+"status": "open",
+"R": null,
+"reach": null
 }
 ]
