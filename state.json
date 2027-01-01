@@ -1522,7 +1522,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1798770692
+"t": 1798771560
 },
 {
 "body": "",
@@ -1618,8 +1618,8 @@
 "levels": [
 {
 "kind": "H1 swing",
-"level": 48737.9,
-"side": "SSL"
+"level": 49666.8,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1628,8 +1628,8 @@
 },
 {
 "kind": "H1 swing",
-"level": 49666.8,
-"side": "BSL"
+"level": 48737.9,
+"side": "SSL"
 },
 {
 "kind": "Asia high / low",
@@ -1642,12 +1642,12 @@
 "side": "BSL"
 },
 {
-"kind": "PDH / PDL",
+"kind": "Asia high / low",
 "level": 51674.7,
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
+"kind": "PDH / PDL",
 "level": 51674.7,
 "side": "BSL"
 },
@@ -1674,7 +1674,7 @@
 "hi": 48744.97,
 "lo": 48423.47
 },
-"price": 49163.1,
+"price": 49222.9,
 "rng": {
 "hi": 51674.7,
 "lo": 44583.9,
@@ -1697,7 +1697,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798770692,
+"t": 1798771560,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4352,7 +4352,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798770692
+"updated": 1798771560
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
