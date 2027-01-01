@@ -1522,7 +1522,7 @@
 "line2": "NOT the plan setup (see checks)",
 "plan": false,
 "stage": "FIRED",
-"t": 1798832760
+"t": 1798833661
 },
 {
 "body": "Entry 49329.49 \u00b7 Stop 48917.09 \u00b7 Target 50154.29 (2R) \u2192 close 100% | Status: open",
@@ -1579,13 +1579,6 @@
 },
 {
 "dir": "bullish",
-"hi": 46615.0,
-"kind": "FVG",
-"lo": 45619.7,
-"tf": "H4"
-},
-{
-"dir": "bullish",
 "hi": 46437.3,
 "kind": "OB",
 "lo": 44405.1,
@@ -1611,6 +1604,13 @@
 "kind": "OB",
 "lo": 59178.3,
 "tf": "D1"
+},
+{
+"dir": "bearish",
+"hi": 65393.7,
+"kind": "OB",
+"lo": 63263.6,
+"tf": "D1"
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
@@ -1632,24 +1632,24 @@
 "side": "SSL"
 },
 {
-"kind": "Asia high / low",
-"level": 49351.0,
-"side": "BSL"
-},
-{
 "kind": "PDH / PDL",
 "level": 48737.9,
 "side": "SSL"
 },
 {
-"kind": "H1 swing",
-"level": 49597.5,
+"kind": "Asia high / low",
+"level": 49351.0,
 "side": "BSL"
 },
 {
 "kind": "H1 swing",
 "level": 48545.9,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 49597.5,
+"side": "BSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1678,16 +1678,13 @@
 }
 ],
 "loc": "equilibrium",
-"mss": {
-"level": 49197.89,
-"t": "Fri 01 Jan 18:15"
-},
+"mss": null,
 "poi": null,
-"price": 49074.5,
+"price": 49033.0,
 "rng": {
 "hi": 51674.7,
-"lo": 44889.6,
-"pos": 61
+"lo": 45366.4,
+"pos": 58
 },
 "st": {
 "D1": "bullish",
@@ -1698,15 +1695,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "PD",
-"level": 48737.86,
+"kind": "ASIA",
+"level": 48999.03,
 "side": "SSL",
 "state": "correct",
-"t": "Fri 01 Jan 16:00",
+"t": "Fri 01 Jan 21:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798832760,
+"t": 1798833661,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4361,7 +4358,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798832760
+"updated": 1798833661
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
