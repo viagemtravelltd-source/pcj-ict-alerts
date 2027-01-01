@@ -113,7 +113,7 @@
 ]
 },
 "ftmo_signals": [],
-"heartbeat": "2026-12-31",
+"heartbeat": "2027-01-01",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1617,9 +1617,19 @@
 },
 "levels": [
 {
+"kind": "Asia high / low",
+"level": 48999.0,
+"side": "SSL"
+},
+{
 "kind": "H1 swing",
 "level": 48999.0,
 "side": "SSL"
+},
+{
+"kind": "Asia high / low",
+"level": 49351.0,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1632,18 +1642,8 @@
 "side": "BSL"
 },
 {
-"kind": "Asia high / low",
-"level": 50609.6,
-"side": "SSL"
-},
-{
 "kind": "PWH / PWL",
 "level": 50669.7,
-"side": "BSL"
-},
-{
-"kind": "Asia high / low",
-"level": 51674.7,
 "side": "BSL"
 },
 {
@@ -1674,7 +1674,7 @@
 "hi": 48744.97,
 "lo": 48423.47
 },
-"price": 49063.0,
+"price": 49088.5,
 "rng": {
 "hi": 51674.7,
 "lo": 44583.9,
@@ -1697,7 +1697,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798782360,
+"t": 1798783261,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4352,7 +4352,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798782360
+"updated": 1798783261
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
@@ -4615,7 +4615,6 @@
 "R|XAGUSD|1798711200|BSL": 1798718461,
 "R|XAGUSD|1798714800|BSL": 1798718461,
 "R|XAGUSD|1798722000|BSL": 1798725660,
-"WL|2026-12-28|pre-London": 1798437660,
 "WL|2026-12-28|pre-NY": 1798457461,
 "WL|2026-12-29|pre-London": 1798524061,
 "WL|2026-12-29|pre-NY": 1798543861,
@@ -4623,6 +4622,7 @@
 "WL|2026-12-30|pre-NY": 1798630261,
 "WL|2026-12-31|pre-London": 1798696861,
 "WL|2026-12-31|pre-NY": 1798716661,
+"WL|2027-01-01|pre-London": 1798783261,
 "brief|2026-12-28_1250_preny.txt": 1798459261,
 "brief|2026-12-29_0622_prelondon.txt": 1798522260,
 "brief|2026-12-29_1250_preny.txt": 1798545660,
