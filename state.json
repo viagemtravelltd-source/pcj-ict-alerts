@@ -1517,12 +1517,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1798812000|SSL",
+"key": "R|BTCUSD|1798815600|SSL",
 "kz": false,
-"line2": "H1 raid of PDH / PDL 48737.86 closed back at 16:00 WAT",
+"line2": "H1 raid of Asia high / low 48999.03 closed back at 17:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798821960
+"t": 1798822860
 },
 {
 "body": "",
@@ -1617,24 +1617,24 @@
 },
 "levels": [
 {
-"kind": "Asia high / low",
-"level": 48999.0,
-"side": "SSL"
-},
-{
 "kind": "H1 swing",
 "level": 49030.0,
 "side": "SSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 48737.9,
+"kind": "Asia high / low",
+"level": 48999.0,
 "side": "SSL"
 },
 {
 "kind": "Asia high / low",
 "level": 49351.0,
 "side": "BSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 48737.9,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -1670,7 +1670,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 48980.1,
+"price": 49093.3,
 "rng": {
 "hi": 51674.7,
 "lo": 44889.6,
@@ -1689,11 +1689,11 @@
 "level": 48999.03,
 "side": "SSL",
 "state": "correct",
-"t": "Fri 01 Jan 17:00",
+"t": "Fri 01 Jan 18:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798821960,
+"t": 1798822860,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4348,7 +4348,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798821960
+"updated": 1798822860
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
