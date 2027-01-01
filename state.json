@@ -1522,7 +1522,7 @@
 "line2": "H1 raid of PDH / PDL 48737.86 closed back at 16:00 WAT",
 "plan": true,
 "stage": "GET READY",
-"t": 1798819260
+"t": 1798820160
 },
 {
 "body": "",
@@ -1532,7 +1532,7 @@
 "line2": "H1 raid of Asia high / low 49350.97 closed back at 16:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798819260
+"t": 1798820160
 },
 {
 "body": "Entry 49068.10 \u00b7 Stop 50838.68 \u00b7 Target 45526.94 (2R) \u2192 close 100% | Status: open",
@@ -1627,14 +1627,14 @@
 "side": "SSL"
 },
 {
-"kind": "PDH / PDL",
-"level": 48737.9,
-"side": "SSL"
-},
-{
 "kind": "Asia high / low",
 "level": 49351.0,
 "side": "BSL"
+},
+{
+"kind": "PDH / PDL",
+"level": 48737.9,
+"side": "SSL"
 },
 {
 "kind": "H1 swing",
@@ -1670,7 +1670,7 @@
 "loc": "equilibrium",
 "mss": null,
 "poi": null,
-"price": 49036.1,
+"price": 49097.3,
 "rng": {
 "hi": 51674.7,
 "lo": 44889.6,
@@ -1693,7 +1693,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798819260,
+"t": 1798820160,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4348,7 +4348,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798819260
+"updated": 1798820160
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
