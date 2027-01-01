@@ -1515,6 +1515,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
+"key": "R|BTCUSD|1798783200|BSL",
+"kz": true,
+"line2": "H1 raid of Asia high / low 49350.97 closed back at 08:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1798786860
+},
+{
 "body": "Entry 49068.10 \u00b7 Stop 50838.68 \u00b7 Target 45526.94 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udd34 FIRED \u2014 SELL BTCUSD",
 "key": "F|BTCUSD|1798767000",
@@ -1523,16 +1533,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1798772460
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible SELL BTCUSD",
-"key": "R|BTCUSD|1798729200|BSL",
-"kz": false,
-"line2": "H1 raid of PWH / PWL 50669.74 closed back at 17:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1798739160
 },
 {
 "body": "",
@@ -1623,6 +1623,11 @@
 },
 {
 "kind": "H1 swing",
+"level": 49351.0,
+"side": "BSL"
+},
+{
+"kind": "H1 swing",
 "level": 48999.0,
 "side": "SSL"
 },
@@ -1630,11 +1635,6 @@
 "kind": "Asia high / low",
 "level": 48999.0,
 "side": "SSL"
-},
-{
-"kind": "H1 swing",
-"level": 49666.8,
-"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1674,7 +1674,7 @@
 "hi": 48744.97,
 "lo": 48423.47
 },
-"price": 49313.1,
+"price": 49321.1,
 "rng": {
 "hi": 51674.7,
 "lo": 44583.9,
@@ -1689,15 +1689,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "PW",
-"level": 50669.74,
+"kind": "ASIA",
+"level": 49350.97,
 "side": "BSL",
 "state": "opposite",
-"t": "Thu 31 Dec 17:00",
+"t": "Fri 01 Jan 08:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798785961,
+"t": 1798786860,
 "verdict": "LONG BIAS"
 },
 "EURAUD": {
@@ -4352,7 +4352,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798785961
+"updated": 1798786860
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
@@ -4588,8 +4588,6 @@
 "F|BTCUSD|1798463700": 1798464660,
 "F|EURUSD|1798447500": 1798448460,
 "F|EURUSD|1798530300": 1798531260,
-"R|BTCUSD|1798434000|SSL": 1798441260,
-"R|BTCUSD|1798437600|SSL": 1798441260,
 "R|BTCUSD|1798459200|SSL": 1798462860,
 "R|EURJPY|1798527600|BSL": 1798531260,
 "R|EURJPY|1798531200|BSL": 1798534860,
