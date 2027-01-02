@@ -1515,6 +1515,16 @@
 "BTCUSD": {
 "alerts": [
 {
+"body": "",
+"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
+"key": "R|BTCUSD|1798884000|SSL",
+"kz": false,
+"line2": "H1 raid of PDH / PDL 46958.04 closed back at 12:00 WAT",
+"plan": false,
+"stage": "GET READY",
+"t": 1798887660
+},
+{
 "body": "Entry 46979.44 \u00b7 Stop 46615.74 \u00b7 Target 47706.83 (2R) \u2192 close 100% | Status: open",
 "head": "\ud83d\udfe2 FIRED \u2014 BUY BTCUSD",
 "key": "F|BTCUSD|1798881300",
@@ -1523,16 +1533,6 @@
 "plan": false,
 "stage": "FIRED",
 "t": 1798886760
-},
-{
-"body": "",
-"head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1798876800|SSL",
-"kz": true,
-"line2": "H1 raid of Asia high / low 46761.91 closed back at 10:00 WAT",
-"plan": false,
-"stage": "GET READY",
-"t": 1798881360
 },
 {
 "body": "Entry 48949.74 \u00b7 Stop 49567.85 \u00b7 Target 47713.51 (2R) \u2192 close 100% | Status: open",
@@ -1648,7 +1648,7 @@
 },
 {
 "kind": "H1 swing",
-"level": 46334.8,
+"level": 46640.1,
 "side": "SSL"
 },
 {
@@ -1681,10 +1681,10 @@
 "mss": null,
 "poi": {
 "dir": "bearish",
-"hi": 47070.27,
-"lo": 47048.55
+"hi": 48626.65,
+"lo": 47920.72
 },
-"price": 47092.8,
+"price": 47117.5,
 "rng": {
 "hi": 51674.7,
 "lo": 46067.0,
@@ -1699,15 +1699,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "ASIA",
-"level": 46761.91,
+"kind": "PD",
+"level": 46958.04,
 "side": "SSL",
 "state": "opposite",
-"t": "Sat 02 Jan 10:00",
+"t": "Sat 02 Jan 12:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798886760,
+"t": 1798887660,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4362,7 +4362,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798886760
+"updated": 1798887660
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
