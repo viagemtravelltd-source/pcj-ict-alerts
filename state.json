@@ -1557,18 +1557,11 @@
 ],
 "arrays": [
 {
-"dir": "bullish",
-"hi": 47743.4,
-"kind": "FVG",
-"lo": 47227.3,
-"tf": "H4"
-},
-{
-"dir": "bullish",
-"hi": 48910.2,
+"dir": "bearish",
+"hi": 50134.4,
 "kind": "OB",
-"lo": 48136.5,
-"tf": "H4"
+"lo": 47642.8,
+"tf": "D1"
 },
 {
 "dir": "bullish",
@@ -1578,10 +1571,10 @@
 "tf": "D1"
 },
 {
-"dir": "bullish",
-"hi": 45619.7,
+"dir": "bearish",
+"hi": 49597.5,
 "kind": "OB",
-"lo": 44889.6,
+"lo": 49301.6,
 "tf": "H4"
 },
 {
@@ -1611,19 +1604,26 @@
 "kind": "OB",
 "lo": 63263.6,
 "tf": "D1"
+},
+{
+"dir": "bearish",
+"hi": 67448.6,
+"kind": "FVG",
+"lo": 66092.3,
+"tf": "D1"
 }
 ],
-"caption": "no setup: wait for a raid and a 15m MSS",
-"conf": 46,
-"direction": "bullish",
-"grade": "C",
+"caption": "raid seen or partly aligned \u2014 setup not complete",
+"conf": 74,
+"direction": "bearish",
+"grade": "B",
 "htf_poi": {
-"dir": "bullish",
-"hi": 47743.39,
-"inside": true,
-"kind": "FVG",
-"lo": 47227.33,
-"tf": "H4"
+"dir": "bearish",
+"hi": 50134.36,
+"inside": false,
+"kind": "OB",
+"lo": 47642.83,
+"tf": "D1"
 },
 "levels": [
 {
@@ -1677,19 +1677,26 @@
 "side": "BSL"
 }
 ],
-"loc": "equilibrium",
-"mss": null,
-"poi": null,
-"price": 47275.4,
+"loc": "discount",
+"mss": {
+"level": 48966.8,
+"t": "Fri 01 Jan 20:00"
+},
+"poi": {
+"dir": "bearish",
+"hi": 48626.65,
+"lo": 47920.72
+},
+"price": 47316.3,
 "rng": {
 "hi": 51674.7,
-"lo": 45366.4,
-"pos": 58
+"lo": 46067.0,
+"pos": 22
 },
 "st": {
-"D1": "bullish",
+"D1": "bearish",
 "H1": "bearish",
-"H4": "bullish",
+"H4": "bearish",
 "M15": "bearish",
 "MN": "bearish",
 "W1": "bearish"
@@ -1698,13 +1705,13 @@
 "kind": "ASIA",
 "level": 49350.97,
 "side": "BSL",
-"state": "opposite",
+"state": "correct",
 "t": "Fri 01 Jan 16:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798847160,
-"verdict": "LONG BIAS"
+"t": 1798848060,
+"verdict": "SHORT BIAS"
 },
 "EURAUD": {
 "alerts": [
@@ -4358,7 +4365,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798847160
+"updated": 1798848060
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
