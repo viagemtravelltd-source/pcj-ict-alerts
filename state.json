@@ -1627,16 +1627,21 @@
 },
 "levels": [
 {
-"kind": "PDH / PDL",
-"level": 46958.0,
-"side": "SSL"
-},
-{
 "kind": "Asia high / low",
 "level": 46761.9,
 "side": "SSL"
 },
 {
+"kind": "PDH / PDL",
+"level": 46958.0,
+"side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 46334.8,
+"side": "SSL"
+},
+{
 "kind": "Asia high / low",
 "level": 47345.3,
 "side": "BSL"
@@ -1645,11 +1650,6 @@
 "kind": "H1 swing",
 "level": 47345.3,
 "side": "BSL"
-},
-{
-"kind": "H1 swing",
-"level": 46334.8,
-"side": "SSL"
 },
 {
 "kind": "PWH / PWL",
@@ -1684,7 +1684,7 @@
 "hi": 47070.27,
 "lo": 47048.55
 },
-"price": 46860.1,
+"price": 46792.2,
 "rng": {
 "hi": 51674.7,
 "lo": 46067.0,
@@ -1707,7 +1707,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798878661,
+"t": 1798879560,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4362,7 +4362,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798878661
+"updated": 1798879560
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
