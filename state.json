@@ -1558,6 +1558,13 @@
 "arrays": [
 {
 "dir": "bearish",
+"hi": 48883.2,
+"kind": "FVG",
+"lo": 47345.3,
+"tf": "H4"
+},
+{
+"dir": "bearish",
 "hi": 50134.4,
 "kind": "OB",
 "lo": 47642.8,
@@ -1604,13 +1611,6 @@
 "kind": "OB",
 "lo": 63263.6,
 "tf": "D1"
-},
-{
-"dir": "bearish",
-"hi": 67448.6,
-"kind": "FVG",
-"lo": 66092.3,
-"tf": "D1"
 }
 ],
 "caption": "no setup: wait for a raid and a 15m MSS",
@@ -1619,11 +1619,11 @@
 "grade": "C",
 "htf_poi": {
 "dir": "bearish",
-"hi": 50134.36,
+"hi": 48883.22,
 "inside": false,
-"kind": "OB",
-"lo": 47642.83,
-"tf": "D1"
+"kind": "FVG",
+"lo": 47345.27,
+"tf": "H4"
 },
 "levels": [
 {
@@ -1633,7 +1633,7 @@
 },
 {
 "kind": "H1 swing",
-"level": 48545.9,
+"level": 46334.8,
 "side": "SSL"
 },
 {
@@ -1684,11 +1684,11 @@
 "hi": 48626.65,
 "lo": 47920.72
 },
-"price": 47276.2,
+"price": 47235.6,
 "rng": {
 "hi": 51674.7,
 "lo": 46067.0,
-"pos": 22
+"pos": 21
 },
 "st": {
 "D1": "bearish",
@@ -1707,7 +1707,7 @@
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798861560,
+"t": 1798862460,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4362,7 +4362,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798861560
+"updated": 1798862460
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
