@@ -113,7 +113,7 @@
 ]
 },
 "ftmo_signals": [],
-"heartbeat": "2027-01-01",
+"heartbeat": "2027-01-02",
 "ict_log": [
 {
 "alerted": 1796491860,
@@ -1517,12 +1517,12 @@
 {
 "body": "",
 "head": "\ud83d\udfe1 GET READY \u2014 possible BUY BTCUSD",
-"key": "R|BTCUSD|1798851600|SSL",
+"key": "R|BTCUSD|1798866000|SSL",
 "kz": false,
-"line2": "H1 raid of PDH / PDL 46958.04 closed back at 03:00 WAT",
+"line2": "H1 raid of Asia high / low 46761.91 closed back at 07:00 WAT",
 "plan": false,
 "stage": "GET READY",
-"t": 1798861560
+"t": 1798869684
 },
 {
 "body": "Entry 48949.74 \u00b7 Stop 49567.85 \u00b7 Target 47713.51 (2R) \u2192 close 100% | Status: open",
@@ -1627,6 +1627,11 @@
 },
 "levels": [
 {
+"kind": "Asia high / low",
+"level": 46761.9,
+"side": "SSL"
+},
+{
 "kind": "PDH / PDL",
 "level": 46958.0,
 "side": "SSL"
@@ -1638,23 +1643,18 @@
 },
 {
 "kind": "Asia high / low",
-"level": 48999.0,
-"side": "SSL"
-},
-{
-"kind": "H1 swing",
-"level": 49345.2,
-"side": "BSL"
-},
-{
-"kind": "Asia high / low",
-"level": 49351.0,
+"level": 47345.3,
 "side": "BSL"
 },
 {
 "kind": "PWH / PWL",
 "level": 44405.1,
 "side": "SSL"
+},
+{
+"kind": "H1 swing",
+"level": 49345.2,
+"side": "BSL"
 },
 {
 "kind": "PDH / PDL",
@@ -1681,10 +1681,10 @@
 "mss": null,
 "poi": {
 "dir": "bearish",
-"hi": 48626.65,
-"lo": 47920.72
+"hi": 47070.27,
+"lo": 47048.55
 },
-"price": 46980.9,
+"price": 46814.1,
 "rng": {
 "hi": 51674.7,
 "lo": 46067.0,
@@ -1699,15 +1699,15 @@
 "W1": "bearish"
 },
 "sweep": {
-"kind": "PD",
-"level": 46958.04,
+"kind": "ASIA",
+"level": 46761.91,
 "side": "SSL",
 "state": "opposite",
-"t": "Sat 02 Jan 03:00",
+"t": "Sat 02 Jan 07:00",
 "void_t": null
 },
 "sym": "BTCUSD",
-"t": 1798865160,
+"t": 1798869684,
 "verdict": "SHORT BIAS"
 },
 "EURAUD": {
@@ -4362,7 +4362,7 @@
 "verdict": "SHORT BIAS"
 }
 },
-"updated": 1798865160
+"updated": 1798869684
 },
 "news_hold": [],
 "problem_day": "2026-12-27",
@@ -4619,7 +4619,6 @@
 "R|XAGUSD|1798711200|BSL": 1798718461,
 "R|XAGUSD|1798714800|BSL": 1798718461,
 "R|XAGUSD|1798722000|BSL": 1798725660,
-"WL|2026-12-29|pre-London": 1798524061,
 "WL|2026-12-29|pre-NY": 1798543861,
 "WL|2026-12-30|pre-London": 1798610460,
 "WL|2026-12-30|pre-NY": 1798630261,
@@ -4627,7 +4626,6 @@
 "WL|2026-12-31|pre-NY": 1798716661,
 "WL|2027-01-01|pre-London": 1798783261,
 "WL|2027-01-01|pre-NY": 1798803060,
-"brief|2026-12-29_0622_prelondon.txt": 1798522260,
 "brief|2026-12-29_1250_preny.txt": 1798545660,
 "brief|2026-12-30_0623_prelondon.txt": 1798608660,
 "brief|2026-12-30_1255_preny.txt": 1798632061,
